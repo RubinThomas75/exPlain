@@ -1,0 +1,88 @@
+{
+  "mode": "explainer",
+  "title": "A request meets a cache",
+  "kind": "data_flow",
+  "visual_style": "visual_scene",
+  "beats": [
+    {
+      "label": "Request",
+      "detail": "A client asks for data.",
+      "symbol": "person",
+      "cue": "lookup begins",
+      "narration": "A client sends a request for data."
+    },
+    {
+      "label": "Cache",
+      "detail": "The stored entry is checked.",
+      "symbol": "store",
+      "cue": "check entry",
+      "narration": "Before contacting the origin, the service checks the cache."
+    },
+    {
+      "label": "Hit",
+      "detail": "A matching entry is already present.",
+      "symbol": "result",
+      "cue": "fast path",
+      "narration": "If the cache already has the entry, the request can take the fast path."
+    },
+    {
+      "label": "Miss",
+      "detail": "No matching entry is present.",
+      "symbol": "decision",
+      "cue": "fetch needed",
+      "narration": "A cache miss takes a different path."
+    },
+    {
+      "label": "Origin",
+      "detail": "The upstream service provides fresh data.",
+      "symbol": "service",
+      "cue": "fresh data",
+      "narration": "On that path, the origin service provides fresh data."
+    },
+    {
+      "label": "Response",
+      "detail": "Data is returned to the client.",
+      "symbol": "event",
+      "cue": "reply sent",
+      "narration": "Both paths end the same way. The client gets a response."
+    }
+  ],
+  "links": [
+    {
+      "from": 1,
+      "to": 2,
+      "label": "looks up",
+      "status": "observed"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "label": "found",
+      "status": "observed"
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "label": "absent",
+      "status": "observed"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "label": "fetches",
+      "status": "observed"
+    },
+    {
+      "from": 3,
+      "to": 6,
+      "label": "returns cached",
+      "status": "observed"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "label": "returns fresh",
+      "status": "observed"
+    }
+  ]
+}

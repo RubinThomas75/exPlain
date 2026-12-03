@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explanation</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #101c23; color: #f6f1e5; font: 24px system-ui, sans-serif }
+main { width: 1280px; height: 720px; position: relative; overflow: hidden }
+h1 { position: absolute; top: 58px; left: 82px; margin: 0; font: 57px Georgia, serif }
+svg { width: 100%; height: 100% }
+.connector { fill: none; stroke: #667a81; stroke-width: 2; color: #667a81 }
+.connector[data-revealed=false], g[data-state=future] { opacity: .16 }
+circle { fill: #1a2b34; stroke: #718b90; stroke-width: 2 }
+.symbol { fill: none; stroke: #d8e8e5; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+.symbol circle { fill: none; stroke: inherit; stroke-width: inherit }
+text { fill: #f6f1e5; text-anchor: middle; font-weight: 600 }
+g[data-state=active] > circle { fill: #554631; stroke: #ffc678; stroke-width: 3 }
+g[data-state=active] text { fill: #ffc678 }
+p { position: absolute; bottom: 61px; left: 82px; right: 82px; border-top: 1px solid #4f666d; padding-top: 20px; margin: 0; color: #c6d5d4 }
+</style>
+<main>
+<h1></h1>
+<svg viewBox="0 0 1280 720" aria-hidden="true">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#667a81"/></marker></defs>
+</svg>
+<p></p>
+</main>
+<!--SCRIPT-->
+</html>
