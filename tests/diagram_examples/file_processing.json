@@ -1,0 +1,19 @@
+{
+  "spoken": "Illustrative file-processing flow: a document is uploaded, parsed, checked, stored, and made available as a result.",
+  "presentation": {
+    "mode": "explainer", "title": "From file to usable result", "kind": "flow", "visual_style": "visual_scene",
+    "beats": [
+      {"label": "Upload", "detail": "A user supplies a file.", "symbol": "document", "cue": "file arrives"},
+      {"label": "Parse", "detail": "A worker extracts structured fields.", "symbol": "process", "cue": "fields emerge"},
+      {"label": "Validate", "detail": "Rules check the extracted fields.", "symbol": "shield", "cue": "checks pass"},
+      {"label": "Store", "detail": "The accepted record is saved.", "symbol": "store", "cue": "record saved"},
+      {"label": "Ready", "detail": "The result is available to the user.", "symbol": "result", "cue": "result ready"}
+    ],
+    "links": [
+      {"from": 1, "to": 2, "label": "provides bytes", "status": "observed"},
+      {"from": 2, "to": 3, "label": "provides fields", "status": "observed"},
+      {"from": 3, "to": 4, "label": "accepts record", "status": "observed"},
+      {"from": 4, "to": 5, "label": "makes available", "status": "observed"}
+    ]
+  }
+}

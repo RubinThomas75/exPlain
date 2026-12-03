@@ -4,17 +4,12 @@ import json
 import os
 import subprocess
 import tempfile
-import wave
 from pathlib import Path
+
+from media import FPS, encode_video, make_audio, run
 
 ROOT = Path(__file__).resolve().parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-FPS = 30
-SAMPLE_RATE = 24000
-
-
-def run(*args):
-    subprocess.run(args, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
 def validate(plan):
@@ -24,28 +19,6 @@ def validate(plan):
         or not beat["narration"].strip() for beat in beats
     ):
         raise ValueError("Each plan needs at least one beat with narration.")
-
-
-def make_audio(plan, folder, voice):
-    total_frames = 0
-    with wave.open(str(folder / "narration.wav"), "wb") as track:
-        track.setparams((1, 2, SAMPLE_RATE, 0, "NONE", "not compressed"))
-        for i, beat in enumerate(plan["beats"]):
-            source, pcm = folder / f"{i}.aiff", folder / f"{i}.wav"
-            run("say", "-v", voice, "-o", str(source), "--", beat["narration"])
-            run("ffmpeg", "-v", "error", "-i", str(source), "-ac", "1", "-ar",
-                str(SAMPLE_RATE), "-c:a", "pcm_s16le", str(pcm))
-            with wave.open(str(pcm), "rb") as clip:
-                samples = clip.getnframes()
-                track.writeframes(clip.readframes(samples))
-            # Align narration cues to whole video frames, with a short pause after each beat.
-            samples_per_frame = SAMPLE_RATE // FPS
-            frames = (samples + samples_per_frame - 1) // samples_per_frame + 12
-            beat["start"] = total_frames / FPS
-            beat["frames"] = frames
-            total_frames += frames
-            track.writeframes(bytes((frames * samples_per_frame - samples) * 2))
-    return total_frames
 
 
 def build_stage(plan, scene, frames):
@@ -66,11 +39,18 @@ def main():
     parser.add_argument("--voice", default="Samantha")
     parser.add_argument("--chrome", default=os.environ.get("CHROME_BIN", CHROME))
     args = parser.parse_args()
-    plan = json.loads(args.plan.read_text())
-    scene = args.scene.read_text()
+    for destination in (args.output, args.preview):
+        if destination is None:
+            continue
+        if destination.exists() or destination.is_symlink():
+            parser.error(f"Output already exists: {destination}")
+        if not destination.parent.is_dir():
+            parser.error(f"Output directory does not exist: {destination.parent}")
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    scene = args.scene.read_text(encoding="utf-8")
     if scene.count("<!--EXPLAIN_TIMELINE-->") != 1:
         parser.error("The scene must contain exactly one <!--EXPLAIN_TIMELINE--> marker.")
-    if args.preview and (args.preview.exists() or args.preview.resolve() == args.output.resolve()):
+    if args.preview and (args.preview.resolve() == args.output.resolve()):
         parser.error("The preview must be a separate, new file.")
     validate(plan)
     with tempfile.TemporaryDirectory() as temp:
@@ -78,15 +58,11 @@ def main():
         frames = make_audio(plan, folder, args.voice)
         html = build_stage(plan, scene, frames)
         stage = folder / "stage.html"
-        stage.write_text(html)
+        stage.write_text(html, encoding="utf-8")
         run("node", str(ROOT / "render_frames.mjs"), args.chrome, str(stage), str(frames), str(FPS))
-        run("ffmpeg", "-v", "error", "-n", "-framerate", str(FPS),
-            "-i", str(folder / "frame-%06d.png"), "-i",
-            str(folder / "narration.wav"), "-vf", f"fps={FPS}", "-frames:v", str(frames),
-            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags",
-            "+faststart", str(args.output.resolve()))
+        encode_video(folder, frames, args.output.absolute())
         if args.preview:
-            with args.preview.open("x") as preview:
+            with args.preview.open("x", encoding="utf-8") as preview:
                 preview.write(html)
 
 
@@ -96,3 +72,5 @@ if __name__ == "__main__":
     except subprocess.CalledProcessError as error:
         message = error.stderr.decode(errors="replace").strip()
         raise SystemExit(f"{Path(error.cmd[0]).name} exited {error.returncode}: {message}") from error
+    except (OSError, ValueError) as error:
+        raise SystemExit(str(error)) from error

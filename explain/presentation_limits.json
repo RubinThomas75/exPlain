@@ -1,0 +1,12 @@
+{
+  "spoken": 1200,
+  "title": 80,
+  "brief": {"points": 4, "point_label": 32, "point_text": 120},
+  "recommendation": {"intent": 100, "outcome": 100, "verdict": 60, "recommendation": 180,
+                     "reasons": 2, "reason": 120},
+  "explainer": {"context": 180, "structure": 5, "structure_item": 45, "beats_min": 2, "beats": 6,
+                "beat_label": 28, "beat_detail": 120, "cue": 22, "links": 8, "link_label": 50,
+                "kinds": ["flow", "timeline", "comparison", "data_flow"],
+                "symbols": ["document", "process", "store", "person", "event", "code", "delta",
+                            "decision", "service", "result", "clock", "shield"]}
+}

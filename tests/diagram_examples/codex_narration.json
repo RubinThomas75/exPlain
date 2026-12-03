@@ -1,0 +1,24 @@
+{
+  "spoken": "When Codex finishes an answer, Voice Wrapper notices the completed reply and keeps your original prompt as context. It saves that reply in an inbox so the same answer is not announced twice. Next, it prepares a short spoken summary and a visual plan. The update waits until you and the voice assistant are both quiet. Then the live voice reads the prepared narration while the diagram follows the spoken parts. Finally, the browser records whether you heard the announcement or interrupted it, so playback can move on without repeating what you already heard.",
+  "presentation": {
+    "mode": "explainer",
+    "title": "From Codex reply to spoken update",
+    "kind": "flow",
+    "visual_style": "visual_scene",
+    "beats": [
+      {"label": "Codex reply", "detail": "Codex completes an answer.", "symbol": "document", "cue": "final answer"},
+      {"label": "Watcher and inbox", "detail": "The reply is noticed and saved once.", "symbol": "store", "cue": "unique reply"},
+      {"label": "Prepared update", "detail": "Speech and a visual plan are prepared.", "symbol": "process", "cue": "speech + visual"},
+      {"label": "Quiet-gap queue", "detail": "The update waits for a pause.", "symbol": "clock", "cue": "conversation quiet"},
+      {"label": "Live narration", "detail": "The voice speaks and the visual follows.", "symbol": "service", "cue": "audio + motion"},
+      {"label": "Playback status", "detail": "The app records heard or interrupted output.", "symbol": "event", "cue": "heard or paused"}
+    ],
+    "links": [
+      {"from": 1, "to": 2, "label": "noticed", "status": "observed"},
+      {"from": 2, "to": 3, "label": "prepared", "status": "observed"},
+      {"from": 3, "to": 4, "label": "queued", "status": "observed"},
+      {"from": 4, "to": 5, "label": "announced", "status": "observed"},
+      {"from": 5, "to": 6, "label": "recorded", "status": "observed"}
+    ]
+  }
+}

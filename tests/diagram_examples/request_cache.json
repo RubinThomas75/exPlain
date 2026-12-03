@@ -1,0 +1,22 @@
+{
+  "spoken": "Illustrative cache flow: a request first checks the cache. A hit can return immediately; a miss goes to an origin service for fresh data before the response is returned.",
+  "presentation": {
+    "mode": "explainer", "title": "A request meets a cache", "kind": "data_flow", "visual_style": "visual_scene",
+    "beats": [
+      {"label": "Request", "detail": "A client asks for data.", "symbol": "person", "cue": "lookup begins"},
+      {"label": "Cache", "detail": "The stored entry is checked.", "symbol": "store", "cue": "check entry"},
+      {"label": "Hit", "detail": "A matching entry is already present.", "symbol": "result", "cue": "fast path"},
+      {"label": "Miss", "detail": "No matching entry is present.", "symbol": "decision", "cue": "fetch needed"},
+      {"label": "Origin", "detail": "The upstream service provides fresh data.", "symbol": "service", "cue": "fresh data"},
+      {"label": "Response", "detail": "Data is returned to the client.", "symbol": "event", "cue": "reply sent"}
+    ],
+    "links": [
+      {"from": 1, "to": 2, "label": "looks up", "status": "observed"},
+      {"from": 2, "to": 3, "label": "found", "status": "observed"},
+      {"from": 2, "to": 4, "label": "absent", "status": "observed"},
+      {"from": 4, "to": 5, "label": "fetches", "status": "observed"},
+      {"from": 3, "to": 6, "label": "returns cached", "status": "observed"},
+      {"from": 5, "to": 6, "label": "returns fresh", "status": "observed"}
+    ]
+  }
+}

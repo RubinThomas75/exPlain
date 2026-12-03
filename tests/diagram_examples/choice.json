@@ -1,0 +1,15 @@
+{
+  "spoken": "Illustrative comparison: a scheduled batch and an event trigger are two ways to start the same downstream job. The visual keeps them as peers rather than suggesting one follows the other.",
+  "presentation": {
+    "mode": "explainer", "title": "Two ways to start a job", "kind": "comparison", "visual_style": "visual_scene",
+    "beats": [
+      {"label": "Schedule", "detail": "A clock starts the job at a set time.", "symbol": "clock", "cue": "time based"},
+      {"label": "Event", "detail": "A new message starts the job.", "symbol": "event", "cue": "change based"},
+      {"label": "Job", "detail": "The same worker runs either way.", "symbol": "process", "cue": "one destination"}
+    ],
+    "links": [
+      {"from": 1, "to": 3, "label": "triggers", "status": "observed"},
+      {"from": 2, "to": 3, "label": "triggers", "status": "observed"}
+    ]
+  }
+}
