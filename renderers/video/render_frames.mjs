@@ -84,18 +84,20 @@ try {
     return data;
   }
 
-  // Warm the same SVG paint path used during ordinary seeks.
+  // Warm the same browser paint path used during ordinary seeks.
   await capture(1.5);
   const first = await capture(0);
   const later = await capture(1.5);
   const rewind = await capture(0);
   if (first !== rewind) throw new Error('Rewinding the scene changed the first frame.');
-  if (first === later) throw new Error('Seeking ahead did not change the scene.');
+  let hasMotion = first !== later;
 
   for (let i = 0; i < Number(frameCount); i++) {
     const data = i === 0 ? first : await capture(i / Number(fps));
+    hasMotion ||= data !== first;
     await writeFile(join(folder, `frame-${String(i).padStart(6, '0')}.png`), data, 'base64');
   }
+  if (!hasMotion) throw new Error('Rendering the timeline did not change the scene.');
 } finally {
   if (!failure) await send('Browser.close').catch(() => browser.kill());
 }

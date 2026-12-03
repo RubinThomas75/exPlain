@@ -1,4 +1,4 @@
-"""Export an authored Voice Harness graph and per-beat narration to MP4."""
+"""Export a narrated graph or a custom timestamp-driven HTML scene to MP4."""
 import argparse
 import json
 import os
@@ -17,15 +17,22 @@ def run(*args):
     subprocess.run(args, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
-def validate(plan):
+def validate(plan, custom_scene=False):
+    beats = plan.get("beats")
+    if not isinstance(beats, list) or not beats or any(
+        not isinstance(beat, dict) or not isinstance(beat.get("narration"), str)
+        or not beat["narration"].strip() for beat in beats
+    ):
+        raise ValueError("Each plan needs at least one beat with narration.")
+    if custom_scene:
+        return
     if plan.get("mode") != "explainer" or plan.get("visual_style") != "visual_scene":
         raise ValueError("Expected a Voice Harness visual_scene explainer.")
-    beats = plan["beats"]
     if not 2 <= len(beats) <= 6:
         raise ValueError("Expected two to six beats.")
     if any(not isinstance(beat.get(key), str) or not beat[key].strip()
-           for beat in beats for key in ("label", "detail", "narration")):
-        raise ValueError("Each beat needs a label, detail, and narration.")
+           for beat in beats for key in ("label", "detail")):
+        raise ValueError("Each graph beat needs a label and detail.")
     if any(not 1 <= link["from"] < link["to"] <= len(beats) for link in plan["links"]):
         raise ValueError("Export currently supports forward links between beats.")
 
@@ -52,35 +59,49 @@ def make_audio(plan, folder, voice):
     return total_frames
 
 
-def render_frames(plan, folder, chrome, frames):
-    template = (ROOT / "stage.html").read_text()
+def build_stage(plan, scene, frames):
+    timeline = {**plan, "fps": FPS, "duration": frames / FPS}
+    payload = json.dumps(timeline).replace("<", "\\u003c")
+    if scene is not None:
+        return scene.replace("<!--EXPLAIN_TIMELINE-->", f'<script id="explain-timeline" type="application/json">{payload}</script>')
     graph = (ROOT / "graph.js").read_text()
-    payload = json.dumps(plan).replace("<", "\\u003c")
-    stage = folder / "stage.html"
-    stage.write_text(template.replace("<!--SCRIPT-->", f"<script>{graph}\n"
-                     f"window.__seek = mountExplanation({payload});\n"
-                     "window.__seek(0);</script>"))
-    run("node", str(ROOT / "render_frames.mjs"), chrome, str(stage), str(frames), str(FPS))
+    return (ROOT / "stage.html").read_text().replace(
+        "<!--SCRIPT-->", f"<script>{graph}\nwindow.__seek = mountExplanation({payload});\n"
+        "window.__seek(0);</script>"
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--scene", type=Path, help="Self-contained HTML scene exposing window.__seek(seconds)")
+    parser.add_argument("--preview", type=Path, help="Also save the standalone HTML with narration timings")
     parser.add_argument("--voice", default="Samantha")
     parser.add_argument("--chrome", default=os.environ.get("CHROME_BIN", CHROME))
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text())
-    validate(plan)
+    scene = args.scene.read_text() if args.scene else None
+    if scene is not None and scene.count("<!--EXPLAIN_TIMELINE-->") != 1:
+        parser.error("The scene must contain exactly one <!--EXPLAIN_TIMELINE--> marker.")
+    if args.preview and (args.preview.exists() or args.preview.resolve() == args.output.resolve()):
+        parser.error("The preview must be a separate, new file.")
+    validate(plan, custom_scene=scene is not None)
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
         frames = make_audio(plan, folder, args.voice)
-        render_frames(plan, folder, args.chrome, frames)
+        html = build_stage(plan, scene, frames)
+        stage = folder / "stage.html"
+        stage.write_text(html)
+        run("node", str(ROOT / "render_frames.mjs"), args.chrome, str(stage), str(frames), str(FPS))
         run("ffmpeg", "-v", "error", "-n", "-framerate", str(FPS),
             "-i", str(folder / "frame-%06d.png"), "-i",
             str(folder / "narration.wav"), "-vf", f"fps={FPS}", "-frames:v", str(frames),
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags",
             "+faststart", str(args.output.resolve()))
+        if args.preview:
+            with args.preview.open("x") as preview:
+                preview.write(html)
 
 
 if __name__ == "__main__":

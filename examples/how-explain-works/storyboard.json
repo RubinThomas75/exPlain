@@ -1,0 +1,25 @@
+{
+  "title": "How exPlain makes an explanation",
+  "beats": [
+    {
+      "heading": ["Find the", "mechanism."],
+      "takeaway": "Start with a question and find the evidence.",
+      "narration": "Start with the reader’s question. Use the source material to find the mechanism they need to understand."
+    },
+    {
+      "heading": ["Decide what", "should move."],
+      "takeaway": "Give every beat a visual action with a purpose.",
+      "narration": "Then storyboard the answer. If the idea is fan-out, show one packet splitting and filling several destinations."
+    },
+    {
+      "heading": ["Make time", "an input."],
+      "takeaway": "A timestamp determines the whole frame.",
+      "narration": "Record the narration and measure each beat. The scene uses that clock, so seeking back to the same moment redraws the same frame."
+    },
+    {
+      "heading": ["Share the", "explanation."],
+      "takeaway": "Replay the scene in a browser or export a narrated video.",
+      "narration": "Keep the scene editable. You can share a browser preview or render the frames and narration together as a video."
+    }
+  ]
+}
