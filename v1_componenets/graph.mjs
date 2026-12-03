@@ -111,3 +111,5 @@ function mountExplanation(plan) {
     detail.style.opacity = index === 0 ? reveal : Math.max(0, Math.min(1, Math.abs(elapsed - 0.18) / 0.18));
   };
 }
+
+export { mountExplanation, visualSceneLayout, VISUAL_SYMBOLS };

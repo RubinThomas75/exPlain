@@ -9,7 +9,7 @@ Identify the audience, their question, the available evidence, and the requested
 
 Work directly from supplied material when it supports the explanation. When evidence is missing, trace the relevant source paths or consult primary sources. Record the passages that support important claims. Identify assumptions and uncertainty where they affect the explanation.
 
-Sketch the explanation before producing the output. Give each section or scene one takeaway and decide what evidence or visual change makes it clear. Keep the outline and source references editable so the output can be revised.
+Sketch the explanation before producing the output. Give each section or scene one takeaway. For motion, give each scene a visible change that explains the sentence. Show the source pages coming together and one line getting selected, or a destination filling as a packet arrives. Choose the composition that makes the change easy to see. Keep the outline and source references editable so the output can be revised.
 
 - For prose and documents, read [Writing](references/writing.md).
 - For diagrams, animations embedded in documents, or interactive walkthroughs, read [Diagrams](references/diagrams.md).

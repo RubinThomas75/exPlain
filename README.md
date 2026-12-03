@@ -10,18 +10,9 @@ Start with [the exPlain skill](skills/explain/SKILL.md). It routes to focused gu
 
 ## Video
 
-The local exporter accepts an authored Voice Harness-style graph with two to six beats and a narration line on each beat. The graph stays in view while packets follow its connectors and each destination comes into focus. Narration cues drive a seekable SVG scene rendered at 30 frames per second. The exporter checks that rewinding reproduces the first frame before encoding the MP4.
+The exporter measures the narration, hands the resulting timeline to an authored HTML scene, and renders it at 30 frames per second. It checks that rewinding reproduces the first frame before encoding the MP4. Video uses custom scenes authored for each storyboard.
 
-On macOS with Python 3.10+, Node.js, FFmpeg, Google Chrome, and the Samantha system voice:
-
-```sh
-mkdir -p out
-python3 renderers/video/export_video.py examples/cache-video.json out/cache.mp4
-```
-
-Use `--voice` or `--chrome` to choose a different system voice or browser binary.
-
-### Custom storyboard
+Requires macOS with Python 3.10+, Node.js, FFmpeg, Google Chrome, and the Samantha system voice. Use `--voice` or `--chrome` to choose a different system voice or browser binary.
 
 [How exPlain works](examples/how-explain-works/storyboard.json) uses three different kinds of motion and a browser preview. The storyboard owns the narration and takeaways. The [HTML scene](examples/how-explain-works/scene.html) owns the composition and motion.
 
@@ -31,6 +22,6 @@ python3 renderers/video/export_video.py examples/how-explain-works/storyboard.js
   --scene examples/how-explain-works/scene.html --preview out/how-explain-works.html
 ```
 
-The preview has its own play and seek controls beneath the image. The MP4 contains the synthesized narration.
+The preview has its own play and seek controls beneath the image. The MP4 contains the synthesized narration. The [v1 components](v1_componenets/README.md) are available for reference.
 
 [Artifacture](https://github.com/theclaymethod/artifacture) is a reference for exPlain’s authoring and rendering workflow.

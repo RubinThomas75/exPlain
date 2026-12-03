@@ -1,4 +1,4 @@
-"""Export a narrated graph or a custom timestamp-driven HTML scene to MP4."""
+"""Export a custom timestamp-driven HTML scene with narration to MP4."""
 import argparse
 import json
 import os
@@ -17,24 +17,13 @@ def run(*args):
     subprocess.run(args, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
-def validate(plan, custom_scene=False):
+def validate(plan):
     beats = plan.get("beats")
     if not isinstance(beats, list) or not beats or any(
         not isinstance(beat, dict) or not isinstance(beat.get("narration"), str)
         or not beat["narration"].strip() for beat in beats
     ):
         raise ValueError("Each plan needs at least one beat with narration.")
-    if custom_scene:
-        return
-    if plan.get("mode") != "explainer" or plan.get("visual_style") != "visual_scene":
-        raise ValueError("Expected a Voice Harness visual_scene explainer.")
-    if not 2 <= len(beats) <= 6:
-        raise ValueError("Expected two to six beats.")
-    if any(not isinstance(beat.get(key), str) or not beat[key].strip()
-           for beat in beats for key in ("label", "detail")):
-        raise ValueError("Each graph beat needs a label and detail.")
-    if any(not 1 <= link["from"] < link["to"] <= len(beats) for link in plan["links"]):
-        raise ValueError("Export currently supports forward links between beats.")
 
 
 def make_audio(plan, folder, voice):
@@ -62,12 +51,9 @@ def make_audio(plan, folder, voice):
 def build_stage(plan, scene, frames):
     timeline = {**plan, "fps": FPS, "duration": frames / FPS}
     payload = json.dumps(timeline).replace("<", "\\u003c")
-    if scene is not None:
-        return scene.replace("<!--EXPLAIN_TIMELINE-->", f'<script id="explain-timeline" type="application/json">{payload}</script>')
-    graph = (ROOT / "graph.js").read_text()
-    return (ROOT / "stage.html").read_text().replace(
-        "<!--SCRIPT-->", f"<script>{graph}\nwindow.__seek = mountExplanation({payload});\n"
-        "window.__seek(0);</script>"
+    return scene.replace(
+        "<!--EXPLAIN_TIMELINE-->",
+        f'<script id="explain-timeline" type="application/json">{payload}</script>',
     )
 
 
@@ -75,18 +61,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--scene", type=Path, help="Self-contained HTML scene exposing window.__seek(seconds)")
+    parser.add_argument("--scene", type=Path, required=True, help="Self-contained HTML scene exposing window.__seek(seconds)")
     parser.add_argument("--preview", type=Path, help="Also save the standalone HTML with narration timings")
     parser.add_argument("--voice", default="Samantha")
     parser.add_argument("--chrome", default=os.environ.get("CHROME_BIN", CHROME))
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text())
-    scene = args.scene.read_text() if args.scene else None
-    if scene is not None and scene.count("<!--EXPLAIN_TIMELINE-->") != 1:
+    scene = args.scene.read_text()
+    if scene.count("<!--EXPLAIN_TIMELINE-->") != 1:
         parser.error("The scene must contain exactly one <!--EXPLAIN_TIMELINE--> marker.")
     if args.preview and (args.preview.exists() or args.preview.resolve() == args.output.resolve()):
         parser.error("The preview must be a separate, new file.")
-    validate(plan, custom_scene=scene is not None)
+    validate(plan)
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
         frames = make_audio(plan, folder, args.voice)
