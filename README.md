@@ -10,9 +10,9 @@ Start with [the exPlain skill](skills/explain/SKILL.md). It routes to focused gu
 
 ## Video prototype
 
-The local exporter accepts an authored Voice Harness-style graph with a narration line on each beat. It supports forward graphs of two to six beats and exports timed scene cuts. The video guide describes the storyboard and motion workflow for future renderers.
+The local exporter accepts an authored Voice Harness-style graph with two to six beats and a narration line on each beat. The graph stays in view while packets follow its connectors and each destination comes into focus. Narration cues drive a seekable SVG scene rendered at 30 frames per second. The exporter checks that rewinding reproduces the first frame before encoding the MP4.
 
-On macOS with Python 3.10+, FFmpeg, Google Chrome, and the Samantha system voice:
+On macOS with Python 3.10+, Node.js, FFmpeg, Google Chrome, and the Samantha system voice:
 
 ```sh
 mkdir -p out

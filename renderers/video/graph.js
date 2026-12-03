@@ -68,7 +68,8 @@ function mountExplanation(plan) {
       ? create('path', {...marker, d:`M ${x + 42} ${y} H ${endX + 65} V ${endY} H ${endX + 42}`})
       : create('line', {...marker, x1:x+dx, y1:y+dy, x2:endX-dx, y2:endY-dy});
     if (status === 'proposed') line.setAttribute('stroke-dasharray', '7 6');
-    return {line, from, to};
+    const packet = create('circle', {r:6, class:'packet'});
+    return {line, packet, length:line.getTotalLength(), from, to};
   });
   const nodes = plan.beats.map((beat, i) => {
     const [x, y] = points[i];
@@ -81,11 +82,32 @@ function mountExplanation(plan) {
     return group;
   });
   const starts = plan.beats.map(beat => beat.start);
+  const transition = 0.9;
+  const ease = value => {
+    const t = Math.max(0, Math.min(value, 1));
+    return t * t * (3 - 2 * t);
+  };
   return seconds => {
     const index = Math.max(0, starts.findLastIndex(start => start <= seconds));
-    nodes.forEach((node, i) => node.dataset.state = i === index ? 'active' : i < index ? 'seen' : 'future');
-    edges.forEach(({line, from, to}) => line.dataset.revealed = Math.max(from, to) <= index+1);
-    detail.textContent = plan.beats[index].detail;
-    return index;
+    const elapsed = seconds - starts[index];
+    const reveal = ease(elapsed / transition);
+    const focus = ease((elapsed - 0.5) / 0.4);
+    nodes.forEach((node, i) => {
+      node.style.opacity = i > index ? 0.16 : i === index ? 0.16 + 0.84 * reveal : 1;
+      const strength = i === index ? focus : i === index - 1 ? 1 - reveal : 0;
+      node.style.setProperty('--focus', (100 * strength) + '%');
+    });
+    edges.forEach(({line, packet, length, from, to}) => {
+      const arrives = Math.max(from, to) === index + 1;
+      const strength = arrives ? reveal : Math.max(from, to) <= index ? 1 : 0;
+      line.style.opacity = 0.16 + 0.84 * strength;
+      const position = line.getPointAtLength(length * reveal);
+      packet.setAttribute('cx', position.x);
+      packet.setAttribute('cy', position.y);
+      packet.style.opacity = arrives ? Math.sin(Math.PI * reveal) : 0;
+    });
+    const previous = Math.max(0, index - 1);
+    detail.textContent = plan.beats[elapsed < 0.18 ? previous : index].detail;
+    detail.style.opacity = index === 0 ? reveal : Math.max(0, Math.min(1, Math.abs(elapsed - 0.18) / 0.18));
   };
 }

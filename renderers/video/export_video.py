@@ -42,7 +42,7 @@ def make_audio(plan, folder, voice):
             with wave.open(str(pcm), "rb") as clip:
                 samples = clip.getnframes()
                 track.writeframes(clip.readframes(samples))
-            # Align scene cuts to whole video frames, with a short pause after each beat.
+            # Align narration cues to whole video frames, with a short pause after each beat.
             samples_per_frame = SAMPLE_RATE // FPS
             frames = (samples + samples_per_frame - 1) // samples_per_frame + 12
             beat["start"] = total_frames / FPS
@@ -52,23 +52,15 @@ def make_audio(plan, folder, voice):
     return total_frames
 
 
-def render_frames(plan, folder, chrome):
+def render_frames(plan, folder, chrome, frames):
     template = (ROOT / "stage.html").read_text()
     graph = (ROOT / "graph.js").read_text()
     payload = json.dumps(plan).replace("<", "\\u003c")
     stage = folder / "stage.html"
-    segments = []
-    for i, beat in enumerate(plan["beats"]):
-        stage.write_text(template.replace("<!--SCRIPT-->", f"<script>{graph}\n"
-                         f"window.seekExplanation = mountExplanation({payload});\n"
-                         f"window.seekExplanation({beat['start']});</script>"))
-        image = folder / f"frame-{i}.png"
-        run(chrome, "--headless", "--no-first-run", "--disable-background-networking",
-            "--hide-scrollbars", "--force-device-scale-factor=1", "--window-size=1280,720",
-            f"--user-data-dir={folder / 'chrome'}", f"--screenshot={image}", stage.as_uri())
-        segments.extend((f"file '{image.name}'", "option framerate 30", f"duration {beat['frames'] / FPS:.9f}"))
-    segments.extend((f"file '{image.name}'", "option framerate 30"))
-    (folder / "frames.txt").write_text("\n".join(segments) + "\n")
+    stage.write_text(template.replace("<!--SCRIPT-->", f"<script>{graph}\n"
+                     f"window.__seek = mountExplanation({payload});\n"
+                     "window.__seek(0);</script>"))
+    run("node", str(ROOT / "render_frames.mjs"), chrome, str(stage), str(frames), str(FPS))
 
 
 def main():
@@ -83,9 +75,9 @@ def main():
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
         frames = make_audio(plan, folder, args.voice)
-        render_frames(plan, folder, args.chrome)
-        run("ffmpeg", "-v", "error", "-n", "-f", "concat", "-safe", "0",
-            "-i", str(folder / "frames.txt"), "-i",
+        render_frames(plan, folder, args.chrome, frames)
+        run("ffmpeg", "-v", "error", "-n", "-framerate", str(FPS),
+            "-i", str(folder / "frame-%06d.png"), "-i",
             str(folder / "narration.wav"), "-vf", f"fps={FPS}", "-frames:v", str(frames),
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags",
             "+faststart", str(args.output.resolve()))
