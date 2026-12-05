@@ -36,7 +36,9 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--scene", type=Path, required=True, help="Self-contained HTML scene exposing window.__seek(seconds)")
     parser.add_argument("--preview", type=Path, help="Also save the standalone HTML with narration timings")
-    parser.add_argument("--voice", default="Samantha")
+    narration = parser.add_mutually_exclusive_group()
+    narration.add_argument("--voice", default="Samantha", help="macOS system voice for built-in narration")
+    narration.add_argument("--narration-dir", type=Path, help="Use numbered WAV files (001.wav, 002.wav, ...) in storyboard order")
     parser.add_argument("--chrome", default=os.environ.get("CHROME_BIN", CHROME))
     args = parser.parse_args()
     for destination in (args.output, args.preview):
@@ -55,7 +57,7 @@ def main():
     validate(plan)
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
-        frames = make_audio(plan, folder, args.voice)
+        frames = make_audio(plan, folder, args.voice, args.narration_dir)
         html = build_stage(plan, scene, frames)
         stage = folder / "stage.html"
         stage.write_text(html, encoding="utf-8")

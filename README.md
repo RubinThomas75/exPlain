@@ -24,6 +24,12 @@ python3 renderers/video/export_video.py examples/how-explain-works/storyboard.js
 
 The preview has its own play and seek controls beneath the image. The MP4 contains the synthesized narration. The [v1 components](v1_componenets/README.md) are available for reference.
 
+## Use exPlain through an agent
+
+Ask an agent with the [exPlain skill](skills/explain/SKILL.md) to explain a specific question using your sources. For example, “Use exPlain to show how a cache miss reaches the origin. Make a narrated animation.” The agent can draft the storyboard, author the scene, and run the exporter.
+
+When the agent can produce speech audio, save one WAV per beat as `001.wav`, `002.wav`, and so on. Add `--narration-dir path/to/clips` to the export command. This uses the supplied clips instead of the system voice. The storyboard's narration text should match the audio. The exporter measures the clips to set scene timings and embeds the audio in the MP4.
+
 ## Live presentation integration
 
 The `explain` package provides narration and validated presentation plans for host applications such as Voice Harness. The host supplies the model responder and handles playback. Shared scene limits and live diagram assets ship with the package. The offline video exporter uses authored HTML scenes.
