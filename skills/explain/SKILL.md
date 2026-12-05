@@ -16,4 +16,6 @@ Sketch the explanation before producing the output. Give each section or scene o
 - For diagrams, animations embedded in documents, or interactive walkthroughs, read [Diagrams](references/diagrams.md).
 - For a narrated video, read [Video](references/video.md). Read the diagram guide when the storyboard includes a system map or animated mechanism.
 
+For narrated videos, use AI-generated speech from the invoking host when it can export audio. Otherwise use an authorized AI voice provider. Use the system voice only when neither AI option is available. Follow the video guide for voice direction and clip handoff.
+
 Check the final artifact in its delivery format. Read prose in order, render diagrams at their intended size, and inspect video frames against the narration.

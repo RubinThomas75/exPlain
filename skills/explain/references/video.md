@@ -10,6 +10,12 @@ When authoring continuous motion, make the scene a function of timestamp and pla
 
 Author a custom scene for each storyboard. Give the agent room to choose the visual metaphor, layout, and motion based on the explanation. To use the [video exporter](../../../renderers/video/export_video.py), write a JSON plan with a `beats` array and a `narration` string per beat. Add fields for any content the scene reads. Pass a self-contained HTML file to `--scene`. Include one `<!--EXPLAIN_TIMELINE-->` marker before the scene script. The exporter inserts a JSON script element with ID `explain-timeline`. It contains the plan, plus `duration` in seconds and `fps`, and adds `start` in seconds and `frames` to each beat. The HTML exposes `window.__seek(seconds)` and lays out the recording area within a 1280 × 720 viewport. Write motion from the timestamp and keep player controls outside the recording area. Use `--preview` to save the HTML with the measured timeline. See the [exPlain storyboard](../../../examples/how-explain-works/storyboard.json) and [its authored scene](../../../examples/how-explain-works/scene.html).
 
-When the agent or host can generate speech, have it save one WAV per narration beat as `001.wav`, `002.wav`, and so on. Pass their directory with `--narration-dir` and keep the spoken text identical to the storyboard. The exporter measures those clips and includes them in the MP4. Use the host's available voice or an authorized narration provider.
+Choose narration in this order:
+
+1. Generate speech with the invoking agent or host’s AI voice when it can export usable audio. For an explainer, favor a warm, resonant delivery with clear consonants, measured pacing, and pauses at visual reveals. Describe the delivery in those terms.
+2. If the host cannot export speech, use an authorized AI speech provider, such as OpenAI text to speech when configured.
+3. Use the system voice only when neither AI option is available. Tell the requester when the export uses that fallback.
+
+For AI narration, save one WAV per storyboard beat as `001.wav`, `002.wav`, and so on. Keep the spoken text identical to the storyboard. Pass the directory with `--narration-dir`. The exporter measures the clips, places scene boundaries, and includes the audio in the MP4.
 
 Inspect the actual export. Check a visual handoff against the spoken cue, compare a frame before and after a seek, and verify audio and video duration.

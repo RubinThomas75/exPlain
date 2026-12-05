@@ -28,7 +28,7 @@ The preview has its own play and seek controls beneath the image. The MP4 contai
 
 Ask an agent with the [exPlain skill](skills/explain/SKILL.md) to explain a specific question using your sources. For example, “Use exPlain to show how a cache miss reaches the origin. Make a narrated animation.” The agent can draft the storyboard, author the scene, and run the exporter.
 
-When the agent can produce speech audio, save one WAV per beat as `001.wav`, `002.wav`, and so on. Add `--narration-dir path/to/clips` to the export command. This uses the supplied clips instead of the system voice. The storyboard's narration text should match the audio. The exporter measures the clips to set scene timings and embeds the audio in the MP4.
+Prefer AI narration from the invoking agent or host when it can export audio. Otherwise use an authorized AI speech provider, with the system voice as the fallback. Save one WAV per beat as `001.wav`, `002.wav`, and so on, then pass `--narration-dir path/to/clips`. Match each clip to the storyboard text. The exporter measures the clips to set scene timings and embeds the audio in the MP4.
 
 ## Live presentation integration
 
