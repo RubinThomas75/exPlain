@@ -1,0 +1,72 @@
+{
+  "title": "How a neuron fires",
+  "domain": "biology",
+  "palette": "biologySchematic",
+  "style": "schematic",
+  "seed": 19,
+  "concept": {
+    "claim": "A neuron fires when voltage-gated sodium channels open at threshold. The spike is ions moving down their gradients, not a pump pushing charge along the axon."
+  },
+  "objectives": [
+    "Show a resting membrane near minus seventy millivolts.",
+    "Show sodium rushing in at threshold, then potassium restoring the negative inside.",
+    "Separate the spike from the pumps that only maintain the gradients."
+  ],
+  "principles": ["threshold", "ions-down-gradient", "spike-is-not-a-pump"],
+  "sources": [
+    {
+      "id": "openstax-35.2",
+      "claim": "A typical resting potential is about minus seventy millivolts. At threshold, voltage-gated sodium channels open and sodium enters. Potassium then leaves and the membrane repolarizes."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "pump-is-the-spike",
+      "counter": "The traveling highlight is ions crossing open channels. No pump is drawn pushing the spike."
+    }
+  ],
+  "stoichiometry": {"na_out": 3, "k_in": 2, "atp": 1},
+  "scale": {"cellMicrometers": 40, "cellWorldUnits": 900},
+  "time_scale": {"mode": "slowed", "detail": "a spike lasts about a millisecond"},
+  "license": {
+    "message": "Schematic neuron. Voltages are textbook approximations, and the picture is not to scale.",
+    "severity": "note"
+  },
+  "beats": [
+    {
+      "id": "cell",
+      "takeaway": "A neuron sends a brief spike along its membrane.",
+      "narration": "A neuron sends a signal as a brief electrical spike. The spike runs along the membrane, from the cell body out along the axon.",
+      "source_ids": ["openstax-35.2"],
+      "components": ["caption", "callout", "licenseNote", "timeScale"]
+    },
+    {
+      "id": "rest",
+      "takeaway": "At rest the inside is negative, about minus seventy millivolts.",
+      "narration": "At rest the inside of the membrane is negative, about minus seventy millivolts. Sodium is mostly outside. Potassium is mostly inside.",
+      "source_ids": ["openstax-35.2"],
+      "components": ["membraneBilayer", "ligand", "caption"]
+    },
+    {
+      "id": "spike",
+      "takeaway": "At threshold, sodium channels open and sodium rushes in.",
+      "narration": "If the membrane reaches threshold, sodium channels open. Sodium rushes in, and the inside swings positive. That rise is the spike.",
+      "source_ids": ["openstax-35.2"],
+      "components": ["membraneBilayer", "channel", "ligand", "caption"]
+    },
+    {
+      "id": "recover",
+      "takeaway": "Potassium flows out, and the inside becomes negative again.",
+      "narration": "The sodium channels shut. Potassium channels open, potassium flows out, and the inside returns toward its negative rest. The spike moves on down the axon.",
+      "source_ids": ["openstax-35.2"],
+      "components": ["channel", "ligand", "caption"]
+    },
+    {
+      "id": "not-pump",
+      "takeaway": "The spike is channels and gradients, not a pump.",
+      "narration": "Nothing pumps the spike along the cell. The ions fall through channels, down gradients the cell prepared earlier. Pumps restore those gradients later, slowly.",
+      "source_ids": ["openstax-35.2"],
+      "components": ["channel", "membraneBilayer", "caption", "licenseNote"]
+    }
+  ]
+}

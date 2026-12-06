@@ -2,11 +2,12 @@
  * Math scene components. Geometry is a pure function of its arguments and t.
  * Timeline helpers, camera, labels, and noise live in the shared module.
  *
- * Equation markup is a small TeX subset: \frac{num}{den}, \cdot, groups,
- * parentheses, superscripts, and subscripts. Parts morph by matching glyph
+ * Equation markup is a small TeX subset: \frac{num}{den}, \cdot, \sum with
+ * limits, \infty, \cdots, \to, groups, parentheses, superscripts, and subscripts.
+ * Parts morph by matching glyph
  * keys (TransformMatchingTex-style): matched glyphs move, the rest fade.
  */
-import { clamp, lerp, num, polylinePath, drawLine, drawText, drawPath, drawCircle, arrowHeadPath, focusOpacity } from "../shared/core.mjs";
+import { clamp, lerp, num, polylinePath, drawLine, drawText, drawPath, drawCircle, arrowHeadPath, focusOpacity, TYPE } from "../shared/core.mjs";
 
 export function formatTick(value) {
   const rounded = Math.round(value * 1000) / 1000;
@@ -225,15 +226,51 @@ function parseTex(tex) {
     return items;
   }
 
+  const SYMBOLS = {
+    cdot: "·",
+    cdots: "⋯",
+    infty: "∞",
+    to: "→",
+    rightarrow: "→",
+    times: "×",
+    le: "≤",
+    ge: "≥",
+    ne: "≠",
+  };
+
+  function parseCommand() {
+    const match = /^\\([A-Za-z]+)/.exec(src.slice(i));
+    if (!match) throw new Error(`bad command in "${tex}"`);
+    i += match[0].length;
+    return match[1];
+  }
+
+  function parseLimits() {
+    let sub = null;
+    let sup = null;
+    for (let guard = 0; guard < 2; guard++) {
+      while (src[i] === " ") i += 1;
+      if (src[i] === "_" && sub == null) {
+        i += 1;
+        while (src[i] === " ") i += 1;
+        sub = src[i] === "{" ? { type: "row", items: parseGroup() } : parseAtom();
+      } else if (src[i] === "^" && sup == null) {
+        i += 1;
+        while (src[i] === " ") i += 1;
+        sup = src[i] === "{" ? { type: "row", items: parseGroup() } : parseAtom();
+      } else break;
+    }
+    return { sub, sup };
+  }
+
   function parseAtom() {
     while (src[i] === " ") i += 1;
-    if (src.startsWith("\\frac", i)) {
-      i += 5;
-      return { type: "frac", num: parseGroup(), den: parseGroup() };
-    }
-    if (src.startsWith("\\cdot", i)) {
-      i += 5;
-      return { type: "char", text: "·" };
+    if (src[i] === "\\") {
+      const name = parseCommand();
+      if (name === "frac") return { type: "frac", num: parseGroup(), den: parseGroup() };
+      if (name === "sum") return { type: "sum", ...parseLimits() };
+      if (SYMBOLS[name]) return { type: "char", text: SYMBOLS[name] };
+      throw new Error(`unsupported command \\${name} in "${tex}"`);
     }
     if (src[i] === "{") return { type: "row", items: parseGroup() };
     if (src[i] === "(") {
@@ -306,6 +343,23 @@ function layoutNode(node, size, colorMap, fallback) {
       ...shiftGlyphs(den.glyphs, (w - den.w) / 2, denDy),
     ];
     return { w, h: denDy + den.h, baseline: num.h + gap, glyphs };
+  }
+  if (node.type === "sum") {
+    const glyphSize = size * 1.15;
+    const limits = [];
+    if (node.sup) {
+      const sup = layoutNode(node.sup, size * 0.45, colorMap, fallback);
+      limits.push(...shiftGlyphs(sup.glyphs, (glyphSize - sup.w) / 2, -size * 0.15));
+    }
+    if (node.sub) {
+      const sub = layoutNode(node.sub, size * 0.45, colorMap, fallback);
+      limits.push(...shiftGlyphs(sub.glyphs, (glyphSize - sub.w) / 2, glyphSize * 0.72));
+    }
+    const glyphs = [
+      { text: "∑", x: 0, y: glyphSize * 0.78, size: glyphSize, color: fallback, bar: false },
+      ...limits,
+    ];
+    return fitBox(glyphs, glyphSize + size * 0.2, glyphSize * 0.78);
   }
   if (node.type === "sup" || node.type === "sub") {
     const base = layoutNode(node.base, size, colorMap, fallback);
@@ -419,7 +473,7 @@ export function morphTex(fromTex, toTex, s, options) {
   return morphLayouts(layoutTex(fromTex, options), layoutTex(toTex, options), s);
 }
 
-export function drawEquation(parent, layout, { x, baseline, opacity = 1 }) {
+export function drawEquation(parent, layout, { x, baseline, opacity = 1, halo = null, font = null }) {
   if (!layout || opacity <= 0.001) return;
   for (const glyph of layout.glyphs) {
     const shown = opacity * (glyph.opacity == null ? 1 : glyph.opacity);
@@ -434,7 +488,8 @@ export function drawEquation(parent, layout, { x, baseline, opacity = 1 }) {
     } else {
       drawText(parent, {
         x: gx, y: gy, text: glyph.text, size: glyph.size, color: glyph.color,
-        opacity: shown, anchor: "start", halo: Math.max(3, glyph.size * 0.12),
+        opacity: shown, anchor: "start", font: font || TYPE.math,
+        halo: halo == null ? Math.max(2, glyph.size * 0.08) : halo,
       });
     }
   }
@@ -467,7 +522,7 @@ export function tabularNumber(value, decimals = 2) {
 }
 
 export function drawValueReadout(parent, {
-  value, decimals = 2, x, y, color = "#ffffff", size = 28, label = "", unit = "", opacity = 1,
+  value, decimals = 2, x, y, color = "#ffffff", size = 28, label = "", unit = "", opacity = 1, halo = 3,
 }) {
   if (opacity <= 0.001 || !Number.isFinite(value)) return;
   const digits = tabularNumber(value, decimals);
@@ -477,26 +532,26 @@ export function drawValueReadout(parent, {
   if (label) {
     drawText(parent, {
       x: x - slot * (whole.length + 0.4), y: y - size * 0.95, text: label, size: size * 0.46,
-      color, anchor: "end", opacity, font: "system-ui, sans-serif", weight: 650, halo: 3,
+      color, anchor: "end", opacity, font: "system-ui, sans-serif", weight: 650, halo,
     });
   }
   for (let i = 0; i < whole.length; i++) {
     drawText(parent, {
       x: x - slot * (whole.length - i), y, text: whole[i], size, color, anchor: "start",
-      opacity, font, halo: 3,
+      opacity, font, halo,
     });
   }
-  drawText(parent, { x, y, text: ".", size, color, anchor: "middle", opacity, font, halo: 3 });
+  drawText(parent, { x, y, text: ".", size, color, anchor: "middle", opacity, font, halo });
   for (let i = 0; i < digits.frac.length; i++) {
     drawText(parent, {
       x: x + slot * 0.35 + slot * i, y, text: digits.frac[i], size, color, anchor: "start",
-      opacity, font, halo: 3,
+      opacity, font, halo,
     });
   }
   if (unit) {
     drawText(parent, {
       x: x + slot * (digits.frac.length + 0.8), y, text: unit, size: size * 0.7, color,
-      anchor: "start", opacity, font: "system-ui, sans-serif", halo: 3,
+      anchor: "start", opacity, font: "system-ui, sans-serif", halo,
     });
   }
 }

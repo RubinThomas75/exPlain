@@ -1,0 +1,81 @@
+{
+  "title": "What is DNA",
+  "domain": "biology",
+  "palette": "biologySchematic",
+  "style": "schematic",
+  "seed": 11,
+  "concept": {
+    "claim": "DNA is a double helix of complementary bases. Cells copy it by templating, and they read it as RNA and then protein."
+  },
+  "objectives": [
+    "Place DNA inside the nucleus of a eukaryotic cell.",
+    "Show that adenine pairs with thymine and cytosine pairs with guanine.",
+    "Show replication as two templates, then the path from DNA to RNA to protein."
+  ],
+  "principles": ["specific-pairing", "template-copy", "information-flow"],
+  "sources": [
+    {"id": "openstax-3.5", "claim": "DNA is a double helix. Adenine pairs with thymine and cytosine pairs with guanine."},
+    {"id": "openstax-14.3", "claim": "Replication separates the two strands. Each strand is a template for a new complementary strand."},
+    {"id": "openstax-15.1", "claim": "Cells transcribe DNA into RNA and translate RNA into protein."}
+  ],
+  "misconceptions": [
+    {"id": "any-base-pairs", "counter": "Letters land only as A-T and C-G pairs. No other pair is drawn."}
+  ],
+  "color_bind": {
+    "backbone": "#245c73",
+    "adenine": "#2a6f97",
+    "thymine": "#d4652f",
+    "cytosine": "#1f7a6b",
+    "guanine": "#b8860b"
+  },
+  "scale": {"cellMicrometers": 20, "cellWorldUnits": 520},
+  "time_scale": {"mode": "slowed", "detail": "schematic, not real time"},
+  "license": {"message": "Schematic cell. The close view is magnified and not to scale.", "severity": "note"},
+  "beats": [
+    {
+      "id": "cell",
+      "composition": "pictureOnly",
+      "takeaway": "DNA lives in the nucleus.",
+      "narration": "DNA is the molecule that stores instructions for a cell. In a plant or animal cell, those instructions sit in the nucleus.",
+      "cues": [{"phrase": "nucleus", "id": "zoom-nucleus"}],
+      "source_ids": ["openstax-3.5"],
+      "components": ["camera", "cellCrossSection", "scaleBar", "timeScale", "licenseNote"]
+    },
+    {
+      "id": "helix",
+      "composition": "bottomCenter",
+      "takeaway": "Two strands, one helix.",
+      "narration": "The shape is a double helix. Two strands wind around each other, held by the bases in between.",
+      "cues": [{"phrase": "double helix", "id": "draw-strands"}],
+      "source_ids": ["openstax-3.5"],
+      "components": ["camera", "dnaHelix", "caption"]
+    },
+    {
+      "id": "pairs",
+      "composition": "rightRail",
+      "takeaway": "A with T. C with G.",
+      "narration": "Flatten the helix and the pairing is specific. Adenine pairs with thymine. Cytosine pairs with guanine. Not every base fits every other base.",
+      "cues": [{"phrase": "Adenine", "id": "letters"}],
+      "source_ids": ["openstax-3.5"],
+      "components": ["dnaHelix", "callout", "caption"]
+    },
+    {
+      "id": "copy",
+      "composition": "pictureOnly",
+      "takeaway": "Each strand templates a copy.",
+      "narration": "To copy DNA, the two strands separate. Each one is a template. New bases pair along it, and the cell ends up with two double helices.",
+      "cues": [{"phrase": "separate", "id": "open-strands"}],
+      "source_ids": ["openstax-14.3"],
+      "components": ["dnaHelix", "camera"]
+    },
+    {
+      "id": "read",
+      "composition": "topCenter",
+      "takeaway": "DNA to RNA to protein.",
+      "narration": "A cell reads DNA by making RNA, then reads that RNA into protein. The order of the bases is the information.",
+      "cues": [{"phrase": "RNA", "id": "rna"}, {"phrase": "protein", "id": "protein"}],
+      "source_ids": ["openstax-15.1"],
+      "components": ["camera", "proteinBlob", "caption", "licenseNote"]
+    }
+  ]
+}

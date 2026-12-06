@@ -1,0 +1,76 @@
+{
+  "title": "The derivative of x squared",
+  "domain": "math",
+  "palette": "manim",
+  "seed": 7,
+  "concept": {
+    "claim": "The derivative of x squared is 2x.",
+    "derivation": "The difference quotient of x squared simplifies to 2x plus h, which approaches 2x as h approaches 0.",
+    "worked_example": "At x equals 2 the quotient is 4 plus h and approaches 4."
+  },
+  "prereqs": [
+    {"id": "slope", "text": "The slope of a line is rise over run.", "treatment": "assumed"},
+    {"id": "square", "text": "Squaring a number multiplies it by itself.", "treatment": "assumed"}
+  ],
+  "misconceptions": [
+    {
+      "id": "height-is-slope",
+      "counter": "The readout is the difference quotient. The point stays on the curve while that slope changes."
+    }
+  ],
+  "color_bind": {
+    "x": "#ff906d",
+    "h": "#7ec8e3",
+    "slope": "#e6c15a",
+    "curve": "#58c4dd"
+  },
+  "checks": {
+    "symbol": "x",
+    "expression": "x**2",
+    "derivative": "2*x",
+    "quotient": "2*x + h",
+    "samples": [0, 1, 2, 3],
+    "concrete": {"x": 2, "limit": 4}
+  },
+  "beats": [
+    {
+      "id": "curve",
+      "takeaway": "Start with the curve of x squared and one point on it.",
+      "narration": "What is the steepness of x squared at a single point? Here is the curve, and a point sitting on it.",
+      "components": ["axes", "functionCurve", "caption"]
+    },
+    {
+      "id": "secant",
+      "takeaway": "A step h makes a secant. Shrink h and it becomes the tangent.",
+      "narration": "Pick a small step h. The line through the two points is a secant. Shrink h, and that line settles onto the tangent.",
+      "cues": [
+        {"phrase": "small step h", "id": "show-h"},
+        {"phrase": "Shrink h", "id": "shrink-h"}
+      ],
+      "components": ["axes", "functionCurve", "vector", "brace", "caption"]
+    },
+    {
+      "id": "concrete",
+      "role": "concrete",
+      "takeaway": "At x equals 2 the quotient approaches 4.",
+      "narration": "At x equals 2, write the difference quotient. Expand, cancel, and let h shrink. The slope approaches 4.",
+      "latex_steps": ["\\frac{(2+h)^2-2^2}{h}", "\\frac{4+4h+h^2-4}{h}", "4+h", "4"],
+      "components": ["axes", "functionCurve", "equation", "equationMorph", "valueReadout", "caption"]
+    },
+    {
+      "id": "general",
+      "role": "derivative",
+      "takeaway": "The same steps at a general x leave 2x.",
+      "narration": "The same steps work at a general x. After canceling h, the quotient is 2x plus h. Let h shrink, and the derivative is 2x.",
+      "latex_steps": ["\\frac{(x+h)^2-x^2}{h}", "\\frac{2xh+h^2}{h}", "2x+h", "2x"],
+      "components": ["axes", "functionCurve", "equation", "equationMorph", "caption"]
+    },
+    {
+      "id": "recap",
+      "takeaway": "The derivative of x squared is 2x.",
+      "narration": "So the derivative of x squared is 2x. The tangent on the graph and the algebra name the same slope.",
+      "latex": "\\frac{d}{dx}x^2=2x",
+      "components": ["axes", "functionCurve", "vector", "equation", "caption"]
+    }
+  ]
+}

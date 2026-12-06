@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>How HTTPS works</title>
+<style>
+  body { margin: 0; background: #171320; color: #fff }
+  svg { display: block; width: 1280px; height: 720px }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center }
+  .control button { font: 600 14px system-ui, sans-serif; border: 0; border-radius: 5px; padding: 7px 12px }
+  .control input { width: 100% }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px system-ui, sans-serif }
+</style>
+<!--EXPLAIN_COMPONENTS shared software-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="How HTTPS works">
+  <rect id="bg" width="1280" height="720"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "software");
+
+function chrome(beat, p) {
+  const fade = Explain.smooth(Explain.progress(p, 0.04, 0.2));
+  Explain.drawText(screen, {
+    x: 48, y: 48, text: "HOW HTTPS WORKS", size: 15, color: theme.secondary, weight: 700,
+    font: "system-ui, sans-serif", tracking: "0.14em", halo: 3,
+  });
+  Explain.drawText(screen, {
+    x: 48, y: 676, text: beat.takeaway, size: 24, color: theme.text, opacity: fade, halo: 4,
+  });
+}
+
+function ends(opacity) {
+  const browser = ExplainSoftware.nodeGeometry({ x: 280, y: 340, symbol: "code", label: "browser", r: 48 });
+  const server = ExplainSoftware.nodeGeometry({ x: 1000, y: 340, symbol: "store", label: "server", r: 48 });
+  ExplainSoftware.drawNode(world, browser, {
+    fill: theme.panel, stroke: theme.accent, ink: theme.text, label: theme.secondary, opacity,
+  });
+  ExplainSoftware.drawNode(world, server, {
+    fill: theme.panel, stroke: theme.accent, ink: theme.text, label: theme.secondary, opacity,
+  });
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const { index, beat, dur, local } = clock;
+  const p = dur > 0 ? local / dur : 0;
+  const fade = Explain.smooth(Explain.progress(p, 0.05, 0.2));
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+  chrome(beat, p);
+  ends(1);
+
+  if (index === 1) {
+    const sheet = ExplainSoftware.documentSheet({ x: 560, y: 250, width: 160, height: 180 });
+    ExplainSoftware.drawDocumentSheet(world, sheet, {
+      fill: theme.card, stroke: theme.panelStroke, ink: theme.ink, opacity: fade,
+    });
+    Explain.drawText(world, {
+      x: 640, y: 470, text: "certificate", size: 20, color: theme.secondary, anchor: "middle", opacity: fade, halo: 3,
+    });
+  } else if (index === 2) {
+    const arrow = ExplainSoftware.requestArrow({ x1: 360, y1: 340, x2: 900, y2: 340, progress: fade });
+    ExplainSoftware.drawRequestArrow(world, arrow, { color: theme.accent, opacity: fade });
+    Explain.drawText(world, {
+      x: 640, y: 280, text: "shared secret", size: 22, color: theme.text, anchor: "middle", opacity: fade, halo: 3,
+    });
+  } else if (index === 3) {
+    Explain.drawLine(world, { x1: 360, y1: 300, x2: 920, y2: 300, color: theme.accent, width: 16, opacity: fade });
+    Explain.drawLine(world, { x1: 360, y1: 380, x2: 920, y2: 380, color: theme.accent, width: 16, opacity: fade });
+    const packet = ExplainSoftware.requestArrow({
+      x1: 380, y1: 340, x2: 900, y2: 340, progress: Explain.smooth(Explain.progress(p, 0.35, 0.85)),
+    });
+    ExplainSoftware.drawRequestArrow(world, packet, { color: theme.text, opacity: fade, packet: 10 });
+  }
+
+  const slider = document.getElementById("seek");
+  slider.max = timeline.duration;
+  slider.value = seconds;
+  document.getElementById("time").textContent = `${seconds.toFixed(1)} s`;
+  document.getElementById("transcript").textContent = beat.narration;
+};
+
+let playback;
+function pause() {
+  cancelAnimationFrame(playback);
+  playback = undefined;
+  document.getElementById("play").textContent = "Play";
+}
+document.getElementById("play").addEventListener("click", () => {
+  if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
+  const current = Number(slider.value);
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
+  function tick(now) {
+    const elapsed = (now - started) / 1000;
+    window.__seek(elapsed);
+    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
+    else pause();
+  }
+  playback = requestAnimationFrame(tick);
+});
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
+window.__seek(0);
+</script>
+</html>

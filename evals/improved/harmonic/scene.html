@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The harmonic series</title>
+<style>
+  body { margin: 0; background: #f6f1e7 }
+  svg { display: block; width: 1280px; height: 720px }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center }
+  .control button { font: 600 14px system-ui, sans-serif; border: 0; border-radius: 5px; padding: 7px 12px }
+  .control input { width: 100% }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px system-ui, sans-serif }
+</style>
+<!--EXPLAIN_COMPONENTS shared math-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="The harmonic series">
+  <rect id="bg" width="1280" height="720"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "paper");
+const colors = timeline.color_bind;
+const COUNT = 8;
+const AX = {
+  origin: { x: 150, y: 560 }, xRange: [0.4, 8.8], yRange: [0, 1.3],
+  xLength: 980, yLength: 390, xStep: 1, yStep: 0.5,
+};
+const GROUPS = [[0, 0], [1, 1], [2, 3], [4, 7]];
+
+function at(index, frac) {
+  const beat = timeline.beats[index];
+  return beat.start + (beat.frames / timeline.fps) * frac;
+}
+function partial(n) {
+  let sum = 0;
+  for (let k = 1; k <= n; k++) sum += 1 / k;
+  return sum;
+}
+function caption(beat, p) {
+  const layout = Explain.composition(beat.composition || "pictureOnly");
+  if (!layout.caption) return;
+  Explain.drawText(screen, {
+    x: layout.caption.x, y: layout.caption.y, text: beat.takeaway, size: layout.caption.size,
+    anchor: layout.caption.anchor, color: theme.text, font: Explain.TYPE.display,
+    opacity: Explain.easeOutExpo(Explain.progress(p, 0.02, 0.22)), halo: 0,
+  });
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const { t, beat, dur, local } = clock;
+  const p = dur > 0 ? local / dur : 0;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+  const drift = Explain.cameraDrift(
+    Explain.cameraFrame([
+      { t: at(0, 0), cx: 640, cy: 390, zoom: 1 },
+      { t: at(3, 0.2), cx: 620, cy: 400, zoom: 1.06 },
+      { t: at(4, 0.2), cx: 660, cy: 380, zoom: 1 },
+    ], t, Explain.easeInOutCubic),
+    t, timeline.seed, 5,
+  );
+  world.setAttribute("transform", Explain.cameraTransform(drift));
+  const axes = ExplainMath.axesGeometry(AX);
+  const morph = Explain.bridge(t, at(3, 0.04), 0.7).s;
+  if (morph > 0.02) {
+    ExplainMath.drawAxes(world, axes, {
+      opacity: morph, axis: theme.text, grid: theme.grid, gridMinor: theme.gridMinor, label: theme.secondary,
+    });
+    const curve = ExplainMath.functionCurve({
+      fn: (x) => 1 / x, domain: [1, 8.4], reveal: morph, c2p: axes.c2p, samples: 90,
+    });
+    ExplainMath.drawCurve(world, curve, { color: colors.curve, width: 4, opacity: morph });
+  }
+
+  for (let i = 0; i < COUNT; i++) {
+    const grow = Explain.stagger(t, i, at(0, 0.08) - 0.05, 0.11, 0.42, Explain.easeOutBack);
+    if (grow < 0.02) continue;
+    const n = i + 1;
+    const foot = axes.c2p(n, 0);
+    const head = axes.c2p(n, (1 / n) * Math.min(grow, 1.08));
+    const width = Explain.lerp(48, 5, morph);
+    const breathe = Explain.idle(timeline.seed, `bar-${i}`, t, 1.4);
+    Explain.svg(world, "rect", {
+      x: Explain.num(foot.x - width / 2 + breathe.x),
+      y: Explain.num(head.y),
+      width: Explain.num(width),
+      height: Explain.num(Math.max(1, foot.y - head.y)),
+      rx: 4,
+      fill: colors.term,
+      opacity: Explain.num(1 - morph * 0.35),
+    });
+    if (morph < 0.7) {
+      Explain.drawText(world, {
+        x: foot.x, y: foot.y + 28, text: n === 1 ? "1" : `1/${n}`, size: 16,
+        color: theme.secondary, anchor: "middle", font: Explain.TYPE.math, halo: 0,
+        opacity: 1 - morph,
+      });
+    }
+  }
+
+  GROUPS.forEach((span, group) => {
+    const reveal = Explain.stagger(t, group, at(2, 0.06) - 0.14, 0.14, 0.36, Explain.easeOutExpo);
+    if (reveal < 0.02 || morph > 0.85) return;
+    const left = axes.c2p(span[0] + 1, 0);
+    const right = axes.c2p(span[1] + 1, 0);
+    const path = ExplainMath.bracePath(left.x - 16, right.x + 16, 150, 18);
+    if (!path) return;
+    const stroke = Explain.strokeReveal(Math.max(40, right.x - left.x + 40), reveal);
+    Explain.drawPath(world, path, {
+      color: colors.group, width: 2.5, opacity: 1 - morph,
+      dash: stroke.dasharray, offset: stroke.dashoffset,
+    });
+    Explain.drawText(world, {
+      x: (left.x + right.x) / 2, y: 132, text: group === 0 ? "1" : "≥ 1/2", size: 20,
+      color: colors.group, anchor: "middle", font: Explain.TYPE.math, halo: 0,
+      opacity: Explain.clamp(reveal) * (1 - morph),
+    });
+  });
+
+  if (beat.latex) {
+    const laid = ExplainMath.layoutTex(beat.latex, { size: 40, color: theme.text });
+    ExplainMath.drawEquation(screen, laid, {
+      x: 760, baseline: 120, opacity: Explain.easeOutExpo(Explain.progress(p, 0.08, 0.28)), halo: 0,
+    });
+  }
+
+  if (t > at(4, 0)) {
+    const n = Math.max(1, Math.min(COUNT, Math.ceil(
+      Explain.easeInOutCubic(Explain.progress(t, at(4, 0.04), at(4, 0.72))) * COUNT,
+    )));
+    const value = partial(n);
+    const base = 520;
+    const scale = 96;
+    const top = base - value * scale;
+    Explain.svg(screen, "rect", {
+      x: 1128, y: Explain.num(top), width: 26, height: Explain.num(Math.max(1, base - top)), rx: 4, fill: colors.sum,
+    });
+    for (const bound of [2, 2.5]) {
+      const y = base - bound * scale;
+      Explain.drawLine(screen, {
+        x1: 1104, y1: y, x2: 1188, y2: y, color: colors.sum, width: 2, opacity: value + 0.04 >= bound ? 1 : 0.35,
+      });
+      Explain.drawText(screen, {
+        x: 1196, y: y + 5, text: String(bound), size: 15, color: colors.sum,
+        font: Explain.TYPE.math, halo: 0,
+      });
+    }
+    ExplainMath.drawValueReadout(screen, {
+      value, decimals: 2, x: 220, y: 130, color: colors.sum, size: 34, label: "partial sum", opacity: 1, halo: 0,
+    });
+  }
+
+  caption(beat, p);
+  const slider = document.getElementById("seek");
+  slider.max = timeline.duration;
+  slider.value = seconds;
+  document.getElementById("time").textContent = `${seconds.toFixed(1)} s`;
+  document.getElementById("transcript").textContent = beat.narration;
+};
+
+let playback;
+function pause() {
+  cancelAnimationFrame(playback);
+  playback = undefined;
+  document.getElementById("play").textContent = "Play";
+}
+document.getElementById("play").addEventListener("click", () => {
+  if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
+  const current = Number(slider.value);
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
+  function tick(now) {
+    const elapsed = (now - started) / 1000;
+    window.__seek(elapsed);
+    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
+    else pause();
+  }
+  playback = requestAnimationFrame(tick);
+});
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
+window.__seek(0);
+</script>
+</html>

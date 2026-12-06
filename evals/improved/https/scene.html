@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>How HTTPS works</title>
+<style>
+  body { margin: 0; background: #141a1f }
+  svg { display: block; width: 1280px; height: 720px }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center }
+  .control button { font: 600 14px system-ui, sans-serif; border: 0; border-radius: 5px; padding: 7px 12px }
+  .control input { width: 100% }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px system-ui, sans-serif }
+</style>
+<!--EXPLAIN_COMPONENTS shared software-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="How HTTPS works">
+  <rect id="bg" width="1280" height="720"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "software");
+const LOCK = "M-28 -10 v-28 a28 28 0 0 1 56 0 v28";
+
+function at(index, frac) {
+  const beat = timeline.beats[index];
+  return beat.start + (beat.frames / timeline.fps) * frac;
+}
+function caption(beat, p) {
+  const layout = Explain.composition(beat.composition || "pictureOnly");
+  if (!layout.caption) return;
+  Explain.drawText(screen, {
+    x: layout.caption.x, y: layout.caption.y, text: beat.takeaway, size: layout.caption.size,
+    anchor: layout.caption.anchor, color: theme.text, font: Explain.TYPE.display,
+    opacity: Explain.easeOutExpo(Explain.progress(p, 0.02, 0.2)), halo: 0,
+  });
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const { t, index, beat, dur, local } = clock;
+  const p = dur > 0 ? local / dur : 0;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+  const keys = [
+    { t: at(0, 0), cx: 640, cy: 360, zoom: 0.96 },
+    { t: at(1, 0.2), cx: 640, cy: 340, zoom: 1.18 },
+    { t: at(3, 0.15), cx: 640, cy: 370, zoom: 1 },
+  ];
+  const cam = Explain.cameraDrift(Explain.cameraFrame(keys, t, Explain.easeInOutCubic), t, timeline.seed, 5);
+  world.setAttribute("transform", Explain.cameraTransform(cam));
+
+  const browserIn = Explain.stagger(t, 0, 0.08, 0.08, 0.4, Explain.easeOutBack);
+  const serverIn = Explain.stagger(t, 1, 0.08, 0.08, 0.4, Explain.easeOutBack);
+  const browser = ExplainSoftware.nodeGeometry({ x: 220, y: 360, symbol: "code", label: "browser", r: 46 });
+  const server = ExplainSoftware.nodeGeometry({ x: 1060, y: 360, symbol: "store", label: "server", r: 46 });
+  const floatA = Explain.idle(timeline.seed, "browser", t, 2);
+  const floatB = Explain.idle(timeline.seed, "server", t, 2);
+  ExplainSoftware.drawNode(world, { ...browser, x: browser.x + floatA.x, y: browser.y + floatA.y }, {
+    fill: theme.panel, stroke: theme.accent, ink: theme.text, label: theme.secondary, opacity: Explain.clamp(browserIn),
+  });
+  ExplainSoftware.drawNode(world, { ...server, x: server.x + floatB.x, y: server.y + floatB.y }, {
+    fill: theme.panel, stroke: theme.accent, ink: theme.text, label: theme.secondary, opacity: Explain.clamp(serverIn),
+  });
+
+  const lock = Explain.anticipate(t, at(0, 0.45), 0.1, 0.5, Explain.easeOutExpo);
+  const lockPath = `M612 330 ${LOCK.replaceAll("-", " ")}`;
+  const body = "M600 340 h80 v86 h-80 z";
+  const stroke = Explain.strokeReveal(280, lock);
+  const group = Explain.svg(world, "g", { transform: "translate(0 0)" });
+  Explain.drawPath(group, "M612 328 v-36 a28 28 0 0 1 56 0 v36", {
+    color: theme.accent, width: 6, dash: stroke.dasharray, offset: stroke.dashoffset,
+  });
+  Explain.drawPath(group, body, {
+    color: theme.accent, width: 6, dash: stroke.dasharray, offset: stroke.dashoffset,
+  });
+  void lockPath;
+
+  if (index >= 1) {
+    const card = Explain.spring(Math.max(0, t - (at(1, 0.12) - 0.18)), { stiffness: 170, damping: 14 });
+    const sheet = ExplainSoftware.documentSheet({
+      x: 560, y: 230 + (1 - Math.min(card, 1)) * 30, width: 160, height: 190,
+    });
+    ExplainSoftware.drawDocumentSheet(world, sheet, {
+      fill: theme.card, stroke: theme.panelStroke, ink: theme.ink, opacity: Explain.clamp(card),
+    });
+    const check = Explain.anticipate(t, at(1, 0.48), 0.12, 0.35, Explain.easeOutBack);
+    Explain.drawPath(world, "M600 320 l22 22 l40 -46", {
+      color: theme.done, width: 6,
+      dash: Explain.strokeReveal(90, Explain.clamp(check)).dasharray,
+      offset: Explain.strokeReveal(90, Explain.clamp(check)).dashoffset,
+      opacity: Explain.clamp(check),
+    });
+  }
+  if (index >= 2) {
+    const meet = Explain.anticipate(t, at(2, 0.32), 0.14, 0.5, Explain.easeInOutCubic);
+    const left = Explain.lerpPoint({ x: 280, y: 360 }, { x: 600, y: 470 }, Explain.clamp(meet));
+    const right = Explain.lerpPoint({ x: 1000, y: 360 }, { x: 680, y: 470 }, Explain.clamp(meet));
+    Explain.drawCircle(world, { x: left.x, y: left.y, r: 10, fill: theme.accent });
+    Explain.drawCircle(world, { x: right.x, y: right.y, r: 10, fill: theme.done });
+    if (meet > 0.85) {
+      const bloom = Explain.spring(Math.max(0, t - (at(2, 0.32) - 0.14)), { stiffness: 220, damping: 12 });
+      Explain.drawCircle(world, {
+        x: 640, y: 470, r: 16 * Math.min(Math.max(bloom, 0), 1.2), fill: theme.text, opacity: 0.9,
+      });
+    }
+  }
+  if (index >= 3) {
+    const tunnel = Explain.anticipate(t, at(3, 0.28), 0.1, 0.45, Explain.easeOutExpo);
+    const top = Explain.strokeReveal(640, tunnel);
+    const bottom = Explain.strokeReveal(640, tunnel);
+    Explain.drawLine(world, {
+      x1: 320, y1: 300, x2: 960, y2: 300, color: theme.accent, width: 8,
+      dash: top.dasharray, offset: top.dashoffset, opacity: 0.85,
+    });
+    Explain.drawLine(world, {
+      x1: 320, y1: 390, x2: 960, y2: 390, color: theme.accent, width: 8,
+      dash: bottom.dasharray, offset: bottom.dashoffset, opacity: 0.85,
+    });
+    const ride = Explain.easeInOutCubic(Explain.progress(p, 0.25, 0.8));
+    const packet = Explain.lerpPoint({ x: 360, y: 345 }, { x: 920, y: 345 }, ride);
+    Explain.drawCircle(world, { x: packet.x, y: packet.y, r: 9, fill: theme.text, opacity: tunnel });
+    Explain.drawCircle(world, {
+      x: Explain.lerp(360, 920, ride), y: 250, r: 8, fill: theme.dim, opacity: 0.35 * tunnel,
+    });
+  }
+  void group;
+  caption(beat, p);
+  const slider = document.getElementById("seek");
+  slider.max = timeline.duration;
+  slider.value = seconds;
+  document.getElementById("time").textContent = `${seconds.toFixed(1)} s`;
+  document.getElementById("transcript").textContent = beat.narration;
+};
+
+let playback;
+function pause() {
+  cancelAnimationFrame(playback);
+  playback = undefined;
+  document.getElementById("play").textContent = "Play";
+}
+document.getElementById("play").addEventListener("click", () => {
+  if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
+  const current = Number(slider.value);
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
+  function tick(now) {
+    const elapsed = (now - started) / 1000;
+    window.__seek(elapsed);
+    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
+    else pause();
+  }
+  playback = requestAnimationFrame(tick);
+});
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
+window.__seek(0);
+</script>
+</html>

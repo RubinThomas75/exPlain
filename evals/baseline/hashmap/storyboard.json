@@ -1,0 +1,35 @@
+{
+  "title": "How a hash map works",
+  "domain": "software",
+  "palette": "software",
+  "seed": 23,
+  "concept": {
+    "claim": "A hash map turns a key into a bucket index, stores the pair there, and looks it up by hashing again. Collisions share a bucket as a short chain."
+  },
+  "beats": [
+    {
+      "id": "want",
+      "takeaway": "Find a key without scanning every entry.",
+      "narration": "A hash map stores a value under a key, and it wants to find that key again without walking the whole table.",
+      "components": ["node", "caption"]
+    },
+    {
+      "id": "hash",
+      "takeaway": "A hash function turns the key into a bucket number.",
+      "narration": "A hash function turns the key into a bucket number. The key and its value go in that bucket. These numbers are a schematic, not one library's hash.",
+      "components": ["node", "requestArrow", "caption"]
+    },
+    {
+      "id": "collision",
+      "takeaway": "Two keys can share a bucket. The bucket keeps a short chain.",
+      "narration": "A second key can land in the same bucket. That is a collision. The bucket keeps a short chain, and a lookup walks only that chain.",
+      "components": ["node", "caption"]
+    },
+    {
+      "id": "lookup",
+      "takeaway": "Lookup hashes the key again and opens the same bucket.",
+      "narration": "To read the key, hash it the same way and open the same bucket. On average that is much less work than searching every entry.",
+      "components": ["requestArrow", "node", "highlight", "caption"]
+    }
+  ]
+}

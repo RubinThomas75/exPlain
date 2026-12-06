@@ -83,11 +83,46 @@ def _record_errors(plan, key, fields):
     return errors
 
 
+def _check_series(checks):
+    """Partial sums of a term, checked with SymPy. Empty if they hold."""
+    try:
+        import sympy as sp
+    except ImportError:
+        return ["SymPy is required to ground a math storyboard (pip install sympy)."]
+    index = str(checks.get("index", "k"))
+    if not re.fullmatch(r"[a-z]", index):
+        return ["checks.index must be a single letter."]
+    symbol = sp.symbols(index)
+    try:
+        term = sp.sympify(checks["term"], locals={index: symbol})
+    except (TypeError, KeyError, sp.SympifyError) as error:
+        return [f"checks.term must be a SymPy expression ({error})."]
+    partials = checks.get("partial_sums")
+    if not isinstance(partials, list) or len(partials) < 2:
+        return ["A series check needs at least two partial_sums."]
+    errors = []
+    for n, claimed in enumerate(partials, start=1):
+        try:
+            expect = sp.sympify(claimed)
+        except sp.SympifyError as error:
+            errors.append(f"partial_sums entry {n} is not valid SymPy ({error}).")
+            continue
+        got = sp.simplify(sp.summation(term, (symbol, 1, n)))
+        if sp.simplify(got - expect) != 0:
+            errors.append(f"The sum of ({term}) from 1 to {n} is {got}, not {expect}.")
+    return errors
+
+
 def check_math_claims(plan):
-    """SymPy and exact numeric checks for the declared derivative. Empty if it holds."""
+    """SymPy checks for a derivative or a series. Empty if they hold."""
     checks = plan.get("checks")
     if not isinstance(checks, dict):
         return ["A math storyboard needs checks.expression and checks.derivative."]
+    kind = checks.get("kind", "derivative")
+    if kind == "series":
+        return _check_series(checks)
+    if kind != "derivative":
+        return [f"Unknown checks.kind {kind}."]
     try:
         import sympy as sp
     except ImportError:
@@ -205,8 +240,10 @@ def check_biology(plan, reg):
     if not isinstance(objectives, list) or not 2 <= len(objectives) <= 4 or any(not _text(item) for item in objectives):
         errors.append("Give this video 2 to 4 objectives.")
     stoich = plan.get("stoichiometry")
-    if not isinstance(stoich, dict) or any(not isinstance(stoich.get(key), int) or stoich.get(key) < 1
-                                           for key in ("na_out", "k_in", "atp")):
+    if stoich is not None and (
+        not isinstance(stoich, dict) or any(not isinstance(stoich.get(key), int) or stoich.get(key) < 1
+                                            for key in ("na_out", "k_in", "atp"))
+    ):
         errors.append("stoichiometry needs positive integers na_out, k_in, and atp.")
     scale = plan.get("scale")
     if not isinstance(scale, dict) or not _positive(scale.get("cellMicrometers")) or not _positive(scale.get("cellWorldUnits")):

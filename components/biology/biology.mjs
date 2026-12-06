@@ -362,7 +362,7 @@ export function drawProcessCycle(parent, cycle, { color = "#f4f7fb", active = "#
     drawCircle(parent, { x: step.x, y: step.y, r: on ? 16 : 10, fill: on ? active : "#143044", stroke: on ? active : dim, width: 2 });
     drawText(parent, {
       x: step.labelX, y: step.labelY, text: step.label, size: on ? 16 : 14,
-      color: on ? color : dim, anchor: "middle", weight: 650, font: "system-ui, sans-serif", halo: 4,
+      color: on ? color : dim, anchor: "middle", weight: 650, font: "system-ui, sans-serif", halo: 0,
     });
   }
 }

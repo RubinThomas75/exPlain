@@ -17,7 +17,25 @@ const keys = [
   { t: 2, cx: 300, cy: 180, zoom: 2 },
 ];
 same("camera", () => Explain.cameraFrame(keys, 1));
+assert.equal(Explain.easeOutExpo(0), 0);
+assert.equal(Explain.easeOutExpo(1), 1);
+assert.ok(Explain.easeOutExpo(0.5) > 0.9);
+assert.equal(Explain.easeOutBack(0), 0);
+assert.equal(Explain.easeOutBack(1), 1);
+assert.ok(Explain.easeOutBack(0.7) > 1);
+assert.equal(Explain.spring(0), 0);
+assert.ok(Explain.spring(0.3) > 1);
+assert.ok(Math.abs(Explain.spring(2) - 1) < 1e-6);
+same("spring", () => Explain.spring(0.3, { stiffness: 180, damping: 16 }));
+assert.ok(Explain.stagger(0.2, 0, 0, 0.08, 0.4) > Explain.stagger(0.2, 2, 0, 0.08, 0.4));
+assert.equal(Explain.strokeReveal(100, 0).dashoffset, "100.00");
+assert.equal(Explain.strokeReveal(100, 1).dashoffset, "0.00");
+same("drift", () => Explain.cameraDrift({ cx: 10, cy: 20, zoom: 2 }, 1.2, 4, 6));
+assert.equal(Explain.composition("pictureOnly").caption, null);
+assert.throws(() => Explain.composition("slideshow"));
 const mid = Explain.cameraFrame(keys, 1);
+const eased = Explain.cameraFrame(keys, 1, Explain.easeOutExpo);
+assert.ok(eased.zoom > mid.zoom);
 assert.ok(mid.zoom > 1 && mid.zoom < 2);
 assert.deepEqual(Explain.cameraFrame(keys, 0), { cx: 100, cy: 100, zoom: 1 });
 assert.equal(Explain.hold(1, 0.5, 1.5), 1);
@@ -53,6 +71,10 @@ const moved = morphed.glyphs.find((glyph) => glyph.key === "4#0");
 assert.equal(moved.x, four.x);
 assert.equal(moved.y, four.y);
 assert.throws(() => MathParts.layoutTex("\\frac{1}"));
+const summed = MathParts.layoutTex("\\sum_{k=1}^{n}\\frac{1}{k}", { size: 36, color: "#fff" });
+assert.ok(summed.glyphs.some((glyph) => glyph.text === "∑"));
+assert.ok(MathParts.layoutTex("1+\\cdots", { size: 28, color: "#fff" }).glyphs.some((glyph) => glyph.text === "⋯"));
+assert.throws(() => MathParts.layoutTex("\\notACommand"));
 
 const poseArgs = {
   seed: 4, id: "na", t: 1.2, home: { x: 0, y: 0 }, site: { x: 30, y: 10 }, exit: { x: 30, y: -20 },

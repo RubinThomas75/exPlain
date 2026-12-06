@@ -1,0 +1,35 @@
+{
+  "title": "How HTTPS works",
+  "domain": "software",
+  "palette": "software",
+  "seed": 13,
+  "concept": {
+    "claim": "HTTPS authenticates the server with a certificate, agrees a shared secret, and then encrypts the traffic symmetrically. The lock is about the transport, not the truth of the page."
+  },
+  "beats": [
+    {
+      "id": "pair",
+      "takeaway": "HTTPS protects the conversation and checks the server.",
+      "narration": "HTTPS keeps a conversation between your browser and a server private, and it checks who that server claims to be.",
+      "components": ["node", "caption"]
+    },
+    {
+      "id": "certificate",
+      "takeaway": "The browser checks a signed certificate.",
+      "narration": "The server presents a certificate. The browser checks that a trusted authority signed it, and reads the public key inside.",
+      "components": ["documentSheet", "node", "caption"]
+    },
+    {
+      "id": "secret",
+      "takeaway": "They agree a shared secret. The certificate does not encrypt the page.",
+      "narration": "They then agree a shared secret. In modern TLS the certificate authenticates the server. It does not, by itself, encrypt the pages you load.",
+      "components": ["requestArrow", "node", "caption"]
+    },
+    {
+      "id": "tunnel",
+      "takeaway": "After the handshake, traffic rides inside symmetric encryption.",
+      "narration": "After that handshake, requests and pages travel under symmetric encryption. A lock means the transport is protected. It does not mean the words on the page are true.",
+      "components": ["requestArrow", "node", "caption"]
+    }
+  ]
+}
