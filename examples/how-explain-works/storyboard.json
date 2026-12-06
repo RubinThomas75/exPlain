@@ -1,25 +1,36 @@
 {
   "title": "How exPlain makes an explanation",
+  "domain": "software",
+  "palette": "software",
+  "masthead": "HOW AN EXPLANATION IS MADE",
   "beats": [
     {
+      "kicker": "EVIDENCE",
       "heading": ["Find the", "mechanism."],
       "takeaway": "Start with a question and find the evidence.",
-      "narration": "Start with the reader’s question. Use the source material to find the mechanism they need to understand."
+      "narration": "Start with the reader’s question. Use the source material to find the mechanism they need to understand.",
+      "components": ["camera", "dotField", "documentSheet", "highlight", "callout", "caption"]
     },
     {
+      "kicker": "STORYBOARD",
       "heading": ["Decide what", "should move."],
       "takeaway": "Give every beat a visual action with a purpose.",
-      "narration": "Then storyboard the answer. If the idea is fan-out, show one packet splitting and filling several destinations."
+      "narration": "Then storyboard the answer. If the idea is fan-out, show one packet splitting and filling several destinations.",
+      "components": ["camera", "dotField", "fanout", "requestArrow", "caption"]
     },
     {
+      "kicker": "TIMELINE",
       "heading": ["Make time", "an input."],
       "takeaway": "A timestamp determines the whole frame.",
-      "narration": "Record the narration and measure each beat. The scene uses that clock, so seeking back to the same moment redraws the same frame."
+      "narration": "Record the narration and measure each beat. The scene uses that clock, so seeking back to the same moment redraws the same frame.",
+      "components": ["camera", "dotField", "route", "caption"]
     },
     {
+      "kicker": "EXPORT",
       "heading": ["Share the", "explanation."],
       "takeaway": "Replay the scene in a browser or export a narrated video.",
-      "narration": "Keep the scene editable. You can share a browser preview or render the frames and narration together as a video."
+      "narration": "Keep the scene editable. You can share a browser preview or render the frames and narration together as a video.",
+      "components": ["camera", "dotField", "browserPanel", "videoPanel", "caption"]
     }
   ]
 }

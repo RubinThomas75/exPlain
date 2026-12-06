@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sodium-potassium pump</title>
+<style>
+  :root { color-scheme: dark; background: #071525; color: #f4f7fb; font-family: system-ui, sans-serif }
+  * { box-sizing: border-box }
+  body { margin: 0 }
+  svg { display: block; width: 100%; height: auto; background: #071525 }
+  .control { max-width: 1280px; margin: auto; display: grid; padding: 16px 28px 22px;
+    grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; background: #0c1c30 }
+  .control button { font: 600 15px system-ui, sans-serif; background: #8fd19a; color: #062014; border: 0; border-radius: 5px; padding: 7px 12px }
+  .control input { width: 100%; accent-color: #8fd19a }
+  #transcript { margin: 0; grid-column: 1 / -1; color: #d5e4ee; font: 16px system-ui, sans-serif }
+</style>
+<!-- Source scene. The exporter inlines EXPLAIN_COMPONENTS, then injects the measured timeline. -->
+<!--EXPLAIN_COMPONENTS shared biology-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="Sodium-potassium pump moving three sodium ions out and two potassium ions in">
+  <rect id="bg" width="1280" height="720" fill="#071525"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "biologySchematic");
+const SEED = timeline.seed;
+const CELL = { cx: 600, cy: 400, rx: 250, ry: 180 };
+const PATCH = { x: 830, y: 400 };
+const stoich = timeline.stoichiometry;
+
+function spans() {
+  const map = {};
+  for (const beat of timeline.beats) {
+    const dur = beat.frames / timeline.fps;
+    map[beat.id] = { beat, start: beat.start, dur, end: beat.start + dur };
+  }
+  return map;
+}
+
+function slotX(index, count) {
+  return (index - (count - 1) / 2) * 50;
+}
+
+function project(point, cam) {
+  return {
+    x: (point.x - cam.cx) * cam.zoom + 640,
+    y: (point.y - cam.cy) * cam.zoom + 360,
+  };
+}
+
+function site(index, count, conformation) {
+  return {
+    x: PATCH.x + slotX(index, count),
+    y: PATCH.y + Explain.lerp(40, -40, conformation),
+  };
+}
+
+function conformationAt(book, t) {
+  const atp = book.phosphorylate;
+  const pot = book["k-bind"];
+  const up = Explain.smooth(Explain.progress(t, atp.start + atp.dur * 0.36, atp.start + atp.dur * 0.76));
+  const down = Explain.smooth(Explain.progress(t, pot.start + pot.dur * 0.48, pot.start + pot.dur * 0.86));
+  return up * (1 - down);
+}
+
+function cameraKeys(book) {
+  const wide = { cx: 620, cy: 400, zoom: 1 };
+  const close = { cx: PATCH.x, cy: PATCH.y, zoom: 2.45 };
+  return [
+    { t: book.establish.start, ...wide },
+    { t: book.zoom.start, ...wide },
+    { t: book.zoom.start + book.zoom.dur * 0.6, ...close },
+    { t: book["k-release"].end, ...close },
+    { t: book.recap.start + book.recap.dur * 0.4, cx: 560, cy: 400, zoom: 1 },
+  ];
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const { t, beat } = clock;
+  const p = clock.dur > 0 ? clock.local / clock.dur : 0;
+  const book = spans();
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+
+  const cam = Explain.cameraFrame(cameraKeys(book), t);
+  world.setAttribute("transform", Explain.cameraTransform(cam));
+  const cellFade = 1 - Explain.smooth(Explain.progress(cam.zoom, 1.12, 1.65));
+  const detail = Explain.smooth(Explain.progress(cam.zoom, 1.18, 1.7));
+  const conf = conformationAt(book, t);
+  const cell = ExplainBiology.cellCrossSection(CELL);
+
+  Explain.svg(world, "rect", {
+    x: -400, y: -200, width: 2200, height: 1400, fill: theme.extracellular,
+  });
+  ExplainBiology.drawCell(world, cell, {
+    membrane: theme.membrane, interior: theme.cytoplasm, nucleus: theme.nucleus, opacity: cellFade,
+  });
+  const mitoA = ExplainBiology.organelle({ kind: "mitochondrion", cx: 470, cy: 490, rx: 32, ry: 15, rotation: -18 });
+  const mitoB = ExplainBiology.organelle({ kind: "mitochondrion", cx: 690, cy: 500, rx: 26, ry: 13, rotation: 24 });
+  ExplainBiology.drawOrganelle(world, mitoA, { fill: theme.mitochondrion, stroke: "#f2c2ae", opacity: cellFade });
+  ExplainBiology.drawOrganelle(world, mitoB, { fill: theme.mitochondrion, stroke: "#f2c2ae", opacity: cellFade });
+  const helix = ExplainBiology.dnaHelix({
+    x: cell.nucleus.cx, y: cell.nucleus.cy, length: 100, amplitude: 13, turns: 3.2, t, seed: SEED,
+  });
+  ExplainBiology.drawDna(world, helix, { backbone: theme.nucleic, rung: theme.atp, opacity: cellFade });
+
+  const insideHomes = ExplainBiology.scatterHomes(SEED, 11, {
+    x: CELL.cx - 190, y: CELL.cy - 20, w: 340, h: 180,
+    inside(x, y) {
+      return ExplainBiology.ellipseContains(CELL.cx, CELL.cy, 200, 140, x, y, 18)
+        && !ExplainBiology.ellipseContains(cell.nucleus.cx, cell.nucleus.cy, cell.nucleus.rx + 8, cell.nucleus.ry + 8, x, y);
+    },
+  });
+  const outsideHomes = ExplainBiology.scatterHomes(SEED + 3, 14, {
+    x: 280, y: 80, w: 760, h: 520,
+    inside(x, y) {
+      return !ExplainBiology.ellipseContains(CELL.cx, CELL.cy, CELL.rx + 28, CELL.ry + 22, x, y);
+    },
+  });
+  const insideIons = ExplainBiology.brownianField({ homes: insideHomes, seed: SEED, t, radius: 8, tag: "k-bg" });
+  const outsideIons = ExplainBiology.brownianField({ homes: outsideHomes, seed: SEED, t, radius: 9, tag: "na-bg" });
+  const backgroundDim = Explain.lerp(0.95, 0.28, detail);
+  for (const ion of insideIons) {
+    Explain.drawCircle(world, { x: ion.x, y: ion.y, r: 11, fill: theme.k, opacity: cellFade * backgroundDim });
+  }
+  for (const ion of outsideIons) {
+    Explain.drawCircle(world, { x: ion.x, y: ion.y, r: 10, fill: theme.na, opacity: cellFade * backgroundDim * 0.95 });
+  }
+  if (cellFade > 0.45) {
+    const witnessK = ExplainBiology.ligandStyle("k");
+    const witnessNa = ExplainBiology.ligandStyle("na");
+    ExplainBiology.drawLigand(world, {
+      x: 430, y: 440, style: { ...witnessK, r: 15 }, fill: theme.k, opacity: cellFade, showLabel: true,
+    });
+    ExplainBiology.drawLigand(world, {
+      x: 760, y: 145, style: { ...witnessNa, r: 15 }, fill: theme.na, opacity: cellFade, showLabel: true,
+    });
+  }
+
+  const membrane = ExplainBiology.membraneBilayer({
+    x: PATCH.x, y: PATCH.y, length: 520, thickness: 68, lipids: 24, seed: SEED, t,
+    jiggle: 2.4, curvature: 0.35,
+    gaps: [{ x: PATCH.x, width: 118 }, { x: PATCH.x + 160, width: 78 }],
+  });
+  ExplainBiology.drawMembrane(world, membrane, { head: theme.membrane, tail: theme.membraneTail, opacity: detail });
+
+  const pump = ExplainBiology.transporterGeometry({ x: PATCH.x, y: PATCH.y, conformation: conf, seed: SEED, t });
+  ExplainBiology.drawTransporter(world, pump, {
+    fill: theme.pump, deep: theme.pumpDeep, pocket: "#071525", opacity: detail,
+  });
+  const channel = ExplainBiology.channelGeometry({
+    x: PATCH.x + 160, y: PATCH.y, state: "closed", seed: SEED, t, height: 124,
+  });
+  ExplainBiology.drawChannel(world, channel, { fill: theme.channel, pore: "#071525", opacity: detail * 0.55 });
+
+  const bandK = ExplainBiology.brownianField({
+    homes: [{ x: 790, y: 500 }, { x: 960, y: 515 }, { x: 880, y: 545 }],
+    seed: SEED, t, radius: 12, tag: "band-k",
+  });
+  const bandNa = ExplainBiology.brownianField({
+    homes: [{ x: 800, y: 300 }, { x: 970, y: 285 }, { x: 880, y: 255 }],
+    seed: SEED, t, radius: 12, tag: "band-na",
+  });
+  for (const ion of bandK) Explain.drawCircle(world, { x: ion.x, y: ion.y, r: 9, fill: theme.k, opacity: detail * 0.55 });
+  for (const ion of bandNa) Explain.drawCircle(world, { x: ion.x, y: ion.y, r: 9, fill: theme.na, opacity: detail * 0.55 });
+
+  const zoom = book.zoom;
+  const homeBlend = Explain.smooth(Explain.progress(t, zoom.start, zoom.start + zoom.dur * 0.7));
+  const naStyle = ExplainBiology.ligandStyle("na");
+  const kStyle = ExplainBiology.ligandStyle("k");
+  const naOverview = [{ x: 490, y: 520 }, { x: 570, y: 545 }, { x: 660, y: 510 }];
+  const kOverview = [{ x: 700, y: 145 }, { x: 900, y: 125 }];
+
+  for (let i = 0; i < stoich.na_out; i++) {
+    const beat = book["na-bind"];
+    const releaseBeat = book.phosphorylate;
+    const overview = naOverview[i] || naOverview[naOverview.length - 1];
+    const near = { x: PATCH.x + slotX(i, stoich.na_out), y: PATCH.y + 78 };
+    const home = Explain.lerpPoint(overview, near, homeBlend);
+    const exit = { x: PATCH.x + slotX(i, stoich.na_out) + 30, y: PATCH.y - 125 };
+    const grown = Math.max(homeBlend, detail);
+    const pose = ExplainBiology.bindingPose({
+      seed: SEED,
+      id: `na-${i}`,
+      t,
+      home,
+      site: site(i, stoich.na_out, conf),
+      exit,
+      wanderRadius: 14,
+      missAt: ExplainBiology.plannedMisses(SEED, `na-${i}`, [0.16 + i * 0.03, 0.38], beat.start, beat.start + beat.dur * 0.58),
+      bindAt: beat.start + beat.dur * (0.66 + i * 0.08),
+      releaseAt: releaseBeat.start + releaseBeat.dur * (0.68 + i * 0.06),
+    });
+    ExplainBiology.drawLigand(world, {
+      ...pose, style: { ...naStyle, r: Explain.lerp(8, 14, grown) }, fill: theme.na,
+      opacity: Explain.smooth(Explain.progress(grown, 0.08, 0.45)), showLabel: grown > 0.55,
+    });
+  }
+
+  for (let i = 0; i < stoich.k_in; i++) {
+    const beat = book["k-bind"];
+    const releaseBeat = book["k-release"];
+    const overview = kOverview[i] || kOverview[0];
+    const near = { x: PATCH.x + slotX(i, stoich.k_in), y: PATCH.y - 118 };
+    const home = Explain.lerpPoint(overview, near, homeBlend);
+    const exit = { x: PATCH.x - 70 + slotX(i, stoich.k_in), y: PATCH.y + 55 };
+    const pose = ExplainBiology.bindingPose({
+      seed: SEED,
+      id: `k-${i}`,
+      t,
+      home,
+      site: site(i, stoich.k_in, conf),
+      exit,
+      wanderRadius: 14,
+      missAt: ExplainBiology.plannedMisses(SEED, `k-${i}`, [0.12, 0.3 + i * 0.04], beat.start, beat.start + beat.dur * 0.46),
+      bindAt: beat.start + beat.dur * (0.4 + i * 0.1),
+      releaseAt: releaseBeat.start + releaseBeat.dur * (0.32 + i * 0.14),
+    });
+    const grown = Math.max(homeBlend, detail);
+    ExplainBiology.drawLigand(world, {
+      ...pose, style: { ...kStyle, r: Explain.lerp(8, 15, grown) }, fill: theme.k,
+      opacity: Explain.smooth(Explain.progress(grown, 0.08, 0.45)), showLabel: grown > 0.55,
+    });
+  }
+
+  const atpBeat = book.phosphorylate;
+  const phosphateBeat = book["k-bind"];
+  const atpVisible = Explain.hold(t, atpBeat.start, phosphateBeat.start + phosphateBeat.dur * 0.92, 0.18);
+  if (atpVisible > 0.02) {
+    const approach = Explain.smooth(Explain.progress(t, atpBeat.start, atpBeat.start + atpBeat.dur * 0.28));
+    const transfer = Explain.smooth(Explain.progress(t, atpBeat.start + atpBeat.dur * 0.28, atpBeat.start + atpBeat.dur * 0.5));
+    const drift = Explain.smooth(Explain.progress(t, atpBeat.start + atpBeat.dur * 0.55, atpBeat.start + atpBeat.dur * 0.9));
+    const leaves = Explain.smooth(Explain.progress(t, phosphateBeat.start + phosphateBeat.dur * 0.46, phosphateBeat.start + phosphateBeat.dur * 0.74));
+    const from = { x: PATCH.x - 160, y: PATCH.y + 96 };
+    const dock = { x: PATCH.x - 72, y: PATCH.y + 56 };
+    const away = { x: PATCH.x - 160, y: PATCH.y + 108 };
+    const base = Explain.lerpPoint(Explain.lerpPoint(from, dock, approach), away, drift);
+    const tail = { x: base.x + 64, y: base.y };
+    const onPump = { x: PATCH.x + 34, y: PATCH.y + 6 };
+    const released = { x: PATCH.x + 78, y: PATCH.y + 86 };
+    const phosphateAt = leaves > 0 ? Explain.lerpPoint(onPump, released, leaves) : Explain.lerpPoint(tail, onPump, transfer);
+    const parts = ExplainBiology.nucleotide({ x: base.x, y: base.y, phosphates: 2 });
+    ExplainBiology.drawNucleotide(world, parts, { base: theme.atp, phosphate: theme.phosphate, opacity: atpVisible * detail });
+    Explain.drawCircle(world, { x: phosphateAt.x, y: phosphateAt.y, r: 8, fill: theme.phosphate, opacity: atpVisible * detail });
+    const atpLabel = transfer < 0.5 && leaves === 0 ? "ATP" : "ADP";
+    Explain.drawText(world, {
+      x: base.x, y: base.y - 20, text: atpLabel, size: 13, color: theme.label, anchor: "middle",
+      weight: 700, font: "system-ui, sans-serif", opacity: atpVisible * detail, halo: 3,
+    });
+  }
+
+  if (cellFade > 0.4 && beat.id === "establish") {
+    const outside = Explain.calloutGeometry({ text: "outside", anchor: { x: CELL.cx + 20, y: CELL.cy - CELL.ry + 8 }, place: "above", maxWords: 1 });
+    const inside = Explain.calloutGeometry({ text: "inside", anchor: { x: 620, y: 500 }, place: "below", maxWords: 1 });
+    Explain.drawCallout(world, outside, { color: theme.na, leader: theme.na, opacity: Explain.smooth(Explain.progress(p, 0.15, 0.32)) });
+    Explain.drawCallout(world, inside, { color: theme.k, leader: theme.k, opacity: Explain.smooth(Explain.progress(p, 0.28, 0.46)) });
+  }
+  if (detail > 0.65) {
+    const pumpLabel = Explain.calloutGeometry({
+      text: "pump", anchor: project({ x: PATCH.x - 36, y: PATCH.y - 70 }, cam), place: "left", maxWords: 1,
+    });
+    const channelLabel = Explain.calloutGeometry({
+      text: "channel", anchor: project({ x: PATCH.x + 190, y: PATCH.y }, cam), place: "right", maxWords: 1,
+    });
+    Explain.drawCallout(screen, pumpLabel, { color: theme.label, leader: theme.pump, opacity: detail, size: 20 });
+    const channelOpacity = beat.id === "zoom" ? detail * 0.95 : detail * 0.4;
+    Explain.drawCallout(screen, channelLabel, { color: theme.dim, leader: theme.channel, opacity: channelOpacity, size: 16 });
+  }
+
+  if (beat.id === "recap") {
+    const marks = [{ x: 430, y: 390 }, { x: 500, y: 530 }, { x: 680, y: 360 }];
+    const shown = Explain.smooth(Explain.progress(p, 0.25, 0.45));
+    for (const mark of marks) {
+      Explain.drawText(world, {
+        x: mark.x, y: mark.y, text: "−", size: 28, color: theme.negative, opacity: shown * cellFade, halo: 3, anchor: "middle",
+      });
+    }
+  }
+
+  Explain.drawText(screen, {
+    x: 48, y: 46, text: "SODIUM–POTASSIUM PUMP", size: 15, color: theme.secondary, weight: 700,
+    font: "system-ui, sans-serif", tracking: "0.12em", halo: 3,
+  });
+  const timeCaption = Explain.timeScaleCaption(timeline.time_scale || { mode: "slowed", detail: "not real time" });
+  Explain.drawTimeScale(screen, timeCaption, { x: 48, y: 74, color: theme.scale });
+  if (detail > 0.75) {
+    Explain.drawText(screen, {
+      x: 48, y: 150, text: "outside", size: 16, color: theme.na, weight: 700, font: "system-ui, sans-serif", halo: 3,
+    });
+    Explain.drawText(screen, {
+      x: 48, y: 590, text: "inside", size: 16, color: theme.k, weight: 700, font: "system-ui, sans-serif", halo: 3,
+    });
+    Explain.drawText(screen, {
+      x: 1180, y: 86, text: "magnified · not to scale", size: 14, color: theme.license,
+      anchor: "end", weight: 650, font: "system-ui, sans-serif", halo: 3,
+    });
+  } else {
+    const microns = timeline.scale.cellMicrometers / timeline.scale.cellWorldUnits;
+    const bar = Explain.scaleBar({ zoom: cam.zoom, micrometersPerWorldUnit: microns, targetPx: 120 });
+    Explain.drawScaleBar(screen, bar, { x: 1188, y: 78, color: theme.scale });
+  }
+
+  const takeaway = Explain.caption({ text: beat.takeaway, x: 48, y: 668, size: 26 });
+  Explain.drawText(screen, {
+    x: takeaway.x, y: takeaway.y, text: takeaway.text, size: takeaway.size, color: theme.text,
+    font: "Georgia, 'Times New Roman', serif", opacity: Explain.smooth(Explain.progress(p, 0.06, 0.22)), halo: 5,
+  });
+  const license = Explain.licenseNote(timeline.license);
+  Explain.drawLicense(screen, license, { x: 48, y: 704, color: theme.license, opacity: 0.95 });
+  const source = timeline.sources[0];
+  Explain.drawText(screen, {
+    x: 1232, y: 704, text: source.id, size: 13, color: theme.dim, anchor: "end",
+    font: "system-ui, sans-serif", halo: 3,
+  });
+
+  if (beat.id === "recap") {
+    const steps = ["3 Na⁺ out", "ATP", "2 K⁺ in", "inside −"];
+    const current = Math.min(steps.length - 1, Math.floor(Explain.clamp(p, 0, 0.99) * steps.length));
+    const cycle = ExplainBiology.processCycle({ steps, current, cx: 1148, cy: 268, r: 68 });
+    const cycleOpacity = Explain.smooth(Explain.progress(p, 0.08, 0.24));
+    Explain.svg(screen, "g", { opacity: Explain.num(cycleOpacity) });
+    const group = screen.lastChild;
+    ExplainBiology.drawProcessCycle(group, cycle, { color: theme.text, active: theme.membrane, dim: theme.dim });
+  }
+
+  const slider = document.getElementById("seek");
+  slider.max = timeline.duration;
+  slider.value = t;
+  document.getElementById("time").textContent = `${t.toFixed(1)} s`;
+  document.getElementById("transcript").textContent = beat.narration;
+};
+
+let playback;
+function pause() {
+  cancelAnimationFrame(playback);
+  playback = undefined;
+  document.getElementById("play").textContent = "Play";
+}
+document.getElementById("play").addEventListener("click", () => {
+  if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
+  const current = Number(slider.value);
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
+  function tick(now) {
+    const elapsed = (now - started) / 1000;
+    window.__seek(elapsed);
+    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
+    else pause();
+  }
+  playback = requestAnimationFrame(tick);
+});
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
+window.__seek(0);
+</script>
+</html>
