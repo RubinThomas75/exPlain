@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 from media import FPS, encode_video, make_audio, run
+from tts import NarrationError
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
@@ -42,9 +43,19 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--scene", type=Path, required=True, help="Self-contained HTML scene exposing window.__seek(seconds)")
     parser.add_argument("--preview", type=Path, help="Also save the standalone HTML with narration timings")
-    narration = parser.add_mutually_exclusive_group()
-    narration.add_argument("--voice", default="Samantha", help="macOS system voice for built-in narration")
-    narration.add_argument("--narration-dir", type=Path, help="Use numbered WAV files (001.wav, 002.wav, ...) in storyboard order")
+    parser.add_argument(
+        "--voice",
+        help="Kokoro voice, such as af_heart (the default) or am_michael. "
+             "With --backend system, a macOS say voice such as Samantha, or an espeak voice such as en-us",
+    )
+    parser.add_argument(
+        "--backend", choices=("auto", "kokoro", "system"),
+        help="Narration engine. auto (the default) uses Kokoro and falls back to the system voice if Kokoro cannot load",
+    )
+    parser.add_argument(
+        "--narration-dir", type=Path,
+        help="Skip synthesis and use numbered WAV files (001.wav, 002.wav, ...) in storyboard order",
+    )
     parser.add_argument("--chrome", default=os.environ.get("CHROME_BIN", CHROME))
     args = parser.parse_args()
     for destination in (args.output, args.preview):
@@ -63,7 +74,7 @@ def main():
     validate(plan)
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
-        frames = make_audio(plan, folder, args.voice, args.narration_dir)
+        frames = make_audio(plan, folder, args.voice, args.narration_dir, args.backend)
         html = build_stage(plan, scene, frames)
         stage = folder / "stage.html"
         stage.write_text(html, encoding="utf-8")
@@ -80,5 +91,5 @@ if __name__ == "__main__":
     except subprocess.CalledProcessError as error:
         message = error.stderr.decode(errors="replace").strip()
         raise SystemExit(f"{Path(error.cmd[0]).name} exited {error.returncode}: {message}") from error
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, NarrationError) as error:
         raise SystemExit(str(error)) from error

@@ -22,7 +22,20 @@ python3 -m explain.video_domains examples/derivative-x2/storyboard.json
 
 Math checks need [SymPy](https://www.sympy.org/) (`pip install sympy`). The checker refuses a derivative the algebra does not support.
 
-Requires Python 3.10+, Node.js, FFmpeg, and Chrome. The default narration command is the macOS `say` voice (Samantha unless `--voice` names another). On another system, pass `--chrome` and `--narration-dir`.
+Requires Python 3.10+, Node.js, FFmpeg, and Chrome or Chromium (`--chrome` or `CHROME_BIN`). Narration uses [Kokoro-82M](https://github.com/hexgrad/kokoro) through the `kokoro-onnx` package. That package installs from wheels on macOS, Linux, and Windows, and it bundles espeak-ng, so Kokoro does not need PyTorch or a separate espeak install. Python 3.10 through 3.13 can install it.
+
+Install the package and download the model weights once:
+
+```sh
+pip install -r requirements.txt
+python3 renderers/video/tts.py --download
+```
+
+Weights are saved to `~/.cache/explain/kokoro`. Set `EXPLAIN_KOKORO_DIR` to keep them somewhere else. To fetch them by hand, download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [kokoro-onnx model-files-v1.1 release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1) into that directory.
+
+The default voice is `af_heart`. Choose another Kokoro voice with `--voice` (for example `am_michael`) or a storyboard `"voice"` field. `--backend kokoro` requires Kokoro. `--backend system` uses the first engine that exists: macOS `say` (Samantha unless `--voice` names another voice), `espeak-ng` or `espeak` (`en-us` by default), then Windows Speech. Install `espeak-ng` for that fallback when `say` is not available (`brew install espeak-ng` on macOS, `sudo apt-get install espeak-ng` on Debian or Ubuntu).
+
+If Kokoro cannot be imported or its weights cannot be loaded, the exporter prints one warning with the reason and the fix, then uses the system voice. A storyboard `"tts"` field of `auto`, `kokoro`, or `system` selects the backend. `--voice` and `--backend` override the storyboard.
 
 [How exPlain works](examples/how-explain-works/storyboard.json) uses three different kinds of motion and a browser preview. The storyboard owns the narration and takeaways. The [HTML scene](examples/how-explain-works/scene.html) owns the composition and motion.
 
@@ -38,14 +51,14 @@ The preview has its own play and seek controls beneath the image. The MP4 contai
 
 ```sh
 python3 renderers/video/export_video.py examples/derivative-x2/storyboard.json out/derivative.mp4 \
-  --scene examples/derivative-x2/scene.html --narration-dir path/to/clips --preview out/derivative.html
+  --scene examples/derivative-x2/scene.html --preview out/derivative.html
 ```
 
 ## Use exPlain through an agent
 
 Ask an agent with the [exPlain skill](skills/explain/SKILL.md) to explain a specific question using your sources. For example, “Use exPlain to show how a cache miss reaches the origin. Make a narrated animation.” The agent can draft the storyboard, author the scene, and run the exporter.
 
-Prefer AI narration from the invoking agent or host when it can export audio. Otherwise use an authorized AI speech provider, with the system voice as the fallback. Save one WAV per beat as `001.wav`, `002.wav`, and so on, then pass `--narration-dir path/to/clips`. Match each clip to the storyboard text. The exporter measures the clips to set scene timings and embeds the audio in the MP4.
+Install Kokoro, as shown above, and run the exporter. It speaks with Kokoro unless a warning says it fell back to the system voice. Pass `--narration-dir` only when the beats are already rendered as `001.wav`, `002.wav`, and so on. Match each clip to the storyboard text. The exporter measures those clips the same way it measures synthesized speech and embeds the audio in the MP4.
 
 ## Live presentation integration
 
