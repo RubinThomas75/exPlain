@@ -10,9 +10,19 @@ Start with [the exPlain skill](skills/explain/SKILL.md). It routes to focused gu
 
 ## Video generation
 
-The exporter measures the narration, hands the resulting timeline to an authored HTML scene, and renders it at 30 frames per second. It checks that rewinding reproduces the first frame before encoding the MP4. Video uses custom scenes authored for each storyboard.
+The exporter measures the narration, hands the resulting timeline to an authored HTML scene, and renders it at 30 frames per second. It checks that rewinding reproduces the first frame before encoding the MP4.
 
-Requires macOS with Python 3.10+, Node.js, FFmpeg, Google Chrome, and the Samantha system voice. Use `--voice` or `--chrome` to choose a different system voice or browser binary.
+A narrated video picks a domain. Software topics keep a custom scene. Math and biology topics use the [component library](components/README.md): shared camera, labels, noise, and timeline helpers, plus a domain module. The scene names those modules with one `<!--EXPLAIN_COMPONENTS-->` marker. The exporter inlines them so the HTML it renders is still self-contained. [components/registry.json](components/registry.json) is the list of domains; a new one is a module, a pipeline note, and a registry entry.
+
+Check a math or biology storyboard before drawing:
+
+```sh
+python3 -m explain.video_domains examples/derivative-x2/storyboard.json
+```
+
+Math checks need [SymPy](https://www.sympy.org/) (`pip install sympy`). The checker refuses a derivative the algebra does not support.
+
+Requires Python 3.10+, Node.js, FFmpeg, and Chrome. The default narration command is the macOS `say` voice (Samantha unless `--voice` names another). On another system, pass `--chrome` and `--narration-dir`.
 
 [How exPlain works](examples/how-explain-works/storyboard.json) uses three different kinds of motion and a browser preview. The storyboard owns the narration and takeaways. The [HTML scene](examples/how-explain-works/scene.html) owns the composition and motion.
 
@@ -22,7 +32,14 @@ python3 renderers/video/export_video.py examples/how-explain-works/storyboard.js
   --scene examples/how-explain-works/scene.html --preview out/how-explain-works.html
 ```
 
-The preview has its own play and seek controls beneath the image. The MP4 contains the synthesized narration. The [v1 components](v1_componenets/README.md) are available for reference.
+The preview has its own play and seek controls beneath the image. The MP4 contains the synthesized narration. The [v1 components](v1_componenets/README.md) remain a reference for the original graph scene.
+
+[The derivative of x squared](examples/derivative-x2/storyboard.json) is the math example. [The sodium-potassium pump](examples/sodium-potassium-pump/storyboard.json) is the biology example. Pass either scene the same way:
+
+```sh
+python3 renderers/video/export_video.py examples/derivative-x2/storyboard.json out/derivative.mp4 \
+  --scene examples/derivative-x2/scene.html --narration-dir path/to/clips --preview out/derivative.html
+```
 
 ## Use exPlain through an agent
 

@@ -1,0 +1,84 @@
+{
+  "title": "The sodium-potassium pump",
+  "domain": "biology",
+  "palette": "biologySchematic",
+  "style": "schematic",
+  "seed": 11,
+  "concept": {
+    "claim": "Each ATP moves three sodium ions out of the cell and two potassium ions in. The interior ends up more negative.",
+    "unknowns": ["Exact binding rates and the full conformational pathway are simplified."],
+    "artistic_license": ["Close-up distances are magnified.", "Only a few ions are drawn.", "Misses are choreographed from a seed so the story's binds land on the beat."]
+  },
+  "objectives": [
+    "See the Na+ and K+ gradients across a cell.",
+    "Follow one pump cycle: 3 Na+ out, 2 K+ in, one ATP.",
+    "Tell a pump from an open channel."
+  ],
+  "misconceptions": [
+    {"id": "suction", "counter": "Ions wander and miss the sites before they bind. The pump does not suck them in."},
+    {"id": "channel", "counter": "The working protein is labeled pump. A closed channel beside it never opens."},
+    {"id": "agency", "counter": "Background ions keep drifting on every beat, including while the pump is the focus."}
+  ],
+  "principles": ["no-agency", "many-misses", "no-suction", "energy-source", "consistent-color", "one-step-per-beat"],
+  "stoichiometry": {"na_out": 3, "k_in": 2, "atp": 1},
+  "time_scale": {"mode": "slowed", "detail": "not real time"},
+  "scale": {"cellMicrometers": 20, "cellWorldUnits": 500},
+  "license": {
+    "message": "Simplified schematic. Close-up sizes are magnified and not to scale. Binding shows misses, not suction.",
+    "severity": "artistic-license"
+  },
+  "sources": [
+    {"id": "openstax-ap-5.3", "claim": "The sodium-potassium pump moves three Na+ out and two K+ in for each ATP."}
+  ],
+  "beats": [
+    {
+      "id": "establish",
+      "takeaway": "More potassium inside, more sodium outside.",
+      "narration": "A cell keeps more potassium inside and more sodium outside. That difference is a gradient, and it does not hold itself together.",
+      "components": ["camera", "cellCrossSection", "organelle", "dnaHelix", "brownianField", "ligand", "scaleBar", "timeScale", "callout", "licenseNote"],
+      "source_ids": ["openstax-ap-5.3"]
+    },
+    {
+      "id": "zoom",
+      "takeaway": "This protein is a pump, not an open channel.",
+      "narration": "Look closer, at the membrane. This machine is a pump. It is not an open channel.",
+      "components": ["camera", "membraneBilayer", "proteinBlob", "channel", "callout", "scaleBar", "highlight"],
+      "source_ids": ["openstax-ap-5.3"]
+    },
+    {
+      "id": "na-bind",
+      "takeaway": "Three sodium ions bind from the cytoplasm, after misses.",
+      "narration": "Sodium ions in the cytoplasm wander. They miss the pump, more than once, and then three of them fit the inward-facing sites.",
+      "components": ["membraneBilayer", "proteinBlob", "ligand", "bindingEvent", "brownianField", "callout"],
+      "source_ids": ["openstax-ap-5.3"]
+    },
+    {
+      "id": "phosphorylate",
+      "takeaway": "ATP flips the pump and the sodium is released outside.",
+      "narration": "ATP donates a phosphate. The pump changes shape and releases those three sodium ions outside. Nothing is sucked through.",
+      "components": ["membraneBilayer", "proteinBlob", "ligand", "bindingEvent", "highlight"],
+      "source_ids": ["openstax-ap-5.3"]
+    },
+    {
+      "id": "k-bind",
+      "takeaway": "Two potassium ions bind, the phosphate leaves, and the pump turns back.",
+      "narration": "Two potassium ions bind from the outside. The phosphate leaves, and the pump turns back toward the cell.",
+      "components": ["membraneBilayer", "proteinBlob", "ligand", "bindingEvent"],
+      "source_ids": ["openstax-ap-5.3"]
+    },
+    {
+      "id": "k-release",
+      "takeaway": "Potassium is released inside.",
+      "narration": "The potassium ions are released inside. The pump is ready to do this again.",
+      "components": ["membraneBilayer", "proteinBlob", "ligand", "bindingEvent"],
+      "source_ids": ["openstax-ap-5.3"]
+    },
+    {
+      "id": "recap",
+      "takeaway": "Three sodium out, two potassium in, for each ATP.",
+      "narration": "Each ATP moves three sodium ions out and two potassium ions in. The inside of the cell becomes more negative. This drawing is a simplified schematic.",
+      "components": ["camera", "cellCrossSection", "processCycle", "licenseNote", "caption", "scaleBar"],
+      "source_ids": ["openstax-ap-5.3"]
+    }
+  ]
+}

@@ -3,12 +3,18 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 from media import FPS, encode_video, make_audio, run
 
 ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parents[1]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+from components.assemble import inline_components
+
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 
@@ -49,7 +55,7 @@ def main():
         if not destination.parent.is_dir():
             parser.error(f"Output directory does not exist: {destination.parent}")
     plan = json.loads(args.plan.read_text(encoding="utf-8"))
-    scene = args.scene.read_text(encoding="utf-8")
+    scene = inline_components(args.scene.read_text(encoding="utf-8"), REPO)
     if scene.count("<!--EXPLAIN_TIMELINE-->") != 1:
         parser.error("The scene must contain exactly one <!--EXPLAIN_TIMELINE--> marker.")
     if args.preview and (args.preview.resolve() == args.output.resolve()):

@@ -1,0 +1,64 @@
+{
+  "palettes": ["manim", "biologySchematic", "software"],
+  "modules": {
+    "shared": {
+      "path": "components/shared/core.mjs",
+      "global": "Explain",
+      "components": {
+        "camera": "cameraFrame",
+        "callout": "calloutGeometry",
+        "highlight": "focusOpacity",
+        "scaleBar": "scaleBar",
+        "timeScale": "timeScaleCaption",
+        "licenseNote": "licenseNote",
+        "caption": "caption"
+      }
+    },
+    "math": {
+      "path": "components/math/math.mjs",
+      "global": "ExplainMath",
+      "components": {
+        "numberLine": "numberLine",
+        "axes": "axesGeometry",
+        "functionCurve": "functionCurve",
+        "vector": "vectorGeometry",
+        "equation": "layoutTex",
+        "equationMorph": "morphTex",
+        "brace": "bracePath",
+        "pinnedLabel": "pinnedLabel",
+        "valueReadout": "tabularNumber",
+        "stepHighlight": "stepHighlight"
+      }
+    },
+    "biology": {
+      "path": "components/biology/biology.mjs",
+      "global": "ExplainBiology",
+      "components": {
+        "cellCrossSection": "cellCrossSection",
+        "organelle": "organelle",
+        "membraneBilayer": "membraneBilayer",
+        "channel": "channelGeometry",
+        "proteinBlob": "proteinBlob",
+        "ligand": "ligandStyle",
+        "bindingEvent": "bindingPose",
+        "brownianField": "brownianField",
+        "dnaHelix": "dnaHelix",
+        "processCycle": "processCycle"
+      }
+    }
+  },
+  "domains": {
+    "software": {
+      "pipeline": "skills/explain/references/domains/software.md",
+      "modules": []
+    },
+    "math": {
+      "pipeline": "skills/explain/references/domains/math.md",
+      "modules": ["shared", "math"]
+    },
+    "biology": {
+      "pipeline": "skills/explain/references/domains/biology.md",
+      "modules": ["shared", "biology"]
+    }
+  }
+}
