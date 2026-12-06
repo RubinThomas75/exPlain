@@ -15,7 +15,7 @@ Component modules are ES modules so tests can import them. The exporter inlines 
 <!--EXPLAIN_TIMELINE-->
 ```
 
-List the domain module. `shared` is pulled in automatically if something imports it, and naming it is fine too. After inlining, the scene script calls `Explain`, `ExplainMath`, or `ExplainBiology`. The marker stays out of the recording. A scene with no marker, including the software examples, is left untouched.
+List the domain module. `shared` is pulled in automatically if something imports it, and naming it is fine too. After inlining, the scene script calls `Explain`, `ExplainSoftware`, `ExplainMath`, or `ExplainBiology`. The marker stays out of the recording. A scene with no marker is left untouched.
 
 To add a domain (physics, chemistry, anything else): add `components/<domain>/<domain>.mjs`, a pipeline note under `skills/explain/references/domains/`, and entries in `components/registry.json` for the module, the domain, and the component ids. Reuse the camera, timeline, labels, highlight, noise, scale bar, and license note. Do not copy them.
 
@@ -32,6 +32,22 @@ To add a domain (physics, chemistry, anything else): add `components/<domain>/<d
 | caption | `caption` | Takeaway placement `{text, x, y, size}`. |
 
 Drawing helpers (`drawText`, `drawLine`, `drawCircle`, `drawPath`, `drawCallout`, `drawScaleBar`, `drawLicense`, `drawTimeScale`, `svg`, `clear`) write the geometry into an SVG parent. They do not remember previous frames.
+
+## Software
+
+All three domains call the shared module above. Software adds the objects a system diagram needs.
+
+| Id | Function | Role |
+| --- | --- | --- |
+| documentSheet | `documentSheet` | A source page. `{x, y, rotation, width, height}`. Rotation is around the sheet. |
+| dotField | `dotField` | Dots on a stage rectangle, aligned to a fixed grid so a seek cannot shift them. |
+| fanout | `fanoutGeometry` | Trunk, spine, branch lines, destination slots, and the packet's box. |
+| requestArrow | `requestArrow` | `{x1, y1, x2, y2, progress}`. The packet sits at `progress` along the segment. `fanoutPacket` places one copy after the split. |
+| route | `pointAlongCurves` | Arc-length point on a chain of cubics `{p0, c1, c2, p1}`. `routePath` is the SVG `d`. |
+| browserPanel | `browserPanel` | Preview-window chrome. |
+| videoPanel | `videoPanel` | Player chrome. `playhead` is 0..1 along the bar. |
+| codePanel | `codePanel` | Code or terminal window. `reveal` shows a prefix of `lines`. Optional `prompt`. |
+| node | `nodeGeometry` | Circle plus a symbol: `document`, `process`, `store`, `code`, `result`, `clock`. `symbolPath` returns the icon. |
 
 ## Math
 

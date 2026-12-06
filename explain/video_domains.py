@@ -245,6 +245,25 @@ def check_storyboard(plan):
         return errors + check_math(plan, reg)
     if domain == "biology":
         return errors + check_biology(plan, reg)
+    return errors + check_software(plan, reg)
+
+
+def check_software(plan, reg):
+    """Software beats may name library components. A narration-only plan still passes."""
+    errors = []
+    if "palette" in plan and plan["palette"] not in reg["palettes"]:
+        errors.append(f"Unknown palette {plan['palette']}.")
+    known = component_ids(reg, "software")
+    for index, beat in enumerate(plan["beats"], start=1):
+        components = beat.get("components")
+        if components is None:
+            continue
+        if not isinstance(components, list) or not components or any(not _text(name) for name in components):
+            errors.append(f"Beat {index} components must be library ids.")
+            continue
+        unknown = [name for name in components if name not in known]
+        if unknown:
+            errors.append(f"Beat {index} uses unknown components: {', '.join(unknown)}.")
     return errors
 
 

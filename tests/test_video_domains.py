@@ -33,6 +33,9 @@ class StoryboardSchemaTests(unittest.TestCase):
     def test_software_storyboard_only_needs_narration(self):
         self.assertEqual(check_storyboard({"beats": [{"narration": "One beat."}]}), [])
         self.assertTrue(check_storyboard({"beats": [{"narration": " "}]}))
+        plan = storyboard("how-explain-works")
+        plan["beats"][0]["components"] = ["documentSheet", "not-a-panel"]
+        self.assertTrue(any("not-a-panel" in error for error in check_storyboard(plan)))
 
     def test_math_rejects_a_wrong_derivative_and_unknown_components(self):
         plan = storyboard("derivative-x2")
@@ -79,8 +82,10 @@ class RegistryTests(unittest.TestCase):
             "components/shared/core.mjs",
             "components/math/math.mjs",
             "components/biology/biology.mjs",
+            "components/software/software.mjs",
             "examples/derivative-x2/scene.html",
             "examples/sodium-potassium-pump/scene.html",
+            "examples/how-explain-works/scene.html",
         ):
             text = (ROOT / relative).read_text(encoding="utf-8")
             self.assertNotIn("Math.random", text, relative)
@@ -92,9 +97,14 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("stoich.na_out", pump)
         self.assertEqual(storyboard("sodium-potassium-pump")["stoichiometry"], {"na_out": 3, "k_in": 2, "atp": 1})
 
-    def test_assembler_inlines_modules_and_leaves_custom_scenes_alone(self):
-        custom = (ROOT / "examples/how-explain-works/scene.html").read_text(encoding="utf-8")
-        self.assertEqual(inline_components(custom, ROOT), custom)
+    def test_assembler_inlines_modules_and_leaves_marker_free_scenes_alone(self):
+        untouched = "<html><body><!--EXPLAIN_TIMELINE--><script></script></body></html>"
+        self.assertEqual(inline_components(untouched, ROOT), untouched)
+        software = inline_components(
+            (ROOT / "examples/how-explain-works/scene.html").read_text(encoding="utf-8"), ROOT)
+        self.assertIn("const Explain =", software)
+        self.assertIn("const ExplainSoftware =", software)
+        self.assertNotIn("<!--EXPLAIN_COMPONENTS", software)
         scene = (ROOT / "examples/derivative-x2/scene.html").read_text(encoding="utf-8")
         inlined = inline_components(scene, ROOT)
         self.assertEqual(inlined.count("<!--EXPLAIN_TIMELINE-->"), 1)

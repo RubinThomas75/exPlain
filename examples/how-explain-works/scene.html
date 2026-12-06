@@ -7,203 +7,245 @@
   :root { color-scheme: dark; background: #171320; color: #fff3e5; font-family: system-ui, sans-serif }
   * { box-sizing: border-box }
   body { margin: 0 }
-  main { max-width: 1280px; margin: auto }
   svg { display: block; width: 100%; height: auto; background: #171320 }
-  .masthead { font: 700 27px Georgia, serif; fill: #fff3e5 }
-  .chapter { font: 700 17px system-ui; letter-spacing: .14em; fill: #ff906d }
-  .title { font: 76px Georgia, serif; fill: #fff3e5 }
-  .label { font: 700 16px system-ui; letter-spacing: .11em; fill: #d0c4e1 }
-  .caption { font: 23px system-ui; fill: #e9dcef }
-  .stroke { fill: none; stroke: #7c6b9a; stroke-width: 2 }
-  .accent { fill: #ff906d }
   .control { max-width: 1280px; margin: auto; display: grid; padding: 20px 32px 24px;
     grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; background: #211933 }
   .control button { font: inherit; background: #ff906d; color: #241422; border: 0; border-radius: 5px; padding: 7px 12px }
   .control input { width: 100%; accent-color: #ff906d }
-  #transcript { margin: 0; grid-column: 1/-1; color: #e9dcef }
+  #transcript { margin: 0; grid-column: 1 / -1; color: #e9dcef }
 </style>
-<main>
+<!--EXPLAIN_COMPONENTS shared software-->
 <svg viewBox="0 0 1280 720" role="img" aria-label="Four animated steps for making an explanation with exPlain">
-  <defs>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.25" fill="#3d3151"/>
-    </pattern>
-    <g id="sheet">
-      <rect width="126" height="150" rx="9" fill="#2b233e" stroke="#796794" stroke-width="2"/>
-      <path d="M21 34h80M21 61h62M21 88h74M21 115h48" stroke="#9f8eb9" stroke-width="4" stroke-linecap="round"/>
-    </g>
-  </defs>
-  <rect x="649" y="126" width="551" height="448" rx="18" fill="url(#dots)" stroke="#3d3151"/>
-  <text x="80" y="72" class="masthead">exPlain</text>
-  <text x="1200" y="71" text-anchor="end" class="label">HOW AN EXPLANATION IS MADE</text>
-  <path d="M80 101H1200M80 612H1200" stroke="#504369" fill="none"/>
-  <g id="evidence">
-    <use href="#sheet" class="sheet"/>
-    <use href="#sheet" class="sheet"/>
-    <use href="#sheet" class="sheet"/>
-    <rect id="evidence-mark" x="839" y="259" width="92" height="17" rx="5" fill="#ff906d"/>
-    <text x="884" y="454" text-anchor="middle" class="label">SUPPORTING EVIDENCE</text>
-  </g>
-  <g id="fanout">
-    <path d="M737 351H858M858 262V441M858 262H1080M858 351H1080M858 441H1080" class="stroke"/>
-    <rect x="702" y="315" width="70" height="72" rx="9" fill="#322540" stroke="#ff906d" stroke-width="2"/>
-    <path d="M723 351h28" stroke="#ff906d" stroke-width="4" stroke-linecap="round"/>
-    <g id="targets"></g>
-    <circle id="incoming" cy="351" r="8" class="accent"/>
-    <g id="packets"></g>
-    <text x="917" y="516" text-anchor="middle" class="label">ONE PACKET, THREE DELIVERIES</text>
-  </g>
-  <g id="clock">
-    <rect x="705" y="207" width="439" height="223" rx="11" fill="#28203c" stroke="#7c6b9a"/>
-    <path id="demo-route" d="M758 365C818 365 836 258 910 258S1012 365 1090 365" class="stroke"/>
-    <circle id="time-packet" r="10" class="accent"/>
-    <path d="M730 479h385" class="stroke"/>
-    <path d="M730 473v12m96-12v12m96-12v12m96-12v12m97-12v12" class="stroke"/>
-    <circle id="scrubber" cy="479" r="8" class="accent"/>
-    <text id="scene-time" x="922" y="524" text-anchor="middle" class="label"></text>
-  </g>
-  <g id="outputs">
-    <g id="browser-card">
-      <rect width="198" height="139" rx="11" fill="#29213b" stroke="#9c8ab7" stroke-width="2"/>
-      <path d="M0 30h198M24 55h122M24 78h85M24 101h107" class="stroke"/>
-      <circle cx="17" cy="15" r="4" class="accent"/><circle cx="31" cy="15" r="4" fill="#9c8ab7"/>
-      <text x="99" y="178" text-anchor="middle" class="label">BROWSER PREVIEW</text>
-    </g>
-    <g id="video-card">
-      <rect width="198" height="139" rx="11" fill="#29213b" stroke="#ff906d" stroke-width="2"/>
-      <path d="M88 46l37 22-37 22z" class="accent"/>
-      <path d="M19 118h160" class="stroke"/><path d="M19 118h72" stroke="#ff906d" stroke-width="3"/>
-      <text x="99" y="178" text-anchor="middle" class="label">NARRATED MP4</text>
-    </g>
-  </g>
-  <g id="copy"></g>
-  <g id="chapter-progress"></g>
+  <rect id="bg" width="1280" height="720" fill="#171320"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
 </svg>
-</main>
 <section class="control" aria-label="Preview controls">
-  <button id="play">Play</button>
+  <button id="play" type="button">Play</button>
   <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
   <output id="time"></output>
   <p id="transcript"></p>
 </section>
 <!--EXPLAIN_TIMELINE-->
 <script>
-const timeline = JSON.parse(document.getElementById('explain-timeline').textContent);
-const select = id => document.getElementById(id);
-const ns = 'http://www.w3.org/2000/svg';
-function draw(target, tag, attrs, text) {
-  const element = document.createElementNS(ns, tag);
-  for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
-  if (text) element.textContent = text;
-  target.append(element);
-  return element;
-}
-const scenes = ['evidence', 'fanout', 'clock', 'outputs'].map(select);
-const copy = timeline.beats.map((beat, index) => {
-  const group = draw(select('copy'), 'g', {});
-  draw(group, 'text', {x: 80, y: 225, class: 'chapter'}, ['EVIDENCE', 'STORYBOARD', 'TIMELINE', 'EXPORT'][index]);
-  beat.heading.forEach((line, i) => draw(group, 'text', {x: 76, y: 320 + 78 * i, class: 'title'}, line));
-  draw(group, 'text', {x: 80, y: 668, class: 'caption'}, beat.takeaway);
-  return group;
-});
-const bars = timeline.beats.map((_, i) =>
-  draw(select('chapter-progress'), 'rect', {x: 1021 + i * 48, y: 650, rx: 2, width: 33, height: 4}));
-const sheets = [...document.querySelectorAll('.sheet')];
-const rows = [262, 351, 441];
-const fills = rows.map(y => {
-  draw(select('targets'), 'rect', {x: 1052, y: y-30, width: 107, height: 60, rx: 8, fill: '#2b233e', stroke: '#796794', 'stroke-width': 2});
-  return draw(select('targets'), 'rect', {x: 1070, y: y-4, width: 0, height: 8, rx: 4, class: 'accent'});
-});
-const packets = rows.map(() => draw(select('packets'), 'circle', {r: 8, class: 'accent'}));
-const route = select('demo-route');
-const routeLength = route.getTotalLength();
-const clamp = x => Math.max(0, Math.min(1, x));
-const ease = x => { const t = clamp(x); return t*t*(3-2*t); };
-const mix = (a, b, t) => a + (b-a)*t;
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "software");
+const STAGE = { x: 649, y: 126, width: 551, height: 448 };
+const ROWS = [262, 351, 441];
+const ROUTE = [
+  { p0: { x: 758, y: 365 }, c1: { x: 818, y: 365 }, c2: { x: 836, y: 258 }, p1: { x: 910, y: 258 } },
+  { p0: { x: 910, y: 258 }, c1: { x: 984, y: 258 }, c2: { x: 1012, y: 365 }, p1: { x: 1090, y: 365 } },
+];
 
-function evidence(progress) {
-  const fold = ease(progress*2.2);
-  sheets.forEach((sheet, i) => {
-    const x = mix(744+i*113, 812+i*20, fold);
-    const y = mix(234+i*17, 226+i*13, fold);
-    sheet.setAttribute('transform', `translate(${x} ${y}) rotate(${mix((i-1)*12, 0, fold)} 63 74)`);
+function cameraKeys() {
+  const beats = timeline.beats;
+  const at = (index, frac, zoom) => ({
+    t: beats[index].start + (beats[index].frames / timeline.fps) * frac,
+    cx: 640, cy: 360, zoom,
   });
-  select('evidence-mark').style.opacity = ease((progress-.43)*4);
+  return [
+    at(0, 0, 1),
+    at(1, 0.35, 1.045),
+    at(2, 0.25, 1.05),
+    at(3, 0, 1),
+    at(3, 1, 1),
+  ];
 }
 
-function fanout(progress) {
-  const arrival = ease(progress/.29);
-  select('incoming').setAttribute('cx', mix(777,858,arrival));
-  select('incoming').style.opacity = Math.sin(Math.PI*arrival);
-  rows.forEach((y,i) => {
-    const travel = ease((progress-.26-i*.05)/.39);
-    const branchY = mix(351,y,clamp(travel*2.6));
-    const branchX = mix(858,1052,clamp((travel-.39)/.61));
-    packets[i].setAttribute('cx', branchX);
-    packets[i].setAttribute('cy', branchY);
-    packets[i].style.opacity = Math.sin(Math.PI*travel);
-    fills[i].setAttribute('width', 70*ease((progress-.54-i*.05)/.23));
+function layerOpacity(index, clock) {
+  const blend = clock.index === 0 ? 1 : Explain.smooth(Explain.progress(clock.t, clock.start, clock.start + 0.46));
+  if (index === clock.index) return blend;
+  if (index === clock.index - 1) return 1 - blend;
+  return 0;
+}
+
+function beatProgress(clock, index) {
+  const beat = timeline.beats[index];
+  const end = beat.start + beat.frames / timeline.fps;
+  return Explain.progress(clock.t, beat.start, end);
+}
+
+function drawStage(parent, opacity) {
+  Explain.svg(parent, "rect", {
+    x: STAGE.x, y: STAGE.y, width: STAGE.width, height: STAGE.height, rx: 18,
+    fill: "none", stroke: theme.stage, "stroke-width": 1, opacity: Explain.num(opacity),
+  });
+  const dots = ExplainSoftware.dotField(STAGE);
+  ExplainSoftware.drawDotField(parent, dots, { color: theme.stage, opacity: opacity * 0.95 });
+}
+
+function drawEvidence(parent, p, opacity) {
+  drawStage(parent, opacity);
+  const fold = Explain.smooth(p * 2.2);
+  const mark = Explain.smooth((p - 0.43) * 4);
+  const focus = mark > 0.7 ? ["sheet-1"] : [];
+  for (let i = 0; i < 3; i++) {
+    const dim = Explain.focusOpacity(`sheet-${i}`, focus, 0.62);
+    const sheet = ExplainSoftware.documentSheet({
+      x: Explain.lerp(744 + i * 113, 812 + i * 20, fold),
+      y: Explain.lerp(234 + i * 17, 226 + i * 13, fold),
+      rotation: Explain.lerp((i - 1) * 12, 0, fold),
+    });
+    ExplainSoftware.drawDocumentSheet(parent, sheet, {
+      fill: theme.panel, stroke: theme.panelStroke, ink: theme.ink, opacity: opacity * dim,
+    });
+  }
+  Explain.svg(parent, "rect", {
+    x: 839, y: 259, width: 92, height: 17, rx: 5, fill: theme.accent, opacity: Explain.num(opacity * mark),
+  });
+  if (mark > 0.05) {
+    const callout = Explain.calloutGeometry({
+      text: "the line", anchor: { x: 931, y: 268 }, place: "right", maxWords: 2, gap: 16,
+    });
+    Explain.drawCallout(parent, callout, { color: theme.text, leader: theme.accent, opacity: opacity * mark, size: 16 });
+  }
+}
+
+function drawFanout(parent, p, opacity) {
+  drawStage(parent, opacity);
+  const flow = ExplainSoftware.fanoutGeometry();
+  ExplainSoftware.drawFanout(parent, flow, {
+    stroke: theme.dim, fill: theme.deep, accent: theme.accent, slot: theme.panel, slotStroke: theme.panelStroke, opacity,
+  });
+  const arrival = Explain.smooth(p / 0.29);
+  const incoming = ExplainSoftware.requestArrow({ x1: 777, y1: 351, x2: 858, y2: 351, progress: arrival });
+  Explain.drawCircle(parent, {
+    x: incoming.packet.x, y: incoming.packet.y, r: 8, fill: theme.accent, opacity: opacity * incoming.opacity,
+  });
+  ROWS.forEach((rowY, i) => {
+    const travel = Explain.smooth((p - 0.26 - i * 0.05) / 0.39);
+    const packet = ExplainSoftware.fanoutPacket({ travel, splitX: 858, targetX: 1052, fromY: 351, rowY });
+    Explain.drawCircle(parent, { x: packet.x, y: packet.y, r: 8, fill: theme.accent, opacity: opacity * packet.opacity });
+    const width = 70 * Explain.smooth((p - 0.54 - i * 0.05) / 0.23);
+    Explain.svg(parent, "rect", {
+      x: 1070, y: rowY - 4, width: Explain.num(width), height: 8, rx: 4, fill: theme.accent, opacity: Explain.num(opacity),
+    });
+  });
+  Explain.drawText(parent, {
+    x: 917, y: 516, text: "ONE PACKET, THREE DELIVERIES", size: 16, color: theme.secondary,
+    anchor: "middle", weight: 700, font: "system-ui, sans-serif", tracking: "0.11em", opacity, halo: 3,
   });
 }
 
-function clock(progress) {
-  const playhead = progress < .60 ? ease(progress/.60)
-    : mix(1,.34,ease((progress-.60)/.23));
-  const point = route.getPointAtLength(playhead*routeLength);
-  select('time-packet').setAttribute('cx', point.x);
-  select('time-packet').setAttribute('cy', point.y);
-  select('scrubber').setAttribute('cx', mix(730,1115,playhead));
-  select('scene-time').textContent = `SEEK TO ${(playhead*3).toFixed(2)}s`;
-}
-
-function outputs(progress) {
-  const separation = ease(progress*2);
-  select('browser-card').setAttribute('transform', `translate(${mix(827,704,separation)} 266)`);
-  select('video-card').setAttribute('transform', `translate(${mix(827,940,separation)} 266)`);
-  select('video-card').style.opacity = ease(progress*2.8);
-}
-
-const painters = [evidence, fanout, clock, outputs];
-const slider = select('seek');
-slider.max = timeline.duration;
-window.__seek = function(seconds) {
-  const t = Math.max(0, Math.min(timeline.duration, seconds));
-  const index = Math.max(0, timeline.beats.findLastIndex(beat => beat.start <= t));
-  const elapsed = t-timeline.beats[index].start;
-  const blend = index === 0 ? 1 : ease(elapsed/.46);
-  timeline.beats.forEach((beat,i) => {
-    const progress = clamp((t-beat.start)/(beat.frames/timeline.fps));
-    const opacity = i===index ? blend : i===index-1 ? 1-blend : 0;
-    scenes[i].style.opacity = opacity;
-    copy[i].style.opacity = opacity;
-    bars[i].setAttribute('fill', i===index ? '#ff906d' : i<index ? '#a48cbd' : '#493d5c');
-    painters[i](progress);
+function drawClock(parent, p, opacity) {
+  drawStage(parent, opacity);
+  Explain.svg(parent, "rect", {
+    x: 705, y: 207, width: 439, height: 223, rx: 11, fill: theme.clock, stroke: theme.dim, opacity: Explain.num(opacity),
   });
-  slider.value = t;
-  select('time').textContent = t.toFixed(1)+' s';
-  select('transcript').textContent = timeline.beats[index].narration;
+  Explain.drawPath(parent, ExplainSoftware.routePath(ROUTE), { color: theme.dim, width: 2, opacity });
+  const head = p < 0.6 ? Explain.smooth(p / 0.6) : Explain.lerp(1, 0.34, Explain.smooth((p - 0.6) / 0.23));
+  const point = ExplainSoftware.pointAlongCurves(ROUTE, head);
+  Explain.drawCircle(parent, { x: point.x, y: point.y, r: 10, fill: theme.accent, opacity });
+  Explain.drawLine(parent, { x1: 730, y1: 479, x2: 1115, y2: 479, color: theme.dim, width: 2, opacity });
+  for (let i = 0; i < 5; i++) {
+    const x = 730 + i * 96.25;
+    Explain.drawLine(parent, { x1: x, y1: 473, x2: x, y2: 485, color: theme.dim, width: 2, opacity });
+  }
+  Explain.drawCircle(parent, { x: Explain.lerp(730, 1115, head), y: 479, r: 8, fill: theme.accent, opacity });
+  Explain.drawText(parent, {
+    x: 922, y: 524, text: `SEEK TO ${(head * 3).toFixed(2)}s`, size: 16, color: theme.secondary,
+    anchor: "middle", weight: 700, font: "system-ui, sans-serif", tracking: "0.11em", opacity, halo: 3,
+  });
+}
+
+function drawOutputs(parent, p, opacity) {
+  drawStage(parent, opacity);
+  const separation = Explain.smooth(p * 2);
+  const videoOpacity = Explain.smooth(p * 2.8);
+  ExplainSoftware.drawBrowserPanel(parent, ExplainSoftware.browserPanel({
+    x: Explain.lerp(827, 704, separation), y: 266,
+  }), { fill: theme.card, stroke: theme.ink, accent: theme.accent, ink: theme.dim, label: theme.secondary, opacity });
+  ExplainSoftware.drawVideoPanel(parent, ExplainSoftware.videoPanel({
+    x: Explain.lerp(827, 940, separation), y: 266, playhead: separation,
+  }), { fill: theme.card, accent: theme.accent, ink: theme.dim, label: theme.secondary, opacity: opacity * videoOpacity });
+}
+
+const painters = [drawEvidence, drawFanout, drawClock, drawOutputs];
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+  world.setAttribute("transform", Explain.cameraTransform(Explain.cameraFrame(cameraKeys(), clock.t)));
+
+  painters.forEach((paint, index) => {
+    const opacity = layerOpacity(index, clock);
+    if (opacity <= 0.001) return;
+    const layer = Explain.svg(world, "g", {});
+    paint(layer, beatProgress(clock, index), opacity);
+  });
+
+  Explain.drawText(screen, {
+    x: 80, y: 72, text: "exPlain", size: 27, color: theme.text, weight: 700, halo: 0,
+  });
+  Explain.drawText(screen, {
+    x: 1200, y: 71, text: timeline.masthead, size: 16, color: theme.secondary, anchor: "end",
+    weight: 700, font: "system-ui, sans-serif", tracking: "0.11em", halo: 0,
+  });
+  Explain.drawLine(screen, { x1: 80, y1: 101, x2: 1200, y2: 101, color: theme.rule, width: 1 });
+  Explain.drawLine(screen, { x1: 80, y1: 612, x2: 1200, y2: 612, color: theme.rule, width: 1 });
+
+  timeline.beats.forEach((beat, index) => {
+    const opacity = layerOpacity(index, clock);
+    if (opacity <= 0.001) return;
+    Explain.drawText(screen, {
+      x: 80, y: 225, text: beat.kicker, size: 17, color: theme.accent, weight: 700,
+      font: "system-ui, sans-serif", tracking: "0.14em", opacity, halo: 0,
+    });
+    beat.heading.forEach((line, lineIndex) => {
+      Explain.drawText(screen, {
+        x: 76, y: 320 + 78 * lineIndex, text: line, size: 76, color: theme.text, weight: 400, opacity, halo: 0,
+      });
+    });
+    const takeaway = Explain.caption({ text: beat.takeaway, x: 80, y: 668, size: 23 });
+    Explain.drawText(screen, {
+      x: takeaway.x, y: takeaway.y, text: takeaway.text, size: takeaway.size, color: theme.muted, opacity, halo: 0,
+    });
+  });
+
+  timeline.beats.forEach((beat, index) => {
+    const active = index === clock.index;
+    const seen = index < clock.index;
+    Explain.svg(screen, "rect", {
+      x: 1021 + index * 48, y: 650, rx: 2, width: 33, height: 4,
+      fill: active ? theme.accent : seen ? theme.done : theme.waiting,
+    });
+  });
+
+  const slider = document.getElementById("seek");
+  slider.max = timeline.duration;
+  slider.value = clock.t;
+  document.getElementById("time").textContent = `${clock.t.toFixed(1)} s`;
+  document.getElementById("transcript").textContent = clock.beat.narration;
 };
 
 let playback;
 function pause() {
   cancelAnimationFrame(playback);
   playback = undefined;
-  select('play').textContent = 'Play';
+  document.getElementById("play").textContent = "Play";
 }
-select('play').addEventListener('click', () => {
+document.getElementById("play").addEventListener("click", () => {
   if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
   const current = Number(slider.value);
-  const started = performance.now()-(current>=timeline.duration ? 0 : current*1000);
-  select('play').textContent = 'Pause';
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
   function tick(now) {
-    const elapsed = (now-started)/1000;
+    const elapsed = (now - started) / 1000;
     window.__seek(elapsed);
     if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
     else pause();
   }
   playback = requestAnimationFrame(tick);
 });
-slider.addEventListener('input', () => { pause(); window.__seek(Number(slider.value)); });
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
 window.__seek(0);
 </script>
 </html>

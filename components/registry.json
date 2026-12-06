@@ -45,12 +45,27 @@
         "dnaHelix": "dnaHelix",
         "processCycle": "processCycle"
       }
+    },
+    "software": {
+      "path": "components/software/software.mjs",
+      "global": "ExplainSoftware",
+      "components": {
+        "documentSheet": "documentSheet",
+        "dotField": "dotField",
+        "fanout": "fanoutGeometry",
+        "requestArrow": "requestArrow",
+        "route": "pointAlongCurves",
+        "browserPanel": "browserPanel",
+        "videoPanel": "videoPanel",
+        "codePanel": "codePanel",
+        "node": "nodeGeometry"
+      }
     }
   },
   "domains": {
     "software": {
       "pipeline": "skills/explain/references/domains/software.md",
-      "modules": []
+      "modules": ["shared", "software"]
     },
     "math": {
       "pipeline": "skills/explain/references/domains/math.md",

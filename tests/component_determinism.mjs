@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import * as Explain from "../components/shared/core.mjs";
 import * as MathParts from "../components/math/math.mjs";
 import * as Biology from "../components/biology/biology.mjs";
+import * as Software from "../components/software/software.mjs";
 
 function same(label, build) {
   assert.deepEqual(build(), build(), label);
@@ -82,6 +83,20 @@ assert.equal(Biology.channelState("closed"), 0);
 const pump = Biology.transporterGeometry({ x: 0, y: 0, conformation: 0, seed: 1, t: 0 });
 const flipped = Biology.transporterGeometry({ x: 0, y: 0, conformation: 1, seed: 1, t: 0 });
 assert.ok(flipped.pocket.y < pump.pocket.y);
+
+const route = [
+  { p0: { x: 0, y: 0 }, c1: { x: 10, y: 0 }, c2: { x: 10, y: 20 }, p1: { x: 30, y: 20 } },
+];
+same("route", () => Software.pointAlongCurves(route, 0.35));
+const routeStart = Software.pointAlongCurves(route, 0);
+const routeEnd = Software.pointAlongCurves(route, 1);
+assert.ok(routeEnd.x > routeStart.x);
+same("packet", () => Software.fanoutPacket({ travel: 0.62, splitX: 10, targetX: 80, fromY: 0, rowY: 30 }));
+const code = Software.codePanel({ x: 0, y: 0, lines: ["one", "two", "three"], reveal: 0.5 });
+assert.deepEqual(code.lines, ["one", "two"]);
+assert.equal(Software.codePanel({ x: 0, y: 0, lines: ["one"], reveal: 0 }).lines.length, 0);
+same("dots", () => Software.dotField({ x: 10, y: 10, width: 80, height: 40 }).length);
+assert.equal(Software.nodeGeometry({ x: 1, y: 2, symbol: "code", label: "run" }).symbol, "code");
 
 const line = MathParts.numberLine({ x: 0, y: 10, length: 100, min: 0, max: 1, step: 0.5, value: 0.25 });
 assert.equal(line.n2p(0.25), 25);

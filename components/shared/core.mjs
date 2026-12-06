@@ -273,6 +273,17 @@ export const PALETTES = {
     secondary: "#d0c4e1",
     accent: "#ff906d",
     dim: "#7c6b9a",
+    muted: "#e9dcef",
+    rule: "#504369",
+    panel: "#2b233e",
+    panelStroke: "#796794",
+    ink: "#9f8eb9",
+    stage: "#3d3151",
+    card: "#29213b",
+    clock: "#28203c",
+    deep: "#322540",
+    done: "#a48cbd",
+    waiting: "#493d5c",
   },
 };
 

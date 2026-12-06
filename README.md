@@ -12,7 +12,7 @@ Start with [the exPlain skill](skills/explain/SKILL.md). It routes to focused gu
 
 The exporter measures the narration, hands the resulting timeline to an authored HTML scene, and renders it at 30 frames per second. It checks that rewinding reproduces the first frame before encoding the MP4.
 
-A narrated video picks a domain. Software topics keep a custom scene. Math and biology topics use the [component library](components/README.md): shared camera, labels, noise, and timeline helpers, plus a domain module. The scene names those modules with one `<!--EXPLAIN_COMPONENTS-->` marker. The exporter inlines them so the HTML it renders is still self-contained. [components/registry.json](components/registry.json) is the list of domains; a new one is a module, a pipeline note, and a registry entry.
+A narrated video picks a domain. Software, math, and biology share one core — camera, timeline, labels, highlight, noise, and palettes — and each adds a module for its own pictures. The scene names those modules with one `<!--EXPLAIN_COMPONENTS-->` marker. The exporter inlines them so the HTML it renders is still self-contained. [components/registry.json](components/registry.json) is the list of domains; a new one is a module, a pipeline note, and a registry entry.
 
 Check a math or biology storyboard before drawing:
 

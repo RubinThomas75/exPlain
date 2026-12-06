@@ -18,7 +18,7 @@ Sketch the explanation before producing the output. Give each section or scene o
   - Software, code, and product mechanisms: [Software](references/domains/software.md).
   - Mathematics: [Math](references/domains/math.md).
   - Biology: [Biology](references/domains/biology.md).
-  Pick the domain whose pictures the viewer has to follow. Read the [component API](references/components.md) before writing a math or biology scene, and run `python3 -m explain.video_domains` on the storyboard before drawing. To add a domain such as physics or chemistry, add a pipeline note, a component module, and a registry entry. Reuse the shared camera, timeline, labels, and noise instead of copying them.
+  Pick the domain whose pictures the viewer has to follow. All three domains share the core in the [component API](references/components.md): camera, timeline, callouts, highlight, palettes, and captions. Read that API before writing a scene, and run `python3 -m explain.video_domains` on the storyboard before drawing. To add a domain such as physics or chemistry, add a pipeline note, a component module, and a registry entry. Reuse the shared core instead of copying it.
 
 For narrated videos, use AI-generated speech from the invoking host when it can export audio. Otherwise use an authorized AI voice provider. Use the system voice only when neither AI option is available. Follow the video guide for voice direction and clip handoff.
 
