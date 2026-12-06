@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>y equals x squared</title>
+<style>
+  html, body { margin: 0; background: #000; color: #fff; }
+  svg { display: block; width: 1280px; height: 720px; background: #000; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .control button { font: 600 14px "KaTeX_Main", serif; background: #fff; color: #000; border: 0; border-radius: 4px; padding: 7px 12px; }
+  .control input { width: 100%; }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px "KaTeX_Main", serif; }
+</style>
+<!--EXPLAIN_COMPONENTS shared math-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="The graph of y equals x squared">
+  <rect id="bg" width="1280" height="720" fill="#000000"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette("manim");
+const colors = timeline.color_bind;
+const FN = (x) => x * x;
+const AX = {
+  origin: { x: 180, y: 600 }, xRange: [-1.2, 3.2], yRange: [-1, 10],
+  xLength: 920, yLength: 480, xStep: 1, yStep: 2,
+};
+function at(index, frac) {
+  const beat = timeline.beats[index];
+  return beat.start + (beat.frames / timeline.fps) * frac;
+}
+
+window.__seek = function (seconds) {
+  const { t, index } = Explain.beatClock(timeline, seconds);
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", "#000000");
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+  const axes = Explain.axesGeometry(AX);
+  const axesIn = index === 0 ? Explain.axesReveal(t, at(0, 0.05), 1.2) : 1;
+  Explain.drawAxes(world, axes, { opacity: 1, reveal: axesIn, axis: "#FFFFFF", grid: "#888888", label: "#FFFFFF" });
+  const reveal = index === 0 ? 0 : (index === 1 ? Explain.plotReveal(t, at(1, 0.08), 2) : 1);
+  const plot = Explain.plotFunction(axes, FN, { domain: [-1, 3], reveal, color: colors.curve });
+  if (index >= 2 && plot.tracer) {
+    const area = Explain.areaUnderCurve(axes, FN, { domain: [-1, 3], upTo: plot.tracer.mathX, baseline: 0 });
+    const fill = Explain.smooth(Explain.progress(t, at(2, 0.1), at(2, 0.7)));
+    Explain.drawArea(world, area, { color: colors.curve, opacity: 0.22 * fill });
+  }
+  Explain.drawPlot(world, plot);
+  if (reveal > 0.02) Explain.drawTracer(world, plot, { color: colors.x, readout: true });
+  if (reveal > 0.92) {
+    const anchor = Explain.curveLabelAnchor(plot, 20);
+    const layout = ExplainMath.layoutTex("y=x^2", { size: 36, color: colors.curve, colorMap: { x: colors.curve, y: colors.curve } });
+    if (anchor) ExplainMath.drawEquation(world, layout, { x: anchor.x, baseline: anchor.y, opacity: 1, halo: 0 });
+  }
+};
+
+const preview = document.getElementById("seek");
+const label = document.getElementById("time");
+const transcript = document.getElementById("transcript");
+function show(seconds) {
+  window.__seek(seconds);
+  const clock = Explain.beatClock(timeline, seconds);
+  if (label) label.textContent = seconds.toFixed(2);
+  if (transcript) transcript.textContent = clock.beat.narration;
+  if (preview && document.activeElement !== preview) preview.value = seconds;
+}
+document.getElementById("play").addEventListener("click", () => {
+  const start = performance.now() - Number(preview.value) * 1000;
+  const step = (now) => {
+    const seconds = Math.min(timeline.duration, (now - start) / 1000);
+    show(seconds);
+    if (seconds < timeline.duration) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+preview.addEventListener("input", () => show(Number(preview.value)));
+window.addEventListener("load", () => { preview.max = timeline.duration; show(0); });
+</script>

@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <title>What is DNA</title>
 <style>
-  body { margin: 0; background: #f4f1ea }
-  svg { display: block; width: 1280px; height: 720px }
-  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center }
-  .control button { font: 600 14px system-ui, sans-serif; border: 0; border-radius: 5px; padding: 7px 12px }
-  .control input { width: 100% }
-  #transcript { margin: 0; grid-column: 1 / -1; font: 15px system-ui, sans-serif }
+  html, body { margin: 0; background: #000; color: #fff; }
+  svg { display: block; width: 1280px; height: 720px; background: #000; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .control button { font: 600 14px "KaTeX_Main", serif; background: #fff; color: #000; border: 0; border-radius: 4px; padding: 7px 12px; }
+  .control input { width: 100%; }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px "KaTeX_Main", serif; }
 </style>
 <!--EXPLAIN_COMPONENTS shared biology-->
 <svg viewBox="0 0 1280 720" role="img" aria-label="What DNA is">
@@ -27,200 +27,123 @@
 const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
 const world = document.getElementById("world");
 const screen = document.getElementById("screen");
-const theme = Explain.palette(timeline.palette || "biologySchematic");
-const ink = timeline.color_bind;
-const PAIRS = [["A", "T"], ["C", "G"], ["G", "C"], ["T", "A"], ["A", "T"], ["C", "G"], ["T", "A"], ["G", "C"]];
-const COLOR = { A: ink.adenine, T: ink.thymine, C: ink.cytosine, G: ink.guanine };
+const theme = Explain.palette("manim");
+const colors = timeline.color_bind;
+const PAIRS = ["A", "T", "C", "G", "A", "T"];
+const INK = { A: colors.adenine, T: colors.thymine, C: colors.cytosine, G: colors.guanine };
+const MATE = { A: "T", T: "A", C: "G", G: "C" };
 
 function at(index, frac) {
   const beat = timeline.beats[index];
   return beat.start + (beat.frames / timeline.fps) * frac;
 }
-
-function paintStrand(points, color, width, reveal) {
-  const d = Explain.polylinePath(points);
-  if (!(reveal > 0.001) || !d) return;
-  if (reveal >= 0.999) {
-    Explain.drawPath(world, d, { color, width });
-    return;
-  }
-  const stroke = Explain.strokeReveal(Explain.polylineLength(points), reveal);
-  Explain.drawPath(world, d, { color, width, dash: stroke.dasharray, offset: stroke.dashoffset });
-}
-
-function caption(beat, p) {
-  const layout = Explain.composition(beat.composition || "pictureOnly");
-  if (!layout.caption) return;
-  Explain.drawText(screen, {
-    x: layout.caption.x, y: layout.caption.y, text: beat.takeaway,
-    size: layout.caption.size, anchor: layout.caption.anchor, color: theme.text,
-    font: Explain.TYPE.display, opacity: Explain.easeOutExpo(Explain.progress(p, 0.02, 0.22)), halo: 0,
-  });
+function strokeEllipse(parent, { cx, cy, rx, ry, color, width, reveal, opacity = 1 }) {
+  const d = `M ${Explain.num(cx - rx)} ${Explain.num(cy)} A ${Explain.num(rx)} ${Explain.num(ry)} 0 1 1 ${Explain.num(cx + rx)} ${Explain.num(cy)} A ${Explain.num(rx)} ${Explain.num(ry)} 0 1 1 ${Explain.num(cx - rx)} ${Explain.num(cy)}`;
+  const length = Math.PI * (rx + ry);
+  const dash = Explain.strokeReveal(length, reveal);
+  Explain.drawPath(parent, d, { color, width, dash: dash.dasharray, offset: dash.dashoffset, opacity });
 }
 
 window.__seek = function (seconds) {
-  const clock = Explain.beatClock(timeline, seconds);
-  const { t, beat, dur, local } = clock;
-  const p = dur > 0 ? local / dur : 0;
+  const { t, index } = Explain.beatClock(timeline, seconds);
   Explain.clear(world);
   Explain.clear(screen);
   document.getElementById("bg").setAttribute("fill", theme.bg);
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
 
-  const cell = ExplainBiology.cellCrossSection({ cx: 640, cy: 400, rx: 270, ry: 190 });
-  const focus = cell.nucleus;
-  const keys = [
-    { t: at(0, 0), cx: 640, cy: 400, zoom: 0.92 },
-    { t: at(0, 0.58), cx: focus.cx, cy: focus.cy, zoom: 1.45 },
-    { t: at(1, 0.2), cx: focus.cx, cy: focus.cy, zoom: 2.15 },
-    { t: at(2, 0.05), cx: 640, cy: 400, zoom: 1.55 },
-    { t: at(3, 0.1), cx: 640, cy: 410, zoom: 1.42 },
-    { t: at(4, 0.22), cx: 700, cy: 400, zoom: 0.86 },
-  ];
-  const cam = Explain.cameraDrift(
-    Explain.cameraFrame(keys, t, Explain.easeInOutCubic), t, timeline.seed, 8,
-  );
-  world.setAttribute("transform", Explain.cameraTransform(cam));
-  const cellFade = 1 - Explain.easeInOutCubic(Explain.progress(cam.zoom, 1.2, 1.85));
-  const breathe = Explain.idle(timeline.seed, "cell", t, 5);
-  if (cellFade > 0.02) {
-    const group = Explain.svg(world, "g", {
-      transform: `translate(${Explain.num(breathe.x)} ${Explain.num(breathe.y)})`,
-    });
-    ExplainBiology.drawCell(group, cell, {
-      membrane: theme.membrane, interior: theme.cytoplasm, nucleus: theme.nucleus, opacity: cellFade,
-    });
-    const mito = ExplainBiology.organelle({
-      kind: "mitochondrion", cx: 820, cy: 470, rx: 48, ry: 22, rotation: -18,
-    });
-    ExplainBiology.drawOrganelle(group, mito, {
-      fill: theme.mitochondrion, stroke: theme.mitochondrionStroke, opacity: cellFade,
-    });
+  const cellBox = { cx: 640, cy: 360, w: 520, h: 380 };
+  const stow = index === 0
+    ? { s: 0, scale: 1, cx: cellBox.cx, cy: cellBox.cy }
+    : Explain.cornerStow(t, at(1, 0), cellBox, { runTime: 1.2, scale: 0.28, corner: "bottomLeft" });
+  const cell = Explain.svg(world, "g", { transform: Explain.cornerStowTransform(stow, cellBox) });
+  const cellReveal = index === 0 ? Explain.play(t, at(0, 0.08), 1.4, Explain.smooth) : 1;
+  strokeEllipse(cell, { cx: 640, cy: 360, rx: 230, ry: 160, color: theme.teal, width: Explain.STROKE.outline, reveal: cellReveal });
+  strokeEllipse(cell, { cx: 600, cy: 360, rx: 70, ry: 54, color: colors.backbone, width: Explain.STROKE.curve, reveal: Math.max(0, cellReveal - 0.25) });
+  if (index === 0 && cellReveal > 0.7) {
+    Explain.drawText(screen, { x: 600, y: 360, text: "nucleus", size: 22, color: colors.backbone, anchor: "middle", font: Explain.TYPE.math, halo: 0 });
   }
 
-  const strand = Explain.anticipate(t, at(1, 0.26), 0.12, 0.75, Explain.easeOutExpo);
-  const flat = Explain.easeInOutCubic(Explain.progress(t, at(1, 0.62), at(2, 0.22)));
-  const openElapsed = t - (at(3, 0.12) - 0.16);
-  const open = openElapsed > 0 ? Explain.spring(openElapsed, { stiffness: 90, damping: 14 }) : 0;
-  const gap = Math.max(0, open) * 36;
-  const helix = ExplainBiology.dnaHelix({
-    x: focus.cx, y: focus.cy, length: Explain.lerp(150, 720, strand),
-    amplitude: Explain.lerp(28, 78, flat), turns: Explain.lerp(3.1, 0.04, flat),
-    samples: 72, t, phaseSpeed: 0.45,
-  });
-  const top = helix.backboneA.map((point) => ({ x: point.x, y: point.y - gap }));
-  const bottom = helix.backboneB.map((point) => ({ x: point.x, y: point.y + gap }));
-  paintStrand(top, ink.backbone, 5, strand);
-  paintStrand(bottom, ink.backbone, 5, strand);
-  helix.rungs.forEach((rung, index) => {
-    const u = index / Math.max(helix.rungs.length - 1, 1);
-    if (u > strand) return;
-    const shift = gap;
-    Explain.drawLine(world, {
-      x1: rung.x1, y1: rung.y1 - shift, x2: rung.x2, y2: rung.y2 + shift,
-      color: theme.atp, width: flat > 0.4 ? 3 : 2, opacity: 0.35 + flat * 0.5,
+  if (index >= 1) {
+    const flatten = index < 2 ? 0 : Explain.smooth(Explain.progress(t, at(2, 0.05), at(2, 0.45)));
+    const gap = index < 3 ? 0 : Explain.smooth(Explain.progress(t, at(3, 0.12), at(3, 0.55))) * 70;
+    const helix = ExplainBiology.dnaHelix({
+      x: 640, y: 340, length: 460, amplitude: Explain.lerp(54, 78, 1 - flatten), turns: flatten > 0.5 ? 0.5 : 2.2, samples: 80,
     });
-  });
-
-  PAIRS.forEach((pair, index) => {
-    const sample = Math.round(((index + 0.5) / PAIRS.length) * (top.length - 1));
-    const above = top[sample];
-    const below = bottom[sample];
-    const pop = Explain.stagger(t, index, at(2, 0.04) - 0.2, 0.055, 0.36, Explain.easeOutBack);
-    const shown = Explain.clamp(pop) * Explain.smooth(Explain.progress(flat, 0.4, 0.75));
-    if (shown < 0.02) return;
-    const size = 18 * (0.55 + 0.45 * pop);
-    Explain.drawText(world, {
-      x: above.x, y: above.y + 16, text: pair[0], size, color: COLOR[pair[0]],
-      anchor: "middle", weight: 700, font: Explain.TYPE.display, opacity: shown, halo: 0,
-    });
-    Explain.drawText(world, {
-      x: below.x, y: below.y - 6, text: pair[1], size, color: COLOR[pair[1]],
-      anchor: "middle", weight: 700, font: Explain.TYPE.display, opacity: shown, halo: 0,
-    });
-    const incoming = Explain.stagger(t, index, at(3, 0.34) - 0.18, 0.05, 0.4, Explain.easeOutExpo);
-    if (incoming > 0.02 && open > 0.2) {
-      const yNew = Explain.lerp(above.y - 64, above.y - 18, Explain.clamp(incoming));
-      Explain.drawCircle(world, {
-        x: above.x, y: yNew, r: 7 * Explain.clamp(incoming), fill: COLOR[pair[1]], opacity: Explain.clamp(incoming),
+    const shift = (point, dir) => ({ x: point.x, y: point.y + dir * gap * (0.35 + 0.65 * flatten) });
+    const strandA = helix.backboneA.map(point => shift(point, -1));
+    const strandB = helix.backboneB.map(point => shift(point, 1));
+    const drawIn = index === 1 ? Explain.plotReveal(t, at(1, 0.1), 2) : 1;
+    const pathA = Explain.partialByArcLength(strandA, drawIn);
+    const pathB = Explain.partialByArcLength(strandB, drawIn);
+    Explain.drawPath(world, Explain.polylinePath(pathA), { color: colors.backbone, width: Explain.STROKE.curve });
+    Explain.drawPath(world, Explain.polylinePath(pathB), { color: theme.teal, width: Explain.STROKE.curve });
+    if (flatten > 0.4) {
+      PAIRS.forEach((base, i) => {
+        const u = (i + 0.5) / PAIRS.length;
+        const x = 640 - 230 + u * 460;
+        const drop = Explain.typingDrop(t, at(2, 0.4) + i * 0.08, 0.4, 18);
+        const yA = 340 - 78 - gap - drop.dy;
+        const yB = 340 + 78 + gap + drop.dy;
+        Explain.drawText(world, {
+          x, y: yA, text: base, size: 28, color: INK[base], anchor: "middle",
+          opacity: drop.opacity * flatten, font: Explain.TYPE.math, halo: 0,
+        });
+        const mate = MATE[base];
+        const mateIn = index >= 3 ? Explain.fadeIn(t, at(3, 0.45) + i * 0.06, 0.35).opacity : drop.opacity;
+        Explain.drawText(world, {
+          x, y: yB, text: mate, size: 28, color: INK[mate], anchor: "middle",
+          opacity: mateIn * flatten, font: Explain.TYPE.math, halo: 0,
+        });
+        Explain.drawLine(world, {
+          x1: x, y1: yA + 8, x2: x, y2: yB - 16, color: theme.dim, width: Explain.STROKE.hairline,
+          opacity: 0.8 * flatten * drop.opacity,
+        });
       });
     }
-  });
-
-  const rna = Explain.anticipate(t, at(4, 0.42), 0.14, 0.48, Explain.easeOutExpo);
-  const proteinIn = Explain.anticipate(t, at(4, 0.68), 0.14, 0.42, Explain.easeOutBack);
-  if (rna > 0.01) {
-    const wave = [];
-    for (let i = 0; i <= 28; i++) {
-      const u = i / 28;
-      wave.push({ x: 980 + u * 40, y: 250 + u * 280 + Math.sin(u * 10 + t) * 16 });
-    }
-    paintStrand(wave, ink.cytosine, 4, rna);
-    Explain.drawText(world, {
-      x: 1040, y: 250, text: "RNA", size: 26, color: theme.text, font: Explain.TYPE.display,
-      opacity: Explain.clamp(rna), halo: 0,
-    });
-  }
-  if (proteinIn > 0.02) {
-    const blob = ExplainBiology.proteinBlob({
-      x: 1160, y: 430, rx: 36 * (0.4 + 0.6 * proteinIn), ry: 48 * (0.4 + 0.6 * proteinIn),
-      seed: timeline.seed, t, jiggle: 2.4,
-    });
-    Explain.drawPath(world, blob.d, { fill: theme.atp, color: theme.membrane, width: 2, opacity: Explain.clamp(proteinIn) });
-    Explain.drawText(world, {
-      x: 1160, y: 520, text: "protein", size: 22, color: theme.text, anchor: "middle",
-      font: Explain.TYPE.display, opacity: Explain.clamp(proteinIn), halo: 0,
-    });
   }
 
-  caption(beat, p);
-  if (cam.zoom < 1.25) {
-    const microns = timeline.scale.cellMicrometers / timeline.scale.cellWorldUnits;
-    const bar = Explain.scaleBar({ zoom: cam.zoom, micrometersPerWorldUnit: microns, targetPx: 110 });
-    Explain.drawScaleBar(screen, bar, { x: 160, y: 78, color: theme.scale });
-    const timeCaption = Explain.timeScaleCaption(timeline.time_scale);
-    Explain.drawTimeScale(screen, timeCaption, { x: 48, y: 48, color: theme.dim });
-  } else {
+  if (index >= 4) {
+    const flow = Explain.fadeIn(t, at(4, 0.05), 0.6);
+    const ladder = Explain.cornerStow(t, at(4, 0.02), { cx: 640, cy: 340, w: 500, h: 220 }, { scale: 0.42, corner: "topLeft", runTime: 1.2 });
+    void ladder;
+    const rna = Explain.play(t, at(4, 0.28), 1.2, Explain.smooth);
+    Explain.drawLine(screen, {
+      x1: 560, y1: 180, x2: 560, y2: 180 + 280 * rna, color: colors.guanine, width: Explain.STROKE.curve, opacity: flow.opacity,
+    });
+    Explain.drawText(screen, { x: 580, y: 200, text: "RNA", size: 28, color: colors.guanine, opacity: rna, font: Explain.TYPE.math, halo: 0 });
+    const proteinIn = Explain.fadeIn(t, at(4, 0.55), 0.7);
+    const blob = ExplainBiology.proteinBlob({ x: 860, y: 360, rx: 70, ry: 48 });
+    Explain.drawPath(screen, blob.d, { fill: colors.thymine, color: theme.text, width: Explain.STROKE.outline, opacity: proteinIn.opacity });
     Explain.drawText(screen, {
-      x: 48, y: 46, text: "magnified · not to scale", size: 14, color: theme.license,
-      font: Explain.TYPE.label, halo: 0,
+      x: 860, y: 430, text: "protein", size: 26, color: theme.text, anchor: "middle",
+      opacity: proteinIn.opacity, font: Explain.TYPE.math, halo: 0,
     });
   }
-  Explain.drawText(screen, {
-    x: 1232, y: 704, text: timeline.license.message, size: 13, color: theme.license,
-    anchor: "end", font: Explain.TYPE.label, halo: 0,
-  });
-
-  const slider = document.getElementById("seek");
-  slider.max = timeline.duration;
-  slider.value = seconds;
-  document.getElementById("time").textContent = `${seconds.toFixed(1)} s`;
-  document.getElementById("transcript").textContent = beat.narration;
+  const license = timeline.license;
+  if (license) {
+    Explain.drawText(screen, { x: 48, y: 690, text: license.message, size: 16, color: theme.dim, font: Explain.TYPE.math, halo: 0 });
+  }
 };
 
-let playback;
-function pause() {
-  cancelAnimationFrame(playback);
-  playback = undefined;
-  document.getElementById("play").textContent = "Play";
+const preview = document.getElementById("seek");
+const label = document.getElementById("time");
+const transcript = document.getElementById("transcript");
+function show(seconds) {
+  window.__seek(seconds);
+  const clock = Explain.beatClock(timeline, seconds);
+  if (label) label.textContent = seconds.toFixed(2);
+  if (transcript) transcript.textContent = clock.beat.narration;
+  if (preview && document.activeElement !== preview) preview.value = seconds;
 }
 document.getElementById("play").addEventListener("click", () => {
-  if (playback !== undefined) return pause();
-  const slider = document.getElementById("seek");
-  const current = Number(slider.value);
-  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
-  document.getElementById("play").textContent = "Pause";
-  function tick(now) {
-    const elapsed = (now - started) / 1000;
-    window.__seek(elapsed);
-    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
-    else pause();
-  }
-  playback = requestAnimationFrame(tick);
+  const start = performance.now() - Number(preview.value) * 1000;
+  const step = (now) => {
+    const seconds = Math.min(timeline.duration, (now - start) / 1000);
+    show(seconds);
+    if (seconds < timeline.duration) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 });
-document.getElementById("seek").addEventListener("input", () => {
-  pause();
-  window.__seek(Number(document.getElementById("seek").value));
-});
-window.__seek(0);
+preview.addEventListener("input", () => show(Number(preview.value)));
+window.addEventListener("load", () => { preview.max = timeline.duration; show(0); });
 </script>
-</html>

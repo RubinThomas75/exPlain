@@ -18,7 +18,7 @@ Sketch the explanation before producing the output. Give each section or scene o
   - Software, code, and product mechanisms: [Software](references/domains/software.md).
   - Mathematics: [Math](references/domains/math.md).
   - Biology: [Biology](references/domains/biology.md).
-  Pick the domain whose pictures the viewer has to follow. All three domains share the core in the [component API](references/components.md): camera, timeline, callouts, highlight, palettes, and captions. Read that API before writing a scene, and run `python3 -m explain.video_domains` on the storyboard before drawing. To add a domain such as physics or chemistry, add a pipeline note, a component module, and a registry entry. Reuse the shared core instead of copying it.
+  Pick the domain whose pictures the viewer has to follow. All three domains share the core in the [component API](references/components.md) and the [3Blue1Brown style](references/style.md): a locked camera, Computer Modern, the manim palette, and `plotFunction` for every graph. Read both before writing a scene, and run `python3 -m explain.video_domains` on the storyboard before drawing. To add a domain such as physics or chemistry, add a pipeline note, a component module, and a registry entry. Reuse the shared core instead of copying it.
 
 For a narrated video, install Kokoro and let the exporter speak. From the repository root run `pip install -r requirements.txt` and `python3 renderers/video/tts.py --download`, then run the exporter with no narration flags. Kokoro (voice `af_heart`) is the default. A storyboard `voice` or `tts` field, or `--voice` and `--backend`, can choose another Kokoro voice or force `kokoro` or `system`. Follow [Video](references/video.md).
 

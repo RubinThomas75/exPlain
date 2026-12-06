@@ -28,9 +28,17 @@ assert.ok(Explain.spring(0.3) > 1);
 assert.ok(Math.abs(Explain.spring(2) - 1) < 1e-6);
 same("spring", () => Explain.spring(0.3, { stiffness: 180, damping: 16 }));
 assert.ok(Explain.stagger(0.2, 0, 0, 0.08, 0.4) > Explain.stagger(0.2, 2, 0, 0.08, 0.4));
-assert.equal(Explain.strokeReveal(100, 0).dashoffset, "100.00");
+assert.equal(Explain.strokeReveal(100, 0).dasharray, "0.00 100.00");
+assert.equal(Explain.strokeReveal(100, 1).dasharray, "100.00 100.00");
 assert.equal(Explain.strokeReveal(100, 1).dashoffset, "0.00");
-same("drift", () => Explain.cameraDrift({ cx: 10, cy: 20, zoom: 2 }, 1.2, 4, 6));
+const held = { cx: 10, cy: 20, zoom: 2 };
+assert.deepEqual(Explain.cameraDrift(held, 1.2, 4, 6), held);
+assert.deepEqual(Explain.idle(1, "camera", 3, 8), { x: 0, y: 0, turn: 0 });
+assert.equal(Explain.smooth(0), 0);
+assert.equal(Explain.smooth(1), 1);
+assert.ok(Math.abs(Explain.smooth(0.5) - 0.5) < 1e-12);
+assert.ok(Math.abs(Explain.smooth(0.25) - 0.103515625) < 1e-9);
+assert.equal(Explain.thereAndBack(0.5), 1);
 assert.equal(Explain.composition("pictureOnly").caption, null);
 assert.throws(() => Explain.composition("slideshow"));
 const mid = Explain.cameraFrame(keys, 1);
@@ -54,9 +62,35 @@ same("scale", () => Explain.scaleBar({ zoom: 2.4, micrometersPerWorldUnit: 0.04 
 const axes = MathParts.axesGeometry({
   origin: { x: 100, y: 400 }, xRange: [-1, 3], yRange: [-1, 5], xLength: 300, yLength: 200,
 });
-const curve = MathParts.functionCurve({ fn: (x) => x * x, domain: [-1, 2], reveal: 0.5, c2p: axes.c2p });
+const curve = MathParts.functionCurve({ fn: (x) => x * x, domain: [-1, 2], reveal: 0.5, c2p: axes.c2p, axes });
 same("curve", () => curve.d);
 assert.ok(curve.d.startsWith("M"));
+const plotted = Explain.plotFunction(axes, (x) => x * x, { domain: [0, 2], reveal: 1 });
+let worst = 0;
+for (const piece of plotted.pieces) {
+  for (let i = 1; i < piece.points.length; i++) {
+    const left = piece.points[i - 1];
+    const right = piece.points[i];
+    for (const s of [0, 0.5, 1]) {
+      const x = left.mathX + (right.mathX - left.mathX) * s;
+      const pixel = axes.c2p(x, x * x);
+      const ix = left.x + (right.x - left.x) * s;
+      const iy = left.y + (right.y - left.y) * s;
+      worst = Math.max(worst, Math.hypot(ix - pixel.x, iy - pixel.y));
+    }
+  }
+}
+assert.ok(worst < 1, `curve left the function by ${worst}px`);
+const halfway = Explain.plotFunction(axes, (x) => x * x, { domain: [0, 2], reveal: 0.5 });
+assert.ok(halfway.tracer.mathX > 1.02, "reveal follows arc length, not x");
+const split = Explain.plotFunction(axes, (x) => 1 / x, { domain: [-2, 2], reveal: 1 });
+assert.ok(split.pieces.length >= 2);
+for (const piece of split.pieces) {
+  for (let i = 1; i < piece.points.length; i++) {
+    assert.ok(piece.points[i - 1].mathX * piece.points[i].mathX > 0);
+  }
+}
+assert.ok(Explain.areaUnderCurve(axes, (x) => x * x, { domain: [0, 2] }).area > 2);
 const quotient = MathParts.differenceQuotient((x) => x * x, 2, 0.25);
 assert.ok(Math.abs(quotient - (4 + 0.25)) < 1e-9);
 
@@ -97,7 +131,14 @@ assert.equal(homes.length, 4);
 same("field", () => Biology.brownianField({ homes, seed: 5, t: 0.8, radius: 6 }));
 const helixA = Biology.dnaHelix({ x: 0, y: 0, length: 80, t: 0.2 });
 const helixB = Biology.dnaHelix({ x: 0, y: 0, length: 80, t: 1.2 });
-assert.notEqual(helixA.backboneA[3].y, helixB.backboneA[3].y);
+assert.equal(helixA.backboneA[3].y, helixB.backboneA[3].y);
+const spun = Biology.dnaHelix({ x: 0, y: 0, length: 80, t: 0, phase: 1.2 });
+assert.notEqual(helixA.backboneA[3].y, spun.backboneA[3].y);
+const blobA = Biology.proteinBlob({ x: 1, y: 2, rx: 20, ry: 30, seed: 2, t: 0.4 });
+const blobB = Biology.proteinBlob({ x: 1, y: 2, rx: 20, ry: 30, seed: 9, t: 4 });
+assert.equal(blobA.d, blobB.d);
+assert.equal(Biology.membraneBilayer({ x: 0, y: 0, t: 0.2, jiggle: 4 }).heads[0].y,
+  Biology.membraneBilayer({ x: 0, y: 0, t: 2.2, jiggle: 4 }).heads[0].y);
 same("helix", () => Biology.dnaHelix({ x: 10, y: 4, t: 0.5 }));
 same("blob", () => Biology.proteinBlob({ x: 1, y: 2, rx: 20, ry: 30, seed: 2, t: 0.4 }).d);
 assert.equal(Biology.channelState("open"), 1);

@@ -1,7 +1,7 @@
 {
   "title": "The harmonic series",
   "domain": "math",
-  "palette": "paper",
+  "palette": "manim",
   "seed": 5,
   "concept": {
     "claim": "The harmonic series diverges. Its terms go to zero, and the partial sums are still unbounded.",
@@ -16,10 +16,10 @@
     {"id": "terms-vanish", "counter": "The bars shrink toward zero while the running total is still climbing past a line that itself has to move up."}
   ],
   "color_bind": {
-    "term": "#2a6f97",
-    "sum": "#d4533a",
-    "curve": "#1f7a6b",
-    "group": "#c48a12"
+    "term": "#58C4DD",
+    "sum": "#FC6255",
+    "curve": "#FFFF00",
+    "group": "#F0AC5F"
   },
   "checks": {
     "kind": "series",

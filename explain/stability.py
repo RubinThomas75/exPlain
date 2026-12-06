@@ -1,0 +1,143 @@
+"""Frame-to-frame camera stability.
+
+Phase correlation on a downsampled grayscale pair. A held frame should not
+reverse direction by more than a couple of pixels. A smooth pan may translate,
+but it does not jitter back and forth.
+
+The transform is pure NumPy-free so the unit test runs with the standard library.
+"""
+
+import math
+import subprocess
+from pathlib import Path
+
+
+def _fft(values):
+    n = len(values)
+    if n == 1:
+        return values
+    even = _fft(values[0::2])
+    odd = _fft(values[1::2])
+    out = [0j] * n
+    half = n // 2
+    for k in range(half):
+        angle = -2 * math.pi * k / n
+        weight = complex(math.cos(angle), math.sin(angle)) * odd[k]
+        out[k] = even[k] + weight
+        out[k + half] = even[k] - weight
+    return out
+
+
+def _ifft(values):
+    n = len(values)
+    conjugated = [complex(value).conjugate() for value in values]
+    transformed = _fft(conjugated)
+    return [value.conjugate() / n for value in transformed]
+
+
+def _fft2(grid):
+    rows = [_fft(list(row)) for row in grid]
+    height = len(rows)
+    width = len(rows[0])
+    cols = []
+    for x in range(width):
+        column = _fft([rows[y][x] for y in range(height)])
+        cols.append(column)
+    return [[cols[x][y] for x in range(width)] for y in range(height)]
+
+
+def _ifft2(grid):
+    height = len(grid)
+    width = len(grid[0])
+    conjugated = [[complex(grid[y][x]).conjugate() for x in range(width)] for y in range(height)]
+    transformed = _fft2(conjugated)
+    return [[transformed[y][x].conjugate() / (width * height) for x in range(width)] for y in range(height)]
+
+
+def phase_shift(a, b):
+    """Return (dx, dy, peak) in pixels of the arrays. Subpixel via a parabola."""
+    height = len(a)
+    width = len(a[0])
+    fa = _fft2([[complex(a[y][x]) for x in range(width)] for y in range(height)])
+    fb = _fft2([[complex(b[y][x]) for x in range(width)] for y in range(height)])
+    cross = []
+    for y in range(height):
+        row = []
+        for x in range(width):
+            value = fa[y][x] * fb[y][x].conjugate()
+            mag = abs(value)
+            row.append(value / mag if mag > 1e-8 else 0j)
+        cross.append(row)
+    corr = _ifft2(cross)
+    peak = -1.0
+    px = py = 0
+    for y in range(height):
+        for x in range(width):
+            mag = abs(corr[y][x])
+            if mag > peak:
+                peak = mag
+                px, py = x, y
+
+    def refine(index, limit, getter):
+        left = getter((index - 1) % limit)
+        mid = getter(index)
+        right = getter((index + 1) % limit)
+        denom = left - 2 * mid + right
+        delta = 0.5 * (left - right) / denom if abs(denom) > 1e-8 else 0.0
+        delta = max(-0.5, min(0.5, delta))
+        wrapped = index + delta
+        if wrapped > limit / 2:
+            wrapped -= limit
+        return wrapped
+
+    dx = refine(px, width, lambda i: abs(corr[py][i]))
+    dy = refine(py, height, lambda i: abs(corr[i][px]))
+    # Positive dx means the second image's content sits to the right of the first.
+    return -dx, -dy, peak
+
+
+def shifts_jitter(shifts, min_px=2.0, max_px=24.0):
+    """Handheld reversals.
+
+    Both steps must be large enough to see and small enough to be camera
+    shake. A cut that jumps by a hundred pixels is a new picture, not jitter.
+    """
+    found = []
+
+    def handheld(value):
+        return min_px <= abs(value) <= max_px
+
+    for index in range(1, len(shifts)):
+        ax, ay = shifts[index - 1]
+        bx, by = shifts[index]
+        if ax * bx < 0 and handheld(ax) and handheld(bx):
+            found.append(f"frame {index} horizontal jitter {ax:.2f}px -> {bx:.2f}px")
+        if ay * by < 0 and handheld(ay) and handheld(by):
+            found.append(f"frame {index} vertical jitter {ay:.2f}px -> {by:.2f}px")
+    return found
+
+
+def check_frame_dir(folder, sample=3, min_px=2.0):
+    """Phase-correlate rendered PNG frames. Returns a list of jitter findings."""
+    folder = Path(folder)
+    frames = sorted(folder.glob("frame-*.png"))
+    if len(frames) < 4:
+        return []
+    raw = subprocess.check_output([
+        "ffmpeg", "-v", "error", "-framerate", "30", "-i", str(folder / "frame-%06d.png"),
+        "-vf", f"select=not(mod(n\\,{sample})),scale=128:64,format=gray",
+        "-vsync", "vfr", "-f", "rawvideo", "-pix_fmt", "gray", "pipe:1",
+    ])
+    stride = 128 * 64
+    count = len(raw) // stride
+    images = []
+    for index in range(count):
+        blob = raw[index * stride:(index + 1) * stride]
+        images.append([list(blob[y * 128:(y + 1) * 128]) for y in range(64)])
+    shifts = []
+    scale_x = 1280 / 128
+    scale_y = 720 / 64
+    for prev, nxt in zip(images, images[1:]):
+        dx, dy, _peak = phase_shift(prev, nxt)
+        shifts.append((dx * scale_x, dy * scale_y))
+    return shifts_jitter(shifts, min_px=min_px)

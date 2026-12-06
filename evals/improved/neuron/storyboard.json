@@ -1,7 +1,7 @@
 {
   "title": "How a neuron fires",
   "domain": "biology",
-  "palette": "dusk",
+  "palette": "manim",
   "style": "schematic",
   "seed": 19,
   "concept": {
@@ -20,10 +20,10 @@
     {"id": "pump-is-the-spike", "counter": "The traveling mark follows open channels. The pump is a dim note off the path, not the thing that moves."}
   ],
   "color_bind": {
-    "sodium": "#5eb0e5",
-    "potassium": "#f0c14a",
-    "spike": "#ff7d78",
-    "membrane": "#8fd0c0"
+    "sodium": "#58C4DD",
+    "potassium": "#F0AC5F",
+    "spike": "#FC6255",
+    "membrane": "#FFFFFF"
   },
   "scale": {"cellMicrometers": 20, "cellWorldUnits": 160},
   "time_scale": {"mode": "slowed", "detail": "a spike lasts about a millisecond"},

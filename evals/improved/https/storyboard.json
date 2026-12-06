@@ -1,7 +1,7 @@
 {
   "title": "How HTTPS works",
   "domain": "software",
-  "palette": "software",
+  "palette": "manim",
   "seed": 13,
   "concept": {
     "claim": "HTTPS authenticates the server with a certificate, agrees a shared secret, and then encrypts the traffic symmetrically. The lock is about the transport, not the truth of the page."

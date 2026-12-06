@@ -129,8 +129,8 @@ window.__seek = function (seconds) {
       return !ExplainBiology.ellipseContains(CELL.cx, CELL.cy, CELL.rx + 28, CELL.ry + 22, x, y);
     },
   });
-  const insideIons = ExplainBiology.brownianField({ homes: insideHomes, seed: SEED, t, radius: 8, tag: "k-bg" });
-  const outsideIons = ExplainBiology.brownianField({ homes: outsideHomes, seed: SEED, t, radius: 9, tag: "na-bg" });
+  const insideIons = ExplainBiology.brownianField({ homes: insideHomes, seed: SEED, t, radius: 0, tag: "k-bg" });
+  const outsideIons = ExplainBiology.brownianField({ homes: outsideHomes, seed: SEED, t, radius: 0, tag: "na-bg" });
   const backgroundDim = Explain.lerp(0.95, 0.28, detail);
   for (const ion of insideIons) {
     Explain.drawCircle(world, { x: ion.x, y: ion.y, r: 11, fill: theme.k, opacity: cellFade * backgroundDim });
@@ -151,7 +151,7 @@ window.__seek = function (seconds) {
 
   const membrane = ExplainBiology.membraneBilayer({
     x: PATCH.x, y: PATCH.y, length: 520, thickness: 68, lipids: 24, seed: SEED, t,
-    jiggle: 2.4, curvature: 0.35,
+    curvature: 0.35,
     gaps: [{ x: PATCH.x, width: 118 }, { x: PATCH.x + 160, width: 78 }],
   });
   ExplainBiology.drawMembrane(world, membrane, { head: theme.membrane, tail: theme.membraneTail, opacity: detail });
@@ -167,11 +167,11 @@ window.__seek = function (seconds) {
 
   const bandK = ExplainBiology.brownianField({
     homes: [{ x: 790, y: 500 }, { x: 960, y: 515 }, { x: 880, y: 545 }],
-    seed: SEED, t, radius: 12, tag: "band-k",
+    seed: SEED, t, radius: 0, tag: "band-k",
   });
   const bandNa = ExplainBiology.brownianField({
     homes: [{ x: 800, y: 300 }, { x: 970, y: 285 }, { x: 880, y: 255 }],
-    seed: SEED, t, radius: 12, tag: "band-na",
+    seed: SEED, t, radius: 0, tag: "band-na",
   });
   for (const ion of bandK) Explain.drawCircle(world, { x: ion.x, y: ion.y, r: 9, fill: theme.k, opacity: detail * 0.55 });
   for (const ion of bandNa) Explain.drawCircle(world, { x: ion.x, y: ion.y, r: 9, fill: theme.na, opacity: detail * 0.55 });

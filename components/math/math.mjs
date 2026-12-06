@@ -7,7 +7,10 @@
  * Parts morph by matching glyph
  * keys (TransformMatchingTex-style): matched glyphs move, the rest fade.
  */
-import { clamp, lerp, num, polylinePath, drawLine, drawText, drawPath, drawCircle, arrowHeadPath, focusOpacity, TYPE } from "../shared/core.mjs";
+import {
+  clamp, lerp, num, polylinePath, drawLine, drawText, drawPath, drawCircle, arrowHeadPath, focusOpacity, TYPE, STROKE,
+  easeInOutCubic, play, axesGeometry as makeAxes, drawAxes as paintAxes, plotFunction,
+} from "../shared/core.mjs";
 
 export function formatTick(value) {
   const rounded = Math.round(value * 1000) / 1000;
@@ -15,105 +18,14 @@ export function formatTick(value) {
   return String(rounded);
 }
 
-export function axesGeometry({
-  origin = { x: 160, y: 500 },
-  xRange = [-1, 4],
-  yRange = [-1, 8],
-  xLength = 520,
-  yLength = 360,
-  xStep = 1,
-  yStep = 1,
-  minorEvery = 0,
-} = {}) {
-  const [x0, x1] = xRange;
-  const [y0, y1] = yRange;
-  function c2p(x, y) {
-    return {
-      x: origin.x + ((x - x0) / (x1 - x0)) * xLength,
-      y: origin.y - ((y - y0) / (y1 - y0)) * yLength,
-    };
-  }
-  function p2c(px, py) {
-    return {
-      x: x0 + ((px - origin.x) / xLength) * (x1 - x0),
-      y: y0 + ((origin.y - py) / yLength) * (y1 - y0),
-    };
-  }
-  const axisX = clamp(0, x0, x1);
-  const axisY = clamp(0, y0, y1);
-  const ticks = [];
-  const grid = [];
-  function addGrid(value, step, axis) {
-    const minor = Math.abs(value / step - Math.round(value / step)) > 1e-6;
-    if (axis === "x") {
-      const top = c2p(value, y1);
-      const bot = c2p(value, y0);
-      const at = c2p(value, axisY);
-      grid.push({ x1: top.x, y1: top.y, x2: bot.x, y2: bot.y, minor });
-      if (!minor && Math.abs(value) > 1e-6) {
-        ticks.push({
-          x1: at.x, y1: at.y - 6, x2: at.x, y2: at.y + 6,
-          label: formatTick(value), lx: at.x, ly: at.y + 24, anchor: "middle",
-        });
-      }
-    } else {
-      const left = c2p(x0, value);
-      const right = c2p(x1, value);
-      const at = c2p(axisX, value);
-      grid.push({ x1: left.x, y1: left.y, x2: right.x, y2: right.y, minor });
-      if (!minor && Math.abs(value) > 1e-6) {
-        ticks.push({
-          x1: at.x - 6, y1: at.y, x2: at.x + 6, y2: at.y,
-          label: formatTick(value), lx: at.x - 14, ly: at.y + 5, anchor: "end",
-        });
-      }
-    }
-  }
-  const xStride = minorEvery > 0 ? xStep / minorEvery : xStep;
-  const yStride = minorEvery > 0 ? yStep / minorEvery : yStep;
-  if (!(xStride > 0) || !(yStride > 0)) throw new Error("Axis steps must be positive.");
-  for (let x = Math.ceil(x0 / xStride - 1e-9) * xStride; x <= x1 + 1e-9; x += xStride) addGrid(x, xStep, "x");
-  for (let y = Math.ceil(y0 / yStride - 1e-9) * yStride; y <= y1 + 1e-9; y += yStride) addGrid(y, yStep, "y");
-  return {
-    c2p,
-    p2c,
-    ticks,
-    grid,
-    xAxis: { ...segment(c2p(x0, axisY), c2p(x1, axisY)) },
-    yAxis: { ...segment(c2p(axisX, y0), c2p(axisX, y1)) },
-    origin,
-    xRange,
-    yRange,
-  };
+/** Same frame as Explain.axesGeometry. Curves must use this object, not a second mapping. */
+export function axesGeometry(spec) {
+  return makeAxes(spec);
 }
 
-function segment(from, to) {
-  return { x1: from.x, y1: from.y, x2: to.x, y2: to.y };
-}
-
-export function drawAxes(parent, geom, {
-  opacity = 1, axis = "#ffffff", grid = "#2a2a2a", gridMinor = "#191919", label = "#dddddd",
-} = {}) {
-  if (opacity <= 0.001) return;
-  for (const line of geom.grid) {
-    drawLine(parent, {
-      ...line, color: line.minor ? gridMinor : grid, width: 1, opacity: opacity * (line.minor ? 0.9 : 1),
-    });
-  }
-  drawLine(parent, { ...geom.xAxis, color: axis, width: 2.5, opacity });
-  drawLine(parent, { ...geom.yAxis, color: axis, width: 2.5, opacity });
-  drawPath(parent, arrowHeadPath(geom.xAxis.x1, geom.xAxis.y1, geom.xAxis.x2, geom.xAxis.y2, 12), {
-    fill: axis, color: axis, width: 0, opacity,
-  });
-  drawPath(parent, arrowHeadPath(geom.yAxis.x1, geom.yAxis.y1, geom.yAxis.x2, geom.yAxis.y2, 12), {
-    fill: axis, color: axis, width: 0, opacity,
-  });
-  for (const tick of geom.ticks) {
-    drawLine(parent, { x1: tick.x1, y1: tick.y1, x2: tick.x2, y2: tick.y2, color: axis, width: 2, opacity });
-    drawText(parent, {
-      x: tick.lx, y: tick.ly, text: tick.label, size: 16, color: label, anchor: tick.anchor, opacity, halo: 4,
-    });
-  }
+/** Same painter as Explain.drawAxes. */
+export function drawAxes(parent, geom, options) {
+  return paintAxes(parent, geom, options);
 }
 
 export function numberLine({ x, y, length, min, max, step = 1, value = 0 }) {
@@ -151,23 +63,18 @@ export function drawNumberLine(parent, line, { color = "#7ec8e3", label = "", op
   }
 }
 
-export function functionCurve({ fn, domain, samples = 120, reveal = 1, c2p }) {
-  const [start, end] = domain;
-  const shown = start + (end - start) * clamp(reveal);
-  if (!(shown > start)) return { points: [], d: "" };
-  const points = [];
-  const count = Math.max(2, samples);
-  for (let i = 0; i < count; i++) {
-    const x = start + (shown - start) * (i / (count - 1));
-    const y = fn(x);
-    if (!Number.isFinite(y)) continue;
-    points.push(c2p(x, y));
-  }
-  return { points, d: polylinePath(points) };
+/**
+ * Compatibility wrapper. New scenes call Explain.plotFunction(axes, f, options).
+ * Reveal is by arc length. `samples` is ignored: sampling is adaptive.
+ */
+export function functionCurve({ fn, domain, reveal = 1, c2p, axes, samples = 0 }) {
+  void samples;
+  const frame = axes || { c2p, xRange: domain, yRange: [-1e6, 1e6] };
+  return plotFunction(frame, fn, { domain, reveal });
 }
 
-export function drawCurve(parent, curve, { color = "#58c4dd", width = 4, opacity = 1 } = {}) {
-  drawPath(parent, curve.d, { color, width, opacity });
+export function drawCurve(parent, curve, { color = "#58c4dd", width = STROKE.curve, opacity = 1 } = {}) {
+  drawPath(parent, curve.d, { color, width: width || STROKE.curve, opacity });
 }
 
 export function pointOnCurve(fn, x, c2p) {
@@ -323,6 +230,7 @@ function layoutNode(node, size, colorMap, fallback) {
       baseline,
       glyphs: [{
         text: node.text, x: 0, y: baseline, size, color: colorMap[node.text] || fallback, bar: false,
+        italic: /^[A-Za-z]$/.test(node.text),
       }],
     };
   }
@@ -488,27 +396,48 @@ export function drawEquation(parent, layout, { x, baseline, opacity = 1, halo = 
     } else {
       drawText(parent, {
         x: gx, y: gy, text: glyph.text, size: glyph.size, color: glyph.color,
-        opacity: shown, anchor: "start", font: font || TYPE.math,
-        halo: halo == null ? Math.max(2, glyph.size * 0.08) : halo,
+        opacity: shown, anchor: "start",
+        font: glyph.italic ? TYPE.mathItalic : (font || TYPE.math),
+        italic: Boolean(glyph.italic),
+        halo: halo == null ? 0 : halo,
       });
     }
   }
 }
 
-/** Underbrace from x1 to x2, opening upward toward y and dipping by `depth`. */
+/**
+ * Crisp curly brace. The arms stay monotone and meet at one tip, so the
+ * stroke cannot kink the way a looping control point does.
+ * Positive depth hangs below y. Negative depth rises above y.
+ */
 export function bracePath(x1, x2, y, depth = 16) {
   const left = Math.min(x1, x2);
   const right = Math.max(x1, x2);
-  if (right - left < 10) return "";
+  const width = right - left;
+  if (width < 8) return "";
   const mid = (left + right) / 2;
-  const h = depth;
-  const tip = y + h;
+  const dir = depth < 0 ? -1 : 1;
+  const h = Math.min(Math.abs(depth), width * 0.38);
+  const rise = h * dir;
+  const hook = Math.min(h * 0.42, width * 0.09);
+  const yArm = y + rise * 0.62;
+  const tip = y + rise;
   return [
     `M ${num(left)} ${num(y)}`,
-    `C ${num(left)} ${num(y + h * 0.72)}, ${num(mid - h * 0.85)} ${num(y + h * 0.45)}, ${num(mid - h * 0.28)} ${num(tip - h * 0.08)}`,
-    `C ${num(mid - h * 0.08)} ${num(tip + h * 0.18)}, ${num(mid + h * 0.08)} ${num(tip + h * 0.18)}, ${num(mid + h * 0.28)} ${num(tip - h * 0.08)}`,
-    `C ${num(mid + h * 0.85)} ${num(y + h * 0.45)}, ${num(right)} ${num(y + h * 0.72)}, ${num(right)} ${num(y)}`,
+    `C ${num(left)} ${num(y + rise * 0.34)}, ${num(left + hook)} ${num(yArm)}, ${num(mid - hook)} ${num(yArm)}`,
+    `C ${num(mid - hook * 0.2)} ${num(yArm)}, ${num(mid)} ${num(y + rise * 0.78)}, ${num(mid)} ${num(tip)}`,
+    `C ${num(mid)} ${num(y + rise * 0.78)}, ${num(mid + hook * 0.2)} ${num(yArm)}, ${num(mid + hook)} ${num(yArm)}`,
+    `C ${num(right - hook)} ${num(yArm)}, ${num(right)} ${num(y + rise * 0.34)}, ${num(right)} ${num(y)}`,
   ].join(" ");
+}
+
+/**
+ * TexMorph. Matching glyphs slide; new operators fade in around them.
+ * Default is 1 second of ease-in-out cubic, the entropy-segment timing.
+ */
+export function texMorph(fromTex, toTex, t, start, runTime = 1, options) {
+  const s = easeInOutCubic(play(t, start, runTime, (value) => value));
+  return morphTex(fromTex, toTex, s, options);
 }
 
 export function pinnedLabel({ text, anchor, offset = { x: 14, y: -16 } }) {

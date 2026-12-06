@@ -30,6 +30,18 @@ The visible change should be underway just before the word it illustrates, and i
 
 Palette, type, and space. A restrained colorful scheme with a real margin scores high. Muddy fills, a tracked all-caps title glued to the top-left of every beat, and a footnote on every beat score low. Black or white is not required, and it is not worth points by itself. Math should look like math type.
 
+## Camera stability
+
+Watch the video in motion. A locked frame, or one smooth keyframed move that does not reverse, scores high. Handheld drift, noise, or a hold that jitters scores low. Stills cannot show this.
+
+## Line crispness
+
+Strokes and shapes are precise vectors. Wobble, roughen, or a hand-drawn curve scores low.
+
+## Resemblance to 3Blue1Brown
+
+Black field, Computer Modern, manim colors used for meaning, Write and Create timing, and one idea at a time. A rainbow palette or a shaky camera scores low even if the diagram is correct.
+
 ## Correctness
 
 Claims in the narration and on screen match the storyboard's sources and checks. A schematic may simplify scale and timing if it says so. A wrong mechanism, a fake measurement, or a formula the algebra does not support scores low even when the motion is good.
