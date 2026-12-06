@@ -2,11 +2,13 @@
 
 Scenes are pure functions of time. `window.__seek(seconds)` may run at any time, including a seek backward. Positions, opacity, camera, and text all come from `t`, the storyboard, and a declared `seed`. Do not call `Math.random`, read `Date.now` inside the seek, or add a velocity onto last frame's position.
 
-Shared helpers: `progress(t, start, end)`, `smooth`, `smoother`, `easeOutCubic`, `easeOutExpo`, `easeOutBack`, `easeInOutCubic`, `spring`, `anticipate`, `stagger`, `bridge`, `tween`, `hold`, `lerp`, `lerpPoint`, `stepped`, `beatClock`, `noise(seed, id, t)`, `unitHash`, `idle`. `noise` and `idle` are pure in `(seed, id, t)`. `noise` is in `[-1, 1]`. An optional fourth argument is another stream for the same id.
+Shared helpers: `progress`, `smooth` (manim's bezier ease-in-out), `linear`, `doubleSmooth`, `thereAndBack`, `play`, `laggedStart`, `writeGlyph`, `drawBorderThenFill`, `indicate`, `plotFunction`, `plotReveal`, `bindValue`, `cornerStow`, `hold`, `beatClock`. `smooth` is the default rate. `idle` and `cameraDrift` are disabled and return no motion.
 
-`easeOutExpo` and `easeOutCubic` stay in 0..1. `easeOutBack(t)` and `spring(tSeconds)` may pass 1 and then settle. `anticipate(t, when, lead, duration, easing)` finishes `lead` seconds before `when`. `stagger(t, index, start, step, duration, easing)` delays each sibling. `bridge(t, boundary, duration)` returns `{s, from, to}` across a beat change. `tween(from, to, s)` interpolates numbers and plain objects.
+`cameraFrame(keyframes, t)` eases explicit `{t, cx, cy, zoom}` keyframes with `smooth`. `lockedCamera()` is the frame to use unless a beat truly needs one move. `cameraTransform` is the SVG transform for a 1280×720 stage.
 
-`cameraFrame(keyframes, t, easing)` takes `{t, cx, cy, zoom}`. The default easing is `smooth`. Pass `easeInOutCubic` for a move from one framing to the next. `cameraDrift(frame, t, seed, amp)` adds a few pixels of screen-space drift. `cameraTransform` is the SVG transform for a 1280×720 stage.
+`plotFunction(axes, f, {domain, reveal, color})` samples `f`, including extra samples where the curvature is high, and splits the path at asymptotes. `reveal` is a fraction of arc length. `plotReveal(t, start, duration)` eases that fraction over 1.5 to 2.5 seconds. `drawPlot`, `drawTracer`, `areaUnderCurve`, and `curveLabelAnchor` use the same `axes.c2p` as `drawAxes`. Do not build a curve from a hardcoded path or a list of freehand points.
+
+`bindValue(value, bindings)` is the value tracker: every derived shape is a function of that one number. `cornerStow` shrinks a box into a corner instead of panning. `texMorph` slides matching equation glyphs and fades new operators in around them.
 
 `strokeReveal(length, reveal)` is the dash array and offset that draws a stroke on. `polylineLength` and `pointAlongPolyline(points, fraction)` measure a polyline. `composition(name)` is `pictureOnly`, `topCenter`, `leftColumn`, `rightRail`, or `bottomCenter`. `TYPE.math`, `TYPE.display`, and `TYPE.label` are the font stacks. Math type prefers Latin Modern Roman.
 
@@ -29,7 +31,10 @@ To add a domain (physics, chemistry, anything else): add `components/<domain>/<d
 
 | Id | Function | Role |
 | --- | --- | --- |
-| camera | `cameraFrame` | Pan and zoom from keyframes. `{t, cx, cy, zoom}`. |
+| camera | `cameraFrame` | Explicit pan and zoom keyframes. `{t, cx, cy, zoom}`. Default frame is `lockedCamera`. |
+| plot | `plotFunction` | `(axes, f, {domain, reveal, color})`. Adaptive samples, arc-length Create, 2.5px stroke. |
+| valueTracker | `bindValue` | One number, and the shapes derived from it. |
+| cornerStow | `cornerStow` | Shrink and park a box. `cornerStowTransform` is the SVG transform. |
 | callout | `calloutGeometry` | `{text, anchor, place, gap, maxWords}`. Leader line plus a short label. `overLimit` is true past `maxWords` (3 by default). |
 | highlight | `focusOpacity` | Dim ids that are not in `focusIds`. `DIM` is 0.3. |
 | scaleBar | `scaleBar` | `{zoom, micrometersPerWorldUnit, targetPx, unit}`. Length snaps to 1, 2, or 5 × 10ⁿ and stays near `targetPx`. |
@@ -61,7 +66,8 @@ All three domains call the shared module above. Software adds the objects a syst
 | --- | --- | --- |
 | numberLine | `numberLine` | `{x, y, length, min, max, step, value}`. `n2p(value)` places the pointer. |
 | axes | `axesGeometry` | `{origin, xRange, yRange, xLength, yLength, xStep, yStep, minorEvery}`. Returns `c2p`, `p2c`, ticks, grid, and the two axes. |
-| functionCurve | `functionCurve` | `{fn, domain, samples, reveal, c2p}`. `reveal` draws a prefix of the domain. `pointOnCurve(fn, x, c2p)` is the moving dot. |
+| functionCurve | `functionCurve` | Thin wrapper around `plotFunction`. Prefer `plotFunction(axes, f, options)`. |
+| texMorph | `texMorph` | `(fromTex, toTex, t, start, runTime, options)`. Matching glyphs slide. 1 second, ease-in-out. |
 | vector | `vectorGeometry` | `{from, to, extend}` in pixel space. |
 | equation | `layoutTex` | `{size, colorMap, color}`. Markup: `\frac`, `\cdot`, groups, parentheses, `^`, `_`. |
 | equationMorph | `morphTex` | `(fromTex, toTex, s, options)`. Matched glyph keys move; unmatched glyphs fade. `morphLayouts` does the same for two layouts that were built separately. |

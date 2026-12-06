@@ -1,0 +1,52 @@
+{
+  "title": "y equals x squared",
+  "domain": "math",
+  "palette": "manim",
+  "seed": 2,
+  "concept": {
+    "claim": "The graph of y = x squared is computed from the function and drawn by arc length.",
+    "derivation": "Every sample is the point (x, x^2), mapped through the same axes as the ticks.",
+    "worked_example": "At x = 2 the height is 4."
+  },
+  "prereqs": [
+    {"id": "square", "text": "Squaring a number multiplies it by itself.", "treatment": "assumed"}
+  ],
+  "misconceptions": [
+    {"id": "freehand", "counter": "The stroke is plotFunction of x squared. It is not a hardcoded path."}
+  ],
+  "color_bind": {
+    "curve": "#58C4DD",
+    "x": "#FFFF00"
+  },
+  "checks": {
+    "symbol": "x",
+    "expression": "x**2",
+    "derivative": "2*x",
+    "samples": [0, 1, 2],
+    "concrete": {"x": 2, "limit": 4}
+  },
+  "beats": [
+    {
+      "id": "axes",
+      "composition": "pictureOnly",
+      "takeaway": "Axes and ticks first.",
+      "narration": "Put down the axes. The ticks are the coordinate frame.",
+      "components": ["axes", "plot"]
+    },
+    {
+      "id": "curve",
+      "composition": "pictureOnly",
+      "takeaway": "y equals x squared, traced left to right.",
+      "narration": "Now draw y equals x squared, from the left end to the right, at an even pace along the stroke.",
+      "latex": "y=x^2",
+      "components": ["plot", "axes", "equation"]
+    },
+    {
+      "id": "area",
+      "composition": "bottomCenter",
+      "takeaway": "The shaded area uses the same samples.",
+      "narration": "The area under the curve is filled from those same points, up to the moving dot.",
+      "components": ["plot", "caption"]
+    }
+  ]
+}

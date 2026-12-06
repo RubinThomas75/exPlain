@@ -1,7 +1,7 @@
 {
   "title": "What is DNA",
   "domain": "biology",
-  "palette": "biologySchematic",
+  "palette": "manim",
   "style": "schematic",
   "seed": 11,
   "concept": {
@@ -22,11 +22,11 @@
     {"id": "any-base-pairs", "counter": "Letters land only as A-T and C-G pairs. No other pair is drawn."}
   ],
   "color_bind": {
-    "backbone": "#245c73",
-    "adenine": "#2a6f97",
-    "thymine": "#d4652f",
-    "cytosine": "#1f7a6b",
-    "guanine": "#b8860b"
+    "backbone": "#58C4DD",
+    "adenine": "#58C4DD",
+    "thymine": "#FC6255",
+    "cytosine": "#83C167",
+    "guanine": "#FFFF00"
   },
   "scale": {"cellMicrometers": 20, "cellWorldUnits": 520},
   "time_scale": {"mode": "slowed", "detail": "schematic, not real time"},

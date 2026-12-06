@@ -114,8 +114,8 @@ window.__seek = function (seconds) {
     const panelEdge = (786 - 640) / cam.zoom + cam.cx;
     domainEnd = Math.max(x0 + 0.2, Math.min(3.35, axes.p2c(panelEdge, 0).x - 0.05));
   }
-  const curve = ExplainMath.functionCurve({ fn: FN, domain: [-0.35, domainEnd], reveal, c2p: axes.c2p, samples: 140 });
-  ExplainMath.drawCurve(world, curve, { color: colors.curve, width: 4.5, opacity: reveal });
+  const curve = Explain.plotFunction(axes, FN, { domain: [-0.35, domainEnd], reveal, color: colors.curve });
+  Explain.drawPlot(world, curve, { opacity: reveal > 0 ? 1 : 0 });
   const h = stepH(index, p);
   const here = ExplainMath.pointOnCurve(FN, x0, axes.c2p);
   const pointOpacity = index === 0 ? Explain.smooth(Explain.progress(p, 0.34, 0.55)) : 1;

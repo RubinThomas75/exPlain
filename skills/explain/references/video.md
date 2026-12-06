@@ -10,22 +10,20 @@ When authoring continuous motion, make the scene a function of timestamp and pla
 
 ## Motion
 
-The picture should feel continuous, not like a deck of slides. These are the defaults. A beat that only fades its opacity in, then sits still while the sentence continues, is a failed beat.
+The default is a 3Blue1Brown frame: flat black, Computer Modern, crisp vectors, and `smooth` (manim's ease-in-out) on every appearance. Read [the style guide](style.md). The camera stays locked. A frozen hold of one or two seconds after a new object is correct. Do not add noise to keep a frame alive.
 
-- Entrances use `easeOutExpo`, `easeOutBack`, or `spring`. `smooth` is for a crossfade, not for every move. `easeOutBack` and `spring` overshoot: use that on scale and position, and `clamp` it before using it as opacity.
-- Several siblings (bars, bases, ions, chips) use `stagger`, not one shared fade.
-- Strokes draw on with `strokeReveal` or `functionCurve`'s `reveal`. They do not appear at full length.
-- A cue lands slightly before the spoken word. `anticipate(t, when, lead)` finishes `lead` seconds (about 0.14) before `when`. Place `when` at the phrase, as a fraction of the beat, in the same order as the narration.
-- The camera is one `cameraFrame` list across the beats when the subject is the same object getting closer. Pass `easeInOutCubic` for that move. A locked zoom of 1 is a choice you can justify, not the default.
-- At a beat boundary, carry something across. `bridge` blends the two states and `tween` moves shared anchors. Hard-cut only when the subject truly changes, and even then overlap the outgoing shape for about half a second.
-- During a hold, `idle` or `cameraDrift` keeps the frame alive. A frozen frame under a moving sentence is a failure.
+- The default rate is `smooth`. `play`, `plotReveal`, `Write` (`writeGlyph`), and `Create` (`strokeReveal` or arc-length `plotFunction`) use it. `thereAndBack` is for `indicate`. `doubleSmooth` is for `drawBorderThenFill`. Do not use `spring`, `idle`, or `cameraDrift`.
+- Several siblings use `laggedStart` (lag ratio 0.05) or `dataCascade`. A layer cascade may stagger by about half a second.
+- Graphs use `plotFunction(axes, f, {domain, reveal, color})` only. Sample the real function. Never hand-draw a curve, and never reveal it by x. `plotReveal` is 1.5 to 2.5 seconds of `smooth`, traced by arc length. Draw axes first (`axesReveal` / `drawAxes`), then the curve, then a label in the curve's color. A tracer dot and `areaUnderCurve` use the same axes.
+- One number drives linked shapes through `bindValue`. When the subject must leave center, `cornerStow` parks it. A camera keyframe is a rare, explicit, smooth move with no reversal. `lockedCamera()` is the default.
+- `cameraDrift` and `idle` return zeros. Do not call them.
 - Every value stays a pure function of `t`, the storyboard, and the seed. No `Math.random`, no `Date.now`, no velocity stored from the previous frame.
 
 ## Design
 
 Color is welcome. Black and white are options, not the target, and not something to force. The failure mode to avoid is a muddy field, a tracked all-caps title glued to the top-left, and the same footnote on every beat.
 
-- Pick a palette for this video and say why in a sentence you could defend. `biologySchematic` is a light cell field. `paper` is a warm light field for math or a diagram that wants air. `dusk` is a deep colored field with luminous accents. `software` is a clean dark ink for a mechanism. `manim` is the high-contrast blackboard, available when that contrast is the idea. Do not use the same palette for both videos in a pair just because the domain matches.
+- The default palette is `manim`: background `#000000`, white and grey for the frame, and the manim constants for the subject. Blue `#58C4DD` is positive, red `#FC6255` is negative, green `#83C167` is a good or low value, yellow `#FFFF00` is attention. Opacity encodes magnitude (`signedInk`). `biologySchematic`, `software`, `paper`, and `dusk` remain optional. Do not invent a second palette of unnamed hex values.
 - One ground, one ink, one accent, plus `color_bind` for the entities the viewer tracks. Leave a wide margin. One focal object.
 - `composition(name)` places an optional phrase. The names are `pictureOnly`, `topCenter`, `leftColumn`, `rightRail`, and `bottomCenter`. Change it between beats. At least one beat is `pictureOnly`. A title, when you use one, is a short serif phrase, not small tracked capitals.
 - Equations go through `layoutTex`. The math font stack is `Explain.TYPE.math` (Latin Modern, then TeX Gyre Termes). On a light field pass `halo: 0`.

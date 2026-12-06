@@ -15,6 +15,7 @@ REPO = ROOT.parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 from components.assemble import inline_components
+from explain.stability import check_frame_dir
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
@@ -79,6 +80,9 @@ def main():
         stage = folder / "stage.html"
         stage.write_text(html, encoding="utf-8")
         run("node", str(ROOT / "render_frames.mjs"), args.chrome, str(stage), str(frames), str(FPS))
+        jitter = check_frame_dir(folder)
+        if jitter:
+            raise ValueError("Camera or scene jitter during a hold:\n" + "\n".join(jitter[:8]))
         encode_video(folder, frames, args.output.absolute())
         if args.preview:
             with args.preview.open("x", encoding="utf-8") as preview:

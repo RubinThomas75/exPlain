@@ -6,6 +6,9 @@
       "global": "Explain",
       "components": {
         "camera": "cameraFrame",
+        "plot": "plotFunction",
+        "valueTracker": "bindValue",
+        "cornerStow": "cornerStow",
         "callout": "calloutGeometry",
         "highlight": "focusOpacity",
         "scaleBar": "scaleBar",
@@ -24,6 +27,7 @@
         "vector": "vectorGeometry",
         "equation": "layoutTex",
         "equationMorph": "morphTex",
+        "texMorph": "texMorph",
         "brace": "bracePath",
         "pinnedLabel": "pinnedLabel",
         "valueReadout": "tabularNumber",
@@ -45,6 +49,11 @@
         "dnaHelix": "dnaHelix",
         "processCycle": "processCycle"
       }
+    },
+    "fonts": {
+      "path": "components/shared/fonts.mjs",
+      "global": "ExplainFonts",
+      "components": {}
     },
     "software": {
       "path": "components/software/software.mjs",

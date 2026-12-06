@@ -1,7 +1,7 @@
 {
   "title": "The derivative of x squared",
   "domain": "math",
-  "palette": "dusk",
+  "palette": "manim",
   "seed": 7,
   "concept": {
     "claim": "The derivative of x squared is 2x.",
@@ -16,10 +16,10 @@
     {"id": "height-is-slope", "counter": "The readout is the difference quotient. The point stays on the curve while that slope changes."}
   ],
   "color_bind": {
-    "x": "#ffb15a",
-    "h": "#7ec8e3",
-    "slope": "#f0c36a",
-    "curve": "#6ddec8"
+    "x": "#FFFF00",
+    "h": "#58C4DD",
+    "slope": "#83C167",
+    "curve": "#58C4DD"
   },
   "checks": {
     "symbol": "x",

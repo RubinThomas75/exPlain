@@ -15,9 +15,9 @@
     "Tell a pump from an open channel."
   ],
   "misconceptions": [
-    {"id": "suction", "counter": "Ions wander and miss the sites before they bind. The pump does not suck them in."},
+    {"id": "suction", "counter": "Ions move toward a site on an eased path and fall back before they bind. The pump does not suck them in."},
     {"id": "channel", "counter": "The working protein is labeled pump. A closed channel beside it never opens."},
-    {"id": "agency", "counter": "Background ions keep drifting on every beat, including while the pump is the focus."}
+    {"id": "agency", "counter": "Background ions stay put. Only a binding move carries an ion, and the membrane outline does not wobble."}
   ],
   "principles": ["no-agency", "many-misses", "no-suction", "energy-source", "consistent-color", "one-step-per-beat"],
   "stoichiometry": {"na_out": 3, "k_in": 2, "atp": 1},

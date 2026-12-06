@@ -43,8 +43,11 @@ export function organelle({ kind = "vesicle", cx, cy, rx, ry, rotation = 0 }) {
 
 export function membraneBilayer({
   x, y, length = 420, thickness = 64, lipids = 20, seed = 1, t = 0,
-  jiggle = 2.2, curvature = 0, gaps = [],
+  jiggle = 0, curvature = 0, gaps = [],
 }) {
+  // jiggle, seed, and t are accepted and ignored. A bilayer is a crisp
+  // schematic: even heads, straight tails, no time-varying noise.
+  void seed; void t; void jiggle;
   const heads = [];
   const tails = [];
   const step = length / lipids;
@@ -52,14 +55,12 @@ export function membraneBilayer({
     const px = x - length / 2 + (i + 0.5) * step;
     if (gaps.some(gap => Math.abs(px - gap.x) < gap.width / 2)) continue;
     const bow = curvature * ((px - x) / (length / 2)) ** 2 * 18;
-    const outer = jiggle * noise(seed, `lipid-out-${i}`, t);
-    const inner = jiggle * noise(seed, `lipid-in-${i}`, t);
-    const yOut = y - thickness / 2 + bow + outer;
-    const yIn = y + thickness / 2 + bow + inner;
+    const yOut = y - thickness / 2 + bow;
+    const yIn = y + thickness / 2 + bow;
     heads.push({ x: px, y: yOut, r: 8, leaflet: "out" });
     heads.push({ x: px, y: yIn, r: 8, leaflet: "in" });
-    tails.push({ x1: px + outer * 0.2, y1: yOut + 8, x2: px + 2, y2: y + bow - 2 });
-    tails.push({ x1: px + inner * 0.2, y1: yIn - 8, x2: px - 2, y2: y + bow + 2 });
+    tails.push({ x1: px, y1: yOut + 8, x2: px, y2: y + bow - 2 });
+    tails.push({ x1: px, y1: yIn - 8, x2: px, y2: y + bow + 2 });
   }
   return { heads, tails, midY: y, length, thickness };
 }
@@ -73,27 +74,29 @@ export function channelState(state) {
 }
 
 export function channelGeometry({ x, y, state = "closed", seed = 1, t = 0, height = 118 }) {
+  void seed; void t;
   const open = channelState(state);
-  const jiggle = noise(seed, "channel", t) * 1.1;
   return {
-    x: x + jiggle * 0.3,
+    x,
     y,
     rx: 30,
     ry: height / 2,
     pore: 3.5 + open * 16,
     open,
-    jiggle,
+    jiggle: 0,
   };
 }
 
-export function proteinBlob({ x, y, rx, ry, seed = 1, t = 0, jiggle = 2, points = 28 }) {
-  const pts = [];
-  for (let i = 0; i < points; i++) {
-    const angle = (i / points) * Math.PI * 2;
-    const radial = 1 + noise(seed, `blob-${i}`, t, 3) * (jiggle / Math.max(rx, ry));
-    pts.push({ x: x + Math.cos(angle) * rx * radial, y: y + Math.sin(angle) * ry * radial });
-  }
-  return { d: polylinePath(pts, true), points: pts };
+/** A crisp ellipse. seed, t, and jiggle do not move the outline. */
+export function proteinBlob({ x, y, rx, ry, seed = 1, t = 0, jiggle = 0, points = 28 }) {
+  void seed; void t; void jiggle; void points;
+  const d = [
+    `M ${num(x - rx)} ${num(y)}`,
+    `A ${num(rx)} ${num(ry)} 0 1 0 ${num(x + rx)} ${num(y)}`,
+    `A ${num(rx)} ${num(ry)} 0 1 0 ${num(x - rx)} ${num(y)}`,
+    "Z",
+  ].join(" ");
+  return { d, points: [] };
 }
 
 /** conformation: 0 cytoplasm-open, 1 extracellular-open, ~0.5 occluded. */
@@ -180,7 +183,7 @@ export function plannedMisses(seed, id, fractions, start, end) {
  * `site` (which the caller may move). After releaseAt it wanders around `exit`.
  */
 export function bindingPose({
-  seed, id, t, home, site, exit = null, wanderRadius = 16,
+  seed, id, t, home, site, exit = null, wanderRadius = 0,
   missAt = [], missReach = 0.8, bindAt = null, releaseAt = null,
 }) {
   const wander = brownianPoint(seed, id, t, home, wanderRadius, 1);
@@ -209,15 +212,16 @@ export function bindingPose({
   };
 }
 
-export function dnaHelix({ x, y, length = 120, amplitude = 16, turns = 4.5, samples = 48, t = 0, phaseSpeed = 0.55 }) {
+export function dnaHelix({ x, y, length = 120, amplitude = 16, turns = 4.5, samples = 64, t = 0, phase = 0, phaseSpeed = 0 }) {
   const backboneA = [];
   const backboneB = [];
   const rungs = [];
-  const phase = t * phaseSpeed;
+  // phaseSpeed stays available for an explicit spin. The default is a still helix.
+  const spin = phase + t * phaseSpeed;
   for (let i = 0; i <= samples; i++) {
     const u = i / samples;
     const along = x - length / 2 + u * length;
-    const angle = phase + u * turns * Math.PI * 2;
+    const angle = spin + u * turns * Math.PI * 2;
     const a = Math.sin(angle);
     const b = Math.sin(angle + Math.PI);
     const top = { x: along, y: y + a * amplitude };
