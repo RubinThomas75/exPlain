@@ -1,0 +1,3 @@
+# Kokoro-82M narration via ONNX Runtime. Wheels cover macOS, Linux, and Windows.
+# The package bundles espeak-ng, so a system espeak install is only needed as a fallback voice.
+kokoro-onnx>=0.6.1

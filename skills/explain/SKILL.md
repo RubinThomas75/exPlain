@@ -20,6 +20,8 @@ Sketch the explanation before producing the output. Give each section or scene o
   - Biology: [Biology](references/domains/biology.md).
   Pick the domain whose pictures the viewer has to follow. All three domains share the core in the [component API](references/components.md): camera, timeline, callouts, highlight, palettes, and captions. Read that API before writing a scene, and run `python3 -m explain.video_domains` on the storyboard before drawing. To add a domain such as physics or chemistry, add a pipeline note, a component module, and a registry entry. Reuse the shared core instead of copying it.
 
-For narrated videos, use AI-generated speech from the invoking host when it can export audio. Otherwise use an authorized AI voice provider. Use the system voice only when neither AI option is available. Follow the video guide for voice direction and clip handoff.
+For a narrated video, install Kokoro and let the exporter speak. From the repository root run `pip install -r requirements.txt` and `python3 renderers/video/tts.py --download`, then run the exporter with no narration flags. Kokoro (voice `af_heart`) is the default. A storyboard `voice` or `tts` field, or `--voice` and `--backend`, can choose another Kokoro voice or force `kokoro` or `system`. Follow [Video](references/video.md).
+
+If the exporter prints a warning that Kokoro is unavailable, the export continues with the system voice. Tell the requester that warning, including the fix it names. Do not stop the export when a system voice is available. An environment that cannot install packages or download weights, such as a sandbox without a network, should still run the exporter and use that fallback. If there is no Kokoro warning, the video was narrated with Kokoro.
 
 Check the final artifact in its delivery format. Read prose in order, render diagrams at their intended size, and inspect video frames against the narration.
