@@ -45,6 +45,17 @@ class StoryboardSchemaTests(unittest.TestCase):
         plan["beats"][0]["components"] = ["axes", "fluxCapacitor"]
         self.assertTrue(any("fluxCapacitor" in error for error in check_storyboard(plan)))
 
+    def test_series_partial_sums_and_a_biology_storyboard_without_a_pump(self):
+        plan = storyboard("derivative-x2")
+        plan["checks"] = {
+            "kind": "series", "term": "1/k", "index": "k",
+            "partial_sums": ["1", "3/2", "5/2"],
+        }
+        self.assertTrue(any("not 5/2" in error for error in check_storyboard(plan)))
+        plan = storyboard("sodium-potassium-pump")
+        del plan["stoichiometry"]
+        self.assertEqual(check_storyboard(plan), [])
+
     def test_biology_rejects_a_missing_license(self):
         plan = storyboard("sodium-potassium-pump")
         del plan["license"]

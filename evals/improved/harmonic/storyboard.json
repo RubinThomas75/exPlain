@@ -1,0 +1,70 @@
+{
+  "title": "The harmonic series",
+  "domain": "math",
+  "palette": "paper",
+  "seed": 5,
+  "concept": {
+    "claim": "The harmonic series diverges. Its terms go to zero, and the partial sums are still unbounded.",
+    "derivation": "Group later terms so each block is at least one half, and compare the sum with the area under 1/x, which grows without a bound.",
+    "worked_example": "The first four partial sums are 1, 3/2, 11/6, and 25/12."
+  },
+  "prereqs": [
+    {"id": "fractions", "text": "One over n gets smaller as n grows.", "treatment": "assumed"},
+    {"id": "area", "text": "The area under a positive curve keeps accumulating.", "treatment": "taught"}
+  ],
+  "misconceptions": [
+    {"id": "terms-vanish", "counter": "The bars shrink toward zero while the running total is still climbing past a line that itself has to move up."}
+  ],
+  "color_bind": {
+    "term": "#2a6f97",
+    "sum": "#d4533a",
+    "curve": "#1f7a6b",
+    "group": "#c48a12"
+  },
+  "checks": {
+    "kind": "series",
+    "index": "k",
+    "term": "1/k",
+    "partial_sums": ["1", "3/2", "11/6", "25/12", "137/60"]
+  },
+  "beats": [
+    {
+      "id": "terms",
+      "composition": "pictureOnly",
+      "takeaway": "One, then a half, then a third.",
+      "narration": "Add one, then one half, then one third, then one fourth, and keep going. This is the harmonic series.",
+      "cues": [{"phrase": "one half", "id": "bars"}],
+      "components": ["caption"]
+    },
+    {
+      "id": "shrink",
+      "composition": "bottomCenter",
+      "takeaway": "Smaller terms do not settle the sum.",
+      "narration": "Each new term is smaller than the one before it. The terms head toward zero. It is tempting to think the total has to settle.",
+      "components": ["caption", "camera"]
+    },
+    {
+      "id": "groups",
+      "composition": "topCenter",
+      "takeaway": "Each group adds another half.",
+      "narration": "Group them. One half stands alone. The next two terms are at least a half. The next four are at least a half again. Every group adds another half.",
+      "cues": [{"phrase": "Group", "id": "braces"}],
+      "components": ["brace", "caption"]
+    },
+    {
+      "id": "integral",
+      "composition": "leftColumn",
+      "takeaway": "The area under one over x has no ceiling.",
+      "narration": "Set the bars against the curve of one over x. The rectangles keep adding area, and that area grows without a bound, the way a logarithm does.",
+      "latex": "H_n=1+\\frac{1}{2}+\\frac{1}{3}+\\cdots",
+      "components": ["axes", "functionCurve", "equation", "equationMorph", "camera"]
+    },
+    {
+      "id": "diverges",
+      "composition": "bottomCenter",
+      "takeaway": "The partial sums are unbounded.",
+      "narration": "The partial sums pass any height you pick. Terms going to zero is not enough. The harmonic series diverges.",
+      "components": ["valueReadout", "equation", "caption"]
+    }
+  ]
+}

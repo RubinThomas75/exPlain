@@ -2,9 +2,15 @@
 
 Scenes are pure functions of time. `window.__seek(seconds)` may run at any time, including a seek backward. Positions, opacity, camera, and text all come from `t`, the storyboard, and a declared `seed`. Do not call `Math.random`, read `Date.now` inside the seek, or add a velocity onto last frame's position.
 
-Shared helpers: `progress(t, start, end)`, `smooth`, `smoother`, `hold`, `lerp`, `lerpPoint`, `stepped`, `beatClock`, `noise(seed, id, t)`, `unitHash`. `noise` is in `[-1, 1]`. An optional fourth argument is another stream for the same id. `cameraFrame(keyframes, t)` takes `{t, cx, cy, zoom}` and eases with `smooth`. `cameraTransform` is the SVG transform for a 1280×720 stage.
+Shared helpers: `progress(t, start, end)`, `smooth`, `smoother`, `easeOutCubic`, `easeOutExpo`, `easeOutBack`, `easeInOutCubic`, `spring`, `anticipate`, `stagger`, `bridge`, `tween`, `hold`, `lerp`, `lerpPoint`, `stepped`, `beatClock`, `noise(seed, id, t)`, `unitHash`, `idle`. `noise` and `idle` are pure in `(seed, id, t)`. `noise` is in `[-1, 1]`. An optional fourth argument is another stream for the same id.
 
-Palettes are `palette(name)`: `manim`, `biologySchematic`, `software`. The registry lists them. Pass colors into components; do not invent a second palette inside a scene.
+`easeOutExpo` and `easeOutCubic` stay in 0..1. `easeOutBack(t)` and `spring(tSeconds)` may pass 1 and then settle. `anticipate(t, when, lead, duration, easing)` finishes `lead` seconds before `when`. `stagger(t, index, start, step, duration, easing)` delays each sibling. `bridge(t, boundary, duration)` returns `{s, from, to}` across a beat change. `tween(from, to, s)` interpolates numbers and plain objects.
+
+`cameraFrame(keyframes, t, easing)` takes `{t, cx, cy, zoom}`. The default easing is `smooth`. Pass `easeInOutCubic` for a move from one framing to the next. `cameraDrift(frame, t, seed, amp)` adds a few pixels of screen-space drift. `cameraTransform` is the SVG transform for a 1280×720 stage.
+
+`strokeReveal(length, reveal)` is the dash array and offset that draws a stroke on. `polylineLength` and `pointAlongPolyline(points, fraction)` measure a polyline. `composition(name)` is `pictureOnly`, `topCenter`, `leftColumn`, `rightRail`, or `bottomCenter`. `TYPE.math`, `TYPE.display`, and `TYPE.label` are the font stacks. Math type prefers Latin Modern Roman.
+
+Palettes are `palette(name)`: `manim`, `biologySchematic`, `software`, `paper`, `dusk`. The registry lists them. Pass colors into components. A scene may bind entities with `color_bind`. It should not invent a second full palette of unnamed hex values.
 
 ## How a scene gets the code
 

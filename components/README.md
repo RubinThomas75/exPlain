@@ -4,7 +4,7 @@ Shared drawing code for exPlain videos, split by domain.
 
 | Module | Global in a scene | Use |
 | --- | --- | --- |
-| `shared/core.mjs` | `Explain` | Time, seeded noise, camera, labels, highlight, scale bar, captions, palettes. Used by every domain. |
+| `shared/core.mjs` | `Explain` | Time, easing, springs, camera, labels, highlight, scale bar, captions, palettes. Used by every domain. |
 | `software/software.mjs` | `ExplainSoftware` | Documents, fan-out, request arrows, routes, browser, video, and code panels, nodes |
 | `math/math.mjs` | `ExplainMath` | Axes, curves, vectors, equations, braces, readouts |
 | `biology/biology.mjs` | `ExplainBiology` | Cells, membranes, proteins, binding, Brownian motion, DNA, cycles |

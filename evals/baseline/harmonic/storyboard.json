@@ -1,0 +1,67 @@
+{
+  "title": "The harmonic series",
+  "domain": "math",
+  "palette": "manim",
+  "seed": 5,
+  "concept": {
+    "claim": "The harmonic series diverges. Its terms go to zero, and the partial sums are still unbounded.",
+    "derivation": "Group terms to add another half forever, and compare the sum with the area under 1/x, whose antiderivative is the logarithm.",
+    "worked_example": "One plus one half plus one third plus one fourth is twenty-five twelfths, already more than two."
+  },
+  "prereqs": [
+    {"id": "fractions", "text": "One over n gets smaller as n grows.", "treatment": "assumed"},
+    {"id": "area", "text": "The area under a positive curve keeps accumulating.", "treatment": "taught"}
+  ],
+  "misconceptions": [
+    {
+      "id": "terms-vanish",
+      "counter": "The bars shrink toward zero while a running total is still climbing."
+    }
+  ],
+  "color_bind": {
+    "term": "#58c4dd",
+    "sum": "#fc6255",
+    "curve": "#ffff00",
+    "group": "#83c167"
+  },
+  "checks": {
+    "symbol": "x",
+    "expression": "log(x)",
+    "derivative": "1/x",
+    "samples": [1, 2, 4],
+    "concrete": {"x": 1, "limit": 1}
+  },
+  "beats": [
+    {
+      "id": "terms",
+      "takeaway": "The harmonic series adds one, then one half, then one third, and so on.",
+      "narration": "Add one, then one half, then one third, then one fourth, and keep going. This is the harmonic series.",
+      "components": ["axes", "caption"]
+    },
+    {
+      "id": "shrink",
+      "takeaway": "The terms shrink toward zero. That does not settle the sum.",
+      "narration": "Each new term is smaller than the one before it. The terms head toward zero. It is tempting to think the total has to settle.",
+      "components": ["axes", "caption"]
+    },
+    {
+      "id": "groups",
+      "takeaway": "Grouped terms keep adding another half.",
+      "narration": "Group them. One half stands alone. The next two terms are at least a half. The next four are at least a half again. Every group adds another half.",
+      "components": ["brace", "caption"]
+    },
+    {
+      "id": "integral",
+      "takeaway": "The area under one over x grows without a ceiling.",
+      "narration": "Set the bars against the curve of one over x. The derivative of the natural log is one over x, so the area under that curve is a logarithm, and a logarithm grows without a ceiling.",
+      "latex": "\\frac{d}{dx}ln x=\\frac{1}{x}",
+      "components": ["axes", "functionCurve", "equation", "caption"]
+    },
+    {
+      "id": "diverges",
+      "takeaway": "The partial sums are unbounded, so the series diverges.",
+      "narration": "The partial sums pass any height you pick. Terms going to zero is not enough. The harmonic series diverges.",
+      "components": ["axes", "valueReadout", "caption"]
+    }
+  ]
+}

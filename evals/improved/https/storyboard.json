@@ -1,0 +1,42 @@
+{
+  "title": "How HTTPS works",
+  "domain": "software",
+  "palette": "software",
+  "seed": 13,
+  "concept": {
+    "claim": "HTTPS authenticates the server with a certificate, agrees a shared secret, and then encrypts the traffic symmetrically. The lock is about the transport, not the truth of the page."
+  },
+  "beats": [
+    {
+      "id": "pair",
+      "composition": "pictureOnly",
+      "takeaway": "A private conversation, and a check on the server.",
+      "narration": "HTTPS keeps a conversation between your browser and a server private, and it checks who that server claims to be.",
+      "components": ["node", "camera"]
+    },
+    {
+      "id": "certificate",
+      "composition": "bottomCenter",
+      "takeaway": "A signed certificate names the server.",
+      "narration": "The server presents a certificate. The browser checks that a trusted authority signed it, and reads the public key inside.",
+      "cues": [{"phrase": "certificate", "id": "card"}, {"phrase": "checks", "id": "check"}],
+      "components": ["documentSheet", "node", "camera", "caption"]
+    },
+    {
+      "id": "secret",
+      "composition": "topCenter",
+      "takeaway": "A shared secret. The certificate is not the encryption.",
+      "narration": "They then agree a shared secret. In modern TLS the certificate authenticates the server. It does not, by itself, encrypt the pages you load.",
+      "cues": [{"phrase": "shared secret", "id": "meet"}],
+      "components": ["requestArrow", "node", "camera", "caption"]
+    },
+    {
+      "id": "tunnel",
+      "composition": "leftColumn",
+      "takeaway": "Traffic rides inside symmetric encryption.",
+      "narration": "After that handshake, requests and pages travel under symmetric encryption. A lock means the transport is protected. It does not mean the words on the page are true.",
+      "cues": [{"phrase": "travel", "id": "packet"}],
+      "components": ["requestArrow", "node", "camera", "highlight", "caption"]
+    }
+  ]
+}

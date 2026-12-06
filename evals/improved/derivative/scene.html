@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The derivative of x squared</title>
+<style>
+  body { margin: 0; background: #141b24 }
+  svg { display: block; width: 1280px; height: 720px }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center }
+  .control button { font: 600 14px system-ui, sans-serif; border: 0; border-radius: 5px; padding: 7px 12px }
+  .control input { width: 100% }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px system-ui, sans-serif }
+</style>
+<!--EXPLAIN_COMPONENTS shared math-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="The derivative of x squared">
+  <rect id="bg" width="1280" height="720"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "dusk");
+const colors = timeline.color_bind;
+const FN = (x) => x * x;
+const AX = {
+  origin: { x: 110, y: 560 }, xRange: [-0.4, 3.5], yRange: [-1, 12],
+  xLength: 700, yLength: 430, xStep: 1, yStep: 2,
+};
+
+function at(index, frac) {
+  const beat = timeline.beats[index];
+  return beat.start + (beat.frames / timeline.fps) * frac;
+}
+function caption(beat, p) {
+  const layout = Explain.composition(beat.composition || "pictureOnly");
+  if (!layout.caption) return;
+  Explain.drawText(screen, {
+    x: layout.caption.x, y: layout.caption.y, text: beat.takeaway, size: layout.caption.size,
+    anchor: layout.caption.anchor, color: theme.text, font: Explain.TYPE.display,
+    opacity: Explain.easeOutExpo(Explain.progress(p, 0.02, 0.2)), halo: 0,
+  });
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const { t, index, beat, start, dur, local } = clock;
+  const p = dur > 0 ? local / dur : 0;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+  const axes = ExplainMath.axesGeometry(AX);
+  const here = ExplainMath.pointOnCurve(FN, 2, axes.c2p);
+  const keys = [
+    { t: at(0, 0), cx: 460, cy: 390, zoom: 1 },
+    { t: at(1, 0.22), cx: here.x, cy: here.y + 20, zoom: 1.42 },
+    { t: at(2, 0.12), cx: 520, cy: 400, zoom: 1.02 },
+    { t: at(4, 0.18), cx: 430, cy: 400, zoom: 0.94 },
+  ];
+  const cam = Explain.cameraDrift(Explain.cameraFrame(keys, t, Explain.easeInOutCubic), t, timeline.seed, 5);
+  world.setAttribute("transform", Explain.cameraTransform(cam));
+
+  const axesIn = Explain.anticipate(t, at(0, 0.18), 0.08, 0.35, Explain.easeOutExpo);
+  ExplainMath.drawAxes(world, axes, {
+    opacity: Math.max(axesIn, index === 0 ? 0 : 1), axis: theme.text, grid: theme.grid,
+    gridMinor: theme.gridMinor, label: theme.secondary,
+  });
+  const reveal = index === 0 ? Explain.anticipate(t, at(0, 0.42), 0.1, 0.5, Explain.easeOutExpo) : 1;
+  const curve = ExplainMath.functionCurve({ fn: FN, domain: [-0.2, 3.25], reveal, c2p: axes.c2p, samples: 120 });
+  ExplainMath.drawCurve(world, curve, { color: colors.curve, width: 4.5, opacity: Math.max(reveal, 0) });
+  const pointIn = Explain.spring(Math.max(0, t - (at(0, 0.55) - 0.16)), { stiffness: 200, damping: 15 });
+  const wobble = Explain.idle(timeline.seed, "point", t, 1.2);
+  if (pointIn > 0.02) {
+    Explain.drawCircle(world, {
+      x: here.x + wobble.x, y: here.y + wobble.y, r: 8 * Math.min(pointIn, 1.15),
+      fill: colors.x, opacity: Explain.clamp(pointIn),
+    });
+  }
+
+  let h = null;
+  if (index === 1) {
+    const shown = Explain.anticipate(t, at(1, 0.28), 0.12, 0.4, Explain.easeOutBack);
+    const shrink = Explain.anticipate(t, at(1, 0.78), 0.12, 0.55, Explain.easeOutExpo);
+    h = shown < 0.02 ? null : Explain.lerp(1.05, 0.045, Explain.clamp(shrink));
+  } else if (index === 2) {
+    h = Explain.lerp(0.7, 0.03, Explain.easeOutExpo(Explain.progress(p, 0.12, 0.82)));
+  } else if (index === 3) {
+    h = Explain.lerp(0.55, 0.03, Explain.easeOutExpo(Explain.progress(p, 0.18, 0.8)));
+  }
+  if (h != null) {
+    const there = ExplainMath.pointOnCurve(FN, 2 + h, axes.c2p);
+    const secant = ExplainMath.vectorGeometry({ from: here, to: there, extend: 16 });
+    const line = Explain.polylineLength([{ x: secant.x1, y: secant.y1 }, { x: secant.x2, y: secant.y2 }]);
+    const draw = Explain.strokeReveal(line, Explain.clamp(Explain.anticipate(t, at(1, 0.4), 0.08, 0.28, Explain.easeOutExpo) || (index > 1 ? 1 : 0)));
+    Explain.drawLine(world, { ...secant, color: colors.slope, width: 3.5, dash: draw.dasharray, offset: draw.dashoffset });
+    Explain.drawCircle(world, { x: there.x, y: there.y, r: 6, fill: colors.h });
+    const onA = axes.c2p(2, 0);
+    const onB = axes.c2p(2 + h, 0);
+    const brace = ExplainMath.bracePath(onA.x, onB.x, onA.y + 8, 16);
+    if (brace) {
+      Explain.drawPath(world, brace, { color: colors.h, width: 2 });
+      Explain.drawText(world, {
+        x: (onA.x + onB.x) / 2, y: onA.y + 42, text: "h", size: 22, color: colors.h,
+        anchor: "middle", font: Explain.TYPE.math, halo: 0,
+      });
+    }
+  }
+  if (index === 4) {
+    const slope = ExplainMath.differenceQuotient(FN, 2, 1e-5);
+    const a = axes.c2p(1.15, FN(2) + slope * -0.85);
+    const b = axes.c2p(2.85, FN(2) + slope * 0.85);
+    const tangent = ExplainMath.vectorGeometry({ from: a, to: b });
+    const shown = Explain.anticipate(t, at(4, 0.28), 0.1, 0.4, Explain.easeOutExpo);
+    Explain.drawLine(world, { ...tangent, color: colors.slope, width: 3.5, opacity: shown });
+  }
+
+  const steps = beat.latex_steps || (beat.latex ? [beat.latex] : null);
+  if (steps) {
+    const phase = Explain.stepped(t, start + dur * 0.06, start + dur * 0.84, steps.length, Math.min(0.4, dur * 0.12));
+    const options = { size: index === 4 ? 64 : 42, colorMap: { x: colors.x, h: colors.h }, color: theme.text };
+    const from = ExplainMath.layoutTex(steps[phase.index], options);
+    const laid = phase.blend > 0
+      ? ExplainMath.morphLayouts(from, ExplainMath.layoutTex(steps[phase.next], options), phase.blend)
+      : from;
+    const eqX = index === 4 ? 780 : 820;
+    ExplainMath.drawEquation(screen, laid, {
+      x: eqX, baseline: index === 4 ? 250 : 220,
+      opacity: Explain.easeOutExpo(Explain.progress(p, 0.04, 0.2)), halo: 0,
+    });
+  }
+  if (index === 2 || index === 4) {
+    const value = index === 4 ? 4 : ExplainMath.differenceQuotient(FN, 2, h || 0.2);
+    ExplainMath.drawValueReadout(screen, {
+      value, decimals: 2, x: 1100, y: 520, color: colors.slope, size: 30, label: "slope", opacity: 1,
+    });
+  }
+  caption(beat, p);
+  const slider = document.getElementById("seek");
+  slider.max = timeline.duration;
+  slider.value = seconds;
+  document.getElementById("time").textContent = `${seconds.toFixed(1)} s`;
+  document.getElementById("transcript").textContent = beat.narration;
+};
+
+let playback;
+function pause() {
+  cancelAnimationFrame(playback);
+  playback = undefined;
+  document.getElementById("play").textContent = "Play";
+}
+document.getElementById("play").addEventListener("click", () => {
+  if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
+  const current = Number(slider.value);
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
+  function tick(now) {
+    const elapsed = (now - started) / 1000;
+    window.__seek(elapsed);
+    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
+    else pause();
+  }
+  playback = requestAnimationFrame(tick);
+});
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
+window.__seek(0);
+</script>
+</html>

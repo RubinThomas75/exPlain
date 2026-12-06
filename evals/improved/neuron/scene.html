@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>How a neuron fires</title>
+<style>
+  body { margin: 0; background: #141b24 }
+  svg { display: block; width: 1280px; height: 720px }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center }
+  .control button { font: 600 14px system-ui, sans-serif; border: 0; border-radius: 5px; padding: 7px 12px }
+  .control input { width: 100% }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px system-ui, sans-serif }
+</style>
+<!--EXPLAIN_COMPONENTS shared biology-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="How a neuron fires">
+  <rect id="bg" width="1280" height="720"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "dusk");
+const ink = timeline.color_bind;
+const AXON = [
+  { x: 230, y: 250 }, { x: 390, y: 300 }, { x: 620, y: 250 }, { x: 860, y: 310 }, { x: 1120, y: 270 },
+];
+
+function at(index, frac) {
+  const beat = timeline.beats[index];
+  return beat.start + (beat.frames / timeline.fps) * frac;
+}
+
+function caption(beat, p) {
+  const layout = Explain.composition(beat.composition || "pictureOnly");
+  if (!layout.caption) return;
+  Explain.drawText(screen, {
+    x: layout.caption.x, y: layout.caption.y, text: beat.takeaway, size: layout.caption.size,
+    anchor: layout.caption.anchor, color: theme.text, font: Explain.TYPE.display,
+    opacity: Explain.easeOutExpo(Explain.progress(p, 0.02, 0.2)), halo: 0,
+  });
+}
+
+function volts(u) {
+  if (u < 0.18) return -70 + 12 * (u / 0.18);
+  if (u < 0.36) return -58 + 96 * Explain.easeOutExpo((u - 0.18) / 0.18);
+  if (u < 0.7) return 38 - 124 * Explain.easeOutExpo((u - 0.36) / 0.34);
+  return -86 + 16 * ((u - 0.7) / 0.3);
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const { t, beat, dur, local } = clock;
+  const p = dur > 0 ? local / dur : 0;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+
+  const keys = [
+    { t: at(0, 0), cx: 680, cy: 300, zoom: 0.92 },
+    { t: at(1, 0.18), cx: 620, cy: 250, zoom: 1.65 },
+    { t: at(2, 0.12), cx: 640, cy: 280, zoom: 1.45 },
+    { t: at(3, 0.45), cx: 900, cy: 290, zoom: 1.25 },
+    { t: at(4, 0.2), cx: 700, cy: 300, zoom: 0.95 },
+  ];
+  const cam = Explain.cameraDrift(Explain.cameraFrame(keys, t, Explain.easeInOutCubic), t, timeline.seed, 6);
+  world.setAttribute("transform", Explain.cameraTransform(cam));
+
+  const drawn = Explain.anticipate(t, at(0, 0.72), 0.12, 0.7, Explain.easeOutExpo);
+  const somaPop = Explain.stagger(t, 0, at(0, 0) + 0.05, 0, 0.45, Explain.easeOutBack);
+  const soma = Explain.idle(timeline.seed, "soma", t, 3);
+  Explain.drawCircle(world, {
+    x: 180 + soma.x, y: 250 + soma.y, r: 62 * (0.3 + 0.7 * Math.min(somaPop, 1.12)),
+    fill: theme.panel, stroke: ink.membrane, width: 8, opacity: Explain.clamp(somaPop),
+  });
+  const stroke = Explain.strokeReveal(Explain.polylineLength(AXON), drawn);
+  Explain.drawPath(world, Explain.polylinePath(AXON), {
+    color: ink.membrane, width: 16, dash: stroke.dasharray, offset: stroke.dashoffset,
+  });
+
+  const detail = Explain.easeInOutCubic(Explain.progress(cam.zoom, 1.15, 1.55));
+  if (detail > 0.05) {
+    const membrane = ExplainBiology.membraneBilayer({
+      x: 640, y: 250, length: 520, thickness: 64, lipids: 16, seed: timeline.seed, t, jiggle: 1.6,
+    });
+    ExplainBiology.drawMembrane(world, membrane, {
+      head: ink.membrane, tail: theme.membraneTail, opacity: detail,
+    });
+    const naOpen = Explain.spring(Math.max(0, t - (at(2, 0.22) - 0.16)), { stiffness: 160, damping: 16 });
+    const kOpen = Explain.spring(Math.max(0, t - (at(3, 0.12) - 0.14)), { stiffness: 140, damping: 16 });
+    const naChannel = ExplainBiology.channelGeometry({
+      x: 560, y: 250, state: Math.max(0, Math.min(naOpen, 1)), seed: timeline.seed, t, height: 108,
+    });
+    const kChannel = ExplainBiology.channelGeometry({
+      x: 760, y: 250, state: Math.max(0, Math.min(kOpen, 1)), seed: 7, t, height: 108,
+    });
+    ExplainBiology.drawChannel(world, naChannel, { fill: ink.sodium, pore: theme.bg, opacity: detail });
+    ExplainBiology.drawChannel(world, kChannel, { fill: ink.potassium, pore: theme.bg, opacity: detail * 0.95 });
+    const homesOut = ExplainBiology.scatterHomes(timeline.seed, 7, {
+      x: 430, y: 120, w: 420, h: 70, inside: () => true,
+    });
+    const homesIn = ExplainBiology.scatterHomes(timeline.seed + 1, 6, {
+      x: 450, y: 310, w: 380, h: 70, inside: () => true,
+    });
+    const outside = ExplainBiology.brownianField({ homes: homesOut, seed: timeline.seed, t, radius: 8, timeScale: 0.8 });
+    const inside = ExplainBiology.brownianField({ homes: homesIn, seed: timeline.seed + 3, t, radius: 7, timeScale: 0.7 });
+    outside.forEach((ion, index) => {
+      const rush = Explain.stagger(t, index, at(2, 0.28) - 0.12, 0.05, 0.45, Explain.easeOutExpo);
+      const y = Explain.lerp(ion.y, ion.y + 150, Explain.clamp(rush) * Explain.clamp(naOpen));
+      Explain.drawCircle(world, { x: ion.x, y, r: 8, fill: ink.sodium, opacity: detail });
+    });
+    inside.forEach((ion, index) => {
+      const leave = Explain.stagger(t, index, at(3, 0.16) - 0.1, 0.05, 0.4, Explain.easeOutExpo);
+      const y = Explain.lerp(ion.y, ion.y - 140, Explain.clamp(leave) * Explain.clamp(kOpen));
+      Explain.drawCircle(world, { x: ion.x, y, r: 8, fill: ink.potassium, opacity: detail });
+    });
+  }
+
+  const travel = Explain.anticipate(t, at(3, 0.72), 0.12, 0.7, Explain.easeInOutCubic);
+  if (travel > 0.01 && travel < 0.995) {
+    const point = Explain.pointAlongPolyline(AXON, travel);
+    const glow = Explain.idle(timeline.seed, "spike", t, 2);
+    Explain.drawCircle(world, { x: point.x + glow.x, y: point.y + glow.y, r: 16, fill: ink.spike, opacity: 0.9 });
+  }
+
+  const trace = Explain.anticipate(t, at(2, 0.7), 0.1, 1.1, Explain.easeOutExpo);
+  if (trace > 0.01) {
+    const points = [];
+    const samples = 48;
+    for (let i = 0; i <= samples; i++) {
+      const u = (i / samples) * trace;
+      const mv = volts(u);
+      points.push({ x: 140 + (i / samples) * 1000, y: 560 - ((mv + 90) / 140) * 90 });
+    }
+    const reveal = Explain.strokeReveal(Explain.polylineLength(points), 1);
+    Explain.drawPath(screen, Explain.polylinePath(points), {
+      color: ink.spike, width: 3.5, dash: reveal.dasharray, offset: reveal.dashoffset,
+    });
+    const labelAt = Explain.anticipate(t, at(1, 0.48), 0.12, 0.4, Explain.easeOutExpo);
+    Explain.drawText(screen, {
+      x: 140, y: 548, text: "−70 mV", size: 18, color: theme.secondary,
+      font: Explain.TYPE.label, opacity: Explain.clamp(labelAt), halo: 0,
+    });
+  }
+
+  const note = Explain.anticipate(t, at(4, 0.55), 0.12, 0.4, Explain.easeOutExpo);
+  if (note > 0.02) {
+    Explain.drawText(screen, {
+      x: 980, y: 150, text: "pumps, later", size: 16, color: theme.dim,
+      font: Explain.TYPE.label, opacity: 0.7 * Explain.clamp(note), halo: 0,
+    });
+  }
+
+  caption(beat, p);
+  Explain.drawText(screen, {
+    x: 1232, y: 704, text: timeline.license.message, size: 13, color: theme.dim,
+    anchor: "end", font: Explain.TYPE.label, halo: 0,
+  });
+  if (t < at(1, 0.2)) {
+    const timeCaption = Explain.timeScaleCaption(timeline.time_scale);
+    Explain.drawTimeScale(screen, timeCaption, { x: 48, y: 46, color: theme.dim });
+  }
+
+  const slider = document.getElementById("seek");
+  slider.max = timeline.duration;
+  slider.value = seconds;
+  document.getElementById("time").textContent = `${seconds.toFixed(1)} s`;
+  document.getElementById("transcript").textContent = beat.narration;
+};
+
+let playback;
+function pause() {
+  cancelAnimationFrame(playback);
+  playback = undefined;
+  document.getElementById("play").textContent = "Play";
+}
+document.getElementById("play").addEventListener("click", () => {
+  if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
+  const current = Number(slider.value);
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
+  function tick(now) {
+    const elapsed = (now - started) / 1000;
+    window.__seek(elapsed);
+    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
+    else pause();
+  }
+  playback = requestAnimationFrame(tick);
+});
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
+window.__seek(0);
+</script>
+</html>

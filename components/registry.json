@@ -1,5 +1,5 @@
 {
-  "palettes": ["manim", "biologySchematic", "software"],
+  "palettes": ["manim", "biologySchematic", "software", "paper", "dusk"],
   "modules": {
     "shared": {
       "path": "components/shared/core.mjs",

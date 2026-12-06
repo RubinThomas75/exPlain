@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>What is DNA</title>
+<style>
+  body { margin: 0; background: #071525; color: #fff }
+  svg { display: block; width: 1280px; height: 720px }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center }
+  .control button { font: 600 14px system-ui, sans-serif; border: 0; border-radius: 5px; padding: 7px 12px }
+  .control input { width: 100% }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px system-ui, sans-serif }
+</style>
+<!--EXPLAIN_COMPONENTS shared biology-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="What DNA is">
+  <rect id="bg" width="1280" height="720"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "biologySchematic");
+const PAIRS = [["A", "T"], ["C", "G"], ["G", "C"], ["T", "A"], ["A", "T"], ["C", "G"]];
+
+function chrome(beat, p) {
+  const fade = Explain.smooth(Explain.progress(p, 0.04, 0.2));
+  Explain.drawText(screen, {
+    x: 48, y: 48, text: "WHAT DNA IS", size: 15, color: theme.secondary, weight: 700,
+    font: "system-ui, sans-serif", tracking: "0.14em", halo: 3,
+  });
+  Explain.drawText(screen, {
+    x: 48, y: 668, text: beat.takeaway, size: 26, color: theme.text, opacity: fade, halo: 4,
+    font: "Georgia, 'Times New Roman', serif",
+  });
+  const license = Explain.licenseNote(timeline.license);
+  Explain.drawLicense(screen, license, { x: 48, y: 708, color: theme.license, opacity: 0.9 });
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const { index, beat, dur, local } = clock;
+  const p = dur > 0 ? local / dur : 0;
+  const fade = Explain.smooth(Explain.progress(p, 0.02, 0.16));
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+  chrome(beat, p);
+
+  if (index === 0) {
+    const cell = ExplainBiology.cellCrossSection({ cx: 640, cy: 380, rx: 250, ry: 180 });
+    ExplainBiology.drawCell(world, cell, {
+      membrane: theme.membrane, interior: theme.cytoplasm, nucleus: theme.nucleus, opacity: fade,
+    });
+    const timeCaption = Explain.timeScaleCaption(timeline.time_scale);
+    Explain.drawTimeScale(screen, timeCaption, { x: 48, y: 84, color: theme.scale });
+    const microns = timeline.scale.cellMicrometers / timeline.scale.cellWorldUnits;
+    Explain.drawScaleBar(screen, Explain.scaleBar({ zoom: 1, micrometersPerWorldUnit: microns, targetPx: 120 }), {
+      x: 1180, y: 86, color: theme.scale,
+    });
+  } else if (index === 1) {
+    const helix = ExplainBiology.dnaHelix({
+      x: 640, y: 360, length: 560, amplitude: 78, turns: 4.2, t: 0, phaseSpeed: 0,
+    });
+    ExplainBiology.drawDna(world, helix, { backbone: theme.nucleic, rung: theme.atp, opacity: fade });
+  } else if (index === 2) {
+    Explain.drawLine(world, { x1: 280, y1: 280, x2: 1000, y2: 280, color: theme.nucleic, width: 10, opacity: fade });
+    Explain.drawLine(world, { x1: 280, y1: 470, x2: 1000, y2: 470, color: theme.nucleic, width: 10, opacity: fade });
+    PAIRS.forEach((pair, i) => {
+      const x = 340 + i * 112;
+      Explain.drawLine(world, { x1: x, y1: 280, x2: x, y2: 470, color: theme.atp, width: 6, opacity: fade });
+      Explain.drawText(world, {
+        x, y: 350, text: pair[0], size: 28, color: theme.text, anchor: "middle", opacity: fade, halo: 4, weight: 700,
+      });
+      Explain.drawText(world, {
+        x, y: 440, text: pair[1], size: 28, color: theme.text, anchor: "middle", opacity: fade, halo: 4, weight: 700,
+      });
+    });
+  } else if (index === 3) {
+    const gap = Explain.lerp(0, 70, Explain.smooth(Explain.progress(p, 0.2, 0.7)));
+    Explain.drawLine(world, { x1: 260, y1: 300 - gap, x2: 1020, y2: 300 - gap, color: theme.nucleic, width: 8, opacity: 1 });
+    Explain.drawLine(world, { x1: 260, y1: 430 + gap, x2: 1020, y2: 430 + gap, color: theme.nucleic, width: 8, opacity: 1 });
+    for (let i = 0; i < 6; i++) {
+      const x = 340 + i * 112;
+      Explain.drawCircle(world, { x, y: 300 - gap, r: 14, fill: theme.na, opacity: fade });
+      Explain.drawCircle(world, { x, y: 430 + gap, r: 14, fill: theme.atp, opacity: fade });
+    }
+  } else {
+    const labels = ["DNA", "RNA", "protein"];
+    labels.forEach((label, i) => {
+      const x = 250 + i * 320;
+      Explain.svg(world, "rect", {
+        x, y: 280, width: 200, height: 120, rx: 16, fill: theme.panel, stroke: theme.membrane, "stroke-width": 3, opacity: fade,
+      });
+      Explain.drawText(world, {
+        x: x + 100, y: 350, text: label, size: 32, color: theme.text, anchor: "middle", opacity: fade, halo: 4,
+      });
+      if (i < 2) {
+        Explain.drawLine(world, { x1: x + 210, y1: 340, x2: x + 300, y2: 340, color: theme.secondary, width: 3, opacity: fade });
+      }
+    });
+  }
+
+  const slider = document.getElementById("seek");
+  slider.max = timeline.duration;
+  slider.value = seconds;
+  document.getElementById("time").textContent = `${seconds.toFixed(1)} s`;
+  document.getElementById("transcript").textContent = beat.narration;
+};
+
+let playback;
+function pause() {
+  cancelAnimationFrame(playback);
+  playback = undefined;
+  document.getElementById("play").textContent = "Play";
+}
+document.getElementById("play").addEventListener("click", () => {
+  if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
+  const current = Number(slider.value);
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
+  function tick(now) {
+    const elapsed = (now - started) / 1000;
+    window.__seek(elapsed);
+    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
+    else pause();
+  }
+  playback = requestAnimationFrame(tick);
+});
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
+window.__seek(0);
+</script>
+</html>

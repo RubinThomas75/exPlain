@@ -1,0 +1,42 @@
+{
+  "title": "How a hash map works",
+  "domain": "software",
+  "palette": "paper",
+  "seed": 23,
+  "concept": {
+    "claim": "A hash map turns a key into a bucket index, stores the pair there, and looks it up by hashing again. Collisions share a bucket as a short chain. The bucket numbers in this picture are a schematic."
+  },
+  "beats": [
+    {
+      "id": "want",
+      "composition": "pictureOnly",
+      "takeaway": "Find a key without scanning every entry.",
+      "narration": "A hash map stores a value under a key, and it wants to find that key again without walking the whole table.",
+      "components": ["node", "camera"]
+    },
+    {
+      "id": "hash",
+      "composition": "bottomCenter",
+      "takeaway": "The hash names a bucket.",
+      "narration": "A hash function turns the key into a bucket number. The key and its value go in that bucket. These numbers are a schematic, not one library's hash.",
+      "cues": [{"phrase": "bucket", "id": "fall"}],
+      "components": ["node", "requestArrow", "camera", "caption"]
+    },
+    {
+      "id": "collision",
+      "composition": "rightRail",
+      "takeaway": "A collision keeps a short chain.",
+      "narration": "A second key can land in the same bucket. That is a collision. The bucket keeps a short chain, and a lookup walks only that chain.",
+      "cues": [{"phrase": "collision", "id": "second"}],
+      "components": ["node", "camera", "caption"]
+    },
+    {
+      "id": "lookup",
+      "composition": "topCenter",
+      "takeaway": "Hash the key again. Open that bucket.",
+      "narration": "To read the key, hash it the same way and open the same bucket. On average that is much less work than searching every entry.",
+      "cues": [{"phrase": "hash it", "id": "lookup"}],
+      "components": ["requestArrow", "node", "highlight", "camera", "caption"]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>How a hash map works</title>
+<style>
+  body { margin: 0; background: #f6f1e7 }
+  svg { display: block; width: 1280px; height: 720px }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center }
+  .control button { font: 600 14px system-ui, sans-serif; border: 0; border-radius: 5px; padding: 7px 12px }
+  .control input { width: 100% }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px system-ui, sans-serif }
+</style>
+<!--EXPLAIN_COMPONENTS shared software-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="How a hash map works">
+  <rect id="bg" width="1280" height="720"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "paper");
+const SLOT = 3;
+
+function at(index, frac) {
+  const beat = timeline.beats[index];
+  return beat.start + (beat.frames / timeline.fps) * frac;
+}
+function bucketX(index) {
+  return 150 + index * 125;
+}
+function caption(beat, p) {
+  const layout = Explain.composition(beat.composition || "pictureOnly");
+  if (!layout.caption) return;
+  Explain.drawText(screen, {
+    x: layout.caption.x, y: layout.caption.y, text: beat.takeaway, size: layout.caption.size,
+    anchor: layout.caption.anchor, color: theme.text, font: Explain.TYPE.display,
+    opacity: Explain.easeOutExpo(Explain.progress(p, 0.02, 0.2)), halo: 0,
+  });
+}
+function chip(x, y, text, fill, opacity, time) {
+  const drift = Explain.idle(timeline.seed, text, time, 1.5);
+  Explain.svg(world, "rect", {
+    x: Explain.num(x - 36 + drift.x), y: Explain.num(y - 16 + drift.y), width: 72, height: 32, rx: 8,
+    fill, opacity: Explain.num(opacity),
+  });
+  Explain.drawText(world, {
+    x: x + drift.x, y: y + 6 + drift.y, text, size: 16, color: "#fffdf8", anchor: "middle",
+    weight: 700, font: Explain.TYPE.label, opacity, halo: 0,
+  });
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const { t, index, beat, dur, local } = clock;
+  const p = dur > 0 ? local / dur : 0;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+  const focus = { x: bucketX(SLOT) + 40, y: 390 };
+  const keys = [
+    { t: at(0, 0), cx: 640, cy: 390, zoom: 0.98 },
+    { t: at(1, 0.3), cx: focus.x, cy: 360, zoom: 1.12 },
+    { t: at(3, 0.25), cx: focus.x, cy: 400, zoom: 1.45 },
+  ];
+  const cam = Explain.cameraDrift(Explain.cameraFrame(keys, t, Explain.easeInOutCubic), t, timeline.seed, 4);
+  world.setAttribute("transform", Explain.cameraTransform(cam));
+
+  for (let i = 0; i < 8; i++) {
+    const arrive = Explain.stagger(t, i, 0.12, 0.04, 0.35, Explain.easeOutExpo);
+    const dim = index === 3 && i !== SLOT ? 0.28 : 1;
+    Explain.svg(world, "rect", {
+      x: bucketX(i), y: 340, width: 80, height: 130, rx: 12,
+      fill: theme.panel, stroke: i === SLOT && index >= 1 ? theme.accent : theme.faint, "stroke-width": 2,
+      opacity: Explain.num(Explain.clamp(arrive) * dim),
+    });
+    Explain.drawText(world, {
+      x: bucketX(i) + 40, y: 494, text: String(i), size: 15, color: theme.dim, anchor: "middle",
+      font: Explain.TYPE.label, opacity: Explain.clamp(arrive) * dim, halo: 0,
+    });
+  }
+
+  const fall = index >= 1 ? Explain.spring(Math.max(0, t - (at(1, 0.34) - 0.16)), { stiffness: 170, damping: 13 }) : 0;
+  if (fall > 0.02 || index >= 1) {
+    const y = Explain.lerp(180, 390, Math.min(Math.max(fall, 0), 1));
+    const over = fall > 1 ? (fall - 1) * 10 : 0;
+    chip(bucketX(SLOT) + 40, y + over, "lime", theme.accent, Explain.clamp(Math.max(fall, index >= 1 ? 1 : 0)), t);
+    const arrow = Explain.anticipate(t, at(1, 0.3), 0.1, 0.4, Explain.easeOutExpo);
+    const arrowFade = index >= 2 ? 1 - Explain.easeOutExpo(Explain.progress(t, at(2, 0.02), at(2, 0.28))) : 1;
+    if (arrowFade > 0.02) {
+      const x1 = 240;
+      const y1 = 170;
+      const x2 = bucketX(SLOT) + 40;
+      const y2 = 360;
+      const stroke = Explain.strokeReveal(Math.hypot(x2 - x1, y2 - y1), Explain.clamp(arrow));
+      Explain.drawLine(world, {
+        x1, y1, x2, y2, color: theme.ink, width: 2.5,
+        dash: stroke.dasharray, offset: stroke.dashoffset, opacity: arrowFade,
+      });
+    }
+  } else {
+    const intro = Explain.stagger(t, 0, 0.2, 0, 0.4, Explain.easeOutBack);
+    chip(420, 220, "lime", theme.accent, Explain.clamp(intro), t);
+  }
+
+  const second = Explain.spring(Math.max(0, t - (at(2, 0.28) - 0.16)), { stiffness: 150, damping: 14 });
+  if (second > 0.02) {
+    const y = Explain.lerp(180, 430, Math.min(second, 1));
+    chip(bucketX(SLOT) + 40, y, "plum", theme.teal, Explain.clamp(second), t);
+  }
+
+  if (index === 3) {
+    const lookup = Explain.anticipate(t, at(3, 0.34), 0.12, 0.4, Explain.easeOutExpo);
+    const from = { x: 180, y: 160 };
+    const to = { x: bucketX(SLOT) + 40, y: 390 };
+    const point = Explain.lerpPoint(from, to, Explain.clamp(lookup));
+    Explain.drawCircle(world, { x: point.x, y: point.y, r: 8, fill: theme.accent, opacity: lookup });
+  }
+
+  caption(beat, p);
+  const slider = document.getElementById("seek");
+  slider.max = timeline.duration;
+  slider.value = seconds;
+  document.getElementById("time").textContent = `${seconds.toFixed(1)} s`;
+  document.getElementById("transcript").textContent = beat.narration;
+};
+
+let playback;
+function pause() {
+  cancelAnimationFrame(playback);
+  playback = undefined;
+  document.getElementById("play").textContent = "Play";
+}
+document.getElementById("play").addEventListener("click", () => {
+  if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
+  const current = Number(slider.value);
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
+  function tick(now) {
+    const elapsed = (now - started) / 1000;
+    window.__seek(elapsed);
+    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
+    else pause();
+  }
+  playback = requestAnimationFrame(tick);
+});
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
+window.__seek(0);
+</script>
+</html>

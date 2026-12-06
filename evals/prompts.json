@@ -1,0 +1,42 @@
+{
+  "rubric": "evals/rubric.md",
+  "note": "Six prompts, two per domain. Baseline scenes follow the skill as it stood before the motion and design pass. Improved scenes follow the updated skill, core, and palettes.",
+  "prompts": [
+    {
+      "id": "dna",
+      "domain": "biology",
+      "prompt": "Explain to me what DNA is, gen video.",
+      "audience": "A curious adult who has not studied biology."
+    },
+    {
+      "id": "neuron",
+      "domain": "biology",
+      "prompt": "Explain how a neuron fires, gen video.",
+      "audience": "A curious adult who has not studied physiology."
+    },
+    {
+      "id": "harmonic",
+      "domain": "math",
+      "prompt": "Explain the harmonic series and why it diverges, gen video.",
+      "audience": "Someone who knows fractions and graphs, and has not met series tests."
+    },
+    {
+      "id": "derivative",
+      "domain": "math",
+      "prompt": "Explain why the derivative of x squared is 2x, gen video.",
+      "audience": "Someone who knows that slope is rise over run."
+    },
+    {
+      "id": "https",
+      "domain": "software",
+      "prompt": "Explain how HTTPS works, gen video.",
+      "audience": "A person who uses the web and has not studied TLS."
+    },
+    {
+      "id": "hashmap",
+      "domain": "software",
+      "prompt": "Explain how a hash map works, gen video.",
+      "audience": "Someone who can write a loop and has not studied data structures."
+    }
+  ]
+}

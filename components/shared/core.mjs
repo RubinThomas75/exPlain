@@ -28,6 +28,197 @@ export function smoother(value) {
   return t * t * t * (t * (t * 6 - 15) + 10);
 }
 
+/** Fast start, long settle. Stays in 0..1. */
+export function easeOutCubic(value) {
+  const t = clamp(value);
+  return 1 - (1 - t) ** 3;
+}
+
+/** Even faster start than cubic, then a long settle. Stays in 0..1. */
+export function easeOutExpo(value) {
+  const t = clamp(value);
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  return 1 - 2 ** (-10 * t);
+}
+
+/**
+ * Settles past the end, then returns to 1.
+ * Use the overshoot on scale or position. Clamp it before using it as opacity.
+ */
+export function easeOutBack(value, overshoot = 1.70158) {
+  const t = clamp(value);
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  const c = overshoot;
+  const u = t - 1;
+  return 1 + (c + 1) * u * u * u + c * u * u;
+}
+
+/** Slow out of the pose, slow into the next. Use for camera moves. */
+export function easeInOutCubic(value) {
+  const t = clamp(value);
+  return t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2;
+}
+
+export const EASING = {
+  smooth,
+  smoother,
+  cubic: easeOutCubic,
+  expo: easeOutExpo,
+  back: easeOutBack,
+  inOut: easeInOutCubic,
+};
+
+/**
+ * Position of an underdamped spring released at t = 0 toward 1.
+ * Pure in t. It may pass 1, then settle. t is seconds.
+ */
+export function spring(t, { stiffness = 180, damping = 16, mass = 1 } = {}) {
+  if (!(t > 0)) return 0;
+  const w0 = Math.sqrt(stiffness / mass);
+  const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+  if (zeta < 1) {
+    const wd = w0 * Math.sqrt(1 - zeta * zeta);
+    const decay = Math.exp(-zeta * w0 * t);
+    return 1 - decay * (Math.cos(wd * t) + (zeta * w0 / wd) * Math.sin(wd * t));
+  }
+  const decay = Math.exp(-w0 * t);
+  return 1 - decay * (1 + w0 * t);
+}
+
+function easingFn(easing) {
+  if (typeof easing === "function") return easing;
+  return EASING[easing] || easeOutExpo;
+}
+
+/**
+ * Progress of a change that finishes `lead` seconds before the spoken instant.
+ * `when` is the time the word arrives. The returned value can exceed 1 when
+ * `easing` is easeOutBack.
+ */
+export function anticipate(t, when, lead = 0.14, duration = 0.48, easing = easeOutExpo) {
+  const end = when - lead;
+  return easingFn(easing)(progress(t, end - duration, end));
+}
+
+/** Sibling `index` starts `step` seconds after the previous one. */
+export function stagger(t, index, start, step = 0.06, duration = 0.4, easing = easeOutBack) {
+  const begin = start + index * step;
+  return easingFn(easing)(progress(t, begin, begin + duration));
+}
+
+/**
+ * Blend across a beat boundary. s is 0 on the outgoing picture and 1 on the
+ * incoming one. Draw both, and carry shared anchors through `tween`.
+ */
+export function bridge(t, boundary, duration = 0.5) {
+  const s = easeInOutCubic(progress(t, boundary - duration / 2, boundary + duration / 2));
+  return { s, from: 1 - s, to: s };
+}
+
+/** Interpolate numbers, arrays, and plain objects. Non-numeric leaves switch at s = 0.5. */
+export function tween(from, to, s) {
+  if (typeof from === "number" && typeof to === "number") return lerp(from, to, s);
+  if (Array.isArray(from) && Array.isArray(to)) {
+    const count = Math.min(from.length, to.length);
+    const out = [];
+    for (let i = 0; i < count; i++) out.push(tween(from[i], to[i], s));
+    return out;
+  }
+  if (from && to && typeof from === "object" && typeof to === "object") {
+    const out = {};
+    for (const key of Object.keys(from)) out[key] = key in to ? tween(from[key], to[key], s) : from[key];
+    return out;
+  }
+  return s < 0.5 ? from : to;
+}
+
+/** Small deterministic drift so a held pose does not freeze under the voice. */
+export function idle(seed, id, t, amp = 2) {
+  return {
+    x: noise(seed, id, t, 0) * amp,
+    y: noise(seed, id, t, 1) * amp * 0.75,
+    turn: noise(seed, id, t, 2) * amp * 0.15,
+  };
+}
+
+/** Dash pattern that draws a stroke on from 0 to `reveal` (0..1). */
+export function strokeReveal(length, reveal) {
+  const shown = clamp(reveal);
+  const dash = Math.max(length, 0.01);
+  return { dasharray: num(dash), dashoffset: num(dash * (1 - shown)) };
+}
+
+export function polylineLength(points) {
+  let length = 0;
+  for (let i = 1; i < points.length; i++) {
+    length += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+  }
+  return length;
+}
+
+/** Point at `fraction` (0..1) along a polyline, by arc length. */
+export function pointAlongPolyline(points, fraction) {
+  if (!points || !points.length) return { x: 0, y: 0 };
+  if (points.length === 1 || !(fraction > 0)) return { x: points[0].x, y: points[0].y };
+  const lengths = [];
+  let total = 0;
+  for (let i = 1; i < points.length; i++) {
+    const step = Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+    lengths.push(step);
+    total += step;
+  }
+  let remain = clamp(fraction) * total;
+  for (let i = 0; i < lengths.length; i++) {
+    if (remain <= lengths[i] || i === lengths.length - 1) {
+      const s = lengths[i] === 0 ? 0 : Math.min(1, remain / lengths[i]);
+      return lerpPoint(points[i], points[i + 1], s);
+    }
+    remain -= lengths[i];
+  }
+  const last = points[points.length - 1];
+  return { x: last.x, y: last.y };
+}
+
+export const TYPE = {
+  display: '"Latin Modern Roman", "TeX Gyre Termes", "Noto Serif", Georgia, serif',
+  body: '"Latin Modern Sans", "TeX Gyre Heros", Inter, "Segoe UI", sans-serif',
+  math: '"Latin Modern Roman", "TeX Gyre Termes", STIX, "Noto Serif", Georgia, serif',
+  label: '"Latin Modern Sans", "TeX Gyre Heros", Inter, system-ui, sans-serif',
+};
+
+/**
+ * Where a beat may put a short phrase. Vary these. pictureOnly has neither,
+ * and at least one beat in a video should use it. Do not pin a tracked
+ * all-caps title to the top-left of every beat.
+ */
+export const COMPOSITIONS = {
+  pictureOnly: { title: null, caption: null },
+  topCenter: {
+    title: { x: 640, y: 68, anchor: "middle", size: 30 },
+    caption: { x: 640, y: 672, anchor: "middle", size: 22 },
+  },
+  leftColumn: {
+    title: { x: 72, y: 86, anchor: "start", size: 28 },
+    caption: { x: 72, y: 656, anchor: "start", size: 22 },
+  },
+  rightRail: {
+    title: { x: 980, y: 140, anchor: "start", size: 26 },
+    caption: { x: 72, y: 668, anchor: "start", size: 22 },
+  },
+  bottomCenter: {
+    title: null,
+    caption: { x: 640, y: 668, anchor: "middle", size: 24 },
+  },
+};
+
+export function composition(name) {
+  const found = COMPOSITIONS[name];
+  if (!found) throw new Error(`Unknown composition: ${name}`);
+  return found;
+}
+
 export function lerp(a, b, s) {
   return a + (b - a) * s;
 }
@@ -118,8 +309,13 @@ function cameraSample(frame) {
   return { cx: frame.cx, cy: frame.cy, zoom: frame.zoom };
 }
 
-/** Keyframes are { t, cx, cy, zoom }. Interpolation uses smooth(). */
-export function cameraFrame(keyframes, t) {
+/**
+ * Keyframes are { t, cx, cy, zoom }.
+ * `easing` defaults to smooth. Pass easeInOutCubic for a move that eases
+ * out of one framing and into the next. One list should run across beats
+ * when the subject is the same object getting closer.
+ */
+export function cameraFrame(keyframes, t, easing = smooth) {
   if (!keyframes || !keyframes.length) return { cx: 640, cy: 360, zoom: 1 };
   const keys = keyframes.slice().sort((a, b) => a.t - b.t);
   if (t <= keys[0].t) return cameraSample(keys[0]);
@@ -134,7 +330,8 @@ export function cameraFrame(keyframes, t) {
   }
   const from = keys[index];
   const to = keys[index + 1];
-  const s = smooth(progress(t, from.t, to.t));
+  const easeFn = typeof easing === "function" ? easing : (EASING[easing] || smooth);
+  const s = easeFn(progress(t, from.t, to.t));
   return {
     cx: lerp(from.cx, to.cx, s),
     cy: lerp(from.cy, to.cy, s),
@@ -148,6 +345,21 @@ export function cameraTransform(frame, width = 1280, height = 720) {
   const tx = width / 2 - frame.cx * zoom;
   const ty = height / 2 - frame.cy * zoom;
   return `translate(${num(tx)} ${num(ty)}) scale(${num(zoom)})`;
+}
+
+/**
+ * A few pixels of drift in screen space, so a held camera is not a frozen frame.
+ * `amp` is the on-screen amplitude. Dividing by zoom keeps that amplitude
+ * steady while the camera pushes in.
+ */
+export function cameraDrift(frame, t, seed = 1, amp = 7) {
+  const wobble = idle(seed, "camera", t * 0.4, 1);
+  const zoom = Math.max(frame.zoom, 0.05);
+  return {
+    cx: frame.cx + (wobble.x * amp) / zoom,
+    cy: frame.cy + (wobble.y * amp) / zoom,
+    zoom: frame.zoom * (1 + wobble.turn * 0.004),
+  };
 }
 
 /**
@@ -243,47 +455,91 @@ export const PALETTES = {
     panel: "#070707",
   },
   biologySchematic: {
-    bg: "#071525",
-    text: "#f4f7fb",
-    secondary: "#c5d4e0",
-    dim: "#8aa0b4",
-    cytoplasm: "#16485a",
-    extracellular: "#102033",
-    membrane: "#8fd19a",
-    membraneTail: "#1d6b42",
-    nucleus: "#e2b657",
-    nucleic: "#f0d78c",
-    na: "#5eb0e5",
-    k: "#f0c14a",
-    atp: "#e07a5f",
-    phosphate: "#f4e29a",
-    pump: "#d7a6e3",
-    pumpDeep: "#8e6299",
-    channel: "#8ea2d6",
-    mitochondrion: "#d98b6a",
-    label: "#f7fbff",
-    license: "#f0d090",
-    scale: "#d5e4ee",
-    negative: "#f3a6c8",
-    panel: "#0c1c30",
+    bg: "#f4f1ea",
+    text: "#1c2430",
+    secondary: "#5c6b7a",
+    dim: "#8b97a6",
+    faint: "#e4e0d6",
+    cytoplasm: "#e5f2ea",
+    extracellular: "#e7eef6",
+    membrane: "#1f6f62",
+    membraneTail: "#b7d4c8",
+    nucleus: "#f3dd9a",
+    nucleic: "#245c73",
+    na: "#2a6f97",
+    k: "#c48a12",
+    atp: "#e36a45",
+    phosphate: "#f0d48a",
+    pump: "#b45ec4",
+    pumpDeep: "#7c3d93",
+    channel: "#6d8fd6",
+    mitochondrion: "#e08a62",
+    mitochondrionStroke: "#8a4b32",
+    label: "#1c2430",
+    license: "#8a6a32",
+    scale: "#3e4c5c",
+    negative: "#d4537e",
+    panel: "#fffdf8",
+    accent: "#e36a45",
+    grid: "#e6e0d4",
   },
   software: {
-    bg: "#171320",
-    text: "#fff3e5",
-    secondary: "#d0c4e1",
-    accent: "#ff906d",
-    dim: "#7c6b9a",
-    muted: "#e9dcef",
-    rule: "#504369",
-    panel: "#2b233e",
-    panelStroke: "#796794",
-    ink: "#9f8eb9",
-    stage: "#3d3151",
-    card: "#29213b",
-    clock: "#28203c",
-    deep: "#322540",
-    done: "#a48cbd",
-    waiting: "#493d5c",
+    bg: "#141a1f",
+    text: "#f4f1ea",
+    secondary: "#b7c3c9",
+    accent: "#ff8a5b",
+    dim: "#6d7c84",
+    muted: "#d5dde0",
+    rule: "#2c3840",
+    panel: "#1c252c",
+    panelStroke: "#3d4e58",
+    ink: "#8aa0ab",
+    stage: "#243038",
+    card: "#1a2329",
+    clock: "#1a2329",
+    deep: "#10161a",
+    done: "#7dcea0",
+    waiting: "#3a474f",
+  },
+  paper: {
+    bg: "#f6f1e7",
+    text: "#1e2430",
+    secondary: "#5c6573",
+    dim: "#8b93a0",
+    faint: "#e7e1d6",
+    accent: "#d4533a",
+    blue: "#2a6f97",
+    teal: "#1f7a6b",
+    gold: "#c48a12",
+    green: "#2f7d4f",
+    red: "#c23b3b",
+    yellow: "#e2b43a",
+    grid: "#e4ddd0",
+    gridMinor: "#efeae2",
+    panel: "#fffaf3",
+    ink: "#2a6f97",
+    rule: "#e4ddd0",
+  },
+  dusk: {
+    bg: "#141b24",
+    text: "#f4efe6",
+    secondary: "#b7c2cc",
+    dim: "#7e8b98",
+    faint: "#243140",
+    accent: "#ffb15a",
+    blue: "#7ec8e3",
+    teal: "#6ddec8",
+    gold: "#f0c36a",
+    green: "#9dcf8a",
+    red: "#ff7d78",
+    yellow: "#f2d56b",
+    grid: "#243140",
+    gridMinor: "#1c2733",
+    panel: "#1b2530",
+    membrane: "#8fd0c0",
+    membraneTail: "#2a5c56",
+    na: "#5eb0e5",
+    k: "#f0c14a",
   },
 };
 
@@ -354,13 +610,13 @@ export function drawText(parent, {
 }
 
 export function drawLine(parent, {
-  x1, y1, x2, y2, color = "#ffffff", width = 2, opacity = 1, dash = null,
+  x1, y1, x2, y2, color = "#ffffff", width = 2, opacity = 1, dash = null, offset = null,
 }) {
   if (opacity <= 0.001) return null;
   return svg(parent, "line", {
     x1: num(x1), y1: num(y1), x2: num(x2), y2: num(y2),
     stroke: color, "stroke-width": width, opacity: num(opacity),
-    "stroke-linecap": "round", "stroke-dasharray": dash,
+    "stroke-linecap": "round", "stroke-dasharray": dash, "stroke-dashoffset": offset,
   });
 }
 
@@ -372,28 +628,29 @@ export function drawCircle(parent, { x, y, r, fill = "#ffffff", stroke = null, w
 }
 
 export function drawPath(parent, d, {
-  color = "#ffffff", width = 2, fill = "none", opacity = 1, dash = null,
+  color = "#ffffff", width = 2, fill = "none", opacity = 1, dash = null, offset = null,
 }) {
   if (!d || opacity <= 0.001) return null;
   return svg(parent, "path", {
     d, fill, stroke: color, "stroke-width": width, opacity: num(opacity),
-    "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": dash,
+    "stroke-linecap": "round", "stroke-linejoin": "round",
+    "stroke-dasharray": dash, "stroke-dashoffset": offset,
   });
 }
 
 export function drawCallout(parent, geometry, {
-  color = "#ffffff", size = 16, leader = "#d7dde4", opacity = 1, font = "system-ui, sans-serif",
+  color = "#ffffff", size = 16, leader = "#d7dde4", opacity = 1, font = "system-ui, sans-serif", halo = 4,
 } = {}) {
   if (!geometry || opacity <= 0.001) return;
   drawLine(parent, { ...geometry.leader, color: leader, width: 1.6, opacity });
   drawCircle(parent, { x: geometry.leader.x1, y: geometry.leader.y1, r: 2.6, fill: leader, opacity });
   drawText(parent, {
     x: geometry.x, y: geometry.y, text: geometry.text, size, color, opacity,
-    anchor: geometry.anchor, weight: 650, font, halo: 4,
+    anchor: geometry.anchor, weight: 650, font, halo,
   });
 }
 
-export function drawScaleBar(parent, bar, { x = 1160, y = 78, color = "#ffffff" } = {}) {
+export function drawScaleBar(parent, bar, { x = 1160, y = 78, color = "#ffffff", halo = 3 } = {}) {
   if (!bar || !(bar.px > 0)) return;
   const left = x - bar.px;
   drawLine(parent, { x1: left, y1: y, x2: x, y2: y, color, width: 3 });
@@ -401,22 +658,22 @@ export function drawScaleBar(parent, bar, { x = 1160, y = 78, color = "#ffffff" 
   drawLine(parent, { x1: x, y1: y - 6, x2: x, y2: y + 6, color, width: 2 });
   drawText(parent, {
     x: left + bar.px / 2, y: y - 12, text: bar.label, size: 14, color,
-    anchor: "middle", weight: 600, font: "system-ui, sans-serif", halo: 3,
+    anchor: "middle", weight: 600, font: "system-ui, sans-serif", halo,
   });
 }
 
-export function drawLicense(parent, note, { x = 48, y = 700, opacity = 1, color = "#f0d090" } = {}) {
+export function drawLicense(parent, note, { x = 48, y = 700, opacity = 1, color = "#f0d090", halo = 3 } = {}) {
   if (!note) return;
   drawText(parent, {
     x, y, text: note.message, size: 14, color, opacity, weight: 500,
-    font: "system-ui, sans-serif", halo: 3,
+    font: "system-ui, sans-serif", halo,
   });
 }
 
-export function drawTimeScale(parent, captionSpec, { x = 48, y = 86, color = "#d7e2ea" } = {}) {
+export function drawTimeScale(parent, captionSpec, { x = 48, y = 86, color = "#d7e2ea", halo = 3 } = {}) {
   if (!captionSpec) return;
   drawText(parent, {
     x, y, text: captionSpec.text, size: 15, color, weight: 600,
-    font: "system-ui, sans-serif", halo: 3,
+    font: "system-ui, sans-serif", halo,
   });
 }

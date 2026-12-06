@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>How a hash map works</title>
+<style>
+  body { margin: 0; background: #171320; color: #fff }
+  svg { display: block; width: 1280px; height: 720px }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center }
+  .control button { font: 600 14px system-ui, sans-serif; border: 0; border-radius: 5px; padding: 7px 12px }
+  .control input { width: 100% }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px system-ui, sans-serif }
+</style>
+<!--EXPLAIN_COMPONENTS shared software-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="How a hash map works">
+  <rect id="bg" width="1280" height="720"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "software");
+const BUCKETS = 8;
+
+function chrome(beat, p) {
+  const fade = Explain.smooth(Explain.progress(p, 0.04, 0.2));
+  Explain.drawText(screen, {
+    x: 48, y: 48, text: "HOW A HASH MAP WORKS", size: 15, color: theme.secondary, weight: 700,
+    font: "system-ui, sans-serif", tracking: "0.12em", halo: 3,
+  });
+  Explain.drawText(screen, {
+    x: 48, y: 676, text: beat.takeaway, size: 24, color: theme.text, opacity: fade, halo: 4,
+  });
+}
+
+function buckets(focus) {
+  for (let i = 0; i < BUCKETS; i++) {
+    const x = 160 + i * 120;
+    const dim = focus == null || focus === i ? 1 : 0.35;
+    Explain.svg(world, "rect", {
+      x, y: 300, width: 90, height: 120, rx: 10, fill: theme.panel, stroke: theme.panelStroke, "stroke-width": 2,
+      opacity: dim,
+    });
+    Explain.drawText(world, {
+      x: x + 45, y: 450, text: String(i), size: 16, color: theme.dim, anchor: "middle", opacity: dim,
+    });
+  }
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const { index, beat, dur, local } = clock;
+  const p = dur > 0 ? local / dur : 0;
+  const fade = Explain.smooth(Explain.progress(p, 0.08, 0.22));
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+  chrome(beat, p);
+  buckets(index === 3 ? 3 : null);
+
+  if (index === 0) {
+    Explain.drawText(world, {
+      x: 640, y: 250, text: "key → value", size: 36, color: theme.text, anchor: "middle", opacity: fade, halo: 4,
+    });
+  } else if (index === 1) {
+    const hasher = ExplainSoftware.nodeGeometry({ x: 220, y: 180, symbol: "process", label: "hash", r: 36 });
+    ExplainSoftware.drawNode(world, hasher, {
+      fill: theme.card, stroke: theme.accent, ink: theme.text, label: theme.secondary, opacity: fade,
+    });
+    const arrow = ExplainSoftware.requestArrow({ x1: 280, y1: 200, x2: 520, y2: 300, progress: fade });
+    ExplainSoftware.drawRequestArrow(world, arrow, { color: theme.accent, opacity: fade });
+    Explain.svg(world, "rect", {
+      x: 500, y: 330, width: 80, height: 36, rx: 8, fill: theme.accent, opacity: fade,
+    });
+    Explain.drawText(world, {
+      x: 540, y: 354, text: "lime", size: 16, color: theme.bg, anchor: "middle", weight: 700, opacity: fade, halo: 0,
+    });
+  } else if (index === 2) {
+    Explain.svg(world, "rect", { x: 500, y: 318, width: 80, height: 32, rx: 8, fill: theme.accent });
+    Explain.svg(world, "rect", { x: 500, y: 358, width: 80, height: 32, rx: 8, fill: theme.done, opacity: fade });
+    Explain.drawText(world, { x: 540, y: 340, text: "lime", size: 14, color: theme.bg, anchor: "middle", weight: 700, halo: 0 });
+    Explain.drawText(world, {
+      x: 540, y: 380, text: "plum", size: 14, color: theme.bg, anchor: "middle", weight: 700, opacity: fade, halo: 0,
+    });
+  } else {
+    Explain.svg(world, "rect", { x: 500, y: 330, width: 80, height: 36, rx: 8, fill: theme.accent, opacity: fade });
+    Explain.drawText(world, {
+      x: 540, y: 354, text: "lime", size: 16, color: theme.bg, anchor: "middle", weight: 700, opacity: fade, halo: 0,
+    });
+  }
+
+  const slider = document.getElementById("seek");
+  slider.max = timeline.duration;
+  slider.value = seconds;
+  document.getElementById("time").textContent = `${seconds.toFixed(1)} s`;
+  document.getElementById("transcript").textContent = beat.narration;
+};
+
+let playback;
+function pause() {
+  cancelAnimationFrame(playback);
+  playback = undefined;
+  document.getElementById("play").textContent = "Play";
+}
+document.getElementById("play").addEventListener("click", () => {
+  if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
+  const current = Number(slider.value);
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
+  function tick(now) {
+    const elapsed = (now - started) / 1000;
+    window.__seek(elapsed);
+    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
+    else pause();
+  }
+  playback = requestAnimationFrame(tick);
+});
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
+window.__seek(0);
+</script>
+</html>
