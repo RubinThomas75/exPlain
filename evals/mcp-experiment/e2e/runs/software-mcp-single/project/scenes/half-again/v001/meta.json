@@ -1,0 +1,16 @@
+{
+  "scene_id": "half-again",
+  "version": 1,
+  "job_id": "job-89b34f1c3d76",
+  "status": "done",
+  "render_seconds": 84.452,
+  "cpu_seconds": 38.991,
+  "tts_wall_seconds": 11.344,
+  "tts_cpu_seconds": 31.579,
+  "duration_s": 36.2,
+  "narration": {
+    "cached": 0,
+    "synthesized": 3,
+    "engine": "kokoro"
+  }
+}

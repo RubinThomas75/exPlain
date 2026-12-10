@@ -1,0 +1,49 @@
+{
+  "title": "Finding Owen on a sorted list",
+  "domain": "software",
+  "palette": "manim",
+  "seed": 1,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "target": "#FFFF00",
+    "middle": "#58C4DD",
+    "discarded": "#FC6255",
+    "remain": "#5CD0B3",
+    "found": "#83C167"
+  },
+  "scene_id": "sorted-half",
+  "purpose": "On an alphabetical list, comparing Noor makes every earlier name impossible, and five names remain.",
+  "entry_state": "The list was not sorted, so the throw away was not legal. Now eleven names stand in alphabetical order, and the target is Owen again.",
+  "exit_state": "Noor was the middle name. Imani through Noor have left the range. Five names remain: Owen, Pilar, Rafi, Soren, and Talia.",
+  "beats": [
+    {
+      "id": "alphabetical",
+      "narration": "Put the same search on a sorted list. These eleven names are alphabetical, and Owen is the target again. Because the row is sorted, every name to the left of the middle comes before the middle.",
+      "takeaway": "Alphabetical order is what makes a whole side impossible.",
+      "components": [
+        "caption",
+        "highlight"
+      ]
+    },
+    {
+      "id": "noor-cut",
+      "narration": "The middle of all eleven is Noor. Noor comes before Owen, so Owen cannot sit at Noor or anywhere earlier. Imani, Jonah, Keiko, Leila, Mateo, and Noor all leave. Six names go. Five remain.",
+      "takeaway": "Noor's comparison throws away the six names that cannot be Owen.",
+      "components": [
+        "callout",
+        "highlight"
+      ]
+    },
+    {
+      "id": "five-left",
+      "narration": "The next read is not the middle of the original row. The range is now Owen, Pilar, Rafi, Soren, and Talia.",
+      "takeaway": "Five names remain, and the next middle is the middle of those five.",
+      "components": [
+        "caption",
+        "highlight"
+      ]
+    }
+  ],
+  "assets": []
+}

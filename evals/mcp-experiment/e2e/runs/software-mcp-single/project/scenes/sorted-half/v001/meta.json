@@ -1,0 +1,16 @@
+{
+  "scene_id": "sorted-half",
+  "version": 1,
+  "job_id": "job-84010633d5a6",
+  "status": "done",
+  "render_seconds": 92.885,
+  "cpu_seconds": 41.498,
+  "tts_wall_seconds": 14.904,
+  "tts_cpu_seconds": 29.064,
+  "duration_s": 33.333,
+  "narration": {
+    "cached": 0,
+    "synthesized": 3,
+    "engine": "kokoro"
+  }
+}

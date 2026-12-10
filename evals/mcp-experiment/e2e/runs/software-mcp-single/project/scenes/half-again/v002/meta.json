@@ -1,0 +1,16 @@
+{
+  "scene_id": "half-again",
+  "version": 2,
+  "job_id": "job-2db71195ce07",
+  "status": "done",
+  "render_seconds": 75.004,
+  "cpu_seconds": 39.294,
+  "tts_wall_seconds": 0.001,
+  "tts_cpu_seconds": 0.001,
+  "duration_s": 36.2,
+  "narration": {
+    "cached": 3,
+    "synthesized": 0,
+    "engine": "cache"
+  }
+}
