@@ -1,0 +1,41 @@
+{"event": "project_created", "t": 1796881275.238951, "title": "How oxygen reaches a red blood cell"}
+{"event": "brief_written", "t": 1796881280.8172066}
+{"event": "research_added", "t": 1796881309.6010542, "kind": "angle", "angle": "core definition"}
+{"event": "research_added", "t": 1796881309.6672838, "kind": "angle", "angle": "mechanism in steps"}
+{"event": "research_added", "t": 1796881309.7333333, "kind": "angle", "angle": "misconceptions"}
+{"event": "research_added", "t": 1796881309.7987225, "kind": "angle", "angle": "visual analogies"}
+{"event": "research_added", "t": 1796881309.8638299, "kind": "angle", "angle": "fact check"}
+{"event": "research_added", "t": 1796881317.5844977, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1796881335.8456995, "plan_id": "one-molecule"}
+{"event": "ideation_added", "t": 1796881335.9114285, "plan_id": "crowded-side"}
+{"event": "ideation_added", "t": 1796881335.976848, "plan_id": "wrong-hole"}
+{"event": "ideation_scored", "t": 1796881367.5892792, "selected": "crowded-side"}
+{"event": "storyboard_locked", "t": 1796881562.2405102, "scenes": 3}
+{"event": "storyboard_updated", "t": 1796881861.7236943}
+{"event": "scene_submitted", "t": 1796881864.9437633, "scene_id": "air-side", "version": 1, "job_id": "job-1eff21fde1cd"}
+{"event": "scene_submitted", "t": 1796881865.0109956, "scene_id": "crossing", "version": 1, "job_id": "job-1135ae406348"}
+{"event": "scene_submitted", "t": 1796881865.0824955, "scene_id": "on-hemoglobin", "version": 1, "job_id": "job-1df4382f5000"}
+{"event": "scene_render_failed", "t": 1796881882.3310034, "scene_id": "air-side", "version": 1, "job_id": "job-1eff21fde1cd"}
+{"event": "scene_render_failed", "t": 1796881882.7319896, "scene_id": "crossing", "version": 1, "job_id": "job-1135ae406348"}
+{"event": "scene_render_failed", "t": 1796881892.6124656, "scene_id": "on-hemoglobin", "version": 1, "job_id": "job-1df4382f5000"}
+{"event": "scene_replaced", "t": 1796881944.583399, "scene_id": "air-side", "version": 2, "job_id": "job-d3e68c029dbb"}
+{"event": "scene_replaced", "t": 1796881944.6507618, "scene_id": "crossing", "version": 2, "job_id": "job-5413b468136d"}
+{"event": "scene_replaced", "t": 1796881944.716037, "scene_id": "on-hemoglobin", "version": 2, "job_id": "job-cd23edab3c97"}
+{"event": "scene_rendered", "t": 1796882045.4547918, "scene_id": "air-side", "version": 2, "job_id": "job-d3e68c029dbb", "render_seconds": 100.799, "tts_wall_seconds": 0.001, "duration_s": 31.133}
+{"event": "scene_rendered", "t": 1796882051.167758, "scene_id": "crossing", "version": 2, "job_id": "job-5413b468136d", "render_seconds": 106.442, "tts_wall_seconds": 0.001, "duration_s": 32.2}
+{"event": "scene_rendered", "t": 1796882163.5962794, "scene_id": "on-hemoglobin", "version": 2, "job_id": "job-cd23edab3c97", "render_seconds": 117.963, "tts_wall_seconds": 0.001, "duration_s": 35.433}
+{"event": "cut_assembled", "t": 1796882175.304782, "cut_id": "cut-1", "duration_s": 98.832}
+{"event": "scene_inspected", "t": 1796882188.8701339, "scene_id": "air-side", "version": 2, "fixes": 1}
+{"event": "scene_inspected", "t": 1796882199.795466, "scene_id": "crossing", "version": 2, "fixes": 1}
+{"event": "scene_inspected", "t": 1796882202.587071, "scene_id": "on-hemoglobin", "version": 2, "fixes": 0}
+{"event": "review_note", "t": 1796882268.813489, "scene_id": "air-side", "version": 2, "note_id": 1}
+{"event": "review_note", "t": 1796882268.8785608, "scene_id": "crossing", "version": 2, "note_id": 2}
+{"event": "review_note", "t": 1796882268.9440415, "scene_id": "on-hemoglobin", "version": 2, "note_id": 3}
+{"event": "storyboard_updated", "t": 1796882277.482055}
+{"event": "scene_replaced", "t": 1796882281.0280027, "scene_id": "air-side", "version": 3, "job_id": "job-54245edc872c"}
+{"event": "scene_replaced", "t": 1796882281.0946417, "scene_id": "crossing", "version": 3, "job_id": "job-77a5988231a1"}
+{"event": "scene_replaced", "t": 1796882281.1665697, "scene_id": "on-hemoglobin", "version": 3, "job_id": "job-ed053e9fa612"}
+{"event": "scene_rendered", "t": 1796882408.2782435, "scene_id": "air-side", "version": 3, "job_id": "job-54245edc872c", "render_seconds": 127.177, "tts_wall_seconds": 9.007, "duration_s": 36.433}
+{"event": "scene_rendered", "t": 1796882418.2638414, "scene_id": "crossing", "version": 3, "job_id": "job-77a5988231a1", "render_seconds": 137.077, "tts_wall_seconds": 7.263, "duration_s": 39.133}
+{"event": "scene_rendered", "t": 1796882526.2279332, "scene_id": "on-hemoglobin", "version": 3, "job_id": "job-ed053e9fa612", "render_seconds": 117.8, "tts_wall_seconds": 0.001, "duration_s": 35.433}
+{"event": "cut_assembled", "t": 1796882544.8554416, "cut_id": "cut-2", "duration_s": 111.065333}

@@ -44,9 +44,9 @@ def archive(cell, project_id, projects_root=None):
 
 
 def main(argv):
-    if len(argv) != 3:
-        raise SystemExit("usage: archive_cell.py CELL PROJECT_ID")
-    archive(argv[1], argv[2])
+    if len(argv) not in (3, 4):
+        raise SystemExit("usage: archive_cell.py CELL PROJECT_ID [PROJECTS_ROOT]")
+    archive(argv[1], argv[2], projects_root=argv[3] if len(argv) == 4 else None)
     return 0
 
 

@@ -1,0 +1,390 @@
+{
+  "title": "How oxygen reaches a red blood cell",
+  "domain": "biology",
+  "palette": "manim",
+  "style": "schematic",
+  "seed": 7,
+  "voice": "af_heart",
+  "tts": "auto",
+  "selected_plan": "crowded-side",
+  "visual_style": {
+    "camera": "locked",
+    "palette": "manim",
+    "typeface": "Latin Modern Roman",
+    "color_bind": {
+      "oxygen": "#58C4DD",
+      "blood": "#FC6255",
+      "hemoglobin": "#F0AC5F",
+      "wall": "#FFFFFF",
+      "air": "#DDDDDD",
+      "note": "#BBBBBB"
+    }
+  },
+  "concept": {
+    "claim": "Oxygen diffuses from the crowded air side of an alveolus across a thin unbroken wall into sparser blood, then binds to four sites on hemoglobin inside the red cell.",
+    "unknowns": [
+      "OpenStax puts dissolved oxygen at 1.5 percent and alveolar PO2 at 104 mm Hg. NCBI says about 2 percent dissolved, and OpenStax Biology 2e rounds alveolar PO2 to about 100 mm Hg."
+    ],
+    "artistic_license": [
+      "One sac stands for the lung.",
+      "A handful of dots stands in for the partial-pressure difference and is not the measurement.",
+      "The alveolus, the 0.5 micrometer wall, and the red cell are magnified and are not on one scale.",
+      "Hemoglobin is an ellipse with four sites, not the protein fold.",
+      "Time is slowed."
+    ]
+  },
+  "objectives": [
+    "See inhaled oxygen crowd one alveolus on one side of a thin unbroken wall.",
+    "See molecules wander both ways, with a net crossing into the blood and no pump.",
+    "See most of that oxygen bind four sites on hemoglobin inside a red cell that never enters the air."
+  ],
+  "misconceptions": [
+    {
+      "id": "suction",
+      "counter": "Markers wander both ways. No arrow pulls them, and more leave the crowded side than return."
+    },
+    {
+      "id": "hole",
+      "counter": "The bilayer is continuous for the whole video. It never opens a gap."
+    },
+    {
+      "id": "cell-enters",
+      "counter": "The red cell fades in on the blood side and never crosses the wall."
+    },
+    {
+      "id": "dissolved",
+      "counter": "Four sites on hemoglobin fill after the crossing. Loose dots on the blood side stay few."
+    }
+  ],
+  "principles": [
+    "no-agency",
+    "no-suction",
+    "no-pore",
+    "net-gradient",
+    "binding-after-arrival",
+    "many-misses"
+  ],
+  "scale": {
+    "cellMicrometers": 7.5,
+    "cellWorldUnits": 300
+  },
+  "time_scale": {
+    "mode": "slowed",
+    "detail": "not real time"
+  },
+  "license": {
+    "message": "Magnified schematic, not to scale. Dots stand in for a huge number. Time is slowed.",
+    "severity": "artistic-license"
+  },
+  "sources": [
+    {
+      "id": "openstax-ap-22-1",
+      "claim": "An alveolus is about 200 micrometers across, and the respiratory membrane is a continuous wall about 0.5 micrometers thick."
+    },
+    {
+      "id": "openstax-ap-22-4",
+      "claim": "Oxygen diffuses, with no energy spent, from alveolar air at about 104 mm Hg into capillary blood at about 40 mm Hg. Red cells stay in the blood."
+    },
+    {
+      "id": "openstax-ap-22-5",
+      "claim": "About 1.5 percent of transported oxygen stays dissolved. Each hemoglobin can bind four O2."
+    },
+    {
+      "id": "ncbi-o2",
+      "claim": "About 2 percent of blood oxygen is dissolved and about 98 percent is bound to hemoglobin. The barrier is about 0.5 micrometers thick."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "air-side",
+      "purpose": "Inhaled oxygen crowds one alveolus on the air side of a thin unbroken wall, while blood on the other side has much less.",
+      "narration": "Take a breath. The oxygen in that air is heading for a tiny sac in the lung, called an alveolus. Here is one sac, drawn far larger than life. Oxygen from the breath collects on this side of a thin wall. The wall is not a hole. Across that wall is blood. It arrives with much less oxygen. In real lungs the difference is a pressure: about one hundred on the air side, about forty in the blood that just arrived. These dots stand in for that crowd. They are not the measurement. The crowded side is the air you inhaled. The sparse side has not picked oxygen up yet.",
+      "duration_s": 40.0,
+      "entry_state": "A blank frame opens onto one alveolus and an unbroken thin wall, with the blood side still empty.",
+      "exit_state": "The alveolus is crowded with oxygen markers, the blood side has only a few, and the thin wall is unbroken.",
+      "approach": "custom",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "callout",
+        "caption",
+        "licenseNote",
+        "timeScale"
+      ],
+      "assets": [],
+      "beats": [
+        {
+          "id": "arrive",
+          "narration": "Take a breath. The oxygen in that air is heading for a tiny sac in the lung, called an alveolus.",
+          "takeaway": "Inhaled oxygen is heading into an alveolus.",
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "callout",
+            "caption",
+            "licenseNote",
+            "timeScale"
+          ],
+          "source_ids": [
+            "openstax-ap-22-1",
+            "openstax-ap-22-4"
+          ],
+          "composition": "topCenter",
+          "phrase": "Inhaled air"
+        },
+        {
+          "id": "crowded",
+          "narration": "Here is one sac, drawn far larger than life. Oxygen from the breath collects on this side of a thin wall. The wall is not a hole.",
+          "takeaway": "Oxygen crowds the air side of a continuous thin wall.",
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "callout",
+            "caption",
+            "licenseNote",
+            "timeScale"
+          ],
+          "source_ids": [
+            "openstax-ap-22-1"
+          ],
+          "composition": "bottomCenter",
+          "phrase": "The wall is not a hole"
+        },
+        {
+          "id": "sparse",
+          "narration": "Across that wall is blood. It arrives with much less oxygen. In real lungs the difference is a pressure: about one hundred on the air side, about forty in the blood that just arrived. These dots stand in for that crowd. They are not the measurement. The crowded side is the air you inhaled. The sparse side has not picked oxygen up yet.",
+          "takeaway": "Arriving blood is the sparse side of that difference.",
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "callout",
+            "caption",
+            "licenseNote",
+            "timeScale"
+          ],
+          "source_ids": [
+            "openstax-ap-22-4"
+          ],
+          "composition": "topCenter",
+          "phrase": "About 100 versus about 40"
+        }
+      ]
+    },
+    {
+      "id": "crossing",
+      "purpose": "Oxygen molecules wander both ways across the unbroken wall, and more of them end up in the blood. Nothing pumps them. The red cell stays on the blood side.",
+      "narration": "Nothing here is a pump, and nothing sucks the oxygen through. Each molecule just wanders. Some are on the crowded side. Some are already in the blood. Watch them at the wall. A few slip across toward the blood. A few slip back into the air. Neither trip is a decision. Each one that crosses could have wandered the other way. More of them start on the crowded side, so more of them arrive. More of them leave the crowded side than come back, so the blood side gains oxygen. The wall stays closed the whole time. The oxygen that arrives is in the blood now. The red blood cell waits on this side. It never enters the air.",
+      "duration_s": 42.0,
+      "entry_state": "The alveolus is crowded with oxygen markers, the blood side has only a few, and the thin wall is unbroken.",
+      "exit_state": "More oxygen markers are on the blood side, the thin wall is unbroken, and a red blood cell waits in the blood.",
+      "approach": "custom",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "callout",
+        "caption",
+        "licenseNote",
+        "timeScale",
+        "valueTracker"
+      ],
+      "assets": [],
+      "beats": [
+        {
+          "id": "wander",
+          "narration": "Nothing here is a pump, and nothing sucks the oxygen through. Each molecule just wanders. Some are on the crowded side. Some are already in the blood.",
+          "takeaway": "Oxygen wanders. Nothing pumps it through the wall.",
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "caption",
+            "licenseNote",
+            "timeScale",
+            "valueTracker"
+          ],
+          "source_ids": [
+            "openstax-ap-22-4"
+          ],
+          "composition": "leftColumn",
+          "phrase": "No pump"
+        },
+        {
+          "id": "both",
+          "narration": "Watch them at the wall. A few slip across toward the blood. A few slip back into the air. Neither trip is a decision. Each one that crosses could have wandered the other way. More of them start on the crowded side, so more of them arrive.",
+          "takeaway": "Molecules cross both ways.",
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "licenseNote",
+            "timeScale",
+            "valueTracker"
+          ],
+          "source_ids": [
+            "openstax-ap-22-4"
+          ],
+          "composition": "pictureOnly",
+          "phrase": ""
+        },
+        {
+          "id": "net",
+          "narration": "More of them leave the crowded side than come back, so the blood side gains oxygen. The wall stays closed the whole time.",
+          "takeaway": "Net flow is toward the blood because that side started with less.",
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "caption",
+            "licenseNote",
+            "timeScale",
+            "valueTracker"
+          ],
+          "source_ids": [
+            "openstax-ap-22-4"
+          ],
+          "composition": "bottomCenter",
+          "phrase": "More leave than return"
+        },
+        {
+          "id": "cell",
+          "narration": "The oxygen that arrives is in the blood now. The red blood cell waits on this side. It never enters the air.",
+          "takeaway": "The red cell stays in the blood.",
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "callout",
+            "caption",
+            "licenseNote",
+            "timeScale",
+            "valueTracker"
+          ],
+          "source_ids": [
+            "openstax-ap-22-4"
+          ],
+          "composition": "rightRail",
+          "phrase": "Stays in the blood"
+        }
+      ]
+    },
+    {
+      "id": "on-hemoglobin",
+      "purpose": "Most of the oxygen that crossed does not stay loose in the plasma. It binds to four sites on hemoglobin inside the red cell, after misses, and the path is held.",
+      "narration": "Most of that oxygen does not stay loose in the liquid. Only about two percent does. The rest goes into the red blood cell. Inside the cell is hemoglobin. Each hemoglobin has four places that can hold an oxygen. Molecules wander, miss those places, and then a few bind. The protein does not reach through the wall, and it does not pull. Binding happens over here, after the oxygen has already crossed. The path is the one you just watched. Inhaled air into an alveolus. Across a thin wall, into the blood. And onto hemoglobin.",
+      "duration_s": 40.0,
+      "entry_state": "More oxygen markers are on the blood side, the thin wall is unbroken, and a red blood cell waits in the blood.",
+      "exit_state": "Four oxygen markers sit on hemoglobin inside the red blood cell, the thin wall is unbroken, and the alveolus is still crowded.",
+      "approach": "custom",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "proteinBlob",
+        "bindingEvent",
+        "callout",
+        "caption",
+        "licenseNote",
+        "timeScale",
+        "valueTracker"
+      ],
+      "assets": [],
+      "beats": [
+        {
+          "id": "loose",
+          "narration": "Most of that oxygen does not stay loose in the liquid. Only about two percent does. The rest goes into the red blood cell.",
+          "takeaway": "Only a small share of oxygen stays dissolved.",
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "caption",
+            "licenseNote",
+            "timeScale"
+          ],
+          "source_ids": [
+            "openstax-ap-22-5",
+            "ncbi-o2"
+          ],
+          "composition": "bottomCenter",
+          "phrase": "About two percent stays loose"
+        },
+        {
+          "id": "sites",
+          "narration": "Inside the cell is hemoglobin. Each hemoglobin has four places that can hold an oxygen. Molecules wander, miss those places, and then a few bind.",
+          "takeaway": "Hemoglobin has four binding sites.",
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "proteinBlob",
+            "bindingEvent",
+            "callout",
+            "caption",
+            "licenseNote",
+            "timeScale"
+          ],
+          "source_ids": [
+            "openstax-ap-22-5"
+          ],
+          "composition": "topCenter",
+          "phrase": "Four places"
+        },
+        {
+          "id": "notpull",
+          "narration": "The protein does not reach through the wall, and it does not pull. Binding happens over here, after the oxygen has already crossed.",
+          "takeaway": "Binding happens in the blood, after the crossing.",
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "proteinBlob",
+            "bindingEvent",
+            "caption",
+            "licenseNote",
+            "timeScale"
+          ],
+          "source_ids": [
+            "openstax-ap-22-4",
+            "openstax-ap-22-5"
+          ],
+          "composition": "leftColumn",
+          "phrase": "It does not pull"
+        },
+        {
+          "id": "recap",
+          "narration": "The path is the one you just watched. Inhaled air into an alveolus. Across a thin wall, into the blood. And onto hemoglobin.",
+          "takeaway": "Air, alveolus, thin wall, blood, hemoglobin.",
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "proteinBlob",
+            "bindingEvent",
+            "caption",
+            "licenseNote",
+            "timeScale"
+          ],
+          "source_ids": [
+            "openstax-ap-22-1",
+            "openstax-ap-22-4",
+            "openstax-ap-22-5"
+          ],
+          "composition": "bottomCenter",
+          "phrase": "Air, sac, wall, blood, hemoglobin"
+        }
+      ]
+    }
+  ],
+  "color_bind": {
+    "oxygen": "#58C4DD",
+    "blood": "#FC6255",
+    "hemoglobin": "#F0AC5F",
+    "wall": "#FFFFFF",
+    "air": "#DDDDDD",
+    "note": "#BBBBBB"
+  }
+}

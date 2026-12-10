@@ -1,0 +1,119 @@
+{
+  "cut_id": "cut-1",
+  "scenes": [
+    {
+      "scene_id": "air-side",
+      "version": 2,
+      "video": "/tmp/explain-e2e/e2e-bio-single/scenes/air-side/v002/video.mp4",
+      "duration_s": 31.133333,
+      "planned_s": 40.0,
+      "entry_state": "A blank frame opens onto one alveolus and an unbroken thin wall, with the blood side still empty.",
+      "exit_state": "The alveolus is crowded with oxygen markers, the blood side has only a few, and the thin wall is unbroken.",
+      "narration": "Take a breath. The oxygen in that air is heading for a tiny sac in the lung, called an alveolus. Here is one sac, drawn far larger than life. Oxygen from the breath collects on this side of a thin wall. The wall is not a hole. Across that wall is blood. It arrives with much less oxygen. In real lungs the difference is a pressure: about one hundred on the air side, about forty in the blood that just arrived. These dots stand in for that crowd. They are not the measurement."
+    },
+    {
+      "scene_id": "crossing",
+      "version": 2,
+      "video": "/tmp/explain-e2e/e2e-bio-single/scenes/crossing/v002/video.mp4",
+      "duration_s": 32.2,
+      "planned_s": 42.0,
+      "entry_state": "The alveolus is crowded with oxygen markers, the blood side has only a few, and the thin wall is unbroken.",
+      "exit_state": "More oxygen markers are on the blood side, the thin wall is unbroken, and a red blood cell waits in the blood.",
+      "narration": "Nothing here is a pump, and nothing sucks the oxygen through. Each molecule just wanders. Some are on the crowded side. Some are already in the blood. Watch them at the wall. A few slip across toward the blood. A few slip back into the air. Neither trip is a decision. More of them leave the crowded side than come back, so the blood side gains oxygen. The wall stays closed the whole time. The oxygen that arrives is in the blood now. The red blood cell waits on this side. It never enters the air."
+    },
+    {
+      "scene_id": "on-hemoglobin",
+      "version": 2,
+      "video": "/tmp/explain-e2e/e2e-bio-single/scenes/on-hemoglobin/v002/video.mp4",
+      "duration_s": 35.433333,
+      "planned_s": 40.0,
+      "entry_state": "More oxygen markers are on the blood side, the thin wall is unbroken, and a red blood cell waits in the blood.",
+      "exit_state": "Four oxygen markers sit on hemoglobin inside the red blood cell, the thin wall is unbroken, and the alveolus is still crowded.",
+      "narration": "Most of that oxygen does not stay loose in the liquid. Only about two percent does. The rest goes into the red blood cell. Inside the cell is hemoglobin. Each hemoglobin has four places that can hold an oxygen. Molecules wander, miss those places, and then a few bind. The protein does not reach through the wall, and it does not pull. Binding happens over here, after the oxygen has already crossed. The path is the one you just watched. Inhaled air into an alveolus. Across a thin wall, into the blood. And onto hemoglobin."
+    }
+  ],
+  "video": "/tmp/explain-e2e/e2e-bio-single/cuts/cut-1/video.mp4",
+  "final_pass": {
+    "duration_s": 98.832,
+    "narration": [
+      {
+        "scene_id": "air-side",
+        "narration": "Take a breath. The oxygen in that air is heading for a tiny sac in the lung, called an alveolus. Here is one sac, drawn far larger than life. Oxygen from the breath collects on this side of a thin wall. The wall is not a hole. Across that wall is blood. It arrives with much less oxygen. In real lungs the difference is a pressure: about one hundred on the air side, about forty in the blood that just arrived. These dots stand in for that crowd. They are not the measurement."
+      },
+      {
+        "scene_id": "crossing",
+        "narration": "Nothing here is a pump, and nothing sucks the oxygen through. Each molecule just wanders. Some are on the crowded side. Some are already in the blood. Watch them at the wall. A few slip across toward the blood. A few slip back into the air. Neither trip is a decision. More of them leave the crowded side than come back, so the blood side gains oxygen. The wall stays closed the whole time. The oxygen that arrives is in the blood now. The red blood cell waits on this side. It never enters the air."
+      },
+      {
+        "scene_id": "on-hemoglobin",
+        "narration": "Most of that oxygen does not stay loose in the liquid. Only about two percent does. The rest goes into the red blood cell. Inside the cell is hemoglobin. Each hemoglobin has four places that can hold an oxygen. Molecules wander, miss those places, and then a few bind. The protein does not reach through the wall, and it does not pull. Binding happens over here, after the oxygen has already crossed. The path is the one you just watched. Inhaled air into an alveolus. Across a thin wall, into the blood. And onto hemoglobin."
+      }
+    ],
+    "boundaries": [
+      {
+        "from": "air-side",
+        "to": "crossing",
+        "exit_state": "The alveolus is crowded with oxygen markers, the blood side has only a few, and the thin wall is unbroken.",
+        "entry_state": "The alveolus is crowded with oxygen markers, the blood side has only a few, and the thin wall is unbroken.",
+        "shared_words": [
+          "alveolus",
+          "blood",
+          "crowded",
+          "few",
+          "markers",
+          "only",
+          "oxygen",
+          "side",
+          "thin",
+          "unbroken",
+          "wall"
+        ],
+        "flag": "linked"
+      },
+      {
+        "from": "crossing",
+        "to": "on-hemoglobin",
+        "exit_state": "More oxygen markers are on the blood side, the thin wall is unbroken, and a red blood cell waits in the blood.",
+        "entry_state": "More oxygen markers are on the blood side, the thin wall is unbroken, and a red blood cell waits in the blood.",
+        "shared_words": [
+          "blood",
+          "cell",
+          "markers",
+          "more",
+          "oxygen",
+          "red",
+          "side",
+          "thin",
+          "unbroken",
+          "waits",
+          "wall"
+        ],
+        "flag": "linked"
+      }
+    ],
+    "pacing": [
+      {
+        "scene_id": "air-side",
+        "planned_s": 40.0,
+        "actual_s": 31.133333,
+        "delta_s": -8.87,
+        "flag": "pacing"
+      },
+      {
+        "scene_id": "crossing",
+        "planned_s": 42.0,
+        "actual_s": 32.2,
+        "delta_s": -9.8,
+        "flag": "pacing"
+      },
+      {
+        "scene_id": "on-hemoglobin",
+        "planned_s": 40.0,
+        "actual_s": 35.433333,
+        "delta_s": -4.57,
+        "flag": "ok"
+      }
+    ],
+    "note": "The director owns this cut. Check narration, pacing, and the boundary flags before calling it final."
+  }
+}

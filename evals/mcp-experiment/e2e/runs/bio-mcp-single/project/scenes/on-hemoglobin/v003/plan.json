@@ -1,0 +1,106 @@
+{
+  "title": "How oxygen reaches a red blood cell",
+  "domain": "biology",
+  "palette": "manim",
+  "seed": 7,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "oxygen": "#58C4DD",
+    "blood": "#FC6255",
+    "hemoglobin": "#F0AC5F",
+    "wall": "#FFFFFF",
+    "air": "#DDDDDD",
+    "note": "#BBBBBB"
+  },
+  "scene_id": "on-hemoglobin",
+  "purpose": "Most of the oxygen that crossed does not stay loose in the plasma. It binds to four sites on hemoglobin inside the red cell, after misses, and the path is held.",
+  "entry_state": "More oxygen markers are on the blood side, the thin wall is unbroken, and a red blood cell waits in the blood.",
+  "exit_state": "Four oxygen markers sit on hemoglobin inside the red blood cell, the thin wall is unbroken, and the alveolus is still crowded.",
+  "beats": [
+    {
+      "id": "loose",
+      "narration": "Most of that oxygen does not stay loose in the liquid. Only about two percent does. The rest goes into the red blood cell.",
+      "takeaway": "Only a small share of oxygen stays dissolved.",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "caption",
+        "licenseNote",
+        "timeScale"
+      ],
+      "source_ids": [
+        "openstax-ap-22-5",
+        "ncbi-o2"
+      ],
+      "composition": "bottomCenter",
+      "phrase": "About two percent stays loose"
+    },
+    {
+      "id": "sites",
+      "narration": "Inside the cell is hemoglobin. Each hemoglobin has four places that can hold an oxygen. Molecules wander, miss those places, and then a few bind.",
+      "takeaway": "Hemoglobin has four binding sites.",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "proteinBlob",
+        "bindingEvent",
+        "callout",
+        "caption",
+        "licenseNote",
+        "timeScale"
+      ],
+      "source_ids": [
+        "openstax-ap-22-5"
+      ],
+      "composition": "topCenter",
+      "phrase": "Four places"
+    },
+    {
+      "id": "notpull",
+      "narration": "The protein does not reach through the wall, and it does not pull. Binding happens over here, after the oxygen has already crossed.",
+      "takeaway": "Binding happens in the blood, after the crossing.",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "proteinBlob",
+        "bindingEvent",
+        "caption",
+        "licenseNote",
+        "timeScale"
+      ],
+      "source_ids": [
+        "openstax-ap-22-4",
+        "openstax-ap-22-5"
+      ],
+      "composition": "leftColumn",
+      "phrase": "It does not pull"
+    },
+    {
+      "id": "recap",
+      "narration": "The path is the one you just watched. Inhaled air into an alveolus. Across a thin wall, into the blood. And onto hemoglobin.",
+      "takeaway": "Air, alveolus, thin wall, blood, hemoglobin.",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "proteinBlob",
+        "bindingEvent",
+        "caption",
+        "licenseNote",
+        "timeScale"
+      ],
+      "source_ids": [
+        "openstax-ap-22-1",
+        "openstax-ap-22-4",
+        "openstax-ap-22-5"
+      ],
+      "composition": "bottomCenter",
+      "phrase": "Air, sac, wall, blood, hemoglobin"
+    }
+  ],
+  "assets": []
+}

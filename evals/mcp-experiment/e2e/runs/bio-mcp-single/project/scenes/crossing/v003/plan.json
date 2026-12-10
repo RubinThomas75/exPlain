@@ -1,0 +1,99 @@
+{
+  "title": "How oxygen reaches a red blood cell",
+  "domain": "biology",
+  "palette": "manim",
+  "seed": 7,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "oxygen": "#58C4DD",
+    "blood": "#FC6255",
+    "hemoglobin": "#F0AC5F",
+    "wall": "#FFFFFF",
+    "air": "#DDDDDD",
+    "note": "#BBBBBB"
+  },
+  "scene_id": "crossing",
+  "purpose": "Oxygen molecules wander both ways across the unbroken wall, and more of them end up in the blood. Nothing pumps them. The red cell stays on the blood side.",
+  "entry_state": "The alveolus is crowded with oxygen markers, the blood side has only a few, and the thin wall is unbroken.",
+  "exit_state": "More oxygen markers are on the blood side, the thin wall is unbroken, and a red blood cell waits in the blood.",
+  "beats": [
+    {
+      "id": "wander",
+      "narration": "Nothing here is a pump, and nothing sucks the oxygen through. Each molecule just wanders. Some are on the crowded side. Some are already in the blood.",
+      "takeaway": "Oxygen wanders. Nothing pumps it through the wall.",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "caption",
+        "licenseNote",
+        "timeScale",
+        "valueTracker"
+      ],
+      "source_ids": [
+        "openstax-ap-22-4"
+      ],
+      "composition": "leftColumn",
+      "phrase": "No pump"
+    },
+    {
+      "id": "both",
+      "narration": "Watch them at the wall. A few slip across toward the blood. A few slip back into the air. Neither trip is a decision. Each one that crosses could have wandered the other way. More of them start on the crowded side, so more of them arrive.",
+      "takeaway": "Molecules cross both ways.",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "licenseNote",
+        "timeScale",
+        "valueTracker"
+      ],
+      "source_ids": [
+        "openstax-ap-22-4"
+      ],
+      "composition": "pictureOnly",
+      "phrase": ""
+    },
+    {
+      "id": "net",
+      "narration": "More of them leave the crowded side than come back, so the blood side gains oxygen. The wall stays closed the whole time.",
+      "takeaway": "Net flow is toward the blood because that side started with less.",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "caption",
+        "licenseNote",
+        "timeScale",
+        "valueTracker"
+      ],
+      "source_ids": [
+        "openstax-ap-22-4"
+      ],
+      "composition": "bottomCenter",
+      "phrase": "More leave than return"
+    },
+    {
+      "id": "cell",
+      "narration": "The oxygen that arrives is in the blood now. The red blood cell waits on this side. It never enters the air.",
+      "takeaway": "The red cell stays in the blood.",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "callout",
+        "caption",
+        "licenseNote",
+        "timeScale",
+        "valueTracker"
+      ],
+      "source_ids": [
+        "openstax-ap-22-4"
+      ],
+      "composition": "rightRail",
+      "phrase": "Stays in the blood"
+    }
+  ],
+  "assets": []
+}
