@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>exPlain scene</title>
+<style>
+  html, body { margin: 0; background: #000; color: #fff; }
+  svg { display: block; width: 1280px; height: 720px; background: #000; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .control button { font: 600 14px "Latin Modern Roman", "Times New Roman", serif; background: #fff; color: #000; border: 0; border-radius: 4px; padding: 7px 12px; }
+  .control input { width: 100%; }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px "Latin Modern Roman", "Times New Roman", serif; }
+</style>
+<!--EXPLAIN_COMPONENTS shared math-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="Scene">
+  <rect id="bg" width="1280" height="720" fill="#000000"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+function assetURL(id, seconds) {
+  const asset = (timeline.assets || []).find((item) => item.id === id);
+  if (!asset) return "";
+  if (asset.kind === "clip") {
+    const index = Math.min(asset.count - 1, Math.max(0, Math.floor((seconds || 0) * (asset.fps || 30))));
+    return asset.prefix + String(index + 1).padStart(6, "0") + ".png";
+  }
+  return asset.href || "";
+}
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const t = seconds;
+  const index = clock.index;
+  const beat = clock.beat;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", "#000000");
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+  const target = timeline.color_bind.target;
+  const shaded = timeline.color_bind.shaded;
+  const leftover = timeline.color_bind.leftover;
+  const total = timeline.color_bind.total;
+  const crumb = timeline.color_bind.crumb;
+  const ink = "#000000";
+
+  const fps = timeline.fps || 30;
+  const beatDur = Math.max(0.8, ((beat && beat.frames) || fps) / fps);
+  const beatStart = beat && Number.isFinite(beat.start) ? beat.start : 0;
+  const at = (fraction) => beatStart + fraction * beatDur;
+  const late = index > 0;
+
+  const park = late ? 1 : Explain.play(t, at(0.12), 1.15);
+  const room = late ? 1 : Explain.smooth(Explain.progress(park, 0.9, 1));
+  const S = Explain.lerp(500, 440, park);
+  const sx = Explain.lerp(390, 64, park);
+  const sy = Explain.lerp(78, 118, park);
+
+  const wIn = (late ? 1 : Explain.play(t, at(0.30), 0.65)) * room;
+  const halfStart = at(0.42);
+  const shadedAppear = late ? 1 : Explain.laggedStart(t, 0, halfStart, 0.95, 0.48);
+  const whiteAppear = late ? 1 : Explain.laggedStart(t, 1, halfStart, 0.95, 0.48);
+  const powIn = (late ? 1 : Explain.play(t, at(0.62), 0.45)) * room;
+  const powS = late ? 1 : Explain.smooth(Explain.progress(t, at(0.66), at(0.66) + 1.1));
+  const areaIn = (late ? 1 : Explain.play(t, at(0.82), 0.9)) * room;
+  const boundIn = index === 0 ? 0 : Explain.play(t, at(0.08), 0.8);
+  const aimS = index === 0 ? 0 : Explain.smooth(Explain.progress(t, at(0.76), at(0.76) + 1.05));
+  const falseIn = index === 0 ? 0 : Explain.play(t, at(0.58), 0.75);
+
+  const localFrac = beatDur > 0 ? (t - beatStart) / beatDur : 0;
+  let focusIds = ["split"];
+  if (index === 0) {
+    if (localFrac >= 0.88) focusIds = ["split", "pow", "area"];
+    else if (localFrac >= 0.80) focusIds = ["area"];
+    else if (localFrac >= 0.60) focusIds = ["pow"];
+    else focusIds = ["split"];
+  } else if (localFrac >= 0.74) {
+    focusIds = ["split", "pow", "area"];
+  } else if (localFrac >= 0.50) {
+    focusIds = ["falseTarget", "area", "pow"];
+  } else {
+    focusIds = ["split", "pow", "area"];
+  }
+  const stepOp = ExplainMath.stepHighlight(["split", "pow", "area", "falseTarget"], focusIds, 0.5);
+
+  const regions = [
+    { x0: 0, x1: 0.5, y0: 0, y1: 1, tex: "\\frac{1}{2}", fill: shaded, kind: "shaded" },
+    { x0: 0.5, x1: 1, y0: 0.5, y1: 1, tex: "\\frac{1}{4}", fill: shaded, kind: "shaded" },
+    { x0: 0.5, x1: 0.75, y0: 0, y1: 0.5, tex: "\\frac{1}{8}", fill: shaded, kind: "shaded" },
+    { x0: 0.75, x1: 1, y0: 0.25, y1: 0.5, tex: "\\frac{1}{16}", fill: shaded, kind: "shaded" },
+    { x0: 0.75, x1: 1, y0: 0, y1: 0.25, tex: "\\frac{1}{16}", fill: leftover, kind: "white" },
+  ];
+
+  function mapBox(region) {
+    const x = sx + region.x0 * S;
+    const y = sy + (1 - region.y1) * S;
+    const w = (region.x1 - region.x0) * S;
+    const h = (region.y1 - region.y0) * S;
+    return { x, y, w, h, cx: x + w / 2, cy: y + h / 2 };
+  }
+
+  function labelSize(region) {
+    const wide = region.x1 - region.x0;
+    const tall = region.y1 - region.y0;
+    if (wide >= 0.5 && tall >= 0.5) return 58;
+    if (wide >= 0.5 || tall >= 0.5) return 36;
+    return 28;
+  }
+
+  function fillRect(box, fill) {
+    const inset = 2;
+    Explain.svg(world, "rect", {
+      x: Explain.num(box.x + inset),
+      y: Explain.num(box.y + inset),
+      width: Explain.num(Math.max(1, box.w - inset * 2)),
+      height: Explain.num(Math.max(1, box.h - inset * 2)),
+      fill,
+    });
+  }
+
+  function strokeRect(box, color, width, opacity, inset) {
+    if (opacity <= 0.01) return;
+    const pad = inset || 0;
+    Explain.svg(world, "rect", {
+      x: Explain.num(box.x + pad),
+      y: Explain.num(box.y + pad),
+      width: Explain.num(Math.max(1, box.w - pad * 2)),
+      height: Explain.num(Math.max(1, box.h - pad * 2)),
+      fill: "none",
+      stroke: color,
+      "stroke-width": Explain.num(width),
+      opacity: Explain.num(opacity),
+    });
+  }
+
+  const boxes = regions.map((region) => ({ region, box: mapBox(region) }));
+  boxes.forEach((item) => fillRect(item.box, item.region.fill));
+
+  const tileMix = index === 1 ? Explain.indicate(t, at(0.03), 1.05).mix : 0;
+  strokeRect({ x: sx, y: sy, w: S, h: S }, target, 3.4 + tileMix * 3.2, 1, 0);
+
+  boxes.forEach((item, ordinal) => {
+    if (item.region.kind !== "shaded" || index !== 0) return;
+    const mix = Explain.indicate(t, beatStart + 0.16 + ordinal * 0.2, 0.55).mix;
+    strokeRect(item.box, target, 3, mix, 5);
+  });
+
+  const whiteItem = boxes[4];
+  const whiteMix = index === 1 ? Explain.indicate(t, at(0.32), 1).mix : 0;
+  strokeRect(whiteItem.box, target, 3.5, whiteMix, 5);
+
+  boxes.forEach((item) => {
+    const layout = ExplainMath.layoutTex(item.region.tex, { size: labelSize(item.region), color: ink });
+    ExplainMath.drawEquation(world, layout, {
+      x: item.box.cx - layout.width / 2,
+      baseline: item.box.cy,
+      opacity: 1,
+      halo: 0,
+    });
+  });
+
+  const totalLayout = ExplainMath.layoutTex("\\frac{15}{16}", { size: 36, color: total });
+  const totalPin = ExplainMath.pinnedLabel({
+    text: "total",
+    anchor: { x: sx + S / 2, y: sy + S },
+    offset: { x: 0, y: 58 },
+  });
+  const totalWord = 64;
+  const totalBlock = totalWord + 12 + totalLayout.width;
+  const totalLeft = totalPin.x - totalBlock / 2;
+  Explain.drawText(world, {
+    x: totalLeft + totalWord,
+    y: totalPin.y,
+    text: totalPin.text,
+    size: 22,
+    color: total,
+    anchor: "end",
+    font: Explain.TYPE.label,
+    halo: 0,
+  });
+  ExplainMath.drawEquation(world, totalLayout, {
+    x: totalLeft + totalWord + 12,
+    baseline: totalPin.y + 2,
+    opacity: 1,
+    halo: 0,
+  });
+
+  const oneTag = ExplainMath.layoutTex("1", { size: 36, color: target });
+  const targetPin = ExplainMath.pinnedLabel({
+    text: "1",
+    anchor: { x: sx + S, y: sy },
+    offset: { x: 18, y: 30 },
+  });
+  ExplainMath.drawEquation(world, oneTag, {
+    x: targetPin.x,
+    baseline: targetPin.y,
+    opacity: 1,
+    halo: 0,
+  });
+
+  const wTag = ExplainMath.layoutTex("w", { size: 36, color: leftover });
+  const wPin = ExplainMath.pinnedLabel({
+    text: "w",
+    anchor: { x: whiteItem.box.x + whiteItem.box.w, y: whiteItem.box.cy },
+    offset: { x: 18, y: 8 },
+  });
+  ExplainMath.drawEquation(world, wTag, {
+    x: wPin.x,
+    baseline: wPin.y,
+    opacity: wIn,
+    halo: 0,
+  });
+
+  const colX = 668;
+  const splitY = 176;
+  const powY = 372;
+  const areaY = 560;
+  const fromW = ExplainMath.layoutTex("w", { size: 56, color: leftover });
+  const shadedHalf = ExplainMath.layoutTex("\\frac{w}{2}", { size: 50, color: shaded });
+  const whiteHalf = ExplainMath.layoutTex("\\frac{w}{2}", { size: 50, color: leftover });
+  const morphed = ExplainMath.morphLayouts(fromW, shadedHalf, shadedAppear);
+  const splitOpacity = Math.max(wIn, shadedAppear) * stepOp.split;
+  ExplainMath.drawEquation(world, morphed, {
+    x: colX,
+    baseline: splitY,
+    opacity: splitOpacity,
+    halo: 0,
+  });
+  const whiteX = colX + Explain.lerp(fromW.width, shadedHalf.width, shadedAppear) + 56;
+  ExplainMath.drawEquation(world, whiteHalf, {
+    x: whiteX,
+    baseline: splitY,
+    opacity: whiteAppear * stepOp.split,
+    halo: 0,
+  });
+
+  const shadedPin = ExplainMath.pinnedLabel({
+    text: "shaded",
+    anchor: { x: colX, y: splitY },
+    offset: { x: shadedHalf.width / 2, y: 58 },
+  });
+  const leftoverPin = ExplainMath.pinnedLabel({
+    text: "leftover",
+    anchor: { x: whiteX, y: splitY },
+    offset: { x: whiteHalf.width / 2, y: 58 },
+  });
+  Explain.drawText(world, {
+    x: shadedPin.x, y: shadedPin.y, text: shadedPin.text, size: 18, color: shaded,
+    anchor: "middle", opacity: shadedAppear * stepOp.split, font: Explain.TYPE.label, halo: 0,
+  });
+  Explain.drawText(world, {
+    x: leftoverPin.x, y: leftoverPin.y, text: leftoverPin.text, size: 18, color: leftover,
+    anchor: "middle", opacity: whiteAppear * stepOp.split, font: Explain.TYPE.label, halo: 0,
+  });
+
+  const powFrom = ExplainMath.layoutTex("\\frac{w}{2}", { size: 50, color: leftover });
+  const powTo = ExplainMath.layoutTex("\\frac{1}{2^{n}}", { size: 52, color: leftover });
+  const powLayout = ExplainMath.morphLayouts(powFrom, powTo, powS);
+  ExplainMath.drawEquation(world, powLayout, {
+    x: colX,
+    baseline: powY,
+    opacity: powIn * stepOp.pow,
+    halo: 0,
+  });
+  const powPin = ExplainMath.pinnedLabel({
+    text: "after n",
+    anchor: { x: colX, y: powY },
+    offset: { x: powTo.width + 28, y: 6 },
+  });
+  Explain.drawText(world, {
+    x: powPin.x, y: powPin.y, text: powPin.text, size: 20, color: leftover,
+    anchor: "start", opacity: powIn * powS * stepOp.pow, font: Explain.TYPE.label, halo: 0,
+  });
+
+  const whole = ExplainMath.layoutTex("1", { size: 48, color: target });
+  const minus = ExplainMath.layoutTex("-", { size: 48, color: total });
+  const gapFrac = ExplainMath.layoutTex("\\frac{1}{2^{n}}", { size: 48, color: leftover });
+  const bound = ExplainMath.layoutTex("<1", { size: 48, color: target, colorMap: { "<": total } });
+  const aim = ExplainMath.layoutTex("\\to 1", { size: 48, color: target });
+  const suffix = ExplainMath.morphLayouts(bound, aim, aimS);
+  const suffixOpacity = Math.max(boundIn, aimS) * stepOp.area;
+  let areaX = colX;
+  ExplainMath.drawEquation(world, whole, { x: areaX, baseline: areaY, opacity: areaIn * stepOp.area, halo: 0 });
+  areaX += whole.width + 14;
+  ExplainMath.drawEquation(world, minus, { x: areaX, baseline: areaY, opacity: areaIn * stepOp.area, halo: 0 });
+  areaX += minus.width + 12;
+  ExplainMath.drawEquation(world, gapFrac, { x: areaX, baseline: areaY, opacity: areaIn * stepOp.area, halo: 0 });
+  areaX += gapFrac.width + 18;
+  ExplainMath.drawEquation(world, suffix, { x: areaX, baseline: areaY, opacity: suffixOpacity, halo: 0 });
+
+  const falseLayout = ExplainMath.layoutTex("\\frac{3}{4}", { size: 42, color: crumb });
+  const falseX = 980;
+  const falseY = 652;
+  const falsePin = ExplainMath.pinnedLabel({
+    text: "could be",
+    anchor: { x: falseX + falseLayout.width / 2, y: falseY },
+    offset: { x: 0, y: -50 },
+  });
+  Explain.drawText(world, {
+    x: falsePin.x, y: falsePin.y, text: falsePin.text, size: 18, color: crumb,
+    anchor: "middle", opacity: falseIn * stepOp.falseTarget, font: Explain.TYPE.label, halo: 0,
+  });
+  ExplainMath.drawEquation(world, falseLayout, {
+    x: falseX,
+    baseline: falseY,
+    opacity: falseIn * stepOp.falseTarget,
+    halo: 0,
+  });
+};
+const preview = document.getElementById("seek");
+const label = document.getElementById("time");
+const transcript = document.getElementById("transcript");
+function show(seconds) {
+  window.__seek(seconds);
+  const clock = Explain.beatClock(timeline, seconds);
+  if (label) label.textContent = seconds.toFixed(2);
+  if (transcript) transcript.textContent = clock.beat ? clock.beat.narration : "";
+  if (preview && document.activeElement !== preview) preview.value = seconds;
+}
+document.getElementById("play").addEventListener("click", () => {
+  const start = performance.now() - Number(preview.value) * 1000;
+  const step = (now) => {
+    const seconds = Math.min(timeline.duration, (now - start) / 1000);
+    show(seconds);
+    if (seconds < timeline.duration) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+preview.addEventListener("input", () => show(Number(preview.value)));
+window.addEventListener("load", () => { preview.max = timeline.duration; show(0); });
+</script>
+</html>
