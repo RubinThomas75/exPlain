@@ -1,0 +1,16 @@
+{
+  "scene_id": "halving-leftover",
+  "version": 1,
+  "job_id": "job-e8261e2f681c",
+  "status": "done",
+  "render_seconds": 68.225,
+  "cpu_seconds": 38.345,
+  "tts_wall_seconds": 0.001,
+  "tts_cpu_seconds": 0.001,
+  "duration_s": 29.2,
+  "narration": {
+    "cached": 3,
+    "synthesized": 0,
+    "engine": "cache"
+  }
+}

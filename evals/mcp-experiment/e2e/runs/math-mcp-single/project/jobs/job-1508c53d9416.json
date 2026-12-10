@@ -1,0 +1,29 @@
+{
+  "id": "job-1508c53d9416",
+  "kind": "render",
+  "status": "done",
+  "project_id": "e2e-math-single",
+  "project_dir": "/tmp/explain-e2e/e2e-math-single",
+  "scene_id": "first-pieces",
+  "version": 1,
+  "version_dir": "/tmp/explain-e2e/e2e-math-single/scenes/first-pieces/v001",
+  "created": 1796883569.138824,
+  "started": 1796883569.168384,
+  "finished": 1796883641.318305,
+  "result": {
+    "render_seconds": 72.107,
+    "cpu_seconds": 40.268,
+    "tts_wall_seconds": 0.001,
+    "tts_cpu_seconds": 0.001,
+    "duration_s": 31.067,
+    "narration": {
+      "cached": 4,
+      "synthesized": 0,
+      "engine": "cache"
+    },
+    "started": 1796883569.1689074,
+    "finished": 1796883641.3182642,
+    "video": "/tmp/explain-e2e/e2e-math-single/scenes/first-pieces/v001/video.mp4"
+  },
+  "error": null
+}

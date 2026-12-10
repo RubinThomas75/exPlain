@@ -1,0 +1,342 @@
+{
+  "title": "Half, plus half of what remains",
+  "domain": "math",
+  "palette": "manim",
+  "seed": 4,
+  "voice": "af_heart",
+  "tts": "auto",
+  "concept": {
+    "claim": "One half plus one quarter plus one eighth, and so on, adds to one.",
+    "derivation": "Each term is half of the leftover. After n terms the leftover is 1/2^n and the partial sum is 1 - 1/2^n. The leftover shrinks to 0, so the partial sums approach 1.",
+    "worked_example": "1/2 + 1/4 + 1/8 + 1/16 + 1/32 = 31/32, and the leftover is 1/32. After ten terms the leftover is 1/1024 and the partial sum is 1023/1024."
+  },
+  "prereqs": [
+    {
+      "id": "halving",
+      "text": "Half of a length is an equal piece of that length.",
+      "treatment": "assumed"
+    },
+    {
+      "id": "quarter-eighth",
+      "text": "A quarter is half of a half, and an eighth is half of a quarter.",
+      "treatment": "assumed"
+    },
+    {
+      "id": "running-total",
+      "text": "Adding the next fraction produces a new running total.",
+      "treatment": "assumed"
+    },
+    {
+      "id": "infinite-sum",
+      "text": "An infinite sum is the number the running totals approach, not a total you finish writing down.",
+      "treatment": "taught"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "infinite-means-huge",
+      "counter": "The inside-one beat shows every piece sitting inside the unit bar, so infinitely many positive pieces do not add past one."
+    },
+    {
+      "id": "fixed-gap",
+      "counter": "The any-gap beat shows the leftover cut in half at every step, so it is not a fixed shortfall."
+    },
+    {
+      "id": "below-one-is-the-limit",
+      "counter": "The the-sum beat says that staying under one does not name the limit. The leftover, which can be made smaller than any gap, is why the totals approach one."
+    },
+    {
+      "id": "never-lands",
+      "counter": "The the-sum beat says no finite list equals one, and the infinite sum is the number the partial sums approach, which is one."
+    }
+  ],
+  "checks": {
+    "kind": "series",
+    "index": "k",
+    "term": "(1/2)**k",
+    "partial_sums": [
+      "1/2",
+      "3/4",
+      "7/8",
+      "15/16",
+      "31/32",
+      "63/64",
+      "127/128",
+      "255/256",
+      "511/512",
+      "1023/1024"
+    ]
+  },
+  "color_bind": {
+    "filled": "#1C758A",
+    "term": "#58C4DD",
+    "leftover": "#FFFF00",
+    "sum": "#83C167",
+    "one": "#FFFFFF"
+  },
+  "visual_style": {
+    "camera": "locked",
+    "palette": "manim",
+    "typeface": "Computer Modern",
+    "color_bind": {
+      "filled": "#1C758A",
+      "term": "#58C4DD",
+      "leftover": "#FFFF00",
+      "sum": "#83C167",
+      "one": "#FFFFFF"
+    }
+  },
+  "scenes": [
+    {
+      "id": "first-pieces",
+      "purpose": "Show the first three terms on a unit bar: each one is half of what remains, and the bar is filled to seven eighths.",
+      "narration": "Why does one half, plus one quarter, plus one eighth, and so on forever, add up to one? Here is a bar of length one. This is the whole we want to fill, and none of it is shaded yet. Shade half of it. The shaded piece is one half, and the empty leftover is one half too. They are the same length. Take half of what is left. That new piece is one quarter, and the leftover shrinks to match it. Half of the leftover is one eighth. The bar is now filled to seven eighths, with one eighth still empty.",
+      "duration_s": 31.06,
+      "entry_state": "An empty unit bar of length one, with ticks at zero and one, and no shaded piece.",
+      "exit_state": "The bar is filled to seven eighths in blue, with a yellow leftover of one eighth.",
+      "approach": "custom",
+      "components": [
+        "numberLine",
+        "equation",
+        "texMorph",
+        "pinnedLabel",
+        "camera"
+      ],
+      "assets": [],
+      "beats": [
+        {
+          "id": "hook",
+          "takeaway": "The question is why one half, plus one quarter, plus one eighth, and so on, adds to one.",
+          "narration": "Why does one half, plus one quarter, plus one eighth, and so on forever, add up to one?",
+          "components": [
+            "numberLine",
+            "camera"
+          ]
+        },
+        {
+          "id": "whole-bar",
+          "takeaway": "The whole bar has length one, and it starts empty.",
+          "narration": "Here is a bar of length one. This is the whole we want to fill, and none of it is shaded yet.",
+          "components": [
+            "numberLine",
+            "pinnedLabel",
+            "camera"
+          ]
+        },
+        {
+          "id": "first-half",
+          "takeaway": "The first term takes half the bar and leaves an equal half.",
+          "narration": "Shade half of it. The shaded piece is one half, and the empty leftover is one half too. They are the same length.",
+          "latex": "\\frac{1}{2}",
+          "cues": [
+            {
+              "phrase": "Shade half of it",
+              "id": "grow-half"
+            },
+            {
+              "phrase": "same length",
+              "id": "match-leftover"
+            }
+          ],
+          "components": [
+            "numberLine",
+            "equation",
+            "pinnedLabel"
+          ]
+        },
+        {
+          "id": "quarter-eighth",
+          "takeaway": "The next two terms are each half of what remains, and the filled length is seven eighths.",
+          "narration": "Take half of what is left. That new piece is one quarter, and the leftover shrinks to match it. Half of the leftover is one eighth. The bar is now filled to seven eighths, with one eighth still empty.",
+          "latex_steps": [
+            "\\frac{1}{2}+\\frac{1}{4}",
+            "\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}",
+            "\\frac{7}{8}"
+          ],
+          "cues": [
+            {
+              "phrase": "Take half of what is left",
+              "id": "grow-quarter"
+            },
+            {
+              "phrase": "one eighth",
+              "id": "grow-eighth"
+            }
+          ],
+          "components": [
+            "numberLine",
+            "equation",
+            "texMorph",
+            "pinnedLabel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "halving-leftover",
+      "purpose": "Show the rule that each new term halves the leftover, through one sixteenth and one thirty-second.",
+      "narration": "Each new piece is half of whatever is still empty. Take that half, and an equal piece stays behind, so the leftover itself is cut in half. Half of one eighth is one sixteenth. Half of that is one thirty-second. The yellow tip equals the piece just added, and it is half the tip from the step before. The tip does not settle at a fixed size. Every step cuts it in half again. Name any gap, however small, and a later leftover is smaller than that gap.",
+      "duration_s": 29.2,
+      "entry_state": "The bar is filled to seven eighths in blue, with a yellow leftover of one eighth.",
+      "exit_state": "The bar is filled to thirty-one thirty-seconds, with a yellow leftover of one thirty-second under a brace.",
+      "approach": "custom",
+      "components": [
+        "numberLine",
+        "brace",
+        "equation",
+        "texMorph",
+        "pinnedLabel"
+      ],
+      "assets": [],
+      "beats": [
+        {
+          "id": "the-rule",
+          "takeaway": "Each new term is half of the leftover, so taking it cuts the leftover in half.",
+          "narration": "Each new piece is half of whatever is still empty. Take that half, and an equal piece stays behind, so the leftover itself is cut in half.",
+          "latex": "\\frac{1}{8}",
+          "cues": [
+            {
+              "phrase": "Take that half",
+              "id": "mark-midpoint"
+            }
+          ],
+          "components": [
+            "numberLine",
+            "brace",
+            "equation",
+            "pinnedLabel"
+          ]
+        },
+        {
+          "id": "sixteenth-thirty-second",
+          "takeaway": "Half of one eighth is one sixteenth, and half of that is one thirty-second. The leftover equals the newest piece.",
+          "narration": "Half of one eighth is one sixteenth. Half of that is one thirty-second. The yellow tip equals the piece just added, and it is half the tip from the step before.",
+          "latex_steps": [
+            "\\frac{1}{16}",
+            "\\frac{1}{32}"
+          ],
+          "cues": [
+            {
+              "phrase": "one sixteenth",
+              "id": "fill-sixteenth"
+            },
+            {
+              "phrase": "one thirty-second",
+              "id": "fill-thirty-second"
+            }
+          ],
+          "components": [
+            "numberLine",
+            "brace",
+            "equation",
+            "texMorph",
+            "pinnedLabel"
+          ]
+        },
+        {
+          "id": "any-gap",
+          "takeaway": "The leftover does not settle at a fixed size. Another halving makes it smaller than any gap you name.",
+          "narration": "The tip does not settle at a fixed size. Every step cuts it in half again. Name any gap, however small, and a later leftover is smaller than that gap.",
+          "components": [
+            "numberLine",
+            "brace",
+            "pinnedLabel",
+            "equation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partial-sums",
+      "purpose": "Show that the partial sums are one minus the leftover, so they approach one as the leftover shrinks past any named gap.",
+      "narration": "The filled length is exactly one minus the leftover. After five pieces, that is one minus one thirty-second, which is thirty-one thirty-seconds. The running totals were one half, then three quarters, seven eighths, fifteen sixteenths, and now thirty-one thirty-seconds. They are the partial sums. They climb toward one and stay under it. Infinitely many positive pieces do not have to add to infinity. Every one of these pieces sits inside the same bar of length one, and the running total never crosses the end of it. After ten pieces the leftover is one over one thousand twenty-four. That is already under a thousandth of the bar, and the next piece would be half of that. They approach one, and not some smaller total, because the missing piece is the leftover, and that leftover can be made smaller than any gap you name. No finite list of these fractions lands on one. The infinite sum is the number the partial sums approach, and that number is one.",
+      "duration_s": 59.94,
+      "entry_state": "The bar is filled to thirty-one thirty-seconds, with a yellow leftover of one thirty-second under a brace.",
+      "exit_state": "A hairline yellow leftover remains at the end of the unit bar, and the partial sums are shown approaching one.",
+      "approach": "custom",
+      "components": [
+        "numberLine",
+        "equation",
+        "texMorph",
+        "brace",
+        "pinnedLabel",
+        "stepHighlight"
+      ],
+      "assets": [],
+      "beats": [
+        {
+          "id": "one-minus",
+          "takeaway": "The filled length is exactly one minus the leftover. After five terms that is thirty-one thirty-seconds.",
+          "narration": "The filled length is exactly one minus the leftover. After five pieces, that is one minus one thirty-second, which is thirty-one thirty-seconds.",
+          "latex_steps": [
+            "1-\\frac{1}{32}",
+            "\\frac{31}{32}"
+          ],
+          "components": [
+            "numberLine",
+            "equation",
+            "texMorph",
+            "brace"
+          ]
+        },
+        {
+          "id": "name-sums",
+          "takeaway": "The running totals are the partial sums one half, three quarters, seven eighths, fifteen sixteenths, and thirty-one thirty-seconds.",
+          "narration": "The running totals were one half, then three quarters, seven eighths, fifteen sixteenths, and now thirty-one thirty-seconds. They are the partial sums. They climb toward one and stay under it.",
+          "latex_steps": [
+            "\\frac{1}{2}",
+            "\\frac{3}{4}",
+            "\\frac{7}{8}",
+            "\\frac{15}{16}",
+            "\\frac{31}{32}"
+          ],
+          "components": [
+            "numberLine",
+            "equation",
+            "stepHighlight"
+          ]
+        },
+        {
+          "id": "inside-one",
+          "takeaway": "Infinitely many positive pieces can sit inside a bar of length one, and the running total never crosses the end.",
+          "narration": "Infinitely many positive pieces do not have to add to infinity. Every one of these pieces sits inside the same bar of length one, and the running total never crosses the end of it.",
+          "components": [
+            "numberLine",
+            "brace",
+            "pinnedLabel"
+          ]
+        },
+        {
+          "id": "ten-pieces",
+          "takeaway": "After ten terms the leftover is one over one thousand twenty-four, under a thousandth of the bar.",
+          "narration": "After ten pieces the leftover is one over one thousand twenty-four. That is already under a thousandth of the bar, and the next piece would be half of that.",
+          "latex": "\\frac{1}{1024}",
+          "cues": [
+            {
+              "phrase": "After ten pieces",
+              "id": "shrink-leftover"
+            }
+          ],
+          "components": [
+            "numberLine",
+            "equation",
+            "pinnedLabel"
+          ]
+        },
+        {
+          "id": "the-sum",
+          "takeaway": "The partial sums approach one because the leftover shrinks past any named gap. The infinite sum is that number, one, even though no finite sum lands on it.",
+          "narration": "They approach one, and not some smaller total, because the missing piece is the leftover, and that leftover can be made smaller than any gap you name. No finite list of these fractions lands on one. The infinite sum is the number the partial sums approach, and that number is one.",
+          "latex": "\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}+\\cdots\\to 1",
+          "components": [
+            "numberLine",
+            "equation",
+            "texMorph",
+            "pinnedLabel"
+          ]
+        }
+      ]
+    }
+  ],
+  "selected_plan": "leftover-bar"
+}

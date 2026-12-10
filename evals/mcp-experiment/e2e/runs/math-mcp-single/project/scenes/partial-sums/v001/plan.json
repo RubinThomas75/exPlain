@@ -1,0 +1,93 @@
+{
+  "title": "Half, plus half of what remains",
+  "domain": "math",
+  "palette": "manim",
+  "seed": 4,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "filled": "#1C758A",
+    "term": "#58C4DD",
+    "leftover": "#FFFF00",
+    "sum": "#83C167",
+    "one": "#FFFFFF"
+  },
+  "scene_id": "partial-sums",
+  "purpose": "Show that the partial sums are one minus the leftover, so they approach one as the leftover shrinks past any named gap.",
+  "entry_state": "The bar is filled to thirty-one thirty-seconds, with a yellow leftover of one thirty-second under a brace.",
+  "exit_state": "A hairline yellow leftover remains at the end of the unit bar, and the partial sums are shown approaching one.",
+  "beats": [
+    {
+      "id": "one-minus",
+      "takeaway": "The filled length is exactly one minus the leftover. After five terms that is thirty-one thirty-seconds.",
+      "narration": "The filled length is exactly one minus the leftover. After five pieces, that is one minus one thirty-second, which is thirty-one thirty-seconds.",
+      "latex_steps": [
+        "1-\\frac{1}{32}",
+        "\\frac{31}{32}"
+      ],
+      "components": [
+        "numberLine",
+        "equation",
+        "texMorph",
+        "brace"
+      ]
+    },
+    {
+      "id": "name-sums",
+      "takeaway": "The running totals are the partial sums one half, three quarters, seven eighths, fifteen sixteenths, and thirty-one thirty-seconds.",
+      "narration": "The running totals were one half, then three quarters, seven eighths, fifteen sixteenths, and now thirty-one thirty-seconds. They are the partial sums. They climb toward one and stay under it.",
+      "latex_steps": [
+        "\\frac{1}{2}",
+        "\\frac{3}{4}",
+        "\\frac{7}{8}",
+        "\\frac{15}{16}",
+        "\\frac{31}{32}"
+      ],
+      "components": [
+        "numberLine",
+        "equation",
+        "stepHighlight"
+      ]
+    },
+    {
+      "id": "inside-one",
+      "takeaway": "Infinitely many positive pieces can sit inside a bar of length one, and the running total never crosses the end.",
+      "narration": "Infinitely many positive pieces do not have to add to infinity. Every one of these pieces sits inside the same bar of length one, and the running total never crosses the end of it.",
+      "components": [
+        "numberLine",
+        "brace",
+        "pinnedLabel"
+      ]
+    },
+    {
+      "id": "ten-pieces",
+      "takeaway": "After ten terms the leftover is one over one thousand twenty-four, under a thousandth of the bar.",
+      "narration": "After ten pieces the leftover is one over one thousand twenty-four. That is already under a thousandth of the bar, and the next piece would be half of that.",
+      "latex": "\\frac{1}{1024}",
+      "cues": [
+        {
+          "phrase": "After ten pieces",
+          "id": "shrink-leftover"
+        }
+      ],
+      "components": [
+        "numberLine",
+        "equation",
+        "pinnedLabel"
+      ]
+    },
+    {
+      "id": "the-sum",
+      "takeaway": "The partial sums approach one because the leftover shrinks past any named gap. The infinite sum is that number, one, even though no finite sum lands on it.",
+      "narration": "They approach one, and not some smaller total, because the missing piece is the leftover, and that leftover can be made smaller than any gap you name. No finite list of these fractions lands on one. The infinite sum is the number the partial sums approach, and that number is one.",
+      "latex": "\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}+\\cdots\\to 1",
+      "components": [
+        "numberLine",
+        "equation",
+        "texMorph",
+        "pinnedLabel"
+      ]
+    }
+  ],
+  "assets": []
+}

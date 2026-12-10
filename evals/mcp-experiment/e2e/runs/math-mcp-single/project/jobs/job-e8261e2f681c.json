@@ -1,0 +1,29 @@
+{
+  "id": "job-e8261e2f681c",
+  "kind": "render",
+  "status": "done",
+  "project_id": "e2e-math-single",
+  "project_dir": "/tmp/explain-e2e/e2e-math-single",
+  "scene_id": "halving-leftover",
+  "version": 1,
+  "version_dir": "/tmp/explain-e2e/e2e-math-single/scenes/halving-leftover/v001",
+  "created": 1796883569.208093,
+  "started": 1796883569.2373497,
+  "finished": 1796883637.5057395,
+  "result": {
+    "render_seconds": 68.225,
+    "cpu_seconds": 38.345,
+    "tts_wall_seconds": 0.001,
+    "tts_cpu_seconds": 0.001,
+    "duration_s": 29.2,
+    "narration": {
+      "cached": 3,
+      "synthesized": 0,
+      "engine": "cache"
+    },
+    "started": 1796883569.2378693,
+    "finished": 1796883637.505694,
+    "video": "/tmp/explain-e2e/e2e-math-single/scenes/halving-leftover/v001/video.mp4"
+  },
+  "error": null
+}

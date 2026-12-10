@@ -1,0 +1,113 @@
+{
+  "cut_id": "cut-2",
+  "scenes": [
+    {
+      "scene_id": "first-pieces",
+      "version": 1,
+      "video": "/tmp/explain-e2e/e2e-math-single/scenes/first-pieces/v001/video.mp4",
+      "duration_s": 31.067,
+      "planned_s": 31.06,
+      "entry_state": "An empty unit bar of length one, with ticks at zero and one, and no shaded piece.",
+      "exit_state": "The bar is filled to seven eighths in blue, with a yellow leftover of one eighth.",
+      "narration": "Why does one half, plus one quarter, plus one eighth, and so on forever, add up to one? Here is a bar of length one. This is the whole we want to fill, and none of it is shaded yet. Shade half of it. The shaded piece is one half, and the empty leftover is one half too. They are the same length. Take half of what is left. That new piece is one quarter, and the leftover shrinks to match it. Half of the leftover is one eighth. The bar is now filled to seven eighths, with one eighth still empty."
+    },
+    {
+      "scene_id": "halving-leftover",
+      "version": 1,
+      "video": "/tmp/explain-e2e/e2e-math-single/scenes/halving-leftover/v001/video.mp4",
+      "duration_s": 29.2,
+      "planned_s": 29.2,
+      "entry_state": "The bar is filled to seven eighths in blue, with a yellow leftover of one eighth.",
+      "exit_state": "The bar is filled to thirty-one thirty-seconds, with a yellow leftover of one thirty-second under a brace.",
+      "narration": "Each new piece is half of whatever is still empty. Take that half, and an equal piece stays behind, so the leftover itself is cut in half. Half of one eighth is one sixteenth. Half of that is one thirty-second. The yellow tip equals the piece just added, and it is half the tip from the step before. The tip does not settle at a fixed size. Every step cuts it in half again. Name any gap, however small, and a later leftover is smaller than that gap."
+    },
+    {
+      "scene_id": "partial-sums",
+      "version": 2,
+      "video": "/tmp/explain-e2e/e2e-math-single/scenes/partial-sums/v002/video.mp4",
+      "duration_s": 59.933333,
+      "planned_s": 59.94,
+      "entry_state": "The bar is filled to thirty-one thirty-seconds, with a yellow leftover of one thirty-second under a brace.",
+      "exit_state": "A hairline yellow leftover remains at the end of the unit bar, and the partial sums are shown approaching one.",
+      "narration": "The filled length is exactly one minus the leftover. After five pieces, that is one minus one thirty-second, which is thirty-one thirty-seconds. The running totals were one half, then three quarters, seven eighths, fifteen sixteenths, and now thirty-one thirty-seconds. They are the partial sums. They climb toward one and stay under it. Infinitely many positive pieces do not have to add to infinity. Every one of these pieces sits inside the same bar of length one, and the running total never crosses the end of it. After ten pieces the leftover is one over one thousand twenty-four. That is already under a thousandth of the bar, and the next piece would be half of that. They approach one, and not some smaller total, because the missing piece is the leftover, and that leftover can be made smaller than any gap you name. No finite list of these fractions lands on one. The infinite sum is the number the partial sums approach, and that number is one."
+    }
+  ],
+  "video": "/tmp/explain-e2e/e2e-math-single/cuts/cut-2/video.mp4",
+  "final_pass": {
+    "duration_s": 120.256333,
+    "narration": [
+      {
+        "scene_id": "first-pieces",
+        "narration": "Why does one half, plus one quarter, plus one eighth, and so on forever, add up to one? Here is a bar of length one. This is the whole we want to fill, and none of it is shaded yet. Shade half of it. The shaded piece is one half, and the empty leftover is one half too. They are the same length. Take half of what is left. That new piece is one quarter, and the leftover shrinks to match it. Half of the leftover is one eighth. The bar is now filled to seven eighths, with one eighth still empty."
+      },
+      {
+        "scene_id": "halving-leftover",
+        "narration": "Each new piece is half of whatever is still empty. Take that half, and an equal piece stays behind, so the leftover itself is cut in half. Half of one eighth is one sixteenth. Half of that is one thirty-second. The yellow tip equals the piece just added, and it is half the tip from the step before. The tip does not settle at a fixed size. Every step cuts it in half again. Name any gap, however small, and a later leftover is smaller than that gap."
+      },
+      {
+        "scene_id": "partial-sums",
+        "narration": "The filled length is exactly one minus the leftover. After five pieces, that is one minus one thirty-second, which is thirty-one thirty-seconds. The running totals were one half, then three quarters, seven eighths, fifteen sixteenths, and now thirty-one thirty-seconds. They are the partial sums. They climb toward one and stay under it. Infinitely many positive pieces do not have to add to infinity. Every one of these pieces sits inside the same bar of length one, and the running total never crosses the end of it. After ten pieces the leftover is one over one thousand twenty-four. That is already under a thousandth of the bar, and the next piece would be half of that. They approach one, and not some smaller total, because the missing piece is the leftover, and that leftover can be made smaller than any gap you name. No finite list of these fractions lands on one. The infinite sum is the number the partial sums approach, and that number is one."
+      }
+    ],
+    "boundaries": [
+      {
+        "from": "first-pieces",
+        "to": "halving-leftover",
+        "exit_state": "The bar is filled to seven eighths in blue, with a yellow leftover of one eighth.",
+        "entry_state": "The bar is filled to seven eighths in blue, with a yellow leftover of one eighth.",
+        "shared_words": [
+          "bar",
+          "blue",
+          "eighth",
+          "eighths",
+          "filled",
+          "leftover",
+          "seven",
+          "yellow"
+        ],
+        "flag": "linked"
+      },
+      {
+        "from": "halving-leftover",
+        "to": "partial-sums",
+        "exit_state": "The bar is filled to thirty-one thirty-seconds, with a yellow leftover of one thirty-second under a brace.",
+        "entry_state": "The bar is filled to thirty-one thirty-seconds, with a yellow leftover of one thirty-second under a brace.",
+        "shared_words": [
+          "bar",
+          "brace",
+          "filled",
+          "leftover",
+          "second",
+          "seconds",
+          "thirty",
+          "yellow"
+        ],
+        "flag": "linked"
+      }
+    ],
+    "pacing": [
+      {
+        "scene_id": "first-pieces",
+        "planned_s": 31.06,
+        "actual_s": 31.067,
+        "delta_s": 0.01,
+        "flag": "ok"
+      },
+      {
+        "scene_id": "halving-leftover",
+        "planned_s": 29.2,
+        "actual_s": 29.2,
+        "delta_s": 0.0,
+        "flag": "ok"
+      },
+      {
+        "scene_id": "partial-sums",
+        "planned_s": 59.94,
+        "actual_s": 59.933333,
+        "delta_s": -0.01,
+        "flag": "ok"
+      }
+    ],
+    "note": "The director owns this cut. Check narration, pacing, and the boundary flags before calling it final."
+  }
+}

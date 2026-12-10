@@ -1,0 +1,20 @@
+{
+  "id": "finite-cancel",
+  "title": "Subtract half the sum",
+  "angle": "finite algebraic cancellation, then one shrinking term",
+  "key_ideas": [
+    "A short list of these fractions is an ordinary finite sum the viewer can add.",
+    "Half of that sum is the same list shifted one term forward.",
+    "Subtracting cancels the shared terms and leaves one half minus a last small piece.",
+    "So the finite sum is exactly 1 minus that last piece.",
+    "Extending the list only changes the subtracted piece, which is half of what it was.",
+    "The running totals approach 1 because that one subtracted piece shrinks to nothing."
+  ],
+  "order": "Add a short concrete sum by hand, rearrange that finite sum in place, read off 1 minus the last term, then extend the list and watch only the subtracted term shrink.",
+  "leave_out": [
+    "An area dissection, so the argument does not borrow a picture of containment the cancellation already makes exact.",
+    "The closed form for a general ratio.",
+    "Any infinite process inside the subtraction. The limit is taken only on the final subtracted term."
+  ],
+  "central_visual": "One equation, set in place, morphs rather than being replaced. The line one half plus one quarter plus one eighth plus one sixteenth splits into itself minus half of itself. Matching fractions slide onto each other and fade, and what remains is 1 minus one sixteenth. That last fraction then becomes one thirty-second and then a smaller power, while a tick on a number line steps toward 1 by exactly the gap that fraction names. The motion that teaches is the cancellation: shared terms leave, and the only thing still changing is the gap."
+}

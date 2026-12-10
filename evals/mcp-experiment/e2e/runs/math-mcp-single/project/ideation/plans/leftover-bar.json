@@ -1,0 +1,20 @@
+{
+  "id": "leftover-bar",
+  "title": "Half of what is left",
+  "angle": "shrinking remainder on a unit bar",
+  "key_ideas": [
+    "A whole of length 1 is the thing being filled.",
+    "The first piece takes half, and an equal half is still empty.",
+    "Each new piece takes half of the empty part, so the empty part is halved and equals the piece just taken.",
+    "After any number of pieces the empty length is one over two to that power, and it can be made smaller than any gap you name.",
+    "The filled length is one minus that empty length, so the running totals approach 1 and never pass it.",
+    "The infinite sum is the number those totals approach. No finite step lands on it."
+  ],
+  "order": "Start from a fraction the viewer can see on a bar, repeat the halving until the pattern is obvious, name the leftover exactly, then read the running total as one minus that leftover.",
+  "leave_out": [
+    "The general formula for an arbitrary ratio, because this audience needs one ratio and the leftover, not a symbol for every ratio.",
+    "A second diagram proving that some shrinking series diverge. One sentence can say that getting smaller is not enough, without opening a new argument.",
+    "Whether a walk of these lengths finishes in finite time. The bar is about length."
+  ],
+  "central_visual": "A unit bar on a black field. A blue piece grows across half of it, and a yellow leftover of the same length stays on the right. The next blue piece grows across half of that yellow, and the yellow shrinks until it matches the new piece. A green marker sits at the filled length and steps through one half, three quarters, seven eighths, and fifteen sixteenths toward a white tick at 1. The yellow cap gets shorter until it is a sliver. That shrinking cap is the leftover going to nothing, and the marker's approach to the tick is the partial sums approaching one. The marker never crosses 1."
+}

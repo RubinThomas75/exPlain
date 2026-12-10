@@ -1,0 +1,27 @@
+{"event": "project_created", "t": 1796882795.2871838, "title": "Why a half plus a quarter plus an eighth adds to one"}
+{"event": "brief_written", "t": 1796882798.893897}
+{"event": "research_added", "t": 1796882839.0395963, "kind": "angle", "angle": "core-definition"}
+{"event": "research_added", "t": 1796882839.1059642, "kind": "angle", "angle": "fact-check"}
+{"event": "research_added", "t": 1796882839.171822, "kind": "angle", "angle": "mechanism-in-steps"}
+{"event": "research_added", "t": 1796882839.2377048, "kind": "angle", "angle": "misconceptions"}
+{"event": "research_added", "t": 1796882839.3029366, "kind": "summary", "angle": "summary"}
+{"event": "research_added", "t": 1796882839.3687148, "kind": "angle", "angle": "visual-analogies"}
+{"event": "ideation_added", "t": 1796882851.9342968, "plan_id": "finite-cancel"}
+{"event": "ideation_added", "t": 1796882852.001097, "plan_id": "leftover-bar"}
+{"event": "ideation_added", "t": 1796882852.067032, "plan_id": "walk-then-curve"}
+{"event": "ideation_scored", "t": 1796882895.8582616, "selected": "leftover-bar"}
+{"event": "storyboard_locked", "t": 1796883159.524151, "scenes": 3}
+{"event": "scene_submitted", "t": 1796883569.1389034, "scene_id": "first-pieces", "version": 1, "job_id": "job-1508c53d9416"}
+{"event": "scene_submitted", "t": 1796883569.2081652, "scene_id": "halving-leftover", "version": 1, "job_id": "job-e8261e2f681c"}
+{"event": "scene_submitted", "t": 1796883569.2735105, "scene_id": "partial-sums", "version": 1, "job_id": "job-5ae6eebea186"}
+{"event": "scene_rendered", "t": 1796883637.506296, "scene_id": "halving-leftover", "version": 1, "job_id": "job-e8261e2f681c", "render_seconds": 68.225, "tts_wall_seconds": 0.001, "duration_s": 29.2}
+{"event": "scene_rendered", "t": 1796883641.3188236, "scene_id": "first-pieces", "version": 1, "job_id": "job-1508c53d9416", "render_seconds": 72.107, "tts_wall_seconds": 0.001, "duration_s": 31.067}
+{"event": "scene_rendered", "t": 1796883776.034047, "scene_id": "partial-sums", "version": 1, "job_id": "job-5ae6eebea186", "render_seconds": 138.369, "tts_wall_seconds": 0.004, "duration_s": 59.933}
+{"event": "cut_assembled", "t": 1796883788.9953885, "cut_id": "cut-1", "duration_s": 120.256333}
+{"event": "scene_inspected", "t": 1796883796.26122, "scene_id": "first-pieces", "version": 1, "fixes": 0}
+{"event": "scene_inspected", "t": 1796883798.0246828, "scene_id": "halving-leftover", "version": 1, "fixes": 0}
+{"event": "scene_inspected", "t": 1796883805.516427, "scene_id": "partial-sums", "version": 1, "fixes": 0}
+{"event": "review_note", "t": 1796883868.5501218, "scene_id": "partial-sums", "version": 1, "note_id": 1}
+{"event": "scene_replaced", "t": 1796883872.8672647, "scene_id": "partial-sums", "version": 2, "job_id": "job-d9d3ae205f16"}
+{"event": "scene_rendered", "t": 1796884010.3639061, "scene_id": "partial-sums", "version": 2, "job_id": "job-d9d3ae205f16", "render_seconds": 137.425, "tts_wall_seconds": 0.001, "duration_s": 59.933}
+{"event": "cut_assembled", "t": 1796884034.1273715, "cut_id": "cut-2", "duration_s": 120.256333}
