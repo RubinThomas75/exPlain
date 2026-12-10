@@ -1,0 +1,50 @@
+{
+  "project_id": "e2e-math-multi",
+  "wall_clock_s": 2809.956,
+  "time_to_first_watchable_cut_s": 2169.073,
+  "review_to_revised_cut_s": 280.212,
+  "render_time_s": 432.626,
+  "cpu_time_s": 222.484,
+  "tts_wall_s": 27.573,
+  "tts_cpu_s": 91.112,
+  "scene_renders": 6,
+  "scene_render_failures": 0,
+  "tool_calls": 44,
+  "tool_calls_by_name": {
+    "create_project": 1,
+    "write_brief": 1,
+    "add_research": 6,
+    "add_ideation_plan": 3,
+    "score_ideation": 1,
+    "lock_storyboard": 1,
+    "list_review_notes": 6,
+    "get_project": 1,
+    "submit_scene": 4,
+    "get_job_status": 6,
+    "assemble_cut": 2,
+    "preview_scene": 4,
+    "inspect_scene": 4,
+    "add_review_note": 2,
+    "replace_scene": 2
+  },
+  "usage": {
+    "agent_turns": null,
+    "tokens": null,
+    "model_calls": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_tokens": null,
+    "sessions": null,
+    "note": "not measurable: record_usage was not called"
+  },
+  "definitions": {
+    "wall_clock_s": "First project event to the latest project event.",
+    "time_to_first_watchable_cut_s": "First project event to the first assembled cut of every scene.",
+    "review_to_revised_cut_s": "First review note written after that cut, until the next assembled cut.",
+    "render_time_s": "Sum of exporter wall times for successful scene renders, including TTS. Unchanged scenes are not included twice.",
+    "tts_wall_s": "Part of render_time_s spent in narration synthesis and its ffmpeg normalize, summed over successful renders.",
+    "tts_cpu_s": "CPU of this process plus its children during that narration step. Kokoro runs in-process, so it is not in cpu_time_s.",
+    "cpu_time_s": "Child-process CPU for the whole successful render, including ffmpeg and Chrome. It does not include in-process Kokoro.",
+    "tokens": "Null unless record_usage was given integers the caller actually observed. This process cannot see model tokens."
+  }
+}

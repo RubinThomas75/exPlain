@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding a name by cutting the list in half</title>
+<style>
+  html, body { margin: 0; background: #000; }
+  svg { display: block; width: 1280px; height: 720px; background: #000; }
+  .control {
+    width: 1280px; box-sizing: border-box; display: grid;
+    grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
+    padding: 14px 20px 22px; color: #ddd; font: 16px sans-serif;
+  }
+  .control button { font: inherit; background: #58C4DD; color: #000; border: 0; border-radius: 4px; padding: 6px 12px; }
+  .control input { width: 100%; }
+  #transcript { margin: 0; grid-column: 1 / -1; color: #bbb; }
+</style>
+<!--EXPLAIN_COMPONENTS shared software-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="Binary search for the name Patel in a sorted roster">
+  <rect width="1280" height="720" fill="#000000"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "manim");
+const ink = timeline.color_bind;
+
+const NAMES = timeline.names;
+const ROSTER = ["Ash", "Cho", "Diaz", "Ellis", "Frost", "Gupta", "Patel", "Ruiz"];
+if (NAMES.join("|") !== ROSTER.join("|")) {
+  throw new Error("This scene is drawn for its own roster.");
+}
+
+const CARD_W = 124;
+const CARD_H = 78;
+const GAP = 16;
+const ROW_Y = 318;
+const STRIDE = CARD_W + GAP;
+const X0 = (1280 - (NAMES.length * CARD_W + (NAMES.length - 1) * GAP)) / 2;
+const REL_Y = 208;
+
+function leftOf(slot) {
+  return X0 + slot * STRIDE;
+}
+
+function mixHex(a, b, s) {
+  if (s <= 0) return a;
+  if (s >= 1) return b;
+  const pa = parseInt(a.slice(1), 16);
+  const pb = parseInt(b.slice(1), 16);
+  const channel = (shift) => {
+    const from = (pa >> shift) & 255;
+    const to = (pb >> shift) & 255;
+    return Math.round(from + (to - from) * s);
+  };
+  return "#" + [channel(16), channel(8), channel(0)].map((value) => value.toString(16).padStart(2, "0")).join("");
+}
+
+function measure(text, size) {
+  let width = 0;
+  for (const ch of text) {
+    if (ch === " ") width += size * 0.33;
+    else if (ch.toUpperCase() === ch && ch.toLowerCase() !== ch) width += size * 0.66;
+    else width += size * 0.5;
+  }
+  return width;
+}
+
+function roundRect(x, y, w, h, r) {
+  const n = Explain.num;
+  return [
+    `M ${n(x + r)} ${n(y)}`,
+    `H ${n(x + w - r)}`,
+    `A ${n(r)} ${n(r)} 0 0 1 ${n(x + w)} ${n(y + r)}`,
+    `V ${n(y + h - r)}`,
+    `A ${n(r)} ${n(r)} 0 0 1 ${n(x + w - r)} ${n(y + h)}`,
+    `H ${n(x + r)}`,
+    `A ${n(r)} ${n(r)} 0 0 1 ${n(x)} ${n(y + h - r)}`,
+    `V ${n(y + r)}`,
+    `A ${n(r)} ${n(r)} 0 0 1 ${n(x + r)} ${n(y)}`,
+    "Z",
+  ].join(" ");
+}
+
+function shuffledSlot(index) {
+  if (index === 0) return 6;
+  if (index === 6) return 0;
+  return index;
+}
+
+function blank(index) {
+  return {
+    label: NAMES[index],
+    slot: index,
+    opacity: 1,
+    offsetX: 0,
+    offsetY: 0,
+    lift: 0,
+    scale: 1,
+    stroke: ink.muted,
+    ink: ink.ink,
+  };
+}
+
+function dye(label, name, color, lifted) {
+  if (label !== name) return {};
+  const patch = { stroke: color, ink: color };
+  if (lifted) {
+    patch.lift = 10;
+    patch.scale = 1.04;
+  }
+  return patch;
+}
+
+function span(lo, hi, reveal) {
+  return { lo, hi, reveal };
+}
+
+function makePose({ live, slots, bracket, relation, callout, patch }) {
+  const cards = NAMES.map((label, index) => {
+    const card = blank(index);
+    if (slots) card.slot = slots(index);
+    card.opacity = Explain.focusOpacity(label, live, 0);
+    return Object.assign(card, patch ? patch(label) : {});
+  });
+  return { cards, bracket, relation: relation || null, callout: callout || null, pan: 0 };
+}
+
+const before = (left, right, leftColor, rightColor) => ({
+  key: `${left}|before|${right}`,
+  left,
+  relation: "comes before",
+  right,
+  leftColor,
+  rightColor,
+});
+
+const all = NAMES.slice();
+const afterFirst = ["Frost", "Gupta", "Patel", "Ruiz"];
+const lastTwo = ["Patel", "Ruiz"];
+const early = ["Ash", "Cho", "Diaz"];
+const shuffledLive = ["Frost", "Gupta", "Ash", "Ruiz"];
+
+function leave(label, names, dx) {
+  if (!names.includes(label)) return {};
+  return { opacity: 0, offsetX: dx, lift: 0, scale: 1, stroke: ink.discard, ink: ink.discard };
+}
+
+function redden(label, names) {
+  if (!names.includes(label)) return {};
+  return { stroke: ink.discard, ink: ink.ink, lift: 0, scale: 1 };
+}
+
+const POSE = {
+  lineup: makePose({ live: all, bracket: span(0, 7, 0) }),
+  target: makePose({
+    live: all,
+    bracket: span(0, 7, 0),
+    patch: (label) => dye(label, "Patel", ink.target, false),
+  }),
+  bracket: makePose({
+    live: all,
+    bracket: span(0, 7, 1),
+    patch: (label) => dye(label, "Patel", ink.target, false),
+  }),
+  probe1: makePose({
+    live: all,
+    bracket: span(0, 7, 1),
+    relation: before("Ellis", "Patel", ink.probe, ink.target),
+    patch: (label) => Object.assign(
+      dye(label, "Patel", ink.target, false),
+      dye(label, "Ellis", ink.probe, true),
+    ),
+  }),
+  reason: makePose({
+    live: all,
+    bracket: span(0, 7, 1),
+    relation: before("Ellis", "Patel", ink.probe, ink.target),
+    callout: { key: "too early", text: "too early", slot: 1.5, place: "below", color: ink.discard },
+    patch: (label) => Object.assign(
+      dye(label, "Patel", ink.target, false),
+      redden(label, ["Ash", "Cho", "Diaz", "Ellis"]),
+    ),
+  }),
+  cut1: makePose({
+    live: afterFirst,
+    bracket: span(4, 7, 1),
+    patch: (label) => Object.assign(
+      dye(label, "Patel", ink.target, false),
+      leave(label, ["Ash", "Cho", "Diaz", "Ellis"], -140),
+    ),
+  }),
+  probe2: makePose({
+    live: afterFirst,
+    bracket: span(4, 7, 1),
+    relation: before("Gupta", "Patel", ink.probe, ink.target),
+    patch: (label) => Object.assign(
+      dye(label, "Patel", ink.target, false),
+      dye(label, "Gupta", ink.probe, true),
+      leave(label, ["Ash", "Cho", "Diaz", "Ellis"], -140),
+    ),
+  }),
+  cut2: makePose({
+    live: lastTwo,
+    bracket: span(6, 7, 1),
+    patch: (label) => Object.assign(
+      dye(label, "Patel", ink.target, false),
+      leave(label, ["Ash", "Cho", "Diaz", "Ellis", "Frost", "Gupta"], -140),
+    ),
+  }),
+  found: makePose({
+    live: lastTwo,
+    bracket: span(6, 7, 1),
+    callout: { key: "found", text: "found", slot: 6, place: "above", color: ink.found },
+    patch: (label) => Object.assign(
+      dye(label, "Patel", ink.found, true),
+      leave(label, ["Ash", "Cho", "Diaz", "Ellis", "Frost", "Gupta"], -140),
+    ),
+  }),
+  ordered: makePose({
+    live: all,
+    bracket: span(0, 7, 1),
+    patch: (label) => dye(label, "Patel", ink.target, false),
+  }),
+  otherSetup: makePose({
+    live: all,
+    bracket: span(0, 7, 1),
+    relation: before("Cho", "Ellis", ink.target, ink.probe),
+    patch: (label) => Object.assign(
+      dye(label, "Cho", ink.target, false),
+      dye(label, "Ellis", ink.probe, true),
+    ),
+  }),
+  otherCut: makePose({
+    live: early,
+    bracket: span(0, 2, 1),
+    relation: before("Cho", "Ellis", ink.target, ink.probe),
+    patch: (label) => Object.assign(
+      dye(label, "Cho", ink.target, false),
+      leave(label, ["Ellis", "Frost", "Gupta", "Patel", "Ruiz"], 150),
+    ),
+  }),
+  swap: makePose({
+    live: all,
+    slots: shuffledSlot,
+    bracket: span(0, 7, 1),
+    patch: (label) => dye(label, "Patel", ink.target, false),
+  }),
+  unsafeProbe: makePose({
+    live: all,
+    slots: shuffledSlot,
+    bracket: span(0, 7, 1),
+    relation: before("Ellis", "Patel", ink.probe, ink.target),
+    callout: { key: "the middle", text: "the middle", slot: 3, place: "above", color: ink.probe },
+    patch: (label) => Object.assign(
+      dye(label, "Patel", ink.target, false),
+      dye(label, "Ellis", ink.probe, true),
+    ),
+  }),
+  unsafeCut: makePose({
+    live: shuffledLive,
+    slots: shuffledSlot,
+    bracket: span(4, 7, 1),
+    relation: before("Ellis", "Patel", ink.probe, ink.target),
+    callout: { key: "Patel left", text: "Patel left", slot: 3.05, place: "left", color: ink.discard },
+    patch: (label) => leave(label, ["Patel", "Cho", "Diaz", "Ellis"], -140),
+  }),
+};
+
+function groupPan(lo, hi) {
+  const left = leftOf(lo);
+  const right = leftOf(hi) + CARD_W;
+  return 640 - (left + right) / 2;
+}
+
+POSE.cut1.pan = groupPan(4, 7);
+POSE.probe2.pan = groupPan(4, 7);
+POSE.cut2.pan = groupPan(6, 7);
+POSE.found.pan = groupPan(6, 7);
+POSE.otherCut.pan = groupPan(0, 2);
+POSE.unsafeCut.pan = groupPan(4, 7);
+
+POSE.close = {
+  cards: POSE.found.cards.map((card) => Object.assign({}, card)),
+  bracket: Object.assign({}, POSE.found.bracket),
+  relation: null,
+  callout: null,
+  pan: groupPan(6, 7),
+};
+
+const LEAVE = {
+  cut1: [0, 1, 2, 3],
+  cut2: [4, 5],
+  otherCut: [3, 4, 5, 6, 7],
+  unsafeCut: [6, 1, 2, 3],
+};
+
+function lerpCard(a, b, s) {
+  return {
+    label: a.label,
+    slot: Explain.lerp(a.slot, b.slot, s),
+    opacity: Explain.lerp(a.opacity, b.opacity, s),
+    offsetX: Explain.lerp(a.offsetX, b.offsetX, s),
+    offsetY: Explain.lerp(a.offsetY, b.offsetY, s),
+    lift: Explain.lerp(a.lift, b.lift, s),
+    scale: Explain.lerp(a.scale, b.scale, s),
+    stroke: mixHex(a.stroke, b.stroke, s),
+    ink: mixHex(a.ink, b.ink, s),
+  };
+}
+
+function asState(pose) {
+  return {
+    cards: pose.cards,
+    bracket: pose.bracket,
+    relations: pose.relation ? [Object.assign({ opacity: 1 }, pose.relation)] : [],
+    callouts: pose.callout ? [Object.assign({ opacity: 1 }, pose.callout)] : [],
+    pan: pose.pan || 0,
+  };
+}
+
+function fadeList(from, to, s) {
+  const left = from || [];
+  const right = to || [];
+  if (left.length === 1 && right.length === 1 && left[0].key === right[0].key) {
+    const mixed = Object.assign({}, right[0], { opacity: 1 });
+    if (left[0].leftColor && right[0].leftColor) mixed.leftColor = mixHex(left[0].leftColor, right[0].leftColor, s);
+    if (left[0].rightColor && right[0].rightColor) mixed.rightColor = mixHex(left[0].rightColor, right[0].rightColor, s);
+    if (left[0].color && right[0].color) mixed.color = mixHex(left[0].color, right[0].color, s);
+    return [mixed];
+  }
+  const out = [];
+  if (s < 1) {
+    for (const item of left) out.push(Object.assign({}, item, { opacity: (item.opacity ?? 1) * (1 - s) }));
+  }
+  if (s > 0) {
+    for (const item of right) out.push(Object.assign({}, item, { opacity: (item.opacity ?? 1) * s }));
+  }
+  return out;
+}
+
+function blendState(a, b, s) {
+  return {
+    cards: a.cards.map((card, index) => lerpCard(card, b.cards[index], s)),
+    bracket: {
+      lo: Explain.lerp(a.bracket.lo, b.bracket.lo, s),
+      hi: Explain.lerp(a.bracket.hi, b.bracket.hi, s),
+      reveal: Explain.lerp(a.bracket.reveal, b.bracket.reveal, s),
+    },
+    relations: fadeList(a.relations, b.relations, s),
+    callouts: fadeList(a.callouts, b.callouts, s),
+    pan: Explain.lerp(a.pan || 0, b.pan || 0, s),
+  };
+}
+
+function motion(clock, delay, run) {
+  return Explain.play(clock.t, clock.start + delay, run);
+}
+
+function stateFor(clock) {
+  const pose = clock.beat.pose;
+  if (pose === "lineup") return null;
+  if (pose === "otherSetup") {
+    const s1 = motion(clock, 0.12, 0.95);
+    const s2 = motion(clock, 1.35, 1.05);
+    const mid = blendState(asState(POSE.found), asState(POSE.ordered), s1);
+    return blendState(mid, asState(POSE.otherSetup), s2);
+  }
+  if (pose === "close") {
+    const s1 = motion(clock, 0.15, 1.15);
+    const s2 = motion(clock, 3.2, 1.25);
+    const mid = blendState(asState(POSE.unsafeCut), asState(POSE.ordered), s1);
+    const arc = Math.sin(Math.PI * s1);
+    mid.cards[0].offsetY += arc * 52;
+    mid.cards[6].offsetY += arc * -52;
+    return blendState(mid, asState(POSE.close), s2);
+  }
+  const prev = POSE[timeline.beats[clock.index - 1].pose];
+  const next = POSE[pose];
+  const group = LEAVE[pose];
+  const gate = motion(clock, 0.08, 1.15);
+  const cards = prev.cards.map((card, index) => {
+    let s = gate;
+    if (group) {
+      const at = group.indexOf(index);
+      if (at >= 0) s = Explain.laggedStart(clock.t, at, clock.start + 0.08, 1.05, 0.05);
+    }
+    return lerpCard(card, next.cards[index], s);
+  });
+  const blended = blendState(asState(prev), asState(next), gate);
+  blended.cards = cards;
+  if (group) {
+    const bracketS = Explain.laggedStart(clock.t, group.length - 1, clock.start + 0.08, 1.05, 0.05);
+    blended.bracket = blendState(asState(prev), asState(next), bracketS).bracket;
+  }
+  if (pose === "swap") {
+    const arc = Math.sin(Math.PI * gate);
+    blended.cards[0].offsetY += arc * 52;
+    blended.cards[6].offsetY += arc * -52;
+  }
+  return blended;
+}
+
+function drawWriting(t) {
+  const length = 2 * (CARD_W + CARD_H - 24) + 2 * Math.PI * 12;
+  for (let index = 0; index < NAMES.length; index++) {
+    const begun = 0.05 + index * 1.05 * 0.05;
+    const written = Explain.drawBorderThenFill(t, begun, 1.05);
+    if (written.reveal <= 0.001 && written.fill <= 0.001) continue;
+    const cx = leftOf(index) + CARD_W / 2;
+    const cy = ROW_Y + CARD_H / 2;
+    const group = Explain.svg(world, "g", {
+      transform: `translate(${Explain.num(cx)} ${Explain.num(cy)}) translate(${Explain.num(-CARD_W / 2)} ${Explain.num(-CARD_H / 2)})`,
+    });
+    const path = roundRect(0, 0, CARD_W, CARD_H, 12);
+    if (written.reveal > 0.995) {
+      Explain.drawPath(group, path, { color: ink.muted, width: 2.6, fill: "none" });
+    } else {
+      const dash = Explain.strokeReveal(length, written.reveal);
+      Explain.drawPath(group, path, {
+        color: ink.muted, width: 2.6, fill: "none", dash: dash.dasharray, offset: dash.dashoffset,
+      });
+    }
+    Explain.drawText(group, {
+      x: CARD_W / 2, y: CARD_H / 2 + 9, text: NAMES[index], size: 28, anchor: "middle",
+      color: ink.ink, opacity: written.fill, font: Explain.TYPE.math,
+    });
+  }
+}
+
+function drawCard(card, pan) {
+  if (card.opacity <= 0.01) return;
+  const cx = leftOf(card.slot) + CARD_W / 2 + card.offsetX + pan;
+  const cy = ROW_Y + CARD_H / 2 + card.offsetY - card.lift;
+  const group = Explain.svg(world, "g", {
+    opacity: Explain.num(card.opacity),
+    transform: `translate(${Explain.num(cx)} ${Explain.num(cy)}) scale(${Explain.num(card.scale)}) translate(${Explain.num(-CARD_W / 2)} ${Explain.num(-CARD_H / 2)})`,
+  });
+  Explain.svg(group, "rect", {
+    width: CARD_W, height: CARD_H, rx: 12,
+    fill: theme.bg, stroke: card.stroke, "stroke-width": 2.6,
+    "shape-rendering": "geometricPrecision",
+  });
+  Explain.drawText(group, {
+    x: CARD_W / 2, y: CARD_H / 2 + 9, text: card.label, size: 28, anchor: "middle",
+    color: card.ink, font: Explain.TYPE.math,
+  });
+}
+
+function drawCards(cards, pan) {
+  const moving = [];
+  const still = [];
+  for (const card of cards) {
+    if (Math.abs(card.offsetY) > 0.4) moving.push(card);
+    else still.push(card);
+  }
+  still.sort((a, b) => a.opacity - b.opacity);
+  for (const card of still) drawCard(card, pan);
+  for (const card of moving) drawCard(card, pan);
+}
+
+function drawBracket(bracket, pan) {
+  if (!bracket || bracket.reveal <= 0.02) return;
+  const x = leftOf(bracket.lo) - 16 + pan;
+  const right = leftOf(bracket.hi) + CARD_W + 16 + pan;
+  const y = ROW_Y - 16;
+  const w = right - x;
+  const h = CARD_H + 32;
+  const r = 16;
+  if (!(w > 48) || !(h > 48)) return;
+  const path = roundRect(x, y, w, h, r);
+  const length = 2 * (w + h - 2 * r) + 2 * Math.PI * r;
+  if (bracket.reveal > 0.995) {
+    Explain.drawPath(world, path, { color: theme.text, width: 2.2, fill: "none" });
+  } else {
+    const dash = Explain.strokeReveal(length, bracket.reveal);
+    Explain.drawPath(world, path, {
+      color: theme.text, width: 2.2, fill: "none", dash: dash.dasharray, offset: dash.dashoffset,
+    });
+  }
+}
+
+function relationCenter(rel, cards, pan) {
+  const left = cards.find((card) => card.label === rel.left);
+  const right = cards.find((card) => card.label === rel.right);
+  if (left && right && left.opacity > 0.45 && right.opacity > 0.45) {
+    const a = leftOf(left.slot) + CARD_W / 2 + left.offsetX + pan;
+    const b = leftOf(right.slot) + CARD_W / 2 + right.offsetX + pan;
+    return (a + b) / 2;
+  }
+  return 640;
+}
+
+function drawRelation(rel, cards, pan) {
+  if (!rel || rel.opacity <= 0.02) return;
+  const size = 30;
+  const gap = 16;
+  const leftW = measure(rel.left, size);
+  const midW = measure(rel.relation, size);
+  const rightW = measure(rel.right, size);
+  let x = relationCenter(rel, cards, pan) - (leftW + midW + rightW + gap * 2) / 2;
+  Explain.drawText(screen, {
+    x, y: REL_Y, text: rel.left, size, anchor: "start", color: rel.leftColor,
+    opacity: rel.opacity, font: Explain.TYPE.math,
+  });
+  x += leftW + gap;
+  Explain.drawText(screen, {
+    x, y: REL_Y, text: rel.relation, size, anchor: "start", color: theme.secondary,
+    opacity: rel.opacity, font: Explain.TYPE.math,
+  });
+  x += midW + gap;
+  Explain.drawText(screen, {
+    x, y: REL_Y, text: rel.right, size, anchor: "start", color: rel.rightColor,
+    opacity: rel.opacity, font: Explain.TYPE.math,
+  });
+}
+
+function drawCalloutSpec(spec, pan) {
+  if (!spec || spec.opacity <= 0.02) return;
+  const anchor = {
+    x: leftOf(spec.slot) + CARD_W / 2 + pan,
+    y: spec.place === "above" ? ROW_Y - 28 : spec.place === "left" || spec.place === "right" ? ROW_Y + CARD_H / 2 : ROW_Y + CARD_H + 22,
+  };
+  const geometry = Explain.calloutGeometry({
+    text: spec.text, anchor, place: spec.place || "below", gap: 14, maxWords: 3,
+  });
+  Explain.drawCallout(screen, geometry, {
+    color: spec.color || theme.text,
+    leader: spec.color || theme.text,
+    opacity: spec.opacity,
+    size: 22,
+  });
+}
+
+function drawBeatText(beat, opacity) {
+  if (!beat || opacity <= 0.02) return;
+  const comp = Explain.composition(beat.composition);
+  if (beat.title && comp.title) {
+    const spec = Explain.caption({
+      text: beat.title, x: comp.title.x, y: comp.title.y, size: comp.title.size,
+    });
+    Explain.drawText(screen, {
+      x: spec.x, y: spec.y, text: spec.text, size: spec.size, anchor: comp.title.anchor,
+      color: theme.text, opacity, font: Explain.TYPE.display,
+    });
+  }
+  if (beat.caption && comp.caption) {
+    const spec = Explain.caption({
+      text: beat.caption, x: comp.caption.x, y: comp.caption.y, size: comp.caption.size,
+    });
+    Explain.drawText(screen, {
+      x: spec.x, y: spec.y, text: spec.text, size: spec.size, anchor: comp.caption.anchor,
+      color: theme.text, opacity, font: Explain.TYPE.display,
+    });
+  }
+}
+
+function drawChrome(clock) {
+  const previous = clock.index > 0 ? timeline.beats[clock.index - 1] : null;
+  const outgoing = 1 - Explain.play(clock.t, clock.start + 0.02, 0.4);
+  const captionDelay = clock.beat.pose === "close" ? 3.15 : 0.1;
+  const incoming = Explain.play(clock.t, clock.start + captionDelay, 0.6);
+  if (previous) drawBeatText(previous, outgoing);
+  drawBeatText(clock.beat, incoming);
+}
+
+window.__seek = function seek(seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const camera = Explain.lockedCamera();
+  Explain.clear(world);
+  Explain.clear(screen);
+  world.setAttribute("transform", Explain.cameraTransform(camera));
+  if (clock.beat.pose === "lineup") {
+    const settledAt = 0.05 + 7 * 1.05 * 0.05 + 1.05;
+    if (clock.t >= settledAt) drawCards(POSE.lineup.cards, 0);
+    else drawWriting(clock.t);
+  } else {
+    const state = stateFor(clock);
+    const pan = state.pan || 0;
+    drawBracket(state.bracket, pan);
+    drawCards(state.cards, pan);
+    for (const rel of state.relations) drawRelation(rel, state.cards, pan);
+    for (const spec of state.callouts) drawCalloutSpec(spec, pan);
+  }
+  drawChrome(clock);
+  const slider = document.getElementById("seek");
+  if (slider) {
+    slider.max = String(timeline.duration || 0);
+    slider.value = String(clock.t);
+    document.getElementById("time").textContent = `${clock.t.toFixed(1)} s`;
+    document.getElementById("transcript").textContent = clock.beat.narration;
+  }
+};
+
+let playback;
+function pause() {
+  cancelAnimationFrame(playback);
+  playback = undefined;
+  document.getElementById("play").textContent = "Play";
+}
+document.getElementById("play").addEventListener("click", () => {
+  if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
+  const current = Number(slider.value);
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
+  function tick(now) {
+    const elapsed = (now - started) / 1000;
+    window.__seek(elapsed);
+    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
+    else pause();
+  }
+  playback = requestAnimationFrame(tick);
+});
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
+window.__seek(0);
+</script>
+</html>

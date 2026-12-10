@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>exPlain scene</title>
+<style>
+  html, body { margin: 0; background: #000; color: #fff; }
+  svg { display: block; width: 1280px; height: 720px; background: #000; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .control button { font: 600 14px "Latin Modern Roman", "Times New Roman", serif; background: #fff; color: #000; border: 0; border-radius: 4px; padding: 7px 12px; }
+  .control input { width: 100%; }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px "Latin Modern Roman", "Times New Roman", serif; }
+</style>
+<!--EXPLAIN_COMPONENTS shared math-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="Scene">
+  <rect id="bg" width="1280" height="720" fill="#000000"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+function assetURL(id, seconds) {
+  const asset = (timeline.assets || []).find((item) => item.id === id);
+  if (!asset) return "";
+  if (asset.kind === "clip") {
+    const index = Math.min(asset.count - 1, Math.max(0, Math.floor((seconds || 0) * (asset.fps || 30))));
+    return asset.prefix + String(index + 1).padStart(6, "0") + ".png";
+  }
+  return asset.href || "";
+}
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const t = seconds;
+  const index = clock.index;
+  const beat = clock.beat;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", "#000000");
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+  const bind = timeline.color_bind;
+  const target = bind.target;
+  const shaded = bind.shaded;
+  const leftover = bind.leftover;
+  const total = bind.total;
+  const crumb = bind.crumb;
+  const ink = Explain.palette("manim");
+
+  const x0 = 64;
+  const y0 = 100;
+  const side = 440;
+  const half = 220;
+  const quarter = 110;
+  const rightX = 592;
+  const fps = timeline.fps || 30;
+
+  function beatSpan(i) {
+    const item = timeline.beats[i];
+    return Math.max((item.frames || fps) / fps, 0.5);
+  }
+
+  function cue(i, fraction) {
+    const item = timeline.beats[i];
+    return (item.start || 0) + fraction * beatSpan(i);
+  }
+
+  function shown(i, fraction, runTime) {
+    return Explain.play(t, cue(i, fraction), runTime, Explain.smooth);
+  }
+
+  const u0 = (t - (timeline.beats[0].start || 0)) / beatSpan(0);
+  const u1 = (t - (timeline.beats[1].start || 0)) / beatSpan(1);
+  const ids = ["rule", "crumb", "ten", "within", "passed", "later", "sum"];
+  let focus;
+  if (index === 0) {
+    if (u0 < 0.28) focus = ["rule", "crumb"];
+    else if (u0 < 0.48) focus = ["crumb", "ten"];
+    else if (u0 < 0.74) focus = ["ten", "within"];
+    else focus = ["within", "passed"];
+  } else if (u1 < 0.20) {
+    focus = ["later", "ten"];
+  } else if (u1 < 0.46) {
+    focus = ["crumb", "within", "passed"];
+  } else if (u1 < 0.78) {
+    focus = ["sum"];
+  } else if (u1 < 0.92) {
+    focus = ["sum", "rule", "later"];
+  } else {
+    focus = ids;
+  }
+  const dim = index === 0 ? 0.38 : 0.62;
+  const hi = ExplainMath.stepHighlight(ids, focus, dim);
+
+  const crumbShown = shown(0, 0.06, 1);
+  const tenShown = shown(0, 0.30, 1);
+  const withinShown = shown(0, 0.50, 1);
+  const passedShown = shown(0, 0.76, 1);
+
+  function tex(source, size, color) {
+    return ExplainMath.layoutTex(source, { size, color });
+  }
+
+  function paint(layout, x, baseline, opacity) {
+    if (opacity <= 0.012) return;
+    ExplainMath.drawEquation(world, layout, { x, baseline, opacity, halo: 0 });
+  }
+
+  function row(items, x, baseline) {
+    let cursor = x;
+    for (const item of items) {
+      paint(item.layout, cursor, baseline, item.opacity);
+      cursor += item.layout.width + item.pad;
+    }
+  }
+
+  function centerTex(source, cx, cy, size, color, opacity) {
+    const layout = tex(source, size, color);
+    paint(layout, cx - layout.width / 2, cy + layout.baseline - layout.height / 2, opacity);
+  }
+
+  function cutRect(x, y, w, h, fill) {
+    const seam = 1.5;
+    let rx = x;
+    let ry = y;
+    let rw = w;
+    let rh = h;
+    if (rx > x0) {
+      rx += seam;
+      rw -= seam;
+    }
+    if (ry > y0) {
+      ry += seam;
+      rh -= seam;
+    }
+    if (rx + rw < x0 + side) rw -= seam;
+    if (ry + rh < y0 + side) rh -= seam;
+    Explain.svg(world, "rect", { x: rx, y: ry, width: rw, height: rh, fill });
+  }
+
+  const pieces = [
+    { x: x0, y: y0, w: half, h: side, fill: shaded, label: "\\frac{1}{2}", size: 52 },
+    { x: x0 + half, y: y0, w: half, h: half, fill: shaded, label: "\\frac{1}{4}", size: 48 },
+    { x: x0 + half, y: y0 + half, w: quarter, h: half, fill: shaded, label: "\\frac{1}{8}", size: 34 },
+    { x: x0 + half + quarter, y: y0 + half, w: quarter, h: quarter, fill: shaded, label: "\\frac{1}{16}", size: 26 },
+    { x: x0 + half + quarter, y: y0 + half + quarter, w: quarter, h: quarter, fill: leftover, label: "\\frac{1}{16}", size: 26 },
+  ];
+  for (const piece of pieces) {
+    cutRect(piece.x, piece.y, piece.w, piece.h, piece.fill);
+    centerTex(piece.label, piece.x + piece.w / 2, piece.y + piece.h / 2, piece.size, ink.bg, 1);
+  }
+
+  Explain.svg(world, "rect", {
+    x: x0,
+    y: y0,
+    width: side,
+    height: side,
+    fill: "none",
+    stroke: target,
+    "stroke-width": Explain.STROKE.outline,
+  });
+
+  paint(tex("1", 40, target), x0, y0 - 22, 1);
+
+  const drawn = tex("\\frac{15}{16}", 40, total);
+  const word = "shaded";
+  const totalY = y0 + side + 68;
+  const groupW = 96 + drawn.width;
+  const groupX = x0 + (side - groupW) / 2;
+  Explain.drawText(world, {
+    x: groupX,
+    y: totalY + 6,
+    text: word,
+    size: 22,
+    color: total,
+    anchor: "start",
+    font: Explain.TYPE.label,
+    opacity: 1,
+  });
+  paint(drawn, groupX + 96, totalY, 1);
+
+  const crumbSide = side / Math.sqrt(1000);
+  const whiteMid = y0 + side - quarter / 2;
+  Explain.svg(world, "rect", {
+    x: x0 + side + 18,
+    y: whiteMid - crumbSide / 2,
+    width: crumbSide,
+    height: crumbSide,
+    fill: crumb,
+    opacity: crumbShown,
+  });
+
+  row([
+    { layout: tex("\\frac{1}{2^{n}}", 46, leftover), opacity: hi.rule, pad: 40 },
+    { layout: tex("1-\\frac{1}{2^{n}}", 46, total), opacity: hi.rule, pad: 0 },
+  ], rightX, 124);
+
+  const frac1024 = tex("\\frac{1}{1024}", 46, leftover);
+  const lessThan = tex("<", 46, ink.secondary);
+  const frac1000 = tex("\\frac{1}{1000}", 46, crumb);
+  const tenHead = frac1024.width + 12 + lessThan.width + 12;
+  const crumbX = rightX + tenHead * tenShown;
+  paint(frac1024, rightX, 268, hi.ten * tenShown);
+  paint(lessThan, rightX + frac1024.width + 12, 268, hi.ten * tenShown);
+  paint(frac1000, crumbX, 268, hi.crumb * crumbShown);
+
+  const frac999 = tex("\\frac{999}{1000}", 44, crumb);
+  const lessThanB = tex("<", 44, ink.secondary);
+  const frac1023 = tex("\\frac{1023}{1024}", 44, total);
+  const lessThanC = tex("<", 44, ink.secondary);
+  const oneTarget = tex("1", 44, target);
+  const passedHead = frac999.width + 12 + lessThanB.width + 12;
+  const withinX = rightX + passedHead * passedShown;
+  paint(frac999, rightX, 412, hi.passed * passedShown);
+  paint(lessThanB, rightX + frac999.width + 12, 412, hi.passed * passedShown);
+  paint(frac1023, withinX, 412, hi.within * withinShown);
+  paint(lessThanC, withinX + frac1023.width + 12, 412, hi.within * withinShown);
+  paint(oneTarget, withinX + frac1023.width + 12 + lessThanC.width + 12, 412, hi.within * withinShown);
+
+  const laterStart = cue(1, 0.04);
+  const laterParts = [
+    ["\\frac{1}{2^{10}}", leftover],
+    [">", ink.secondary],
+    ["\\frac{1}{2^{11}}", leftover],
+    [">", ink.secondary],
+    ["\\frac{1}{2^{12}}", leftover],
+  ];
+  let laterX = rightX;
+  for (let i = 0; i < laterParts.length; i++) {
+    const layout = tex(laterParts[i][0], 34, laterParts[i][1]);
+    const opacity = Explain.laggedStart(t, i, laterStart, 0.8, 0.05, Explain.smooth) * hi.later;
+    paint(layout, laterX, 548, opacity);
+    laterX += layout.width + 10;
+  }
+
+  const sumStart = cue(1, 0.50);
+  const sumParts = [
+    ["\\frac{1}{2}", shaded],
+    ["+", ink.secondary],
+    ["\\frac{1}{4}", shaded],
+    ["+", ink.secondary],
+    ["\\frac{1}{8}", shaded],
+    ["+", ink.secondary],
+    ["\\cdots", ink.secondary],
+    ["=", target],
+    ["1", target],
+  ];
+  let sumX = rightX;
+  for (let i = 0; i < sumParts.length; i++) {
+    const layout = tex(sumParts[i][0], 46, sumParts[i][1]);
+    const opacity = Explain.laggedStart(t, i, sumStart, 1, 0.05, Explain.smooth) * hi.sum;
+    paint(layout, sumX, 662, opacity);
+    sumX += layout.width + 8;
+  }
+};
+const preview = document.getElementById("seek");
+const label = document.getElementById("time");
+const transcript = document.getElementById("transcript");
+function show(seconds) {
+  window.__seek(seconds);
+  const clock = Explain.beatClock(timeline, seconds);
+  if (label) label.textContent = seconds.toFixed(2);
+  if (transcript) transcript.textContent = clock.beat ? clock.beat.narration : "";
+  if (preview && document.activeElement !== preview) preview.value = seconds;
+}
+document.getElementById("play").addEventListener("click", () => {
+  const start = performance.now() - Number(preview.value) * 1000;
+  const step = (now) => {
+    const seconds = Math.min(timeline.duration, (now - start) / 1000);
+    show(seconds);
+    if (seconds < timeline.duration) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+preview.addEventListener("input", () => show(Number(preview.value)));
+window.addEventListener("load", () => { preview.max = timeline.duration; show(0); });
+</script>
+</html>

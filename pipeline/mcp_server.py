@@ -106,9 +106,11 @@ TOOLS = [
      ["project_id"], {"project_id": _str()}),
     ("get_project", "Phase checklist and the version of each scene.",
      ["project_id"], {"project_id": _str()}),
-    ("record_usage", "Store agent turns, tokens, or model calls when the caller can measure them. Omit a field to leave it unknown.",
+    ("record_usage", "Store usage integers the caller actually measured. Omit a field to leave it unknown. Do not estimate.",
      ["project_id"],
-     {"project_id": _str(), "agent_turns": {"type": "integer"}, "tokens": {"type": "integer"}, "model_calls": {"type": "integer"}, "note": _str()}),
+     {"project_id": _str(), "agent_turns": {"type": "integer"}, "tokens": {"type": "integer"}, "model_calls": {"type": "integer"},
+      "input_tokens": {"type": "integer"}, "output_tokens": {"type": "integer"}, "cached_tokens": {"type": "integer"},
+      "sessions": {"type": "integer"}, "note": _str()}),
 ]
 
 

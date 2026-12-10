@@ -1,0 +1,34 @@
+{
+  "cell": "software-mcp-single",
+  "sessions": 1,
+  "session_ids": [
+    "bc-ded5feab-648c-5588-9586-a71a65987b74"
+  ],
+  "agent_turns": 236,
+  "model_calls": 236,
+  "turn_definition": "assistant messages in the Task transcript",
+  "model_call_definition": "the transcript has no separate provider call id, so model_calls is the same assistant-message count",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cached_tokens": null,
+  "token_reason": "The Task transcript fields contain no measured token counts. record_usage was not called.",
+  "tool_results_in_transcript": 154,
+  "mcp_pipeline_calls_logged": 36,
+  "mcp_pipeline_calls_service": 37,
+  "picked_plan": "order-makes-it-legal",
+  "plan_ids": [
+    "shrink-the-range",
+    "order-makes-it-legal",
+    "book-then-index"
+  ],
+  "scene_renders_ok": 6,
+  "scene_render_failures": 0,
+  "render_time_s": 481.312,
+  "cpu_time_s": 234.842,
+  "tts_wall_s": 40.59,
+  "tts_cpu_s": 89.126,
+  "cut1_duration_s": 102.1,
+  "cut2_duration_s": 102.1,
+  "unique_scene_html": 6,
+  "narration_note": "First versions synthesized with Kokoro inside the render jobs. Replacements reused those clips."
+}

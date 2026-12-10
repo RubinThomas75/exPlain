@@ -1,0 +1,18 @@
+{
+  "id": "order-makes-it-legal",
+  "title": "Why a whole side can leave",
+  "angle": "illegal discard, then the same rule on a sorted row",
+  "key_ideas": [
+    "The rule throws away every name on one side of the middle. That is a bet that the row is ordered.",
+    "On a shuffled row the bet can throw away the target, so the search misses a name that is sitting there.",
+    "On an alphabetical row the bet is forced: names before an earlier middle are earlier too.",
+    "Repeating the legal bet is the search. Each pass throws away the half of what remains that cannot hold the target."
+  ],
+  "order": "Start with the short shuffled row and one comparison. Keiko is before Owen, the rule discards the left side, and Owen goes with it even though he is on the card. Hold that mistake. Then replace the row with the alphabetical roster and run the real trace: Noor, then Rafi, then Owen. On each pass, say why the leaving names are impossible rather than merely unlucky. End on the takeaway: sorted list, middle name, throw away the half that cannot contain the target.",
+  "leave_out": [
+    "A dictionary. The lesson is the permission to discard, and a book would add a second mechanism.",
+    "The probes after Owen has already been discarded on the shuffled row. One illegal step makes the precondition. The narration can say the search then ends without him.",
+    "Logarithmic notation, other data structures, duplicates, and a missing name on the sorted list."
+  ],
+  "central_visual": "First, seven cards out of alphabetical order. The middle card, Keiko, is compared with the target Owen. The cards on Keiko's left, including Owen, are swept off as a group, so the viewer sees the target leave. Then those cards are gone and the alphabetical row is the only picture. Each later comparison sweeps a whole side off together: too-early names leave as one block because they sit before a middle that is already too early, and too-late names leave as the other block. The sweep of a block, not a glow on a single card, is the idea of throwing away half of what remains."
+}

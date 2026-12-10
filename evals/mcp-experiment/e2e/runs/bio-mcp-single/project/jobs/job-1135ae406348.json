@@ -1,0 +1,15 @@
+{
+  "id": "job-1135ae406348",
+  "kind": "render",
+  "status": "error",
+  "project_id": "e2e-bio-single",
+  "project_dir": "/tmp/explain-e2e/e2e-bio-single",
+  "scene_id": "crossing",
+  "version": 1,
+  "version_dir": "/tmp/explain-e2e/e2e-bio-single/scenes/crossing/v001",
+  "created": 1796881865.0109262,
+  "started": 1796881865.0744781,
+  "finished": 1796881882.7314987,
+  "result": null,
+  "error": "d: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[55973:55973:1210/055120.055762:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: \n[55973:55973:1210/055120.056614:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[55973:55997:1210/055120.056695:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[55973:55973:1210/055120.072055:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[55973:55997:1210/055120.072102:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[55973:55973:1210/055120.076362:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \nfile:///agent/repos/exPlain/renderers/video/render_frames.mjs:28\n    if (attempt === 99) throw new Error('The explanation stage did not load.');\n                              ^\n\nError: The explanation stage did not load.\n    at file:///agent/repos/exPlain/renderers/video/render_frames.mjs:28:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n\nNode.js v22.23.5\n[55973:56056:1210/055122.655675:ERROR:content/browser/devtools/devtools_pipe_handler.cc:188] Connection terminated while reading from pipe\n[55973:56057:1210/055122.657131:ERROR:content/browser/devtools/devtools_pipe_handler.cc:274] Could not write into pipe\n[55973:56057:1210/055122.657165:ERROR:content/browser/devtools/devtools_pipe_handler.cc:274] Could not write into pipe"
+}

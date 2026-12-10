@@ -1,0 +1,62 @@
+{
+  "title": "The white half left behind",
+  "domain": "math",
+  "palette": "manim",
+  "seed": 16,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "target": "#FFFF00",
+    "shaded": "#58C4DD",
+    "leftover": "#FFFFFF",
+    "total": "#83C167",
+    "crumb": "#FC6255"
+  },
+  "scene_id": "first-cut",
+  "purpose": "Show that the square of area 1 is the target, and that one cut leaves a shaded half equal to the white leftover.",
+  "entry_state": "Black frame with no square, no shaded region, and no leftover rectangle.",
+  "exit_state": "A square of area 1 is centered and outlined as the target. One cut parallel to a side leaves a shaded rectangle labeled 1/2 and a white leftover rectangle labeled 1/2. The shaded total reads 1/2. Both regions stay visible and fill the square.",
+  "beats": [
+    {
+      "id": "whole-square",
+      "narration": "Here is one square of area one. That whole is the target, not a term. Before any cut, the leftover is the whole square.",
+      "takeaway": "The square of area 1 is the target, and before any cut the leftover is that whole.",
+      "components": [
+        "equation",
+        "pinnedLabel",
+        "valueTracker"
+      ],
+      "latex_steps": [
+        "1"
+      ],
+      "cues": [
+        {
+          "id": "show-square",
+          "phrase": "one square"
+        }
+      ]
+    },
+    {
+      "id": "equal-halves",
+      "narration": "Cut parallel to one side. One half shades, and a white rectangle of area one half stays. The first term and the first leftover are equal.",
+      "takeaway": "The first shaded piece and the white leftover are both one half.",
+      "components": [
+        "equation",
+        "pinnedLabel",
+        "highlight",
+        "valueTracker"
+      ],
+      "latex_steps": [
+        "\\frac{1}{2}",
+        "\\frac{1}{2}+\\frac{1}{2}=1"
+      ],
+      "cues": [
+        {
+          "id": "first-cut",
+          "phrase": "One half shades"
+        }
+      ]
+    }
+  ],
+  "assets": []
+}

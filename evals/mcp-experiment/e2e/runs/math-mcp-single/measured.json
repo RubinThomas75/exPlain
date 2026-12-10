@@ -1,0 +1,34 @@
+{
+  "cell": "math-mcp-single",
+  "sessions": 1,
+  "session_ids": [
+    "bc-fb633288-c44f-5205-b7e4-4b0ecc4733ef"
+  ],
+  "agent_turns": 183,
+  "model_calls": 183,
+  "turn_definition": "assistant messages in the Task transcript",
+  "model_call_definition": "the transcript has no separate provider call id, so model_calls is the same assistant-message count",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cached_tokens": null,
+  "token_reason": "The Task transcript fields contain no measured token counts. record_usage was not called.",
+  "tool_results_in_transcript": 115,
+  "mcp_pipeline_calls_logged": 30,
+  "mcp_pipeline_calls_service": 30,
+  "picked_plan": "leftover-bar",
+  "plan_ids": [
+    "leftover-bar",
+    "finite-cancel",
+    "walk-then-curve"
+  ],
+  "scene_renders_ok": 4,
+  "scene_render_failures": 0,
+  "render_time_s": 416.126,
+  "cpu_time_s": 238.286,
+  "tts_wall_s_inside_renders": 0.007,
+  "tts_cpu_s_inside_renders": 0.004,
+  "narration_note": "Before the first scene job, the agent called ensure_narration into this cell's cache. Those 12 wav files do not match the home cache. Their mtimes run from 1796883051.214 to 1796883088.036, a 36.822 second span. The render timers then recorded cache hits only, so they do not include that synthesis. No CPU timer was wrapped around the pre-synthesis.",
+  "cut1_duration_s": 120.256333,
+  "cut2_duration_s": 120.256333,
+  "unique_scene_html": 4
+}

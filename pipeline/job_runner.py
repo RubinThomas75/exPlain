@@ -23,7 +23,7 @@ def _update(job_path, project_dir, version_dir, status, **fields):
         meta = read_json(meta_path)
         meta["status"] = status
         result = fields.get("result") or {}
-        for key in ("render_seconds", "cpu_seconds", "duration_s", "narration"):
+        for key in ("render_seconds", "cpu_seconds", "tts_wall_seconds", "tts_cpu_seconds", "duration_s", "narration"):
             if key in result:
                 meta[key] = result[key]
         if fields.get("error"):
@@ -63,6 +63,7 @@ def main(argv):
             "version": job["version"],
             "job_id": job["id"],
             "render_seconds": result["render_seconds"],
+            "tts_wall_seconds": result.get("tts_wall_seconds"),
             "duration_s": result["duration_s"],
         },
         project_dir / ".lock",

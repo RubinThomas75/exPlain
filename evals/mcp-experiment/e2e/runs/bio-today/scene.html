@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Into the red cell</title>
+<style>
+  :root { color-scheme: dark; background: #000; color: #fff; font-family: Georgia, "Times New Roman", serif }
+  * { box-sizing: border-box }
+  body { margin: 0 }
+  svg { display: block; width: 100%; height: auto; background: #000 }
+  .control { max-width: 1280px; margin: auto; display: grid; padding: 16px 28px 22px;
+    grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; background: #0c0c0c }
+  .control button { font: 600 15px system-ui, sans-serif; background: #e6c15a; color: #1a1404; border: 0; border-radius: 5px; padding: 7px 12px }
+  .control input { width: 100%; accent-color: #e6c15a }
+  #transcript { margin: 0; grid-column: 1 / -1; color: #ddd; font: 16px system-ui, sans-serif }
+</style>
+<!--EXPLAIN_COMPONENTS shared biology-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="Oxygen diffuses from an alveolus across a thin wall and binds hemoglobin inside a red blood cell">
+  <rect id="bg" width="1280" height="720" fill="#000"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "manim");
+const colors = timeline.color_bind;
+const SEED = timeline.seed;
+
+const WALL_X = 600;
+const HERO_HOME = { x: 390, y: 450 };
+const PARKED = { x: 990, y: 408 };
+const HB = { x: 1048, y: 404, rx: 38, ry: 26 };
+const SITES = [
+  { x: HB.x - 16, y: HB.y - 10 },
+  { x: HB.x + 16, y: HB.y - 10 },
+  { x: HB.x - 16, y: HB.y + 11 },
+  { x: HB.x + 16, y: HB.y + 11 },
+];
+const RBC = { cx: 990, cy: 404, rx: 128, ry: 70 };
+const TO_BLOOD = [
+  { from: { x: 360, y: 470 }, to: { x: 720, y: 500 } },
+  { from: { x: 480, y: 530 }, to: { x: 750, y: 560 } },
+];
+const TO_AIR = { from: { x: 800, y: 530 }, to: { x: 420, y: 500 } };
+const DISSOLVED = [{ x: 830, y: 530 }, { x: 900, y: 575 }];
+
+function spreadHomes(count, region) {
+  const homes = [];
+  let salt = 0;
+  while (homes.length < count && salt < count * 40) {
+    const x = region.x + Explain.unitHash(SEED, "air-x", salt * 173) * region.w;
+    const y = region.y + Explain.unitHash(SEED, "air-y", salt * 173 + 19) * region.h;
+    salt += 1;
+    if (!region.inside(x, y)) continue;
+    homes.push({ x, y });
+  }
+  return homes;
+}
+
+const airHomes = spreadHomes(12, {
+  x: 230,
+  y: 200,
+  w: 280,
+  h: 320,
+  inside(x, y) {
+    const nx = (x - 410) / 160;
+    const ny = (y - 390) / 170;
+    const clearOfNumber = x < 360 || x > 530 || y < 240 || y > 340;
+    return nx * nx + ny * ny <= 1 && x < 540 && clearOfNumber && Math.hypot(x - HERO_HOME.x, y - HERO_HOME.y) > 36;
+  },
+});
+
+function beatsOf() {
+  return timeline.beats.map((beat) => ({
+    start: beat.start,
+    dur: beat.frames / timeline.fps,
+    composition: beat.composition,
+    narration: beat.narration,
+  }));
+}
+
+function at(beats, index, frac) {
+  return beats[index].start + beats[index].dur * frac;
+}
+
+function lerpHex(from, to, amount) {
+  const s = Explain.clamp(amount);
+  const channel = (hex, offset) => parseInt(hex.slice(offset, offset + 2), 16);
+  const mixed = [1, 3, 5].map((offset) => Math.round(channel(from, offset) + (channel(to, offset) - channel(from, offset)) * s));
+  return `#${mixed.map((value) => value.toString(16).padStart(2, "0")).join("")}`;
+}
+
+function rbcPath(cx, cy, rx, ry) {
+  const pinch = ry * 0.58;
+  const left = cx - rx;
+  const right = cx + rx;
+  return [
+    `M ${Explain.num(left)} ${Explain.num(cy)}`,
+    `C ${Explain.num(left + rx * 0.42)} ${Explain.num(cy - ry)}, ${Explain.num(cx - rx * 0.22)} ${Explain.num(cy - pinch)}, ${Explain.num(cx)} ${Explain.num(cy - pinch)}`,
+    `C ${Explain.num(cx + rx * 0.22)} ${Explain.num(cy - pinch)}, ${Explain.num(right - rx * 0.42)} ${Explain.num(cy - ry)}, ${Explain.num(right)} ${Explain.num(cy)}`,
+    `C ${Explain.num(right - rx * 0.42)} ${Explain.num(cy + ry)}, ${Explain.num(cx + rx * 0.22)} ${Explain.num(cy + pinch)}, ${Explain.num(cx)} ${Explain.num(cy + pinch)}`,
+    `C ${Explain.num(cx - rx * 0.22)} ${Explain.num(cy + pinch)}, ${Explain.num(left + rx * 0.42)} ${Explain.num(cy + ry)}, ${Explain.num(left)} ${Explain.num(cy)}`,
+    "Z",
+  ].join(" ");
+}
+
+function wander(home, t, tag, radius) {
+  return ExplainBiology.brownianField({
+    homes: [home],
+    seed: SEED,
+    t,
+    radius,
+    timeScale: 0.42,
+    tag,
+  })[0];
+}
+
+function migrant(spec, t, start, end, tag) {
+  if (t <= start) return wander(spec.from, t, tag, 9);
+  if (t >= end) return wander(spec.to, t, `${tag}-there`, 9);
+  const along = Explain.smooth(Explain.progress(t, start, end));
+  const from = wander(spec.from, t, tag, 6);
+  return {
+    x: Explain.lerp(from.x, spec.to.x, along),
+    y: Explain.lerp(from.y, spec.to.y, along),
+  };
+}
+
+function heroPoint(t, beats) {
+  const depart = at(beats, 3, 0.36);
+  const arrive = at(beats, 3, 0.82);
+  const origin = wander(HERO_HOME, depart, "hero", 12);
+  const points = [
+    origin,
+    { x: 520, y: Explain.lerp(origin.y, 400, 0.55) },
+    { x: WALL_X, y: 404 },
+    { x: 760, y: 412 },
+    { x: 900, y: 408 },
+    PARKED,
+  ];
+  if (t <= depart) return { ...wander(HERO_HOME, t, "hero", 12), bound: 0 };
+  if (t < arrive) {
+    const along = Explain.smooth(Explain.progress(t, depart, arrive));
+    return { ...Explain.pointAlongPolyline(points, along), bound: 0 };
+  }
+  return ExplainBiology.bindingPose({
+    seed: SEED,
+    id: "hero-oxygen",
+    t,
+    home: PARKED,
+    site: SITES[0],
+    wanderRadius: 0,
+    bindAt: at(beats, 4, 0.34),
+  });
+}
+
+function drawRevealedPath(parent, d, reveal, { color, width, opacity = 1 }) {
+  if (reveal <= 0.001 || opacity <= 0.001) return;
+  const path = Explain.drawPath(parent, d, { color, width, fill: "none", opacity });
+  if (!path || typeof path.getTotalLength !== "function") return;
+  const shown = Explain.strokeReveal(path.getTotalLength(), reveal);
+  path.setAttribute("stroke-dasharray", shown.dasharray);
+  path.setAttribute("stroke-dashoffset", shown.dashoffset);
+}
+
+function drawSettledText(parent, spec, start, t) {
+  const drop = Explain.typingDrop(t, start, spec.run || 0.55, spec.drop || 12);
+  if (drop.opacity <= 0.01) return;
+  Explain.drawText(parent, {
+    x: spec.x,
+    y: spec.y + drop.dy,
+    text: spec.text,
+    size: spec.size,
+    color: spec.color,
+    anchor: spec.anchor || "middle",
+    opacity: drop.opacity * (spec.opacity == null ? 1 : spec.opacity),
+    font: spec.font || Explain.TYPE.display,
+  });
+}
+
+function drawDot(parent, point, { r, fill, opacity = 1, ring = null }) {
+  if (!point || opacity <= 0.02) return;
+  Explain.drawCircle(parent, { x: point.x, y: point.y, r, fill, opacity });
+  if (ring) {
+    Explain.drawCircle(parent, {
+      x: point.x, y: point.y, r: r + 4, fill: "none", stroke: ring, width: 1.6, opacity: opacity * 0.9,
+    });
+  }
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const beats = beatsOf();
+  const { t, index, beat } = clock;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+
+  const camera = Explain.lockedCamera();
+  world.setAttribute("transform", Explain.cameraTransform(camera));
+
+  const focusIds = index === 2 ? ["wall"] : [];
+  const crowdOpacity = Explain.focusOpacity("crowd", focusIds, 0.35);
+  const sacOpacity = Explain.play(t, beats[0].start + 0.15, 1.35);
+  const numberHold = 1 - 0.22 * Explain.play(t, beats[3].start, 0.6);
+  const hero = heroPoint(t, beats);
+  const heroYellow = Explain.play(t, beats[3].start, 0.4);
+  const entered = Explain.smooth(Explain.progress(t, at(beats, 3, 0.36), at(beats, 3, 0.82)));
+  const rim = lerpHex(colors.rbcDim, colors.rbc, entered);
+
+  drawRevealedPath(world, "M 600 148 C 168 176, 132 560, 600 588", sacOpacity, {
+    color: theme.dim, width: 2.2, opacity: Explain.lerp(1, 0.55, Explain.play(t, beats[2].start, 0.4)),
+  });
+
+  const wallGroup = Explain.svg(world, "g", { transform: `translate(${WALL_X} 368) rotate(90)` });
+  const bilayer = ExplainBiology.membraneBilayer({
+    x: 0, y: 0, length: 440, thickness: 34, lipids: 16, seed: SEED, t, jiggle: 0,
+  });
+  bilayer.tails.forEach((tail, tailIndex) => {
+    const appear = Explain.laggedStart(t, Math.floor(tailIndex / 2), beats[0].start + 0.45, 0.85, 0.07);
+    Explain.drawLine(wallGroup, {
+      x1: tail.x1, y1: tail.y1, x2: tail.x2, y2: tail.y2,
+      color: theme.membraneTail, width: 1.7, opacity: appear,
+    });
+  });
+  bilayer.heads.forEach((head, headIndex) => {
+    const appear = Explain.laggedStart(t, Math.floor(headIndex / 2), beats[0].start + 0.55, 0.8, 0.07);
+    Explain.drawCircle(wallGroup, {
+      x: head.x, y: head.y, r: 5.2, fill: theme.membrane, opacity: appear,
+    });
+  });
+
+  const crowd = ExplainBiology.brownianField({
+    homes: airHomes, seed: SEED, t, radius: 10, timeScale: 0.4, tag: "air",
+  });
+  const crowdIn = Explain.play(t, beats[0].start + 0.7, 0.9);
+  crowd.forEach((dot, dotIndex) => {
+    const stagger = Explain.laggedStart(t, dotIndex, beats[0].start + 0.65, 0.7, 0.08);
+    drawDot(world, dot, { r: 4.6, fill: colors.oxygen, opacity: stagger * crowdIn * crowdOpacity });
+  });
+
+  const crossStart = at(beats, 1, 0.52);
+  const crossEnd = at(beats, 1, 0.84);
+  TO_BLOOD.forEach((spec, specIndex) => {
+    const point = migrant(spec, t, crossStart, crossEnd, `in-${specIndex}`);
+    const stagger = Explain.laggedStart(t, specIndex, beats[0].start + 0.8, 0.6, 0.1);
+    drawDot(world, point, { r: 4.6, fill: colors.oxygen, opacity: stagger * crowdOpacity });
+  });
+  const back = migrant(TO_AIR, t, at(beats, 1, 0.56), at(beats, 1, 0.88), "back");
+  drawDot(world, back, {
+    r: 4.6,
+    fill: colors.oxygen,
+    opacity: Explain.play(t, beats[0].start + 1.1, 0.5) * crowdOpacity,
+  });
+
+  DISSOLVED.forEach((home, homeIndex) => {
+    const point = wander(home, t, `dissolved-${homeIndex}`, 8);
+    drawDot(world, point, {
+      r: 4.6,
+      fill: colors.oxygen,
+      opacity: Explain.play(t, beats[0].start + 1.3, 0.5),
+    });
+  });
+
+  const rbcReveal = Explain.play(t, at(beats, 0, 0.62), 1.15);
+  const rbcFill = 0.05 + entered * 0.1;
+  const disc = rbcPath(RBC.cx, RBC.cy, RBC.rx, RBC.ry);
+  Explain.drawPath(world, disc, { fill: rim, color: "none", opacity: rbcReveal * rbcFill });
+  drawRevealedPath(world, disc, rbcReveal, { color: rim, width: 2.6, opacity: Explain.lerp(0.55, 1, entered) });
+
+  const hbDraw = Explain.drawBorderThenFill(t, at(beats, 4, 0.04), 1.8);
+  const blob = ExplainBiology.proteinBlob({
+    x: HB.x, y: HB.y, rx: HB.rx, ry: HB.ry, seed: SEED, t, jiggle: 0,
+  });
+  if (hbDraw.reveal > 0.01) {
+    Explain.drawPath(world, blob.d, { fill: colors.hemoglobin, color: "none", opacity: hbDraw.fill * 0.2 });
+    drawRevealedPath(world, blob.d, hbDraw.reveal, { color: colors.hemoglobin, width: 2.5 });
+  }
+  const bound = Explain.bindValue(hero.bound || 0, {
+    readout: (value) => (value > 0.55 ? "1 of 4" : ""),
+    readoutOpacity: (value) => Explain.smooth(Explain.progress(value, 0.35, 0.85)),
+    siteRadius: (value) => 5 + value * 2.5,
+  });
+  SITES.forEach((site, siteIndex) => {
+    const appear = Explain.laggedStart(t, siteIndex, at(beats, 4, 0.24), 0.45, 0.35);
+    const radius = siteIndex === 0 ? bound.siteRadius : 5;
+    Explain.drawCircle(world, {
+      x: site.x, y: site.y, r: radius, fill: colors.iron, opacity: appear,
+    });
+  });
+
+  drawDot(world, hero, {
+    r: 7.2,
+    fill: lerpHex(colors.oxygen, colors.hero, heroYellow),
+    opacity: crowdIn * (index === 2 ? crowdOpacity : 1),
+    ring: heroYellow > 0.4 ? colors.hero : null,
+  });
+
+  drawSettledText(screen, {
+    x: 300, y: 188, text: "alveolus", size: 28, color: theme.text, run: 0.7,
+    opacity: Explain.lerp(1, 0.8, Explain.play(t, beats[2].start, 0.4)),
+  }, at(beats, 0, 0.34), t);
+
+  const pressureIn = Explain.play(t, at(beats, 1, 0.2), 0.55);
+  drawSettledText(screen, {
+    x: 445, y: 292, text: "104", size: 60, color: colors.pressure, opacity: pressureIn * numberHold, drop: 16,
+  }, at(beats, 1, 0.22), t);
+  drawSettledText(screen, {
+    x: 790, y: 330, text: "40", size: 46, color: colors.pressure, opacity: pressureIn * numberHold, drop: 14,
+  }, at(beats, 1, 0.4), t);
+
+  const arrow = Math.max(0, Explain.play(t, at(beats, 1, 0.78), beats[1].dur * 0.06) - Explain.play(t, at(beats, 1, 0.9), beats[1].dur * 0.07));
+  if (arrow > 0.02) {
+    const x1 = 410;
+    const x2 = 760;
+    const y = 222;
+    const shown = Explain.strokeReveal(x2 - x1, arrow);
+    Explain.drawLine(world, {
+      x1, y1: y, x2, y2: y, color: theme.red, width: 3, opacity: 0.95,
+      dash: shown.dasharray, offset: shown.dashoffset,
+    });
+    if (arrow > 0.86) {
+      Explain.drawPath(world, Explain.arrowHeadPath(x1, y, x2, y, 12), {
+        fill: theme.red, color: theme.red, width: 1, opacity: Explain.smooth(Explain.progress(arrow, 0.86, 0.97)),
+      });
+    }
+  }
+
+  const layerNames = [
+    { text: "air-sac cell", y: 168 },
+    { text: "basement", y: 214 },
+    { text: "capillary cell", y: 260 },
+  ];
+  layerNames.forEach((layer, layerIndex) => {
+    const start = at(beats, 2, 0.14 + layerIndex * 0.14);
+    const drop = Explain.typingDrop(t, start, 0.5, 8);
+    if (drop.opacity <= 0.02) return;
+    const kept = 1 - 0.35 * Explain.play(t, beats[4].start, 0.4);
+    const geo = Explain.calloutGeometry({
+      text: layer.text,
+      anchor: { x: WALL_X + 16, y: layer.y + drop.dy },
+      place: "right",
+      gap: 10,
+      maxWords: 3,
+    });
+    Explain.drawCallout(world, geo, {
+      color: theme.secondary,
+      size: 18,
+      leader: theme.dim,
+      opacity: drop.opacity * kept,
+      font: Explain.TYPE.label,
+    });
+  });
+
+  const thicknessStart = at(beats, 2, 0.58);
+  const thickness = Explain.typingDrop(t, thicknessStart, 0.5, 8);
+  if (thickness.opacity > 0.02) {
+    const geo = Explain.calloutGeometry({
+      text: "0.5 μm",
+      anchor: { x: WALL_X + 14, y: 470 + thickness.dy },
+      place: "right",
+      gap: 12,
+      maxWords: 3,
+    });
+    Explain.drawCallout(world, geo, {
+      color: theme.text,
+      size: 20,
+      leader: theme.light,
+      opacity: thickness.opacity,
+      font: Explain.TYPE.label,
+    });
+  }
+
+  const dissolvedStart = at(beats, 3, 0.16);
+  const dissolvedDrop = Explain.typingDrop(t, dissolvedStart, 0.45, 8);
+  if (dissolvedDrop.opacity > 0.02) {
+    const geo = Explain.calloutGeometry({
+      text: "dissolved",
+      anchor: { x: DISSOLVED[0].x, y: DISSOLVED[0].y + dissolvedDrop.dy },
+      place: "right",
+      gap: 12,
+      maxWords: 2,
+    });
+    Explain.drawCallout(world, geo, {
+      color: theme.secondary,
+      size: 18,
+      leader: theme.dim,
+      opacity: dissolvedDrop.opacity,
+      font: Explain.TYPE.label,
+    });
+  }
+
+  if (bound.readout) {
+    Explain.drawText(world, {
+      x: 900, y: 400, text: bound.readout, size: 22,
+      color: colors.hemoglobin, anchor: "middle", opacity: bound.readoutOpacity,
+      font: Explain.TYPE.label,
+    });
+  }
+  drawSettledText(screen, {
+    x: 1188, y: 520, text: "98%", size: 32, color: colors.hemoglobin, anchor: "end",
+  }, at(beats, 4, 0.74), t);
+
+  const comp = Explain.composition(beat.composition || "pictureOnly");
+  const phraseIn = Explain.play(t, beats[index].start + 0.15, 0.4);
+  const phraseOut = index < beats.length - 1 ? Explain.play(t, beats[index + 1].start, 0.3) : 0;
+  const phraseOpacity = phraseIn * (1 - phraseOut);
+  const phrases = {
+    push: { slot: "title", text: "a difference in push" },
+    enter: { slot: "title", text: "into the red cell" },
+    bind: { slot: "caption", text: "one site fills" },
+  };
+  const phrase = phrases[beat.id];
+  if (phrase && comp[phrase.slot] && phraseOpacity > 0.02) {
+    const slot = comp[phrase.slot];
+    Explain.drawText(screen, {
+      x: slot.x, y: slot.y, text: phrase.text, size: slot.size,
+      color: theme.text, anchor: slot.anchor, opacity: phraseOpacity,
+      font: Explain.TYPE.display,
+    });
+  }
+
+  const pathWords = [
+    { text: "alveolus", x: 250, frac: 0.24, id: "alveolus" },
+    { text: "wall", x: 500, frac: 0.42, id: "wall" },
+    { text: "blood", x: 740, frac: 0.6, id: "blood" },
+    { text: "hemoglobin", x: 1020, frac: 0.76, id: "hemoglobin" },
+  ];
+  if (t >= beats[5].start) {
+    pathWords.forEach((word) => {
+      const appear = Explain.play(t, at(beats, 5, Math.max(0, word.frac - 0.05)), beats[5].dur * 0.07);
+      if (appear <= 0.02) return;
+      const pulse = Explain.indicate(t, at(beats, 5, word.frac), 0.85);
+      const group = Explain.svg(screen, "g", {
+        transform: `translate(${word.x} 632) scale(${Explain.num(pulse.scale)}) translate(${-word.x} -632)`,
+      });
+      Explain.drawText(group, {
+        x: word.x, y: 632, text: word.text, size: 26, anchor: "middle",
+        color: lerpHex(theme.secondary, colors.hero, pulse.mix),
+        opacity: appear,
+        font: Explain.TYPE.display,
+      });
+    });
+  }
+
+  if (t >= at(beats, 2, 0.72)) {
+    const noteIn = Explain.play(t, at(beats, 2, 0.72), 0.45);
+    const note = Explain.licenseNote(timeline.license);
+    Explain.drawLicense(screen, note, { x: 48, y: 704, opacity: noteIn, color: theme.license, halo: 0 });
+    const scaleNote = Explain.timeScaleCaption(timeline.time_scale);
+    Explain.drawText(screen, {
+      x: 1232, y: 42, text: scaleNote.text, size: 16, color: theme.dim,
+      anchor: "end", opacity: noteIn, font: Explain.TYPE.label,
+    });
+  }
+
+  const slider = document.getElementById("seek");
+  if (slider) {
+    slider.max = timeline.duration;
+    slider.value = t;
+    document.getElementById("time").textContent = `${t.toFixed(1)} s`;
+    document.getElementById("transcript").textContent = beat.narration;
+  }
+};
+
+let playback;
+function pause() {
+  cancelAnimationFrame(playback);
+  playback = undefined;
+  document.getElementById("play").textContent = "Play";
+}
+document.getElementById("play").addEventListener("click", () => {
+  if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
+  const current = Number(slider.value);
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
+  function tick(now) {
+    const elapsed = (now - started) / 1000;
+    window.__seek(elapsed);
+    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
+    else pause();
+  }
+  playback = requestAnimationFrame(tick);
+});
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
+window.__seek(0);
+</script>

@@ -1,0 +1,70 @@
+{
+  "title": "The white half left behind",
+  "domain": "math",
+  "palette": "manim",
+  "seed": 16,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "target": "#FFFF00",
+    "shaded": "#58C4DD",
+    "leftover": "#FFFFFF",
+    "total": "#83C167",
+    "crumb": "#FC6255"
+  },
+  "scene_id": "corner-halves",
+  "purpose": "Halve only the white corner three more times so the running totals 3/4, 7/8, and 15/16 sit beside equal leftovers.",
+  "entry_state": "A square of area 1 is centered and outlined as the target. One cut parallel to a side leaves a shaded rectangle labeled 1/2 and a white leftover rectangle labeled 1/2. The shaded total reads 1/2. Both regions stay visible and fill the square.",
+  "exit_state": "The same square holds four shaded pieces labeled 1/2, 1/4, 1/8, and 1/16. The shaded total reads 15/16. The white leftover is one corner rectangle labeled 1/16. No further cut is drawn, and the shaded pieces plus the white corner fill the square.",
+  "beats": [
+    {
+      "id": "quarter-cut",
+      "narration": "Cut only that white rectangle through its middle, the other way. Shade one half and leave the other white. Both are one quarter, so the shaded total is three quarters and the leftover matches that piece.",
+      "takeaway": "The second cut shades one quarter and leaves a white quarter, so the shaded total is three quarters.",
+      "components": [
+        "equation",
+        "pinnedLabel",
+        "highlight",
+        "valueTracker"
+      ],
+      "latex_steps": [
+        "\\frac{1}{4}",
+        "\\frac{1}{2}+\\frac{1}{4}=\\frac{3}{4}"
+      ],
+      "cues": [
+        {
+          "id": "second-cut",
+          "phrase": "one quarter"
+        }
+      ]
+    },
+    {
+      "id": "eighth-and-sixteenth",
+      "narration": "Cut the white corner through its middle twice more, alternating direction, so one corner rectangle remains. The totals read seven eighths, then fifteen sixteenths, what the pieces add to. The white reads one eighth, then one sixteenth, the same size as the newest piece, and shaded plus white still fills the square.",
+      "takeaway": "Two more cuts make shaded totals of seven eighths and fifteen sixteenths, each time leaving a white corner the same size as the newest piece.",
+      "components": [
+        "equation",
+        "pinnedLabel",
+        "highlight",
+        "brace",
+        "valueTracker"
+      ],
+      "latex_steps": [
+        "\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}=\\frac{7}{8}",
+        "\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}+\\frac{1}{16}=\\frac{15}{16}",
+        "\\frac{1}{16}"
+      ],
+      "cues": [
+        {
+          "id": "third-cut",
+          "phrase": "seven eighths"
+        },
+        {
+          "id": "fourth-cut",
+          "phrase": "fifteen sixteenths"
+        }
+      ]
+    }
+  ],
+  "assets": []
+}

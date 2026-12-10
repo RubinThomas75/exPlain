@@ -1,0 +1,84 @@
+{
+  "cell": "math-mcp-multi",
+  "sessions": 16,
+  "agent_turns": 1123,
+  "model_calls": 1123,
+  "turn_definition": "sum of assistant messages across the 16 Task transcripts, including the two resumed revision turns",
+  "model_call_definition": "same count; transcripts have no separate provider call id",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cached_tokens": null,
+  "token_reason": "None of the 16 Task transcripts has a token field.",
+  "tool_results_in_transcript": 692,
+  "mcp_pipeline_calls_logged": 42,
+  "mcp_pipeline_calls_service": 44,
+  "picked_plan": "equal-white-half",
+  "plan_ids": [
+    "unused-end",
+    "equal-white-half",
+    "named-crumb-bar"
+  ],
+  "reviewer_filed_notes": true,
+  "review_notes": [
+    "corner-halves",
+    "named-crumb"
+  ],
+  "review_watch": "The reviewer used inspect_scene, contact sheets, and still frames. It did not watch the mp4s continuously.",
+  "scene_renders_ok": 6,
+  "scene_render_failures": 0,
+  "render_time_s": 432.626,
+  "cpu_time_s": 222.484,
+  "tts_wall_s": 27.573,
+  "tts_cpu_s": 91.112,
+  "render_jobs": [
+    {
+      "scene": "first-cut",
+      "version": 1,
+      "render_seconds": 43.704,
+      "cpu_seconds": 17.286,
+      "tts_wall_seconds": 4.626
+    },
+    {
+      "scene": "corner-halves",
+      "version": 1,
+      "render_seconds": 76.755,
+      "cpu_seconds": 41.638,
+      "tts_wall_seconds": 6.467
+    },
+    {
+      "scene": "corner-halves",
+      "version": 2,
+      "render_seconds": 75.964,
+      "cpu_seconds": 42.53,
+      "tts_wall_seconds": 0.001
+    },
+    {
+      "scene": "white-rule",
+      "version": 1,
+      "render_seconds": 80.253,
+      "cpu_seconds": 41.623,
+      "tts_wall_seconds": 7.026
+    },
+    {
+      "scene": "named-crumb",
+      "version": 1,
+      "render_seconds": 82.388,
+      "cpu_seconds": 39.754,
+      "tts_wall_seconds": 9.452
+    },
+    {
+      "scene": "named-crumb",
+      "version": 2,
+      "render_seconds": 73.562,
+      "cpu_seconds": 39.653,
+      "tts_wall_seconds": 0.001
+    }
+  ],
+  "cut1_duration_s": 112.006667,
+  "cut2_duration_s": 112.006667,
+  "prompt_to_revised_cut_s": 2810.074,
+  "time_to_first_cut_s": 2169.19,
+  "review_to_revised_s": 280.149,
+  "video": "/opt/cursor/artifacts/math-mcp-multi.mp4",
+  "software_mcp_multi": "not started"
+}

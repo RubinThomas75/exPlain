@@ -1,0 +1,29 @@
+{
+  "id": "job-7d1a1f6454cc",
+  "kind": "render",
+  "status": "done",
+  "project_id": "e2e-software-single",
+  "project_dir": "/tmp/explain-e2e/e2e-software-single",
+  "scene_id": "sorted-half",
+  "version": 2,
+  "version_dir": "/tmp/explain-e2e/e2e-software-single/scenes/sorted-half/v002",
+  "created": 1796884978.4274268,
+  "started": 1796884978.4590118,
+  "finished": 1796885053.9891922,
+  "result": {
+    "render_seconds": 75.486,
+    "cpu_seconds": 41.535,
+    "tts_wall_seconds": 0.001,
+    "tts_cpu_seconds": 0.001,
+    "duration_s": 33.333,
+    "narration": {
+      "cached": 3,
+      "synthesized": 0,
+      "engine": "cache"
+    },
+    "started": 1796884978.459525,
+    "finished": 1796885053.9891536,
+    "video": "/tmp/explain-e2e/e2e-software-single/scenes/sorted-half/v002/video.mp4"
+  },
+  "error": null
+}

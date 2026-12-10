@@ -1,0 +1,16 @@
+{
+  "scene_id": "first-cut",
+  "version": 1,
+  "job_id": "job-50294a2f5c31",
+  "status": "done",
+  "render_seconds": 43.704,
+  "cpu_seconds": 17.286,
+  "tts_wall_seconds": 4.626,
+  "tts_cpu_seconds": 14.509,
+  "duration_s": 16.233,
+  "narration": {
+    "cached": 0,
+    "synthesized": 2,
+    "engine": "kokoro"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "title": "The white half left behind",
+  "domain": "math",
+  "palette": "manim",
+  "seed": 16,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "target": "#FFFF00",
+    "shaded": "#58C4DD",
+    "leftover": "#FFFFFF",
+    "total": "#83C167",
+    "crumb": "#FC6255"
+  },
+  "scene_id": "white-rule",
+  "purpose": "State the halving rule past the four drawn cuts, then use the tiling and the exact leftover to pin the target at 1.",
+  "entry_state": "The same square holds four shaded pieces labeled 1/2, 1/4, 1/8, and 1/16. The shaded total reads 15/16. The white leftover is one corner rectangle labeled 1/16. No further cut is drawn, and the shaded pieces plus the white corner fill the square.",
+  "exit_state": "The same square still shows four shaded pieces and a white corner rectangle labeled 1/16, with the shaded total at 15/16 and no further cut drawn. The written rule says that a white area w splits into a shaded half and a leftover half, so after n cuts the white corner is 1/2^n and the shaded area is 1 - 1/2^n. The exact leftover is what aims the totals at 1.",
+  "beats": [
+    {
+      "id": "halving-rule",
+      "narration": "These frames show only the four cuts. Repeating this rule is what covers the next cut. If the white area is w, the next shaded piece and the new leftover are each half of w. After n cuts that leftover is one over two to the n, and the shaded area is one minus it.",
+      "takeaway": "If the white area is w, the next shaded piece and the new leftover are each half of w, so after n cuts the shaded area is 1 minus 1/2^n.",
+      "components": [
+        "equation",
+        "stepHighlight",
+        "pinnedLabel"
+      ],
+      "latex_steps": [
+        "\\frac{w}{2}",
+        "\\frac{1}{2^{n}}",
+        "1-\\frac{1}{2^{n}}"
+      ],
+      "cues": [
+        {
+          "id": "state-rule",
+          "phrase": "white area is w"
+        }
+      ]
+    },
+    {
+      "id": "pin-the-target",
+      "narration": "The pieces tile the square, so the total cannot pass one. White remains after every finite cut, so no finite total equals one. Staying under one could still mean three quarters. The exact leftover aims the totals at one.",
+      "takeaway": "The tiling keeps the total from passing 1, and the exact leftover aims it at 1 rather than at three quarters.",
+      "components": [
+        "equation",
+        "stepHighlight",
+        "pinnedLabel"
+      ],
+      "latex_steps": [
+        "1-\\frac{1}{2^{n}}<1",
+        "\\frac{1}{2^{n}}"
+      ],
+      "cues": [
+        {
+          "id": "tile-bound",
+          "phrase": "cannot pass one"
+        },
+        {
+          "id": "not-three-quarters",
+          "phrase": "three quarters"
+        }
+      ]
+    }
+  ],
+  "assets": []
+}

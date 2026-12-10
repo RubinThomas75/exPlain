@@ -1,0 +1,61 @@
+{
+  "title": "Sac, plasma, then the cell",
+  "domain": "biology",
+  "palette": "manim",
+  "seed": 22,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "oxygen": "#58C4DD",
+    "nitrogen": "#888888",
+    "wall": "#83C167",
+    "plasma": "#C7E9F1",
+    "red_cell": "#FC6255",
+    "hemoglobin": "#9A72AC",
+    "heme": "#F0AC5F"
+  },
+  "scene_id": "arrive-at-the-sac",
+  "purpose": "Show that a breath only delivers air, that the tubes warm and wet it without passing oxygen into the blood, and that the path into the blood starts in one alveolus.",
+  "entry_state": "Empty frame. No tubes, no sac, and no labels yet. Camera locked.",
+  "exit_state": "One alveolus cutaway is held: alveolar air with nitrogen dots and oxygen dots, a continuous wet wall, plasma in a capillary, and one red blood cell in that capillary already carrying some oxygen. Camera locked. The cell is in frame and not yet the focus.",
+  "beats": [
+    {
+      "id": "breath-delivers",
+      "narration": "A breath does one job. Muscles pull air in through the nose or mouth and send it down a run of tubes. Those tubes warm the air and wet it. Oxygen does not enter the blood there.",
+      "takeaway": "Muscles and tubes only deliver air. Oxygen does not enter the blood in those tubes.",
+      "duration_s": 16,
+      "components": [
+        "camera",
+        "caption",
+        "callout",
+        "timeScale",
+        "licenseNote"
+      ],
+      "source_ids": [
+        "openstax-22-1",
+        "nhlbi-breathing"
+      ]
+    },
+    {
+      "id": "one-alveolus",
+      "narration": "The air keeps going until it reaches one tiny sac, an alveolus, among many, wrapped in hair-thin vessels. Inside, the air is still mostly nitrogen, with oxygen mixed through it. The path into the blood starts at this sac.",
+      "takeaway": "Inhaled air arrives in one alveolus, still mostly nitrogen, with oxygen mixed through it.",
+      "duration_s": 17,
+      "components": [
+        "camera",
+        "caption",
+        "callout",
+        "cornerStow",
+        "brownianField",
+        "scaleBar",
+        "timeScale",
+        "licenseNote"
+      ],
+      "source_ids": [
+        "openstax-22-1",
+        "nhlbi-respiratory"
+      ]
+    }
+  ],
+  "assets": []
+}

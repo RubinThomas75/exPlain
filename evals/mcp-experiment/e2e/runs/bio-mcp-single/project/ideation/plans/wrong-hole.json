@@ -1,0 +1,19 @@
+{
+  "id": "wrong-hole",
+  "title": "Not a hole",
+  "angle": "replace a wrong picture",
+  "key_ideas": [
+    "The familiar picture is a straw or a hole sucking air into a red cell",
+    "The wall is continuous, and nothing sucks",
+    "The red cell stays in the blood while oxygen diffuses across",
+    "What remains is the true path: alveolus, thin wall, blood, four sites on hemoglobin"
+  ],
+  "order": "Understanding is built by subtraction. The first picture is the wrong mechanism, drawn as a wrong mechanism and labeled as the picture to retire. Each following beat removes one false part and leaves the true part in the same place on screen: the hole closes into a bilayer, the suction arrow disappears while markers wander down the gradient, the red cell is shown never entering the air, and dissolved oxygen is replaced by four occupied sites. The last beat is the path with the false parts gone.",
+  "leave_out": [
+    "A full lecture on every respiratory myth, because only the pictures that would wreck this path are corrected: suction, a hole, red cells in the air, and oxygen staying dissolved.",
+    "Carbon dioxide exchange, so the correction does not become a second mechanism.",
+    "Partial-pressure arithmetic beyond about 100 versus about 40, because the numbers serve the correction and are not the subject.",
+    "Protein shape and cooperativity, because the binding claim is four sites, not the fold of hemoglobin."
+  ],
+  "central_visual": "The same alveolus-and-capillary frame starts with a gap in the wall and a pull arrow toward a red cell. That gap seals into an even white bilayer, the arrow fades, and blue markers wander both ways with a net drift into the blood. The red cell never crosses. Four gold sites then fill inside it. What changes is the false structure leaving the picture, which is how the viewer sees what the mechanism is not, and what is left is the path."
+}

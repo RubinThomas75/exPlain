@@ -1,0 +1,17 @@
+{
+  "create_project": 1,
+  "write_brief": 1,
+  "add_research": 6,
+  "add_ideation_plan": 3,
+  "score_ideation": 1,
+  "lock_storyboard": 1,
+  "list_review_notes": 6,
+  "get_project": 1,
+  "submit_scene": 4,
+  "get_job_status": 6,
+  "assemble_cut": 2,
+  "preview_scene": 4,
+  "inspect_scene": 4,
+  "add_review_note": 2,
+  "replace_scene": 2
+}

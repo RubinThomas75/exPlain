@@ -1,0 +1,16 @@
+{
+  "scene_id": "white-rule",
+  "version": 1,
+  "job_id": "job-c075c77caa5c",
+  "status": "done",
+  "render_seconds": 80.253,
+  "cpu_seconds": 41.623,
+  "tts_wall_seconds": 7.026,
+  "tts_cpu_seconds": 24.717,
+  "duration_s": 33.233,
+  "narration": {
+    "cached": 0,
+    "synthesized": 2,
+    "engine": "kokoro"
+  }
+}

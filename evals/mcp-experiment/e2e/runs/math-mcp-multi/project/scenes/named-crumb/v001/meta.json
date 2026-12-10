@@ -1,0 +1,16 @@
+{
+  "scene_id": "named-crumb",
+  "version": 1,
+  "job_id": "job-3cd89370c27c",
+  "status": "done",
+  "render_seconds": 82.388,
+  "cpu_seconds": 39.754,
+  "tts_wall_seconds": 9.452,
+  "tts_cpu_seconds": 28.839,
+  "duration_s": 30.433,
+  "narration": {
+    "cached": 0,
+    "synthesized": 2,
+    "engine": "kokoro"
+  }
+}

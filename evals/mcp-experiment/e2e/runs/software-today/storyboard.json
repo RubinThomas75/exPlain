@@ -1,0 +1,160 @@
+{
+  "title": "Finding a name by cutting the list in half",
+  "domain": "software",
+  "palette": "manim",
+  "seed": 7,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "target": "#58C4DD",
+    "probe": "#FFFF00",
+    "discard": "#FC6255",
+    "found": "#83C167",
+    "ink": "#FFFFFF",
+    "muted": "#888888"
+  },
+  "names": ["Ash", "Cho", "Diaz", "Ellis", "Frost", "Gupta", "Patel", "Ruiz"],
+  "target": "Patel",
+  "other_target": "Cho",
+  "concept": {
+    "claim": "On a sorted list, compare the middle name and throw away the half that cannot contain the target."
+  },
+  "beats": [
+    {
+      "id": "lineup",
+      "pose": "lineup",
+      "composition": "pictureOnly",
+      "takeaway": "The names are already in alphabetical order.",
+      "narration": "Eight names sit in alphabetical order, from Ash on the left to Ruiz on the right."
+    },
+    {
+      "id": "target",
+      "pose": "target",
+      "composition": "topCenter",
+      "title": "Find Patel",
+      "takeaway": "Find Patel.",
+      "components": ["caption"],
+      "narration": "The name we want is Patel, somewhere in this row."
+    },
+    {
+      "id": "bracket",
+      "pose": "bracket",
+      "composition": "bottomCenter",
+      "caption": "Every name is still possible.",
+      "takeaway": "Every name is still possible.",
+      "components": ["caption"],
+      "narration": "At the start, every name is still possible. The bracket is the stretch the search is allowed to look in."
+    },
+    {
+      "id": "probe-ellis",
+      "pose": "probe1",
+      "composition": "topCenter",
+      "title": "The middle",
+      "takeaway": "Check the earlier of the two central names.",
+      "components": ["caption"],
+      "narration": "Each step checks one middle card. With an even count, that is the earlier of the two central names. Here, that card is Ellis."
+    },
+    {
+      "id": "reason",
+      "pose": "reason",
+      "composition": "pictureOnly",
+      "takeaway": "Patel cannot be in the early half.",
+      "components": ["callout"],
+      "narration": "Ellis comes before Patel in the alphabet. Patel is not Ellis, and it is not any name that comes before Ellis."
+    },
+    {
+      "id": "cut-left",
+      "pose": "cut1",
+      "composition": "pictureOnly",
+      "takeaway": "The first half leaves.",
+      "components": ["highlight"],
+      "narration": "So the first half leaves. Ash, Cho, Diaz, and Ellis go. Four names are still inside the bracket."
+    },
+    {
+      "id": "probe-gupta",
+      "pose": "probe2",
+      "composition": "topCenter",
+      "title": "What remains",
+      "takeaway": "The same rule on the names that remain.",
+      "components": ["caption"],
+      "narration": "Same rule on what remains. The earlier of the two central cards is Gupta."
+    },
+    {
+      "id": "cut-frost",
+      "pose": "cut2",
+      "composition": "pictureOnly",
+      "takeaway": "Frost and Gupta leave.",
+      "components": ["highlight"],
+      "narration": "Patel still comes after Gupta, so Frost and Gupta leave too."
+    },
+    {
+      "id": "found",
+      "pose": "found",
+      "composition": "pictureOnly",
+      "takeaway": "The loop stops on Patel.",
+      "components": ["callout", "highlight"],
+      "narration": "Patel and Ruiz are left. The earlier of those two is Patel, which is the name, so the loop stops."
+    },
+    {
+      "id": "other-setup",
+      "pose": "otherSetup",
+      "composition": "topCenter",
+      "title": "The other half",
+      "takeaway": "A name before the middle throws away the later half.",
+      "components": ["caption"],
+      "narration": "Bring the whole roster back. Suppose the name we wanted was Cho, which comes before Ellis."
+    },
+    {
+      "id": "other-cut",
+      "pose": "otherCut",
+      "composition": "bottomCenter",
+      "caption": "Three names remain.",
+      "takeaway": "Three names remain, not four.",
+      "components": ["caption", "highlight"],
+      "narration": "Then the later names leave, and Ellis leaves with them. Three names remain, not four."
+    },
+    {
+      "id": "ordered",
+      "pose": "ordered",
+      "composition": "topCenter",
+      "title": "In order",
+      "takeaway": "The cut is safe only while the names are sorted.",
+      "components": ["caption"],
+      "narration": "A cut like that is safe only when the names are in order."
+    },
+    {
+      "id": "swap",
+      "pose": "swap",
+      "composition": "topCenter",
+      "title": "Out of order",
+      "takeaway": "The same names, no longer sorted.",
+      "components": ["caption"],
+      "narration": "Move Patel to the front, and the list is no longer sorted."
+    },
+    {
+      "id": "unsafe-probe",
+      "pose": "unsafeProbe",
+      "composition": "pictureOnly",
+      "takeaway": "Ellis is still the middle card.",
+      "components": ["callout"],
+      "narration": "Ellis is still the middle card, and Ellis still comes before Patel."
+    },
+    {
+      "id": "unsafe-cut",
+      "pose": "unsafeCut",
+      "composition": "pictureOnly",
+      "takeaway": "Patel leaves with the discarded half.",
+      "components": ["callout", "highlight"],
+      "narration": "The left side leaves anyway, and Patel goes with it."
+    },
+    {
+      "id": "takeaway",
+      "pose": "close",
+      "composition": "bottomCenter",
+      "caption": "Throw away the half that cannot contain it.",
+      "takeaway": "Throw away the half that cannot contain it.",
+      "components": ["caption"],
+      "narration": "On a sorted list, compare the middle name, and throw away the half that cannot contain the target. Each step does that to what remains. A thousand names still takes only about ten looks, in the worst case."
+    }
+  ]
+}

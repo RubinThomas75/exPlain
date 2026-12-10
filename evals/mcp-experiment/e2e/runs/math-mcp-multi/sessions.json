@@ -1,0 +1,25 @@
+{
+  "cell": "math-mcp-multi",
+  "summary": {"id": "bc-38a07eb3-4af6-536c-9513-60ccf8e1d087", "name": "Merge math research summary", "done": true},
+  "judge": {"id": "bc-81fea8ee-0f26-5d2b-a072-74f3786fe52f", "name": "Judge math ideation plans", "selected": "equal-white-half", "done": true},
+  "director": {"id": "bc-fdf6f75f-a530-5d49-9b13-5271e23e160a", "name": "Lock math multi storyboard", "done": true},
+  "reviewer": {"id": "bc-f13cde99-6f38-57ec-8c82-ca03e75f1783", "name": "Review math multi cut", "notes": ["corner-halves", "named-crumb"]},
+  "builders": [
+    {"scene": "first-cut", "id": "bc-5abb1476-4f99-545f-9f24-46da8e70c41d", "name": "Build math first-cut", "done": true, "version": 1, "duration_s": 16.233},
+    {"scene": "corner-halves", "id": "bc-514000c9-24f0-5015-accc-a237934bf484", "name": "Build math corner-halves", "done": true, "version": 1, "duration_s": 32.033},
+    {"scene": "white-rule", "id": "bc-f6ecb0e9-a644-5ec4-b084-ae84e801ac49", "name": "Build math white-rule", "done": true, "version": 1, "duration_s": 33.233},
+    {"scene": "named-crumb", "id": "bc-552dc0c2-b171-5ec4-a370-601a6c012c08", "name": "Revise math named-crumb", "done": true, "version": 2, "duration_s": 30.433}
+  ],
+  "ideation": [
+    {"id": "bc-d0d2e273-0dac-5154-99c1-d6fe97daca6b", "name": "Math ideation plan one", "plan": "unused-end", "done": true},
+    {"id": "bc-70ae3160-097e-5249-b89a-909832086c72", "name": "Math ideation plan two", "plan": "equal-white-half", "done": true},
+    {"id": "bc-3c8fef05-5c10-54e2-9670-09222d702c0e", "name": "Math ideation plan three", "plan": "named-crumb-bar", "done": true}
+  ],
+  "research": [
+    {"angle": "core-definition", "id": "bc-34458664-c66b-5b28-b842-daa23a32919e", "name": "Math research core definition", "done": true},
+    {"angle": "mechanism-in-steps", "id": "bc-e7440cfe-f95c-59fe-897f-dc4a464b0b24", "name": "Math research mechanism steps", "done": true},
+    {"angle": "misconceptions", "id": "bc-295a3d83-a50a-552d-a6a2-b7cf9f283ae6", "name": "Math research misconceptions", "done": true},
+    {"angle": "visual-analogies", "id": "bc-3fb55ea0-8d4a-5e91-a300-ae71edfb683d", "name": "Math research visual analogies", "done": true},
+    {"angle": "fact-check", "id": "bc-7125cee1-c85f-5c6d-ad72-1b9bee2d3a09", "name": "Math research fact check", "done": true}
+  ]
+}

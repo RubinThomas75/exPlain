@@ -1,0 +1,16 @@
+{
+  "scene_id": "sorted-half",
+  "version": 2,
+  "job_id": "job-7d1a1f6454cc",
+  "status": "done",
+  "render_seconds": 75.486,
+  "cpu_seconds": 41.535,
+  "tts_wall_seconds": 0.001,
+  "tts_cpu_seconds": 0.001,
+  "duration_s": 33.333,
+  "narration": {
+    "cached": 3,
+    "synthesized": 0,
+    "engine": "cache"
+  }
+}

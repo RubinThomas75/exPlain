@@ -1,0 +1,60 @@
+{
+  "selected": "equal-white-half",
+  "another_pass": false,
+  "rationale": "All three plans pass the faithfulness gate: each new term is half of what remains, the running total is 1 minus a leftover equal to the last term, no finite total lands on 1 or passes it, and ten cuts leave 1/1024, which is smaller than a crumb of 1/1000. None of them treats a filled drawing as the limit. Clarity and the cut itself are strong on every plan, because the motion shows the piece just taken and the piece left behind as the same size. equal-white-half wins on the picture. The square keeps those equal halves visible through four cuts, does not fill in, and sets 1/1000 beside the written leftover 1/1024 so the comparison is readable. The two bar plans stage that same comparison at the thin end, where a gap thinner than the pen cannot show which number the totals approach. unused-end also asks the boundary to be seen passing the crumb, which is not an honest motion at true scale.",
+  "scores": [
+    {
+      "plan_id": "equal-white-half",
+      "note": "Cuts the white corner of a unit square in half, so the new shaded piece and the leftover are the same area, then names 1/1000 and sets it beside the written leftover 1/1024. The risk is the jump from four drawn cuts to that tenth leftover: the viewer has to take the unseen cuts from the halving rule, which the plan states but the square does not show.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "named-crumb-bar",
+      "note": "Fills half of the white end of one bar, so the length just taken and the length still missing match, then answers a crumb of 1/1000 with a tenth gap of 1/1024. The risk is placing that comparison on the bar: both lengths are thinner than the pen, so the eye cannot see which number the totals approach and the labels have to carry the step.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "unused-end",
+      "note": "Uses the same bar cut, and adds the beat that a gap of 1/128 is still left of 999/1000 while 1/1024 has passed it, so looking small is not yet beating the named crumb. The risk is asking the viewer to see that crossing: at true scale it is not a readable motion, and drawing it large enough to see would fake the lengths.",
+      "clarity": 5,
+      "motion": 4,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 13,
+      "total": 13
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

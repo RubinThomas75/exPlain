@@ -1,0 +1,24 @@
+{"event": "project_created", "t": 1796885195.6122847, "title": "Oxygen into a red blood cell"}
+{"event": "brief_written", "t": 1796885195.6777267}
+{"event": "research_added", "t": 1796885313.9222898, "kind": "angle", "angle": "visual-analogies"}
+{"event": "research_added", "t": 1796885352.0422463, "kind": "angle", "angle": "fact-check"}
+{"event": "research_added", "t": 1796885359.9774253, "kind": "angle", "angle": "core-definition"}
+{"event": "research_added", "t": 1796885405.77448, "kind": "angle", "angle": "mechanism-in-steps"}
+{"event": "research_added", "t": 1796885429.286054, "kind": "angle", "angle": "misconceptions"}
+{"event": "research_added", "t": 1796885634.4697623, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1796885742.6484423, "plan_id": "air-plasma-heme"}
+{"event": "ideation_added", "t": 1796885800.859022, "plan_id": "three-places-one-sac"}
+{"event": "ideation_added", "t": 1796885839.7935374, "plan_id": "sac-plasma-cell"}
+{"event": "ideation_scored", "t": 1796886051.915573, "selected": "sac-plasma-cell"}
+{"event": "storyboard_locked", "t": 1796886424.9491343, "scenes": 3}
+{"event": "scene_submitted", "t": 1796887264.1599941, "scene_id": "drift-across-the-wall", "version": 1, "job_id": "job-186039d3ffd2"}
+{"event": "scene_submitted", "t": 1796887319.7577837, "scene_id": "bind-inside-the-cell", "version": 1, "job_id": "job-bc887dae3ef5"}
+{"event": "scene_rendered", "t": 1796887400.5463448, "scene_id": "drift-across-the-wall", "version": 1, "job_id": "job-186039d3ffd2", "render_seconds": 136.31, "tts_wall_seconds": 7.726, "duration_s": 38.467}
+{"event": "scene_rendered", "t": 1796887464.0840871, "scene_id": "bind-inside-the-cell", "version": 1, "job_id": "job-bc887dae3ef5", "render_seconds": 144.249, "tts_wall_seconds": 9.706, "duration_s": 40.433}
+{"event": "scene_submitted", "t": 1796887477.6434805, "scene_id": "arrive-at-the-sac", "version": 1, "job_id": "job-185ef980c837"}
+{"event": "scene_rendered", "t": 1796887564.5465784, "scene_id": "arrive-at-the-sac", "version": 1, "job_id": "job-185ef980c837", "render_seconds": 86.831, "tts_wall_seconds": 5.43, "duration_s": 26.133}
+{"event": "cut_assembled", "t": 1796887632.0473166, "cut_id": "cut-1", "duration_s": 105.091}
+{"event": "scene_inspected", "t": 1796887686.3037984, "scene_id": "arrive-at-the-sac", "version": 1, "fixes": 1}
+{"event": "scene_inspected", "t": 1796887753.5941758, "scene_id": "drift-across-the-wall", "version": 1, "fixes": 0}
+{"event": "scene_inspected", "t": 1796887754.1342804, "scene_id": "bind-inside-the-cell", "version": 1, "fixes": 0}
+{"event": "cut_assembled", "t": 1796888203.7725248, "cut_id": "cut-2", "duration_s": 105.091}
