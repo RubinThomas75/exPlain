@@ -29,33 +29,53 @@ def load(cell):
     return clock, usage, calls
 
 
-def spans(clock, kind):
-    rows = [row for row in clock if row.get("kind") == kind]
+def stage_durations(clock):
+    """Stage marks are completion times. Each duration ends at that mark."""
+    marks = [row for row in clock if row.get("kind") in ("start", "stage")]
     out = []
-    for earlier, later in zip(rows, rows[1:]):
+    for earlier, later in zip(marks, marks[1:]):
+        if later.get("kind") != "stage":
+            continue
         out.append({
-            "name": earlier.get("name"),
+            "name": later.get("name"),
             "seconds": round(later["t"] - earlier["t"], 3),
         })
     return out
+
+
+def _mark(clock, kind, name):
+    found = [row for row in clock if row.get("kind") == kind and row.get("name") == name]
+    return found[-1]["t"] if found else None
 
 
 def summary(cell):
     clock, usage, calls = load(cell)
     starts = [row for row in clock if row.get("kind") == "start"]
     ends = [row for row in clock if row.get("kind") == "end"]
+    start = starts[0]["t"] if starts else None
+    final = _mark(clock, "stage", "revised-cut")
+    first = _mark(clock, "stage", "first-cut")
+    review = _mark(clock, "stage", "review")
     total = None
-    if starts and ends:
-        total = round(ends[-1]["t"] - starts[0]["t"], 3)
+    if start is not None and final is not None:
+        total = round(final - start, 3)
+    elif start is not None and ends:
+        total = round(ends[-1]["t"] - start, 3)
     by_tool = {}
     for call in calls:
         name = call.get("tool") or "?"
         by_tool[name] = by_tool.get(name, 0) + 1
+    def span(a, b):
+        if a is None or b is None:
+            return None
+        return round(b - a, 3)
+
     return {
         "cell": cell,
         "wall_s": total,
-        "orch": spans(clock, "orch"),
-        "stages": spans(clock, "stage"),
+        "time_to_first_cut_s": span(start, first),
+        "review_to_revised_s": span(review, final),
+        "stages": stage_durations(clock),
         "usage": usage,
         "mcp_calls": len(calls),
         "mcp_calls_by_tool": by_tool,
