@@ -1,0 +1,55 @@
+{
+  "title": "A half, plus half of what remains",
+  "domain": "math",
+  "palette": "manim",
+  "seed": 5,
+  "voice": "af_heart",
+  "tts": "auto",
+  "concept": {
+    "claim": "The sum of one half, one quarter, one eighth, and so on, equals one, because the leftover piece shrinks to nothing."
+  },
+  "prereqs": [
+    {"id": "half", "text": "A half of a length is that length split into two equal pieces.", "treatment": "assumed"},
+    {"id": "sum", "text": "Adding a piece means coloring more of the same bar.", "treatment": "taught"}
+  ],
+  "misconceptions": [
+    {"id": "infinite-means-huge", "counter": "Infinitely many pieces need not make an infinite length. Each piece is half of what is left, so they fit inside the original bar."}
+  ],
+  "color_bind": {
+    "filled": "#58C4DD",
+    "leftover": "#FC6255",
+    "sum": "#FFFF00"
+  },
+  "checks": {
+    "kind": "series",
+    "index": "k",
+    "term": "2**(-k)",
+    "partial_sums": ["1/2", "3/4", "7/8", "15/16"]
+  },
+  "beats": [
+    {
+      "id": "half",
+      "takeaway": "The first term colors half of a bar of length one.",
+      "narration": "Start with a bar whose length is one. Color the first half of it. That colored piece is the first term, one half. The part still open is also one half. You have added one number, and you can already see what is left. The whole bar is the number one, sitting there as a length. Every later term has to fit inside what is still open. The open half is room for the rest of the sum, not a second bar.",
+      "components": ["caption", "brace"]
+    },
+    {
+      "id": "pieces",
+      "takeaway": "The next terms are a quarter, then an eighth.",
+      "narration": "Now color half of what remains. That piece is a quarter of the original bar. Half of what is left after that is an eighth. The blue region is the sum so far: one half, plus a quarter, plus an eighth. The red sliver is whatever you have not colored yet. It is still there, and it is already small. You could keep cutting that sliver in half forever. Three pieces in, and the bar still has a little left.",
+      "components": ["caption", "brace", "valueReadout"]
+    },
+    {
+      "id": "leftover",
+      "takeaway": "The leftover is always the next power of one half.",
+      "narration": "Here is the pattern that makes the sum finite. After one term, the leftover is one half. After two terms, one quarter. After three, one eighth. After four, one sixteenth. Each leftover is exactly the next term, and it is half of the leftover before it. The pieces never spill out of the original bar. They only use up what the previous step left behind. An infinite list of pieces can still sit inside a finite length. The leftover, if you measure it, is always the next term.",
+      "components": ["valueReadout", "equation", "caption"]
+    },
+    {
+      "id": "approach",
+      "takeaway": "The partial sums approach one.",
+      "narration": "Lay the same story on a graph. After n terms the sum is one minus one over two to the n. The dots are those partial sums, and the curve lets n grow. The sums climb toward the line at one, and the gap above each dot is the leftover. The gap shrinks to nothing, so the infinite sum is one. Not almost one, as a shrug. One, because nothing is left over. The yellow line is that one. The dots only arrive there at the end of the list. The bar above the graph is that same sum, drawn as a length, and the gap under the line is the leftover.",
+      "components": ["axes", "plot", "equation", "valueReadout", "caption"]
+    }
+  ]
+}

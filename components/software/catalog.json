@@ -1,0 +1,110 @@
+{
+  "module": "software",
+  "components": [
+    {
+      "id": "documentSheet",
+      "name": "Document",
+      "description": "A page you can fan or slide. Rotation is around the sheet.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Center x."},
+        {"name": "y", "type": "px", "description": "Center y."},
+        {"name": "width", "type": "px", "description": "Page width."},
+        {"name": "height", "type": "px", "description": "Page height."}
+      ],
+      "example": "const page = ExplainSoftware.documentSheet({x: 420, y: 360, width: 180, height: 230}); ExplainSoftware.drawDocumentSheet(world, page, {fill: '#111111', stroke: '#FFFFFF', ink: '#FFFFFF'});"
+    },
+    {
+      "id": "dotField",
+      "name": "Dot field",
+      "description": "Dots on a fixed grid so a seek cannot shift them.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Left."},
+        {"name": "y", "type": "px", "description": "Top."},
+        {"name": "width", "type": "px", "description": "Field width."},
+        {"name": "height", "type": "px", "description": "Field height."},
+        {"name": "step", "type": "px", "description": "Grid spacing."}
+      ],
+      "example": "ExplainSoftware.drawDotField(world, ExplainSoftware.dotField({x: 80, y: 80, width: 1120, height: 560, step: 28}), {color: '#333333'});"
+    },
+    {
+      "id": "fanout",
+      "name": "Fan-out",
+      "description": "One trunk splitting into destination slots, plus the packet box.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Trunk x."},
+        {"name": "fromY", "type": "px", "description": "Start y."},
+        {"name": "targets", "type": "number", "description": "How many branches."}
+      ],
+      "example": "const flow = ExplainSoftware.fanoutGeometry({originX: 280, splitX: 520, targetX: 860, rows: [220, 360, 500]}); ExplainSoftware.drawFanout(world, flow, {stroke: '#58C4DD', accent: '#FFFF00'});"
+    },
+    {
+      "id": "requestArrow",
+      "name": "Request arrow",
+      "description": "An arrow with a packet at progress along the segment.",
+      "params": [
+        {"name": "x1", "type": "px", "description": "Start x."},
+        {"name": "y1", "type": "px", "description": "Start y."},
+        {"name": "x2", "type": "px", "description": "End x."},
+        {"name": "y2", "type": "px", "description": "End y."},
+        {"name": "progress", "type": "0..1", "description": "Packet position."}
+      ],
+      "example": "const arrow = ExplainSoftware.requestArrow({x1: 240, y1: 360, x2: 860, y2: 360, progress: Explain.play(t, beat.start, 1.2)}); ExplainSoftware.drawRequestArrow(world, arrow, {color: '#58C4DD'});"
+    },
+    {
+      "id": "route",
+      "name": "Route",
+      "description": "Arc-length point on a chain of cubics. routePath is the SVG d.",
+      "params": [
+        {"name": "curves", "type": "{p0, c1, c2, p1}[]", "description": "Cubic segments."},
+        {"name": "fraction", "type": "0..1", "description": "Position along the chain."}
+      ],
+      "example": "const at = ExplainSoftware.pointAlongCurves(curves, Explain.play(t, beat.start, 1.4));"
+    },
+    {
+      "id": "browserPanel",
+      "name": "Browser panel",
+      "description": "A small browser chrome for a product mechanism.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Left."},
+        {"name": "y", "type": "px", "description": "Top."},
+        {"name": "label", "type": "string", "description": "Title in the chrome."}
+      ],
+      "example": "ExplainSoftware.drawBrowserPanel(world, ExplainSoftware.browserPanel({x: 760, y: 160, width: 360, height: 240, label: 'lookup'}), {stroke: '#FFFFFF'});"
+    },
+    {
+      "id": "videoPanel",
+      "name": "Video panel",
+      "description": "Player chrome. playhead is 0..1 along the bar.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Left."},
+        {"name": "y", "type": "px", "description": "Top."},
+        {"name": "playhead", "type": "0..1", "description": "Playhead fraction."}
+      ],
+      "example": "ExplainSoftware.drawVideoPanel(world, ExplainSoftware.videoPanel({x: 200, y: 180, playhead: 0.4}), {stroke: '#FFFFFF'});"
+    },
+    {
+      "id": "codePanel",
+      "name": "Code panel",
+      "description": "Code or terminal window. reveal shows a prefix of lines.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Left."},
+        {"name": "y", "type": "px", "description": "Top."},
+        {"name": "lines", "type": "string[]", "description": "Source lines."},
+        {"name": "reveal", "type": "0..1", "description": "How much of the text is written."}
+      ],
+      "example": "const panel = ExplainSoftware.codePanel({x: 160, y: 180, width: 520, height: 280, lines: ['mid = (lo + hi) // 2', 'if names[mid] < target: lo = mid + 1'], reveal: Explain.play(t, beat.start + 0.3, 1.4)}); ExplainSoftware.drawCodePanel(world, panel, {fill: '#000000', stroke: '#FFFFFF', ink: '#58C4DD'});"
+    },
+    {
+      "id": "node",
+      "name": "Node",
+      "description": "Circle plus a symbol: document, process, store, code, result, or clock.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Center x."},
+        {"name": "y", "type": "px", "description": "Center y."},
+        {"name": "symbol", "type": "string", "description": "Icon name."},
+        {"name": "label", "type": "string", "description": "Short label under the node."}
+      ],
+      "example": "const node = ExplainSoftware.nodeGeometry({x: 640, y: 360, symbol: 'process', label: 'mid'}); ExplainSoftware.drawNode(world, node, {stroke: '#FFFF00', fill: '#000000', ink: '#FFFFFF', label: '#FFFFFF'});"
+    }
+  ]
+}

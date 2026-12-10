@@ -1,0 +1,129 @@
+{
+  "module": "math",
+  "components": [
+    {
+      "id": "numberLine",
+      "name": "Number line",
+      "description": "A horizontal line with ticks. n2p(value) places a pointer on the line.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Left of the line."},
+        {"name": "y", "type": "px", "description": "Baseline."},
+        {"name": "length", "type": "px", "description": "Pixel length."},
+        {"name": "min", "type": "number", "description": "Left value."},
+        {"name": "max", "type": "number", "description": "Right value."},
+        {"name": "value", "type": "number", "description": "Where the pointer sits."}
+      ],
+      "example": "const line = ExplainMath.numberLine({x: 180, y: 560, length: 920, min: 0, max: 1, step: 0.25, value: 0.5});"
+    },
+    {
+      "id": "axes",
+      "name": "Axes",
+      "description": "Axes, ticks, and grid. Returns c2p and p2c. Plot a curve with this same object. Draw axes before the curve.",
+      "params": [
+        {"name": "origin", "type": "{x, y}", "description": "Pixel position of (0, 0) if it is inside the ranges."},
+        {"name": "xRange", "type": "[min, max]", "description": "Math x interval."},
+        {"name": "yRange", "type": "[min, max]", "description": "Math y interval."},
+        {"name": "xLength", "type": "px", "description": "Pixel width of the x range."},
+        {"name": "yLength", "type": "px", "description": "Pixel height of the y range."}
+      ],
+      "example": "const axes = ExplainMath.axesGeometry({origin: {x: 180, y: 600}, xRange: [0, 8], yRange: [0, 1.2], xLength: 920, yLength: 460, xStep: 1, yStep: 0.25}); ExplainMath.drawAxes(world, axes, {reveal: Explain.axesReveal(t, beat.start, 1.2)});"
+    },
+    {
+      "id": "functionCurve",
+      "name": "Function curve",
+      "description": "Thin wrapper around plotFunction. Prefer Explain.plotFunction so the curve, area, and tracer share one sampler.",
+      "params": [
+        {"name": "axes", "type": "axesGeometry", "description": "Axes from axesGeometry."},
+        {"name": "fn", "type": "(x) => number", "description": "Function to plot."}
+      ],
+      "example": "const plot = Explain.plotFunction(axes, (x) => 1 - Math.pow(0.5, x), {domain: [0, 8], reveal, color: timeline.color_bind.sum});"
+    },
+    {
+      "id": "vector",
+      "name": "Vector",
+      "description": "An arrow in pixel space from one point to another.",
+      "params": [
+        {"name": "from", "type": "{x, y}", "description": "Tail."},
+        {"name": "to", "type": "{x, y}", "description": "Head."}
+      ],
+      "example": "const arrow = ExplainMath.vectorGeometry({from: {x: 200, y: 400}, to: {x: 460, y: 400}}); Explain.drawLine(world, {x1: arrow.x1, y1: arrow.y1, x2: arrow.x2, y2: arrow.y2, color: '#58C4DD', width: 3});"
+    },
+    {
+      "id": "equation",
+      "name": "Equation",
+      "description": "layoutTex sets a small TeX subset: fractions, superscripts, subscripts, parentheses. Math type is Explain.TYPE.math.",
+      "params": [
+        {"name": "tex", "type": "string", "description": "TeX subset source."},
+        {"name": "size", "type": "px", "description": "Glyph size."},
+        {"name": "colorMap", "type": "object", "description": "Named glyph colors from color_bind."}
+      ],
+      "example": "const layout = ExplainMath.layoutTex('\\\\frac{1}{2}+\\\\frac{1}{4}+\\\\cdots=1', {size: 42, color: '#ffffff'}); ExplainMath.drawEquation(world, layout, {x: 160, baseline: 140, opacity: 1, halo: 0});"
+    },
+    {
+      "id": "equationMorph",
+      "name": "Equation morph",
+      "description": "morphTex slides matching glyphs and fades the rest. Use it when algebra changes in place.",
+      "params": [
+        {"name": "fromTex", "type": "string", "description": "Starting expression."},
+        {"name": "toTex", "type": "string", "description": "Ending expression."},
+        {"name": "s", "type": "0..1", "description": "Morph progress, eased by the caller."}
+      ],
+      "example": "const morph = ExplainMath.morphTex('\\\\frac{1}{2}', '1', Explain.smooth(Explain.progress(t, beat.start + 0.4, beat.start + 1.6)));"
+    },
+    {
+      "id": "texMorph",
+      "name": "TeX morph",
+      "description": "texMorph runs a one-second ease-in-out morph between two TeX strings, matching glyphs.",
+      "params": [
+        {"name": "fromTex", "type": "string", "description": "Start."},
+        {"name": "toTex", "type": "string", "description": "End."},
+        {"name": "t", "type": "seconds", "description": "Timeline time."},
+        {"name": "start", "type": "seconds", "description": "When the morph begins."}
+      ],
+      "example": "const layout = ExplainMath.texMorph('s_n', '1', t, beat.start + 0.3, 1);"
+    },
+    {
+      "id": "brace",
+      "name": "Brace",
+      "description": "Underbrace from x1 to x2. Empty when the span is tiny.",
+      "params": [
+        {"name": "x1", "type": "px", "description": "Left."},
+        {"name": "x2", "type": "px", "description": "Right."},
+        {"name": "y", "type": "px", "description": "Baseline of the brace."},
+        {"name": "depth", "type": "px", "description": "How far the brace drops."}
+      ],
+      "example": "Explain.drawPath(world, ExplainMath.bracePath(200, 640, 520, 18), {color: '#FFFF00', width: 2});"
+    },
+    {
+      "id": "pinnedLabel",
+      "name": "Pinned label",
+      "description": "A short label offset from an anchor so it stays next to the object it names.",
+      "params": [
+        {"name": "text", "type": "string", "description": "Short name."},
+        {"name": "anchor", "type": "{x, y}", "description": "Object point."},
+        {"name": "offset", "type": "{x, y}", "description": "Pixel offset from the anchor."}
+      ],
+      "example": "const pin = ExplainMath.pinnedLabel({text: 'leftover', anchor: {x: 800, y: 300}, offset: {x: 16, y: -12}});"
+    },
+    {
+      "id": "valueReadout",
+      "name": "Value readout",
+      "description": "tabularNumber keeps digit slots stable so a changing decimal does not jitter.",
+      "params": [
+        {"name": "value", "type": "number", "description": "The number to show."},
+        {"name": "digits", "type": "integer", "description": "Places after the decimal."}
+      ],
+      "example": "ExplainMath.drawValueReadout(screen, {value: sum, decimals: 2, x: 980, y: 120, color: timeline.color_bind.sum, halo: 0});"
+    },
+    {
+      "id": "stepHighlight",
+      "name": "Step highlight",
+      "description": "Maps each id to an opacity so one algebra step is bright and the others dim.",
+      "params": [
+        {"name": "ids", "type": "string[]", "description": "Every step id."},
+        {"name": "focusIds", "type": "string[]", "description": "The active step."}
+      ],
+      "example": "const opacity = ExplainMath.stepHighlight(['a', 'b', 'c'], ['b']);"
+    }
+  ]
+}

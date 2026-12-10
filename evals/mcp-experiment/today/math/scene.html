@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>A half plus half of what remains</title>
+<style>
+  html, body { margin: 0; background: #000; color: #fff; }
+  svg { display: block; width: 1280px; height: 720px; background: #000; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .control button { font: 600 14px "KaTeX_Main", serif; background: #fff; color: #000; border: 0; border-radius: 4px; padding: 7px 12px; }
+  .control input { width: 100%; }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px "KaTeX_Main", serif; }
+</style>
+<!--EXPLAIN_COMPONENTS shared math-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="The geometric series filling a bar of length one">
+  <rect id="bg" width="1280" height="720" fill="#000000"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const X0 = 160;
+const BAR_W = 960;
+const BAR_Y = 78;
+const BAR_H = 52;
+const PARTS = [1 / 2, 1 / 4, 1 / 8, 1 / 16];
+
+function phase(t, beat, dur, a, b) {
+  return Explain.smooth(Explain.progress(t, beat.start + dur * a, beat.start + dur * b));
+}
+function barOutline() {
+  Explain.svg(world, "rect", {
+    x: X0, y: BAR_Y, width: BAR_W, height: BAR_H,
+    fill: "none", stroke: "#FFFFFF", "stroke-width": 2,
+  });
+}
+function segment(startFrac, frac, p, color) {
+  const width = BAR_W * frac * p;
+  if (width < 0.4) return;
+  Explain.svg(world, "rect", {
+    x: X0 + BAR_W * startFrac, y: BAR_Y, width, height: BAR_H, fill: color,
+  });
+}
+function hairline(frac) {
+  const x = X0 + BAR_W * frac;
+  Explain.drawLine(world, {x1: x, y1: BAR_Y, x2: x, y2: BAR_Y + BAR_H, color: "#000000", width: 2});
+}
+function filledThrough(n, color) {
+  let start = 0;
+  for (let i = 0; i < n; i++) {
+    segment(start, PARTS[i], 1, color);
+    start += PARTS[i];
+    hairline(start);
+  }
+  return start;
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const t = seconds;
+  const index = clock.index;
+  const beat = clock.beat;
+  const dur = Math.max(clock.dur, 0.5);
+  const C = timeline.color_bind;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", "#000000");
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+  const outline = index === 0 ? phase(t, beat, dur, 0.04, 0.18) : 1;
+  if (outline > 0.02) barOutline();
+  let cursor = 0;
+  const grow = [
+    index === 0 ? phase(t, beat, dur, 0.24, 0.5) : 1,
+    index < 1 ? 0 : (index === 1 ? phase(t, beat, dur, 0.08, 0.32) : 1),
+    index < 1 ? 0 : (index === 1 ? phase(t, beat, dur, 0.4, 0.62) : 1),
+    index < 2 ? 0 : (index === 2 ? phase(t, beat, dur, 0.08, 0.28) : 1),
+  ];
+  for (let i = 0; i < 4; i++) {
+    segment(cursor, PARTS[i], grow[i], C.filled);
+    if (grow[i] > 0.98) hairline(cursor + PARTS[i]);
+    cursor += PARTS[i];
+  }
+  const leftoverStart = 15 / 16;
+  const showLeft = index >= 2 ? (index === 2 ? phase(t, beat, dur, 0.34, 0.5) : 1) : 0;
+  if (showLeft > 0.02) {
+    segment(leftoverStart, 1 / 16, showLeft, C.leftover);
+    const x1 = X0 + BAR_W * leftoverStart;
+    const x2 = X0 + BAR_W;
+    Explain.drawPath(world, ExplainMath.bracePath(x1, x2, BAR_Y + BAR_H + 10, 16), {color: C.leftover, width: 2});
+    Explain.drawText(world, {
+      x: (x1 + x2) / 2, y: BAR_Y + BAR_H + 72, text: "left", size: 22,
+      color: C.leftover, anchor: "middle", opacity: showLeft, font: Explain.TYPE.math, halo: 0,
+    });
+  }
+  if (index === 3) {
+    const AX = {
+      origin: {x: 170, y: 640}, xRange: [0, 8], yRange: [0, 1.25],
+      xLength: 940, yLength: 360, xStep: 1, yStep: 0.25,
+    };
+    const axes = Explain.axesGeometry(AX);
+    const axesIn = Explain.axesReveal(t, beat.start + dur * 0.06, dur * 0.18);
+    Explain.drawAxes(world, axes, {reveal: axesIn, axis: "#FFFFFF", grid: "#444444", label: "#FFFFFF"});
+    const reveal = Explain.plotReveal(t, beat.start + dur * 0.28, Math.min(2.4, dur * 0.28));
+    const fn = (x) => 1 - Math.pow(0.5, x);
+    const plot = Explain.plotFunction(axes, fn, {domain: [0, 8], reveal, color: C.filled});
+    Explain.drawPlot(world, plot);
+    const lineP = phase(t, beat, dur, 0.22, 0.36);
+    const left = axes.c2p(0, 1);
+    const right = axes.c2p(8, 1);
+    Explain.drawLine(world, {x1: left.x, y1: left.y, x2: right.x, y2: right.y, color: C.sum, width: 2, opacity: lineP, dash: "7 6"});
+    for (let n = 1; n <= 6; n++) {
+      const dotP = phase(t, beat, dur, 0.45 + n * 0.04, 0.55 + n * 0.04);
+      const at = axes.c2p(n, fn(n));
+      Explain.drawCircle(world, {x: at.x, y: at.y, r: 6, fill: C.sum, opacity: dotP});
+    }
+    const layout = ExplainMath.layoutTex("\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}+\\cdots=1", {size: 34, color: "#FFFFFF"});
+    ExplainMath.drawEquation(world, layout, {x: 360, baseline: 200, opacity: phase(t, beat, dur, 0.62, 0.78), halo: 0});
+  } else if (index === 0) {
+    const layout = ExplainMath.layoutTex("\\frac{1}{2}", {size: 54, color: C.filled});
+    ExplainMath.drawEquation(world, layout, {x: 180, baseline: 210, opacity: phase(t, beat, dur, 0.55, 0.7), halo: 0});
+  } else if (index === 1) {
+    const layout = ExplainMath.layoutTex("\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}", {size: 42, color: C.filled});
+    ExplainMath.drawEquation(world, layout, {x: 180, baseline: 210, opacity: phase(t, beat, dur, 0.62, 0.78), halo: 0});
+  }
+};
+
+const preview = document.getElementById("seek");
+const labelOut = document.getElementById("time");
+const transcript = document.getElementById("transcript");
+function show(seconds) {
+  window.__seek(seconds);
+  const clock = Explain.beatClock(timeline, seconds);
+  if (labelOut) labelOut.textContent = seconds.toFixed(2);
+  if (transcript) transcript.textContent = clock.beat.narration;
+  if (preview && document.activeElement !== preview) preview.value = seconds;
+}
+document.getElementById("play").addEventListener("click", () => {
+  const start = performance.now() - Number(preview.value) * 1000;
+  const step = (now) => {
+    const seconds = Math.min(timeline.duration, (now - start) / 1000);
+    show(seconds);
+    if (seconds < timeline.duration) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+preview.addEventListener("input", () => show(Number(preview.value)));
+window.addEventListener("load", () => { preview.max = timeline.duration; show(0); });
+</script>
+</html>

@@ -1,0 +1,124 @@
+{
+  "module": "biology",
+  "components": [
+    {
+      "id": "cellCrossSection",
+      "name": "Cell cross section",
+      "description": "Ellipse wall, interior, and nucleus for a cell seen in section.",
+      "params": [
+        {"name": "cx", "type": "px", "description": "Center x."},
+        {"name": "cy", "type": "px", "description": "Center y."},
+        {"name": "rx", "type": "px", "description": "Horizontal radius."},
+        {"name": "ry", "type": "px", "description": "Vertical radius."}
+      ],
+      "example": "const cell = ExplainBiology.cellCrossSection({cx: 640, cy: 380, rx: 280, ry: 180}); ExplainBiology.drawCell(world, cell, {membrane: '#FFFFFF', interior: '#000000', nucleus: '#58C4DD'});"
+    },
+    {
+      "id": "organelle",
+      "name": "Organelle",
+      "description": "mitochondrion (with cristae) or vesicle ellipse.",
+      "params": [
+        {"name": "kind", "type": "mitochondrion | vesicle", "description": "Which organelle."},
+        {"name": "cx", "type": "px", "description": "Center x."},
+        {"name": "cy", "type": "px", "description": "Center y."},
+        {"name": "rx", "type": "px", "description": "Horizontal radius."},
+        {"name": "ry", "type": "px", "description": "Vertical radius."}
+      ],
+      "example": "const item = ExplainBiology.organelle({kind: 'mitochondrion', cx: 860, cy: 420, rx: 70, ry: 36}); ExplainBiology.drawOrganelle(world, item, {fill: '#FC6255', stroke: '#FFFFFF'});"
+    },
+    {
+      "id": "membraneBilayer",
+      "name": "Membrane bilayer",
+      "description": "Crisp lipid bilayer. Heads and tails do not jiggle. Pass gaps where a channel sits.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Center x."},
+        {"name": "y", "type": "px", "description": "Midline y."},
+        {"name": "length", "type": "px", "description": "Width of the bilayer."},
+        {"name": "thickness", "type": "px", "description": "Distance between leaflets."},
+        {"name": "gaps", "type": "{x, width}[]", "description": "Openings for proteins."}
+      ],
+      "example": "const wall = ExplainBiology.membraneBilayer({x: 640, y: 360, length: 880, thickness: 72, lipids: 28, gaps: [{x: 640, width: 70}]}); ExplainBiology.drawMembrane(world, wall, {head: '#FFFFFF', tail: '#888888'});"
+    },
+    {
+      "id": "channel",
+      "name": "Channel",
+      "description": "A pore. state is open, closed, occluded, or a number from 0 to 1.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Center x."},
+        {"name": "y", "type": "px", "description": "Center y."},
+        {"name": "state", "type": "open | closed | occluded | number", "description": "How open the pore is."},
+        {"name": "height", "type": "px", "description": "Protein height."}
+      ],
+      "example": "const pore = ExplainBiology.channelGeometry({x: 640, y: 360, state: 'open', height: 118}); ExplainBiology.drawChannel(world, pore, {fill: '#58C4DD', pore: '#000000'});"
+    },
+    {
+      "id": "proteinBlob",
+      "name": "Protein",
+      "description": "A crisp protein ellipse. transporterGeometry is the pump: 0 opens inward, 1 opens outward, 0.5 is occluded.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Center x."},
+        {"name": "y", "type": "px", "description": "Center y."},
+        {"name": "rx", "type": "px", "description": "Horizontal radius."},
+        {"name": "ry", "type": "px", "description": "Vertical radius."}
+      ],
+      "example": "const blob = ExplainBiology.proteinBlob({x: 780, y: 360, rx: 36, ry: 48}); Explain.drawPath(world, blob.d, {color: '#FFFF00', width: 2, fill: 'none'});"
+    },
+    {
+      "id": "ligand",
+      "name": "Ligand",
+      "description": "Styles for na, k, atp, and phosphate. Color still comes from the palette or color_bind.",
+      "params": [
+        {"name": "kind", "type": "na | k | atp | phosphate", "description": "Which small molecule."}
+      ],
+      "example": "const style = ExplainBiology.ligandStyle('na'); ExplainBiology.drawLigand(world, {x: 400, y: 280, style, fill: timeline.color_bind.oxygen, showLabel: false});"
+    },
+    {
+      "id": "bindingEvent",
+      "name": "Binding event",
+      "description": "A particle that may miss a site and then sit on it after bindAt. Move site with the protein and the ligand follows.",
+      "params": [
+        {"name": "home", "type": "{x, y}", "description": "Rest position."},
+        {"name": "site", "type": "{x, y}", "description": "Binding site."},
+        {"name": "bindAt", "type": "seconds", "description": "When it locks to the site."},
+        {"name": "seed", "type": "integer", "description": "Deterministic wander."}
+      ],
+      "example": "const pose = ExplainBiology.bindingPose({seed: timeline.seed, id: 'o2', t, home: {x: 200, y: 200}, site: {x: 640, y: 360}, exit: {x: 900, y: 500}, bindAt: beat.start + 2});"
+    },
+    {
+      "id": "brownianField",
+      "name": "Brownian field",
+      "description": "Deterministic wander around homes from scatterHomes. Do not use Math.random. Keep the dots small so the frame does not look like camera shake.",
+      "params": [
+        {"name": "homes", "type": "{x, y}[]", "description": "Rest positions."},
+        {"name": "seed", "type": "integer", "description": "Storyboard seed."},
+        {"name": "t", "type": "seconds", "description": "Time."},
+        {"name": "radius", "type": "px", "description": "How far a dot wanders."}
+      ],
+      "example": "const homes = ExplainBiology.scatterHomes(timeline.seed, 12, {x: 120, y: 80, w: 400, h: 200}); const dots = ExplainBiology.brownianField({homes, seed: timeline.seed, t, radius: 8});"
+    },
+    {
+      "id": "dnaHelix",
+      "name": "DNA helix",
+      "description": "A schematic double helix. Phase is t times phaseSpeed. Leave phaseSpeed at 0 for a still helix.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Left x."},
+        {"name": "y", "type": "px", "description": "Center y."},
+        {"name": "length", "type": "px", "description": "Run of the helix."},
+        {"name": "turns", "type": "number", "description": "How many turns."}
+      ],
+      "example": "const helix = ExplainBiology.dnaHelix({x: 360, y: 360, length: 560, turns: 4, t, phaseSpeed: 0}); ExplainBiology.drawDna(world, helix);"
+    },
+    {
+      "id": "processCycle",
+      "name": "Process cycle",
+      "description": "A cycle of labeled steps with one current index.",
+      "params": [
+        {"name": "steps", "type": "string[]", "description": "Step names, short."},
+        {"name": "current", "type": "integer", "description": "Active step."},
+        {"name": "cx", "type": "px", "description": "Center x."},
+        {"name": "cy", "type": "px", "description": "Center y."}
+      ],
+      "example": "const cycle = ExplainBiology.processCycle({steps: ['air', 'wall', 'blood', 'heme'], current: 2, cx: 640, cy: 380}); ExplainBiology.drawProcessCycle(world, cycle);"
+    }
+  ]
+}
