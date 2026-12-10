@@ -83,6 +83,13 @@ def write_stub_video(path, seconds=1.0):
     )
 
 
+def _cpu_times():
+    """Child-process CPU and this process's CPU, in seconds."""
+    children = resource.getrusage(resource.RUSAGE_CHILDREN)
+    own = resource.getrusage(resource.RUSAGE_SELF)
+    return (children.ru_utime + children.ru_stime, own.ru_utime + own.ru_stime)
+
+
 def render_version(version_dir, repo=None):
     """Render plan.json + scene.html in a version directory. Returns timing."""
     version_dir = Path(version_dir)
@@ -95,6 +102,8 @@ def render_version(version_dir, repo=None):
     started = time.time()
     cpu_before = resource.getrusage(resource.RUSAGE_CHILDREN)
     clock = time.perf_counter()
+    tts_wall = 0.0
+    tts_cpu = 0.0
     if os.environ.get("EXPLAIN_RENDER_STUB") == "1":
         write_stub_video(output, 1.0)
         narration = {"cached": 0, "synthesized": 0, "engine": "stub"}
@@ -103,9 +112,14 @@ def render_version(version_dir, repo=None):
         import json
         plan = json.loads(plan_path.read_text(encoding="utf-8"))
         narration_dir = version_dir / "narration"
+        tts_clock = time.perf_counter()
+        tts_cpu_before = _cpu_times()
         narration = ensure_narration(
             plan["beats"], plan.get("voice") or "af_heart", plan.get("tts") or "auto", narration_dir,
         )
+        tts_wall = time.perf_counter() - tts_clock
+        tts_cpu_after = _cpu_times()
+        tts_cpu = (tts_cpu_after[0] - tts_cpu_before[0]) + (tts_cpu_after[1] - tts_cpu_before[1])
         command = [
             sys.executable, str(EXPORT), str(plan_path), str(output),
             "--scene", str(scene_path),
@@ -133,6 +147,8 @@ def render_version(version_dir, repo=None):
     return {
         "render_seconds": round(elapsed, 3),
         "cpu_seconds": round(cpu, 3),
+        "tts_wall_seconds": round(tts_wall, 3),
+        "tts_cpu_seconds": round(tts_cpu, 3),
         "duration_s": round(duration, 3),
         "narration": narration,
         "started": started,

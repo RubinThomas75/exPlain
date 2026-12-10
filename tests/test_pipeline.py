@@ -217,11 +217,27 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(revised["final_pass"]["narration"][1]["scene_id"], "leave")
         metrics = self.service.get_metrics(project)
         self.assertEqual(metrics["scene_renders"], 3)
+        self.assertIn("tts_wall_seconds", status["result"])
+        self.assertEqual(metrics["tts_wall_s"], 0)
         self.assertIsNotNone(metrics["time_to_first_watchable_cut_s"])
         self.assertIsNotNone(metrics["review_to_revised_cut_s"])
         self.assertGreater(metrics["render_time_s"], 0)
         notes = self.service.list_review_notes(project, scene_id="leave")
         self.assertEqual(notes["notes"][0]["fixes"][0]["scene_id"], "leave")
+
+    def test_record_usage_stores_only_integers(self):
+        self.service.create_project("usage", "Usage")
+        stored = self.service.record_usage(
+            "usage", input_tokens=10, output_tokens=4, cached_tokens=3, sessions=2, note="measured",
+        )
+        self.assertEqual(stored["input_tokens"], 10)
+        self.assertEqual(stored["cached_tokens"], 3)
+        self.assertIsNone(stored["tokens"])
+        self.assertEqual(self.service.get_metrics("usage")["usage"]["output_tokens"], 4)
+        with self.assertRaises(PipelineError):
+            self.service.record_usage("usage", input_tokens=True)
+        with self.assertRaises(PipelineError):
+            self.service.record_usage("usage", output_tokens="about 4")
 
     def test_asset_cache_does_not_overwrite_a_hit(self):
         project = self._prepare("assets")

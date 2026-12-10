@@ -1,5 +1,7 @@
 # Scene pipeline experiment, 2026-12-10 rerun
 
+**Not an end-to-end comparison.** `run_single.py` reused the today scene HTML, and `run_multi.py` split that same locked picture by beat. These clocks measure rendering and revision mechanics. They do not measure separate research, ideation, or scene authoring. The end-to-end run is a later file in this directory.
+
 Earlier partial renders, including a biology export whose alveolus outline was held still, are not in this table. See [the note](../mcp-experiment/NOTE.md). This rerun uses the split ideation skill and the camera check that allows a shape to grow.
 
 Cells ran one Chrome encode at a time. Durations are seconds. Wall clock is the exclusive cell time from the start of that cell's recorded run to the revised file, not including waits behind another cell.

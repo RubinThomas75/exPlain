@@ -2,7 +2,9 @@
 
 ## Earlier partial runs
 
-The first attempt at the nine-video comparison was stopped before a full set of finals. Those renders used an older ideation skill that still showed drafters a scoring shape, and one biology export was made with the alveolus outline held still so an old camera check would pass. Those files under `/tmp/explain-runs/` and `projects/*-single` are not the rerun. The rerun is `evals/results/2026-12-10-mcp-experiment.md`.
+The first attempt at the nine-video comparison was stopped before a full set of finals. Those renders used an older ideation skill that still showed drafters a scoring shape, and one biology export was made with the alveolus outline held still so an old camera check would pass. Those files under `/tmp/explain-runs/` and `projects/*-single` are not the rerun.
+
+`evals/results/2026-12-10-mcp-experiment.md` is the later rerun, and it is still not end to end: the three setups shared scene HTML. Do not treat it as a comparison of research, ideation, or authoring.
 
 ## Topic details from 2026-12-10
 
