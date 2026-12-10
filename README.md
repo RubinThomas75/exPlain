@@ -54,6 +54,15 @@ python3 renderers/video/export_video.py examples/derivative-x2/storyboard.json o
   --scene examples/derivative-x2/scene.html --preview out/derivative.html
 ```
 
+## Scene pipeline
+
+Several agents can share one video. The project directory holds the brief, research, ideation, locked storyboard, per-scene renders, reviews, and the assembled cut. The exporter above is still the renderer. The MCP server in [pipeline/README.md](pipeline/README.md) exposes that project to one agent or to a coordinator with a builder per scene. Ideation, the step where competing explanations are judged, is [skills/ideate/SKILL.md](skills/ideate/SKILL.md). `list_components` reads the registry and per-component metadata, so a new component shows up without an edit to an agent prompt.
+
+```sh
+python3 -m pipeline.mcp_server
+python3 -m pipeline.mcp_server --http 127.0.0.1:8765
+```
+
 ## Use exPlain through an agent
 
 Ask an agent with the [exPlain skill](skills/explain/SKILL.md) to explain a specific question using your sources. For example, “Use exPlain to show how a cache miss reaches the origin. Make a narrated animation.” The agent can draft the storyboard, author the scene, and run the exporter.

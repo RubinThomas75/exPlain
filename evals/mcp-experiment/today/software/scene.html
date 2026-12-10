@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Binary search</title>
+<style>
+  html, body { margin: 0; background: #000; color: #fff; }
+  svg { display: block; width: 1280px; height: 720px; background: #000; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .control button { font: 600 14px "KaTeX_Main", serif; background: #fff; color: #000; border: 0; border-radius: 4px; padding: 7px 12px; }
+  .control input { width: 100%; }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px "KaTeX_Main", serif; }
+</style>
+<!--EXPLAIN_COMPONENTS shared software-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="Binary search discarding half of a sorted list">
+  <rect id="bg" width="1280" height="720" fill="#000000"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const NAMES = ["Ada", "Ben", "Cho", "Dev", "Eve", "Fay", "Gus", "Hana"];
+const X0 = 96;
+const BW = 124;
+const GAP = 14;
+const BY = 168;
+const BH = 76;
+
+function phase(t, beat, dur, a, b) {
+  return Explain.smooth(Explain.progress(t, beat.start + dur * a, beat.start + dur * b));
+}
+function center(i) {
+  return X0 + i * (BW + GAP) + BW / 2;
+}
+function box(i, opacity, stroke, text) {
+  if (opacity < 0.02) return;
+  Explain.svg(world, "rect", {
+    x: X0 + i * (BW + GAP), y: BY, width: BW, height: BH, rx: 8,
+    fill: "#000000", stroke, "stroke-width": 3, opacity,
+  });
+  Explain.drawText(world, {
+    x: center(i), y: BY + 48, text: NAMES[i], size: 24, color: text, anchor: "middle",
+    opacity, font: Explain.TYPE.display, halo: 0,
+  });
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const t = seconds;
+  const index = clock.index;
+  const beat = clock.beat;
+  const dur = Math.max(clock.dur, 0.5);
+  const C = timeline.color_bind;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", "#000000");
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+  const leftP = index === 0 ? 0 : (index === 1 ? phase(t, beat, dur, 0.34, 0.62) : 1);
+  const rightP = index < 2 ? 0 : (index === 2 ? phase(t, beat, dur, 0.28, 0.5) : 1);
+  const foundP = index < 2 ? 0 : (index === 2 ? phase(t, beat, dur, 0.58, 0.74) : 1);
+  for (let i = 0; i < NAMES.length; i++) {
+    const appear = index === 0 ? Explain.laggedStart(t, i, beat.start + dur * 0.06, dur * 0.22, 0.08) : 1;
+    let opacity = appear;
+    let stroke = C.kept;
+    let text = "#FFFFFF";
+    if (i <= 3) opacity *= (1 - 0.45 * leftP);
+    if (i >= 5) opacity *= (1 - 0.45 * rightP);
+    if ((i <= 3 && leftP > 0.85) || (i >= 5 && rightP > 0.85)) {
+      stroke = C.discarded;
+      text = "#888888";
+    }
+    if (index === 1 && i === 3 && leftP < 0.9) stroke = C.mid;
+    if (i === 4 && foundP > 0.2) {
+      stroke = C.target;
+      text = C.target;
+    }
+    box(i, opacity, stroke, text);
+  }
+  let mid = 3;
+  let marker = 0;
+  if (index === 1) {
+    mid = 3;
+    marker = phase(t, beat, dur, 0.12, 0.28);
+  } else if (index === 2) {
+    const hop = phase(t, beat, dur, 0.08, 0.24);
+    const hop2 = phase(t, beat, dur, 0.55, 0.7);
+    const x = center(3) + (center(5) - center(3)) * hop + (center(4) - center(5)) * hop2;
+    Explain.drawCircle(world, {x, y: BY - 26, r: 7, fill: C.mid});
+    Explain.drawText(screen, {
+      x, y: BY - 40, text: "middle", size: 16, color: C.mid, anchor: "middle", opacity: 1, font: Explain.TYPE.label, halo: 0,
+    });
+    marker = 0;
+  } else if (index >= 3) {
+    mid = 4;
+    marker = 0;
+  }
+  if (marker > 0.02 && index !== 2) {
+    Explain.drawCircle(world, {x: center(mid), y: BY - 14, r: 7, fill: C.mid, opacity: marker});
+    Explain.drawText(screen, {
+      x: center(mid), y: BY - 28, text: "middle", size: 16, color: C.mid, anchor: "middle",
+      opacity: marker, font: Explain.TYPE.label, halo: 0,
+    });
+  }
+  if (index === 0) {
+    Explain.drawText(screen, {
+      x: center(4), y: 120, text: "find Eve", size: 28, color: C.target, anchor: "middle",
+      opacity: phase(t, beat, dur, 0.45, 0.6), font: Explain.TYPE.display, halo: 0,
+    });
+  }
+  if (index === 3) {
+    const lines = [
+      "lo, hi = 0, n - 1",
+      "while lo <= hi:",
+      "    mid = (lo + hi) // 2",
+      "    if names[mid] == target: return mid",
+      "    if names[mid] < target: lo = mid + 1",
+      "    else: hi = mid - 1",
+    ];
+    const reveal = phase(t, beat, dur, 0.12, 0.62);
+    const panel = ExplainSoftware.codePanel({
+      x: 250, y: 340, width: 780, height: 230, lines, reveal,
+    });
+    ExplainSoftware.drawCodePanel(world, panel, {fill: "#000000", stroke: "#FFFFFF", ink: C.kept, accent: C.mid});
+    Explain.drawText(screen, {
+      x: 640, y: 640, text: "only because the list is sorted", size: 28, color: "#FFFFFF",
+      anchor: "middle", opacity: phase(t, beat, dur, 0.35, 0.5), font: Explain.TYPE.display, halo: 0,
+    });
+  }
+};
+
+const preview = document.getElementById("seek");
+const labelOut = document.getElementById("time");
+const transcript = document.getElementById("transcript");
+function show(seconds) {
+  window.__seek(seconds);
+  const clock = Explain.beatClock(timeline, seconds);
+  if (labelOut) labelOut.textContent = seconds.toFixed(2);
+  if (transcript) transcript.textContent = clock.beat.narration;
+  if (preview && document.activeElement !== preview) preview.value = seconds;
+}
+document.getElementById("play").addEventListener("click", () => {
+  const start = performance.now() - Number(preview.value) * 1000;
+  const step = (now) => {
+    const seconds = Math.min(timeline.duration, (now - start) / 1000);
+    show(seconds);
+    if (seconds < timeline.duration) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+preview.addEventListener("input", () => show(Number(preview.value)));
+window.addEventListener("load", () => { preview.max = timeline.duration; show(0); });
+</script>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Oxygen into a red blood cell</title>
+<style>
+  html, body { margin: 0; background: #000; color: #fff; }
+  svg { display: block; width: 1280px; height: 720px; background: #000; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .control button { font: 600 14px "KaTeX_Main", serif; background: #fff; color: #000; border: 0; border-radius: 4px; padding: 7px 12px; }
+  .control input { width: 100%; }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px "KaTeX_Main", serif; }
+</style>
+<!--EXPLAIN_COMPONENTS shared biology-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="Oxygen crossing into a red blood cell">
+  <rect id="bg" width="1280" height="720" fill="#000000"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const homes = [{x: 500, y: 270}, {x: 610, y: 240}, {x: 730, y: 275}, {x: 650, y: 325}];
+const crossed = [{x: 520, y: 500}, {x: 600, y: 530}, {x: 740, y: 515}, {x: 660, y: 470}];
+const sites = [{x: 560, y: 545}, {x: 620, y: 560}, {x: 700, y: 560}, {x: 760, y: 545}];
+
+function phase(t, beat, dur, a, b) {
+  return Explain.smooth(Explain.progress(t, beat.start + dur * a, beat.start + dur * b));
+}
+function mix(a, b, p) {
+  return {x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p};
+}
+function sac(p) {
+  const k = 0.2 + 0.8 * p;
+  Explain.svg(world, "ellipse", {
+    cx: 640, cy: 370, rx: 430 * k, ry: 250 * k,
+    fill: "none", stroke: timeline.color_bind.oxygen, "stroke-width": 3,
+  });
+}
+function wall(opacity) {
+  if (opacity < 0.02) return;
+  const membrane = ExplainBiology.membraneBilayer({
+    x: 640, y: 410, length: 760, thickness: 52, lipids: 26,
+  });
+  ExplainBiology.drawMembrane(world, membrane, {head: timeline.color_bind.wall, tail: "#8A8A8A", opacity});
+}
+function dots(from, to, p, fadeIn) {
+  for (let i = 0; i < 4; i++) {
+    const u = Explain.smooth(p);
+    const at = mix(from[i], to[i], u);
+    const opacity = fadeIn ? Math.min(1, p * 4) : 1;
+    Explain.drawCircle(world, {x: at.x, y: at.y, r: 8, fill: timeline.color_bind.oxygen, opacity});
+  }
+}
+function cell(p) {
+  if (p < 0.02) return;
+  Explain.svg(world, "ellipse", {
+    cx: 660, cy: 545, rx: 180, ry: 72,
+    fill: timeline.color_bind.blood, stroke: "#FFFFFF", "stroke-width": 3, opacity: 0.95 * p,
+  });
+  for (let i = 0; i < 4; i++) {
+    const blob = ExplainBiology.proteinBlob({x: sites[i].x, y: sites[i].y, rx: 14, ry: 14});
+    Explain.drawPath(world, blob.d, {color: timeline.color_bind.hemoglobin, fill: timeline.color_bind.hemoglobin, width: 0, opacity: p});
+  }
+}
+function label(text, x, y, color, opacity, size) {
+  Explain.drawText(screen, {
+    x, y, text, size: size || 28, color, anchor: "middle", opacity,
+    font: Explain.TYPE.display, halo: 0,
+  });
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const t = seconds;
+  const index = clock.index;
+  const beat = clock.beat;
+  const dur = Math.max(clock.dur, 0.5);
+  const C = timeline.color_bind;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", "#000000");
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+  const sacP = index === 0 ? phase(t, beat, dur, 0.04, 0.26) : 1;
+  sac(sacP);
+  if (index === 0) {
+    const appear = phase(t, beat, dur, 0.28, 0.48);
+    dots(homes, homes, appear, true);
+    label("alveolus", 640, 92, "#FFFFFF", phase(t, beat, dur, 0.12, 0.28), 32);
+    const note = Explain.licenseNote({message: "One sac, enlarged. Markers, not a molecule count."});
+    Explain.drawLicense(screen, note, {x: 48, y: 690, opacity: phase(t, beat, dur, 0.7, 0.82), color: "#888888", halo: 0});
+  }
+  if (index >= 1) {
+    wall(index === 1 ? phase(t, beat, dur, 0.06, 0.22) : 1);
+    if (index < 3) label("air", 640, 150, C.oxygen, index === 1 ? phase(t, beat, dur, 0.16, 0.28) : 1, 24);
+    label("blood", 640, 670, C.blood, index === 1 ? phase(t, beat, dur, 0.2, 0.34) : 1, 24);
+  }
+  if (index === 1) {
+    dots(homes, crossed, phase(t, beat, dur, 0.3, 0.78), false);
+    const scale = Explain.timeScaleCaption({mode: "slowed", detail: "crossing slowed"});
+    Explain.drawTimeScale(screen, scale, {x: 48, y: 48, color: "#888888", halo: 0});
+  }
+  if (index >= 2) {
+    const grown = index === 2 ? phase(t, beat, dur, 0.06, 0.24) : 1;
+    cell(grown);
+    const ride = index === 2 ? phase(t, beat, dur, 0.3, 0.75) : 1;
+    dots(crossed, sites, ride, false);
+    if (index < 3) label("hemoglobin", 980, 545, C.hemoglobin, phase(t, beat, dur, 0.55, 0.7), 22);
+  }
+  if (index === 3) {
+    const words = ["air", "wall", "blood", "hemoglobin"];
+    words.forEach((word, i) => {
+      const on = Explain.laggedStart(t, i, beat.start + dur * 0.15, dur * 0.2, 0.2);
+      const color = word === "hemoglobin" ? C.hemoglobin : (word === "blood" ? C.blood : "#FFFFFF");
+      label(word, 280 + i * 220, 92, color, on, 26);
+    });
+  }
+};
+
+const preview = document.getElementById("seek");
+const labelOut = document.getElementById("time");
+const transcript = document.getElementById("transcript");
+function show(seconds) {
+  window.__seek(seconds);
+  const clock = Explain.beatClock(timeline, seconds);
+  if (labelOut) labelOut.textContent = seconds.toFixed(2);
+  if (transcript) transcript.textContent = clock.beat.narration;
+  if (preview && document.activeElement !== preview) preview.value = seconds;
+}
+document.getElementById("play").addEventListener("click", () => {
+  const start = performance.now() - Number(preview.value) * 1000;
+  const step = (now) => {
+    const seconds = Math.min(timeline.duration, (now - start) / 1000);
+    show(seconds);
+    if (seconds < timeline.duration) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+preview.addEventListener("input", () => show(Number(preview.value)));
+window.addEventListener("load", () => { preview.max = timeline.duration; show(0); });
+</script>
+</html>

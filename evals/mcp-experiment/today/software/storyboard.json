@@ -1,0 +1,40 @@
+{
+  "title": "Binary search",
+  "domain": "software",
+  "palette": "manim",
+  "seed": 6,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "kept": "#58C4DD",
+    "discarded": "#888888",
+    "target": "#FFFF00",
+    "mid": "#FC6255"
+  },
+  "beats": [
+    {
+      "id": "sorted",
+      "takeaway": "Binary search needs the names in order.",
+      "narration": "Suppose you are looking for Eve in a list of names. The list is sorted, A before B before C, all the way to H. That order is the whole trick. If the names were shuffled, the middle name would tell you nothing about the others. Because they are sorted, one comparison can throw away half the list. The name we want is Eve, marked in yellow. We start with every name still in play. Shuffle them, and the middle name would not tell you which half to trust.",
+      "components": ["node", "caption"]
+    },
+    {
+      "id": "first-cut",
+      "takeaway": "The middle name Dev is too early, so the left half goes.",
+      "narration": "Look at the middle of what remains. With eight names, the middle one we check is Dev. Dev comes before Eve, so Eve cannot be anywhere on Dev's left, and Eve is not Dev. Everything from Ada through Dev is out. The grey names are discarded. The blue names are still possible. One comparison just cut the problem in half. We did not check Ada, Ben, or Cho at all. Half the names leave without a second look.",
+      "components": ["node", "highlight", "caption"]
+    },
+    {
+      "id": "found",
+      "takeaway": "The next middle is past Eve, and Eve is what remains.",
+      "narration": "Do it again on what is left. The middle of the remaining names is Fay. Fay comes after Eve, so everything after Eve is out. Gus and Hana go grey with Fay. The only name still in play is Eve. The next middle check lands on Eve, and the search stops. Three comparisons, not eight. Each step threw away half of whatever was still possible. Eve was not read until she was the name in the middle. Count the looks: Dev, then Fay, then Eve. Three middles, and the other names never have to be opened.",
+      "components": ["node", "highlight", "caption"]
+    },
+    {
+      "id": "loop",
+      "takeaway": "The loop keeps the low and high ends, and always checks the middle.",
+      "narration": "The same idea is a short loop. Keep the lowest index that might still hold Eve, and the highest. While that range is not empty, check the middle. If the middle name is too early, move the low end up past it. If it is too late, move the high end down past it. Equal means you found it. This only works because the list is sorted. Shuffle the names, and throwing away a half would be a guess. Sorted order is the reason the discard is safe. A linear scan would have read every card. Binary search reads three, and only because the names were already in order.",
+      "components": ["codePanel", "caption"]
+    }
+  ]
+}

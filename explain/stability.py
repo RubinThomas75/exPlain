@@ -4,6 +4,14 @@ Phase correlation on a downsampled grayscale pair. A held frame should not
 reverse direction by more than a couple of pixels. A smooth pan may translate,
 but it does not jitter back and forth.
 
+A shape that grows, scales, or moves on its own is not camera shake. Two
+concentric outlines agree at every point around a ring, so a single
+whole-frame correlation picks one point on that ring and the next pair often
+picks the opposite side. That showed up as an alternating shift of about the
+amount the outline grew (roughly 8–9 pixels for the alveolus). The check
+below keeps a shift only when the structured parts of the frame all move
+together, the way a camera moves the background and the fixed marks with it.
+
 The transform is pure NumPy-free so the unit test runs with the standard library.
 """
 
@@ -96,6 +104,80 @@ def phase_shift(a, b):
     return -dx, -dy, peak
 
 
+def _variance(tile):
+    count = 0
+    total = 0.0
+    for row in tile:
+        for value in row:
+            total += value
+            count += 1
+    if not count:
+        return 0.0
+    mean = total / count
+    acc = 0.0
+    for row in tile:
+        for value in row:
+            delta = value - mean
+            acc += delta * delta
+    return acc / count
+
+
+def _tiles(image, rows, cols):
+    height = len(image)
+    width = len(image[0])
+    tile_h = height // rows
+    tile_w = width // cols
+    for row in range(rows):
+        for col in range(cols):
+            yield [
+                line[col * tile_w:(col + 1) * tile_w]
+                for line in image[row * tile_h:(row + 1) * tile_h]
+            ]
+
+
+def _magnitude(dx, dy):
+    return math.hypot(dx, dy)
+
+
+def global_shift(prev, nxt):
+    """Return a camera translation in downsampled pixels, or (0, 0).
+
+    Tiles that disagree, or a moving object in front of structure that stays
+    put, are content motion. A camera shift is the one the confident tiles
+    share, with no other structured tile pointing another way.
+    """
+    samples = []
+    for left, right in zip(_tiles(prev, 2, 4), _tiles(nxt, 2, 4)):
+        if _variance(left) < 40 and _variance(right) < 40:
+            continue
+        dx, dy, peak = phase_shift(left, right)
+        samples.append((dx, dy, peak))
+    usable = [sample for sample in samples if sample[2] >= 0.3 and _magnitude(sample[0], sample[1]) >= 0.3]
+    if len(usable) < 2:
+        return 0.0, 0.0
+    best = max(sample[2] for sample in usable)
+    strong = [sample for sample in usable if sample[2] >= max(0.45, 0.72 * best)]
+    if len(strong) < 2:
+        return 0.0, 0.0
+    mean_x = sum(sample[0] for sample in strong) / len(strong)
+    mean_y = sum(sample[1] for sample in strong) / len(strong)
+    mean_mag = _magnitude(mean_x, mean_y)
+    if mean_mag < 0.25:
+        return 0.0, 0.0
+    align_x = sum(sample[0] / _magnitude(sample[0], sample[1]) for sample in strong) / len(strong)
+    align_y = sum(sample[1] / _magnitude(sample[0], sample[1]) for sample in strong) / len(strong)
+    if _magnitude(align_x, align_y) < 0.85:
+        return 0.0, 0.0
+    for dx, dy, _peak in usable:
+        dot = (dx * mean_x + dy * mean_y) / (_magnitude(dx, dy) * mean_mag)
+        if dot < 0.25:
+            return 0.0, 0.0
+    xs = sorted(sample[0] for sample in strong)
+    ys = sorted(sample[1] for sample in strong)
+    mid = len(xs) // 2
+    return xs[mid], ys[mid]
+
+
 def shifts_jitter(shifts, min_px=2.0, max_px=24.0):
     """Handheld reversals.
 
@@ -138,6 +220,6 @@ def check_frame_dir(folder, sample=3, min_px=2.0):
     scale_x = 1280 / 128
     scale_y = 720 / 64
     for prev, nxt in zip(images, images[1:]):
-        dx, dy, _peak = phase_shift(prev, nxt)
+        dx, dy = global_shift(prev, nxt)
         shifts.append((dx * scale_x, dy * scale_y))
     return shifts_jitter(shifts, min_px=min_px)

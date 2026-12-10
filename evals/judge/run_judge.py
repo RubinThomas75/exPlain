@@ -46,7 +46,7 @@ def write_frames(video, folder):
     frames.mkdir(exist_ok=True)
     subprocess.run(
         ["ffmpeg", "-y", "-v", "error", "-i", str(video),
-         "-vf", "fps=1/2,scale=320:-1,tile=6x4", str(sheet)],
+         "-vf", "fps=1/2,scale=320:-1,tile=6x4", "-update", "1", str(sheet)],
         check=True,
     )
     subprocess.run(

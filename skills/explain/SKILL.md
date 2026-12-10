@@ -14,7 +14,7 @@ Sketch the explanation before producing the output. Give each section or scene o
 - For prose and documents, read [Writing](references/writing.md).
 - For code changes, reviews, and repository walkthroughs, read [Coding](references/coding.md).
 - For diagrams, animations embedded in documents, or interactive walkthroughs, read [Diagrams](references/diagrams.md).
-- For a narrated video, read [Video](references/video.md), including the motion and design sections, then the domain pipeline. The domain list lives in [components/registry.json](../../components/registry.json).
+- For a narrated video, read [Video](references/video.md), including the motion and design sections, then the domain pipeline. The domain list lives in [components/registry.json](../../components/registry.json). When several agents share one video, use the [scene pipeline](../../pipeline/README.md) and, before locking a storyboard, the [ideation skill](../ideate/SKILL.md). Call `list_components` instead of pasting a component list into a prompt.
   - Software, code, and product mechanisms: [Software](references/domains/software.md).
   - Mathematics: [Math](references/domains/math.md).
   - Biology: [Biology](references/domains/biology.md).

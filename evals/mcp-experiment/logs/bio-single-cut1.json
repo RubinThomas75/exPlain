@@ -1,0 +1,35 @@
+{
+  "setup": "mcp-single",
+  "domain": "bio",
+  "started": 1796867860.4851007,
+  "first_cut_at": 1796868219.8992014,
+  "first_cut_s": 359.414,
+  "cut_duration_s": 112.710667,
+  "renders": [
+    {
+      "scene": "air",
+      "version": 1,
+      "render_s": 94.765,
+      "duration_s": 26.033
+    },
+    {
+      "scene": "wall",
+      "version": 1,
+      "render_s": 100.134,
+      "duration_s": 26.1
+    },
+    {
+      "scene": "heme",
+      "version": 1,
+      "render_s": 100.544,
+      "duration_s": 26.7
+    },
+    {
+      "scene": "path",
+      "version": 1,
+      "render_s": 124.281,
+      "duration_s": 33.833
+    }
+  ],
+  "video": "/agent/repos/exPlain/projects/bio-single/cuts/cut-1/video.mp4"
+}

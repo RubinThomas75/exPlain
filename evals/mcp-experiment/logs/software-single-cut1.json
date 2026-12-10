@@ -1,0 +1,35 @@
+{
+  "setup": "mcp-single",
+  "domain": "software",
+  "started": 1796867860.4883125,
+  "first_cut_at": 1796868294.5871158,
+  "first_cut_s": 434.099,
+  "cut_duration_s": 115.42,
+  "renders": [
+    {
+      "scene": "sorted",
+      "version": 1,
+      "render_s": 74.692,
+      "duration_s": 25.1
+    },
+    {
+      "scene": "first-cut",
+      "version": 1,
+      "render_s": 69.287,
+      "duration_s": 23.833
+    },
+    {
+      "scene": "found",
+      "version": 1,
+      "render_s": 94.967,
+      "duration_s": 31.5
+    },
+    {
+      "scene": "loop",
+      "version": 1,
+      "render_s": 101.57,
+      "duration_s": 34.933
+    }
+  ],
+  "video": "/agent/repos/exPlain/projects/software-single/cuts/cut-1/video.mp4"
+}

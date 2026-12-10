@@ -1,0 +1,68 @@
+{
+  "title": "Oxygen into a red blood cell",
+  "domain": "biology",
+  "palette": "manim",
+  "seed": 4,
+  "voice": "af_heart",
+  "tts": "auto",
+  "style": "schematic",
+  "concept": {
+    "claim": "Inhaled oxygen reaches hemoglobin by diffusing across the alveolar wall into the blood."
+  },
+  "license": {
+    "message": "One alveolus is enlarged. A few markers stand in for many molecules."
+  },
+  "sources": [
+    {"id": "diffusion", "claim": "Oxygen diffuses across the alveolar wall from higher partial pressure in air to lower partial pressure in blood."},
+    {"id": "hemoglobin", "claim": "Hemoglobin in a red blood cell binds up to four oxygen molecules, which is how blood carries most of its oxygen."}
+  ],
+  "principles": [
+    "The last step into the blood is diffusion across a thin wall, not a pump.",
+    "Most of the oxygen in blood is bound to hemoglobin."
+  ],
+  "objectives": [
+    "Follow the path from inhaled air to hemoglobin.",
+    "See the alveolar wall as the place oxygen crosses."
+  ],
+  "misconceptions": [
+    {"id": "pump", "counter": "The markers cross by spreading, while the wall stays put. Nothing pumps them across."}
+  ],
+  "scale": {"cellMicrometers": 200, "cellWorldUnits": 800},
+  "time_scale": {"mode": "slowed", "detail": "the crossing is slowed so the markers can be followed"},
+  "color_bind": {
+    "oxygen": "#58C4DD",
+    "wall": "#FFFFFF",
+    "blood": "#FC6255",
+    "hemoglobin": "#FFFF00"
+  },
+  "beats": [
+    {
+      "id": "air",
+      "takeaway": "Inhaled air reaches an alveolus full of oxygen.",
+      "narration": "Take a breath in. The air does not finish its trip in your mouth, and it does not finish in the windpipe. That tube splits, then splits again, until the air reaches millions of tiny sacs called alveoli. One sac is drawn here, far larger than life. The useful fact is the cargo. Air inside the sac is rich in oxygen, and this is the place where that oxygen is finally able to meet the blood. Scale is a drawing choice. The order of the trip is not.",
+      "components": ["caption", "licenseNote"],
+      "source_ids": ["diffusion"]
+    },
+    {
+      "id": "wall",
+      "takeaway": "Oxygen diffuses across a thin wall into the blood.",
+      "narration": "The wall of the sac is thin, and blood flows just on the other side. Oxygen does not get pumped across this last gap. It spreads. Where there is more of it, in the air, molecules wander toward where there is less, in the blood. A few of them are drawn large enough to follow. They cross the wall. The wall stays put. Only the oxygen moves. The distance is short because the wall is thin. A pump would be a different machine, and this wall is not one.",
+      "components": ["membraneBilayer", "timeScale", "caption"],
+      "source_ids": ["diffusion"]
+    },
+    {
+      "id": "heme",
+      "takeaway": "Hemoglobin in a red blood cell binds the oxygen.",
+      "narration": "Inside the blood, very little oxygen stays dissolved on its own. Almost all of it binds to hemoglobin, the protein packed into a red blood cell. Each hemoglobin holds four oxygens. Watch the sites fill, one after another. The cell is why a small volume of blood can carry so much. The crossing was passive. The carrying is the protein, and the protein rides in the cell. A little oxygen stays dissolved. Almost all of the rest is bound.",
+      "components": ["proteinBlob", "caption"],
+      "source_ids": ["hemoglobin"]
+    },
+    {
+      "id": "path",
+      "takeaway": "Air, alveolus, across the wall, onto hemoglobin.",
+      "narration": "So the path is short to say, and specific to see. Air comes in, down to an alveolus, across a thin wall, into the blood, and onto hemoglobin. The sac is tiny in real life, and the wall is thin on purpose, so the distance left to cross stays small. That is how a breath becomes oxygen bound to a red blood cell. Remember the wall. The crossing happens there. If you remember one object, remember how thin it is. Say the path once more, in order: air in the sac, the thin wall, the blood, and hemoglobin holding four oxygens.",
+      "components": ["caption"],
+      "source_ids": ["diffusion", "hemoglobin"]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -58,6 +59,10 @@ def main():
         help="Skip synthesis and use numbered WAV files (001.wav, 002.wav, ...) in storyboard order",
     )
     parser.add_argument("--chrome", default=os.environ.get("CHROME_BIN", CHROME))
+    parser.add_argument(
+        "--asset-dir", type=Path,
+        help="Copy this directory to assets/ beside the stage so a scene can play cached files by timestamp",
+    )
     args = parser.parse_args()
     for destination in (args.output, args.preview):
         if destination is None:
@@ -79,6 +84,10 @@ def main():
         html = build_stage(plan, scene, frames)
         stage = folder / "stage.html"
         stage.write_text(html, encoding="utf-8")
+        if args.asset_dir is not None:
+            if not args.asset_dir.is_dir():
+                parser.error(f"Asset directory does not exist: {args.asset_dir}")
+            shutil.copytree(args.asset_dir, folder / "assets")
         run("node", str(ROOT / "render_frames.mjs"), args.chrome, str(stage), str(frames), str(FPS))
         jitter = check_frame_dir(folder)
         if jitter:
