@@ -1,0 +1,37 @@
+{
+  "cell": "software-today",
+  "sessions": 1,
+  "session_ids": [
+    "bc-a369ea63-bcb0-5ba2-ac0b-91ff6996b32c"
+  ],
+  "agent_turns": 234,
+  "model_calls": 234,
+  "turn_definition": "assistant messages in the Task transcript",
+  "model_call_definition": "the transcript has no separate provider call id, so model_calls is the same assistant-message count",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cached_tokens": null,
+  "token_reason": "The Task transcript fields and the dashboard events file contain no measured token counts.",
+  "tool_results_in_transcript": 160,
+  "mcp_pipeline_calls": 0,
+  "picked_plan": "shrinking-roster",
+  "export_attempts": 2,
+  "render_seconds": [
+    219.453,
+    201.39
+  ],
+  "cpu_seconds": [
+    114.731,
+    114.076
+  ],
+  "tts_wall_seconds": [
+    17.594,
+    0.002
+  ],
+  "tts_cpu_seconds": [
+    67.061,
+    0.002
+  ],
+  "duration_s": 93.7,
+  "scene_html_sha256": "9f333cb9ed45b24df14cd69524bb397b7e95e9715fd07c74a0ddf212baa3e6d9"
+}
