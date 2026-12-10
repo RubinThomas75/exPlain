@@ -8,7 +8,7 @@ Agents call an MCP server. One agent can call every tool itself. A coordinator c
 
 `create_project`, `write_brief`, `add_research`, `add_ideation_plan`, `score_ideation`, `lock_storyboard`, `update_storyboard`, `list_components`, `register_asset`, `submit_scene`, `replace_scene`, `get_job_status`, `preview_scene`, `inspect_scene`, `add_review_note`, `list_review_notes`, `assemble_cut`, `get_cut`, `get_metrics`, `get_project`, `record_usage`.
 
-Roles: [director](roles/director.md), [scene builder](roles/scene-builder.md), [reviewer](roles/reviewer.md), [coordinator](roles/coordinator.md). Ideation workers read [skills/ideate/SKILL.md](../skills/ideate/SKILL.md). The judge and the reviewer read [skills/ideate/review-rubric.md](../skills/ideate/review-rubric.md) when scoring plans. Workers do not.
+Roles: [director](roles/director.md), [scene builder](roles/scene-builder.md), [reviewer](roles/reviewer.md), [coordinator](roles/coordinator.md). Ideation workers read [skills/ideate/SKILL.md](../skills/ideate/SKILL.md). The judge and the reviewer read [pipeline/roles/ideation-rubric.md](roles/ideation-rubric.md) when scoring plans. Workers do not.
 
 ## Clients
 

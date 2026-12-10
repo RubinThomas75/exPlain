@@ -24,10 +24,10 @@ from pipeline.service import Service
 PROTOCOL = "2024-11-05"
 INSTRUCTIONS = (
     "exPlain scene pipeline. Read pipeline/roles for the director, scene builder, "
-    "reviewer, and coordinator. Ideation workers read skills/ideate/SKILL.md and "
-    "skills/ideate/best-practices.md only, and record new lessons there. They do "
-    "not read skills/ideate/review-rubric.md. The judge and the reviewer read that "
-    "rubric when scoring plans. Call list_components for the catalog. Do not "
+    "reviewer, and coordinator. Ideation workers read skills/ideate/SKILL.md. "
+    "skills/ideate/best-practices.md is optional and is not a template. They do "
+    "not read pipeline/roles/ideation-rubric.md. The judge and the reviewer read "
+    "that rubric when scoring plans. Call list_components for the catalog. Do not "
     "hardcode component lists into a prompt. The director is the only one who "
     "locks the storyboard and the final cut."
 )
@@ -67,7 +67,7 @@ TOOLS = [
      {"project_id": _str(), "angle": _str(), "body": _str(), "kind": {"type": "string", "enum": ["angle", "summary"]}, "sources": _arr()}),
     ("add_ideation_plan", "Store one competing explanation plan. Read skills/ideate/SKILL.md first.",
      ["project_id", "plan"], {"project_id": _str(), "plan": _obj()}),
-    ("score_ideation", "Judge tool. Read skills/ideate/review-rubric.md, then record 1-5 scores and the selected plan. Do not give that rubric to ideation workers.",
+    ("score_ideation", "Judge tool. Read pipeline/roles/ideation-rubric.md, then record clarity, motion, visual, omissions, order, faithfulness, and sceneability from 1 to 5. Select a plan id, or none to request another pass. Do not give that rubric to ideation workers.",
      ["project_id", "scores", "selected", "rationale"],
      {"project_id": _str(), "scores": _arr(), "selected": _str(), "rationale": _str()}),
     ("lock_storyboard", "Director checkpoint. Locks purpose, narration, duration, entry and exit state, and visual style for every scene.",

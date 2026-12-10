@@ -91,15 +91,15 @@ window.__seek = function (seconds) {
   const sacP = index === 0 ? phase(t, beat, dur, 0.04, 0.26) : 1;
   sac(sacP);
   if (index === 0) {
-    const appear = phase(t, beat, dur, 0.02, 0.22);
+    const appear = phase(t, beat, dur, 0.28, 0.48);
     dots(homes, homes, appear, true);
-    label("alveolus", 640, 92, C.oxygen, phase(t, beat, dur, 0.4, 0.55), 32);
+    label("alveolus", 640, 92, "#FFFFFF", phase(t, beat, dur, 0.12, 0.28), 32);
     const note = Explain.licenseNote({message: "One sac, enlarged. Markers, not a molecule count."});
     Explain.drawLicense(screen, note, {x: 48, y: 690, opacity: phase(t, beat, dur, 0.7, 0.82), color: "#888888", halo: 0});
   }
   if (index >= 1) {
     wall(index === 1 ? phase(t, beat, dur, 0.06, 0.22) : 1);
-    label("air", 640, 150, C.oxygen, index === 1 ? phase(t, beat, dur, 0.16, 0.28) : 1, 24);
+    if (index < 3) label("air", 640, 150, C.oxygen, index === 1 ? phase(t, beat, dur, 0.16, 0.28) : 1, 24);
     label("blood", 640, 670, C.blood, index === 1 ? phase(t, beat, dur, 0.2, 0.34) : 1, 24);
   }
   if (index === 1) {
@@ -112,7 +112,7 @@ window.__seek = function (seconds) {
     cell(grown);
     const ride = index === 2 ? phase(t, beat, dur, 0.3, 0.75) : 1;
     dots(crossed, sites, ride, false);
-    label("hemoglobin", 980, 545, C.hemoglobin, index === 2 ? phase(t, beat, dur, 0.55, 0.7) : 1, 22);
+    if (index < 3) label("hemoglobin", 980, 545, C.hemoglobin, phase(t, beat, dur, 0.55, 0.7), 22);
   }
   if (index === 3) {
     const words = ["air", "wall", "blood", "hemoglobin"];

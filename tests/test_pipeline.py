@@ -25,6 +25,20 @@ from pipeline.scene_html import wrap_seek  # noqa: E402
 from pipeline.service import Service  # noqa: E402
 
 
+def _score(plan_id, mark, note):
+    return {
+        "plan_id": plan_id,
+        "clarity": mark,
+        "motion": mark,
+        "visual": mark,
+        "omissions": mark,
+        "order": mark,
+        "faithfulness": 5,
+        "sceneability": mark,
+        "note": note,
+    }
+
+
 def _plan(plan_id, visual):
     return {
         "id": plan_id,
@@ -142,10 +156,34 @@ class PipelineTests(unittest.TestCase):
         self.service.add_ideation_plan(project_id, _plan("line-a", "People in a line."))
         self.service.add_ideation_plan(project_id, _plan("cups-b", "Cups on a belt."))
         self.service.score_ideation(project_id, [
-            {"plan_id": "line-a", "visual": 4, "audience": 4, "omissions": 3, "order": 4, "faithfulness": 5, "sceneability": 4, "note": "clear"},
-            {"plan_id": "cups-b", "visual": 3, "audience": 3, "omissions": 3, "order": 3, "faithfulness": 4, "sceneability": 3, "note": "busier"},
-        ], "line-a", "The line is the picture a viewer can redraw.")
+            _score("line-a", 4, "clear"),
+            _score("cups-b", 3, "busier"),
+        ], "line-a", "The line is what the viewer can follow.")
         return project_id
+
+    def test_any_approach_is_allowed_and_a_wrong_mechanism_cannot_win(self):
+        self.service.create_project("angles", "Angles")
+        self.service.add_ideation_plan("angles", {
+            "id": "compare",
+            "title": "A comparison",
+            "angle": "comparison",
+            "key_ideas": ["One relationship"],
+            "order": "Show both, then the difference.",
+            "leave_out": [],
+            "central_visual": "Two bars, one of them growing.",
+        })
+        self.service.add_ideation_plan("angles", _plan("other-b", "A second picture."))
+        with self.assertRaises(PipelineError):
+            self.service.score_ideation("angles", [
+                {**_score("compare", 5, "clear"), "faithfulness": 1},
+                _score("other-b", 3, "weaker"),
+            ], "compare", "The comparison is vivid but the mechanism is wrong.")
+        recorded = self.service.score_ideation("angles", [
+            {**_score("compare", 5, "clear"), "faithfulness": 1},
+            _score("other-b", 3, "weaker"),
+        ], "none", "Neither plan is good enough. Request another pass.")
+        self.assertTrue(recorded["another_pass"])
+        self.assertIsNone(recorded["selected"])
 
     def test_lock_refuses_to_skip_research_and_ideation(self):
         self.service.create_project("early", "Early")

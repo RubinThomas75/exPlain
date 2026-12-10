@@ -34,8 +34,11 @@ from pipeline.scene_html import modules_for, validate_scene_html, wrap_seek
 REPO = Path(__file__).resolve().parents[1]
 PROJECT_ID = re.compile(r"^[a-z][a-z0-9-]{0,48}$")
 SCENE_ID = re.compile(r"^[a-z][a-z0-9_-]{0,40}$")
-ANGLES = {"example", "derivation", "story", "analogy"}
-RUBRIC = ("visual", "audience", "omissions", "order", "faithfulness", "sceneability")
+# clarity, motion, and visual decide the pick. faithfulness is a gate.
+# sceneability is stored and is not part of deciding.
+RUBRIC = ("clarity", "motion", "visual", "omissions", "order", "faithfulness", "sceneability")
+DECIDING = ("clarity", "motion", "visual")
+FAITHFULNESS_GATE = 3
 STOPWORDS = {
     "the", "and", "for", "that", "this", "with", "from", "into", "onto", "over",
     "under", "then", "than", "its", "it's", "are", "was", "were", "has", "have",
@@ -194,16 +197,19 @@ class Service:
             raise PipelineError("Plan is missing: " + ", ".join(missing))
         if not isinstance(plan["id"], str) or not SCENE_ID.fullmatch(plan["id"]):
             raise PipelineError("plan id must be a lowercase slug.")
-        if plan["angle"] not in ANGLES:
-            raise PipelineError("angle must be example, derivation, story, or analogy.")
-        if not isinstance(plan["key_ideas"], list) or len(plan["key_ideas"]) < 2:
-            raise PipelineError("key_ideas needs at least two ideas, in the order the viewer meets them.")
-        if not isinstance(plan["leave_out"], list) or not plan["leave_out"]:
-            raise PipelineError("leave_out must name what this plan refuses to cover.")
+        if not isinstance(plan["angle"], str) or not plan["angle"].strip():
+            raise PipelineError("angle needs a short name for the approach. Any approach is allowed.")
+        if not isinstance(plan["key_ideas"], list) or not plan["key_ideas"]:
+            raise PipelineError("key_ideas must be a list, in the order the viewer meets them.")
+        if not isinstance(plan["leave_out"], list):
+            raise PipelineError("leave_out must be a list.")
         if not isinstance(plan["central_visual"], str) or not plan["central_visual"].strip():
-            raise PipelineError("central_visual must describe the one picture the video is built around.")
-        if not plan["order"]:
-            raise PipelineError("order must say how the viewer meets the ideas.")
+            raise PipelineError("central_visual must say what the viewer sees and what changes.")
+        if isinstance(plan["order"], list):
+            if not plan["order"]:
+                raise PipelineError("order must say how the explanation develops.")
+        elif not isinstance(plan["order"], str) or not plan["order"].strip():
+            raise PipelineError("order must say how the explanation develops.")
         return plan
 
     def score_ideation(self, project_id, scores, selected, rationale):
@@ -215,8 +221,9 @@ class Service:
         plans = self._plans(path)
         if len(plans) < 2:
             raise PipelineError("Score ideation after at least two plans exist.")
-        if selected not in plans:
-            raise PipelineError(f"Selected plan {selected} does not exist.")
+        another_pass = selected in (None, "", "none")
+        if not another_pass and selected not in plans:
+            raise PipelineError(f"Selected plan {selected} does not exist. Use none to request another ideation pass.")
         if not isinstance(scores, list) or len(scores) < len(plans):
             raise PipelineError("Score every plan.")
         cleaned = []
@@ -236,16 +243,31 @@ class Service:
                 if not 1 <= value <= 5:
                     raise PipelineError(f"Score {item['plan_id']}.{key} must be from 1 to 5.")
                 row[key] = value
-            row["total"] = sum(row[key] for key in RUBRIC)
+            row["deciding"] = sum(row[key] for key in DECIDING)
+            row["total"] = row["deciding"]
             cleaned.append(row)
         if seen != set(plans):
             raise PipelineError("Score every plan. Missing: " + ", ".join(sorted(set(plans) - seen)))
-        payload = {"selected": selected, "rationale": rationale.strip(), "scores": cleaned, "rubric": list(RUBRIC)}
+        if not another_pass:
+            chosen = next(row for row in cleaned if row["plan_id"] == selected)
+            if chosen["faithfulness"] < FAITHFULNESS_GATE:
+                raise PipelineError(
+                    "Faithfulness is a gate. A plan scored 1 or 2 has a wrong mechanism or a faked measurement and cannot be selected. "
+                    "Pass selected as none to request another ideation pass."
+                )
+        payload = {
+            "selected": None if another_pass else selected,
+            "another_pass": another_pass,
+            "rationale": rationale.strip(),
+            "scores": cleaned,
+            "rubric": list(RUBRIC),
+            "deciding": list(DECIDING),
+        }
         with file_lock(path / ".lock"):
             write_json(path / "ideation" / "scores.json", payload)
             self._event(path, "ideation_scored", True, selected=selected)
             self._count(path, "score_ideation", True)
-        return {"selected": selected, "scores": cleaned}
+        return {"selected": payload["selected"], "another_pass": another_pass, "scores": cleaned}
 
     def _plans(self, path):
         folder = path / "ideation" / "plans"
@@ -269,6 +291,8 @@ class Service:
             if not scores_path.is_file():
                 raise PipelineError("Score the ideation plans before locking.")
             scores = read_json(scores_path)
+            if not scores.get("selected"):
+                raise PipelineError("The judge requested another ideation pass. Add a plan that can be selected before locking.")
             storyboard = self._validate_storyboard(storyboard, scores["selected"])
             flat = self._flat_plan(storyboard)
             errors = check_storyboard(flat)

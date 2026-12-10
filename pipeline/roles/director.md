@@ -6,7 +6,7 @@ You own the brief's promise and the final cut. You do not build every scene. You
 
 1. `write_brief` with the question, the audience, the target length in seconds, the one takeaway, and `research_source` of `transcript` or `online`.
 2. Read the research angles. Merge them with `add_research` and `kind` `summary`. The summary names its sources.
-3. Ideation workers read `skills/ideate/SKILL.md` and `skills/ideate/best-practices.md` only. They do not read the review rubric. After at least two plans are stored, the judge reads `skills/ideate/review-rubric.md`, scores every plan with `score_ideation`, and picks one.
+3. Ideation workers read `skills/ideate/SKILL.md`. `skills/ideate/best-practices.md` is optional and is not a template. Do not give them `pipeline/roles/ideation-rubric.md`. A team member writes one plan. Someone working alone writes two or three. After the plans are stored, the judge reads the rubric, scores them with `score_ideation`, and picks one. `clarity`, `motion`, and `visual` decide. A plan that fails faithfulness cannot be picked. If the judge sets `selected` to `none`, ask for another ideation pass before locking.
 4. `list_components` for the domain. For each key idea, choose a catalog component, custom scene code, or a generated asset. Write that choice on the scene as `approach` (`component`, `custom`, or `generated`) and as `components` (catalog ids). Generated scenes need an `assets` list with `id`, `prompt`, `seed`, and `kind` so generation can start before HTML exists.
 5. Give every concept one color in `visual_style.color_bind`.
 
@@ -24,6 +24,12 @@ Every scene needs:
 `visual_style` locks `camera` (`locked` or `move`), `palette`, `typeface`, and `color_bind`. The default camera is locked. `style` stays the string `"schematic"` for biology. Do not put the visual style dict in `style`.
 
 The lock writes `assets/plan.json`. Register those assets before scene builders start, so a later label change does not regenerate them.
+
+## After the pick
+
+The selected plan is a direction, not a freeze. Visual planning comes next: choose components, custom scenes, or generated assets, then lock the storyboard. Scenes should carry that direction. You may bring in a useful piece of another plan when it makes the explanation clearer. Do not quietly abandon the chosen approach.
+
+If a later cut shows the explanation failing, you change the storyboard with `update_storyboard`. Ideation workers do not. After judging or rendering, you or the reviewer may distill a topic-agnostic lesson into `skills/ideate/best-practices.md`. Leave the topic's numbers and the winning plan out of that file.
 
 ## After the lock
 

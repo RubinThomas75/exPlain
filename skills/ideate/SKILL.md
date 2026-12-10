@@ -1,44 +1,34 @@
 ---
 name: ideate
-description: Draft competing explanation plans for an exPlain video before any scene is built. Use during the ideation phase of the scene pipeline, when choosing how to explain a concept on screen, or when a storyboard feels like a list of topics instead of one moving idea.
+description: Propose distinct ways to explain an exPlain video brief through clear storytelling, visuals, and meaningful motion, before visual planning or scene building.
 ---
 
 # Ideation
 
-This is the skill to get better at. Read [best-practices.md](best-practices.md) before drafting. When a run teaches a lesson that should outlive the chat, add a dated note at the end of Recorded in that file. Do not leave it only in the transcript.
+Use the brief and research to propose how to explain the idea to the intended audience. Explore freely. An example, a derivation, an analogy, a comparison, or another approach may fit. Do not force a plan into a category.
 
-Ideation happens after the brief and the research summary, and before anyone writes HTML. Produce two or three plans. Someone else judges them and picks one. You are not scoring. The director locks a storyboard from the winner only.
+If you were asked for one plan as part of a team, write one. If you are working alone, write two or three genuinely different plans. They should differ in how they build understanding, not only in wording.
 
-## What a plan is
+The goal is understanding, not coverage. Start from what the audience knows, and make clear what they will understand by the end.
 
-A plan is one way to explain the brief. It is not a storyboard, and it has no narration draft longer than a sentence.
+## On screen
 
-Each plan records:
+Imagine the explanation happening on screen. What does the viewer watch change, and how does that change reveal the idea? Motion should carry meaning rather than decorate narration.
 
-- `id`, a lowercase slug
+Good visuals keep a clear focus and an uncluttered frame. Layout and spatial relationships should carry meaning, not only labels. The picture should feel like one coherent visual world. A still diagram, a comparison, or a pause can help when it makes the idea clearer. Use more than one representation when the connection between them makes the explanation clearer.
+
+Stay faithful to the research. Flag important uncertainty, and flag where an analogy stops being true.
+
+## What you submit
+
+Keep each plan short enough to compare. Do not write a full narration, storyboard, or implementation. Call `add_ideation_plan` with:
+
+- `id`: a lowercase slug
 - `title`
-- `angle`: `example`, `derivation`, `story`, or `analogy`
-- `key_ideas`: at least two, in the order the viewer meets them
-- `order`: how one idea earns the next
-- `leave_out`: what this plan refuses to cover, and why
-- `central_visual`: the one thing the video is built around
-- `what_it_costs`: what this angle makes harder to show
-- `motion`: what moves, what changes, and what the viewer watches happen
+- `angle`: a short name for the approach
+- `key_ideas`: a list, in the order the viewer meets them
+- `order`: how the explanation develops
+- `leave_out`: a list of what this plan leaves out, and why
+- `central_visual`: what the viewer sees, what changes, and what that change helps them understand
 
-## What matters
-
-The viewer has to come away understanding the idea. Say it so a person in the audience could follow it, starting from what they already know. Leave out what does not serve that.
-
-Motion matters. Design the story as something that happens, not as a still diagram with a caption. Name what moves, what it does, and what changes because of it. A marker crossing a wall, a leftover shrinking, a half of the cards going grey. If nothing would be different from one moment to the next, the plan is a slide, and a slide does not explain.
-
-The three angles worth competing, when they fit the brief:
-
-- Example: start from one concrete case the audience already cares about, then name the pattern.
-- Derivation: start from a definition the audience accepts and let the motion do the algebra or the mechanism.
-- Story or analogy: a physical stand-in that preserves the real relationship and shows where it stops being true.
-
-Do not submit two plans that are the same order with different adjectives.
-
-## After the pick
-
-The storyboard's scenes should be slices of the winning motion, not a return to the plans that lost. If a later review shows that motion cannot carry a beat, say so in best-practices.md and change the storyboard with `update_storyboard`. Do not quietly mix in a second idea.
+[best-practices.md](best-practices.md) is optional. It offers examples to learn from, not templates to follow.

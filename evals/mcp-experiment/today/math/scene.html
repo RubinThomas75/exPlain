@@ -89,10 +89,12 @@ window.__seek = function (seconds) {
     cursor += PARTS[i];
   }
   const leftoverStart = 15 / 16;
-  const showLeft = index >= 2 ? (index === 2 ? phase(t, beat, dur, 0.34, 0.5) : 1) : 0;
+  const showLeft = index >= 1 ? (index === 1 ? phase(t, beat, dur, 0.55, 0.75) : 1) : 0;
+  const leftFrom = index === 1 ? (7 / 8) : leftoverStart;
+  const leftFrac = 1 - leftFrom;
   if (showLeft > 0.02) {
-    segment(leftoverStart, 1 / 16, showLeft, C.leftover);
-    const x1 = X0 + BAR_W * leftoverStart;
+    segment(leftFrom, leftFrac, showLeft, C.leftover);
+    const x1 = X0 + BAR_W * leftFrom;
     const x2 = X0 + BAR_W;
     Explain.drawPath(world, ExplainMath.bracePath(x1, x2, BAR_Y + BAR_H + 10, 16), {color: C.leftover, width: 2});
     Explain.drawText(world, {
@@ -117,12 +119,12 @@ window.__seek = function (seconds) {
     const right = axes.c2p(8, 1);
     Explain.drawLine(world, {x1: left.x, y1: left.y, x2: right.x, y2: right.y, color: C.sum, width: 2, opacity: lineP, dash: "7 6"});
     for (let n = 1; n <= 6; n++) {
-      const dotP = phase(t, beat, dur, 0.45 + n * 0.04, 0.55 + n * 0.04);
+      const dotP = phase(t, beat, dur, 0.22 + n * 0.03, 0.32 + n * 0.03);
       const at = axes.c2p(n, fn(n));
       Explain.drawCircle(world, {x: at.x, y: at.y, r: 6, fill: C.sum, opacity: dotP});
     }
     const layout = ExplainMath.layoutTex("\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}+\\cdots=1", {size: 34, color: "#FFFFFF"});
-    ExplainMath.drawEquation(world, layout, {x: 360, baseline: 200, opacity: phase(t, beat, dur, 0.62, 0.78), halo: 0});
+    ExplainMath.drawEquation(world, layout, {x: 360, baseline: 200, opacity: phase(t, beat, dur, 0.2, 0.36), halo: 0});
   } else if (index === 0) {
     const layout = ExplainMath.layoutTex("\\frac{1}{2}", {size: 54, color: C.filled});
     ExplainMath.drawEquation(world, layout, {x: 180, baseline: 210, opacity: phase(t, beat, dur, 0.55, 0.7), halo: 0});

@@ -1,0 +1,35 @@
+{
+  "setup": "mcp-single",
+  "domain": "math",
+  "started": 1796871909.127896,
+  "first_cut_at": 1796872153.8240733,
+  "first_cut_s": 244.696,
+  "cut_duration_s": 114.31,
+  "renders": [
+    {
+      "scene": "half",
+      "version": 1,
+      "render_s": 47.651,
+      "duration_s": 23.933
+    },
+    {
+      "scene": "pieces",
+      "version": 1,
+      "render_s": 47.723,
+      "duration_s": 23.867
+    },
+    {
+      "scene": "leftover",
+      "version": 1,
+      "render_s": 62.628,
+      "duration_s": 31.267
+    },
+    {
+      "scene": "approach",
+      "version": 1,
+      "render_s": 78.196,
+      "duration_s": 35.167
+    }
+  ],
+  "video": "/agent/repos/exPlain/projects/r2-math-single/cuts/cut-1/video.mp4"
+}

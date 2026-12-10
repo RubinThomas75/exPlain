@@ -158,7 +158,7 @@ def wait_job(svc, project, job, timeout=900):
 
 def run(domain):
     brief = BY_ID[domain]
-    project = f"{domain}-single"
+    project = f"r2-{domain}-single"
     svc = Service(root=Path(os.environ["EXPLAIN_PROJECTS"]))
     started = time.time()
     if (svc.root / project).exists():
@@ -170,8 +170,8 @@ def run(domain):
     first, second, selected, why = plans(domain)
     svc.add_ideation_plan(project, first)
     svc.add_ideation_plan(project, second)
-    strong = {"visual": 5, "audience": 5, "omissions": 4, "order": 5, "faithfulness": 5, "sceneability": 5, "note": "One picture."}
-    weak = {"visual": 3, "audience": 3, "omissions": 3, "order": 3, "faithfulness": 4, "sceneability": 3, "note": "Harder to see."}
+    strong = {"clarity": 5, "motion": 5, "visual": 5, "omissions": 4, "order": 5, "faithfulness": 5, "sceneability": 5, "note": "The change carries the idea."}
+    weak = {"clarity": 3, "motion": 3, "visual": 3, "omissions": 3, "order": 3, "faithfulness": 4, "sceneability": 3, "note": "Harder to follow."}
     svc.score_ideation(project, [dict(strong, plan_id=first["id"]), dict(weak, plan_id=second["id"])], selected, why)
     locked = svc.lock_storyboard(project, storyboard_for(domain))
     print("locked", locked["scenes"], locked["warnings"])

@@ -27,7 +27,7 @@ Heuristics in the result are real failures (randomness, a disabled camera call, 
 
 Use the same criteria for every setup. Score a finished scene the way `evals/rubric.md` describes: a still correct diagram is a 5, not a 9. Do not ask for a second palette, a drifting camera, or spring motion.
 
-Judging explanation plans is separate. For that, read `skills/ideate/review-rubric.md`. Do not hand that file to the people drafting the plans.
+Judging explanation plans is separate. For that, read `pipeline/roles/ideation-rubric.md`. Do not hand that file to the people drafting the plans. Clarity, motion, and visual decide. Faithfulness is a gate. If none of the plans is good enough, score them and select `none`.
 
 Review a scene when its job is done. Other scenes can still be rendering. One revision round is the default unless the director asks for another. Do not file a note on a scene you did not watch.
 

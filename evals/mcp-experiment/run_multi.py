@@ -38,7 +38,7 @@ def software_board():
 
 
 def run(domain):
-    project = f"{domain}-multi"
+    project = f"r2-{domain}-multi"
     svc = Service(root=Path(os.environ["EXPLAIN_PROJECTS"]))
     started = time.time()
     board = software_board() if domain == "software" else storyboard_for(domain)
