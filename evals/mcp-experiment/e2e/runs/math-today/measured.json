@@ -1,0 +1,23 @@
+{
+  "cell": "math-today",
+  "sessions": 1,
+  "session_ids": ["bc-35e9d64a-6155-5ac6-a6f2-33a75b86fb7e"],
+  "agent_turns": 236,
+  "model_calls": 236,
+  "turn_definition": "assistant messages in the Task transcript",
+  "model_call_definition": "the transcript has no separate provider call id, so model_calls is the same assistant-message count",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cached_tokens": null,
+  "token_reason": "The Task transcript and dashboard events contain the words input_tokens, output_tokens, and cached_tokens only inside the protocol and mark.py source. No measured integers were returned.",
+  "tool_results_in_transcript": 152,
+  "mcp_pipeline_calls": 0,
+  "picked_plan": "halving-square",
+  "export_attempts": 2,
+  "render_seconds": [255.572, 228.989],
+  "cpu_seconds": [122.752, 124.684],
+  "tts_wall_seconds": [18.712, 0.002],
+  "tts_cpu_seconds": [71.796, 0.002],
+  "duration_s": 104.867,
+  "scene_html_sha256": "23aa24081f6a70b54fe30a9ab6dbe8fa27e1208f18f4f2058c8fae07972f4e92"
+}
