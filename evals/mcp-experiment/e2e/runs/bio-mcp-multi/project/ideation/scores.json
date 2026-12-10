@@ -1,0 +1,60 @@
+{
+  "selected": "sac-plasma-cell",
+  "another_pass": false,
+  "rationale": "Selected sac-plasma-cell. Clarity, motion, and visual are each 5, and faithfulness is 5, so it clears the gate. A newcomer can repeat one path: inhaled air reaches an alveolus, oxygen drifts across a thin wet wall because its own pressure is higher in the air than in the arriving blood, and most of it binds hemoglobin inside the red cell. The cutaway keeps those three rooms in order, the cell arrives already carrying oxygen and leaves fuller, and the plasma stays lightly loaded. air-plasma-heme has the same three places and the right numbers, with faithfulness 4, and its shared dot field draws the arriving cell nearly empty, so visual is 4. three-places-one-sac shows equilibration on screen and keeps the 100 versus 104 mm Hg disagreement, with faithfulness 5, and those extra measurements bring clarity to 4 in a two-minute piece. Sceneability is 5 for all three and did not affect the pick.",
+  "scores": [
+    {
+      "plan_id": "air-plasma-heme",
+      "note": "One held cross-section puts alveolar air, plasma, and heme in that order, and the dense-to-sparse still plus the drift shows a passive crossing that ends in binding. The main risk is that one field of dots leaves only a few oxygens inside the arriving red cell, so a low partial pressure and the oxygen already bound there look like the same sparse crowd.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 4,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "three-places-one-sac",
+      "note": "The same sac shows nitrogen staying in the air, the red cell sliding from partly loaded to nearly full, and net drift fading once loose pressure catches up. The main risk is the stack of measurements \u2014 a third of the way along a three-quarter-second pass, the 100 versus 104 mm Hg disagreement, and the 0.3 versus 20 milliliter comparison \u2014 which this audience cannot hold together with the three places.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "sac-plasma-cell",
+      "note": "One cutaway keeps alveolar air, plasma, and the red cell in order, with oxygen drifting across the wall perpendicular to the blood flow while the sac stays rich and the cell arrives already holding some oxygen. The main risk is that its own pressure stays a phrase unless the dot contrast is read as partial pressure, which the plan already marks as the limit of the picture.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

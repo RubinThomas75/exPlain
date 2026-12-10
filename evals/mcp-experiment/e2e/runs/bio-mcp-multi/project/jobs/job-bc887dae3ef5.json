@@ -1,0 +1,29 @@
+{
+  "id": "job-bc887dae3ef5",
+  "kind": "render",
+  "status": "done",
+  "project_id": "e2e-bio-multi",
+  "project_dir": "/tmp/explain-e2e/e2e-bio-multi",
+  "scene_id": "bind-inside-the-cell",
+  "version": 1,
+  "version_dir": "/tmp/explain-e2e/e2e-bio-multi/scenes/bind-inside-the-cell/v001",
+  "created": 1796887319.7577088,
+  "started": 1796887319.7871234,
+  "finished": 1796887464.0835857,
+  "result": {
+    "render_seconds": 144.249,
+    "cpu_seconds": 68.984,
+    "tts_wall_seconds": 9.706,
+    "tts_cpu_seconds": 32.291,
+    "duration_s": 40.433,
+    "narration": {
+      "cached": 0,
+      "synthesized": 2,
+      "engine": "kokoro"
+    },
+    "started": 1796887319.7876337,
+    "finished": 1796887464.0835528,
+    "video": "/tmp/explain-e2e/e2e-bio-multi/scenes/bind-inside-the-cell/v001/video.mp4"
+  },
+  "error": null
+}

@@ -1,0 +1,144 @@
+{
+  "cut_id": "cut-1",
+  "scenes": [
+    {
+      "scene_id": "arrive-at-the-sac",
+      "version": 1,
+      "video": "/tmp/explain-e2e/e2e-bio-multi/scenes/arrive-at-the-sac/v001/video.mp4",
+      "duration_s": 26.133333,
+      "planned_s": 33.0,
+      "entry_state": "Empty frame. No tubes, no sac, and no labels yet. Camera locked.",
+      "exit_state": "One alveolus cutaway is held: alveolar air with nitrogen dots and oxygen dots, a continuous wet wall, plasma in a capillary, and one red blood cell in that capillary already carrying some oxygen. Camera locked. The cell is in frame and not yet the focus.",
+      "narration": "A breath does one job. Muscles pull air in through the nose or mouth and send it down a run of tubes. Those tubes warm the air and wet it. Oxygen does not enter the blood there. The air keeps going until it reaches one tiny sac, an alveolus, among many, wrapped in hair-thin vessels. Inside, the air is still mostly nitrogen, with oxygen mixed through it. The path into the blood starts at this sac."
+    },
+    {
+      "scene_id": "drift-across-the-wall",
+      "version": 1,
+      "video": "/tmp/explain-e2e/e2e-bio-multi/scenes/drift-across-the-wall/v001/video.mp4",
+      "duration_s": 38.467,
+      "planned_s": 42.0,
+      "entry_state": "The same alveolus cutaway is held: alveolar air with nitrogen dots and oxygen dots, a continuous wet wall, plasma in a capillary, and one red blood cell in that capillary already carrying some oxygen. Camera locked. No oxygen has crossed the wall yet. The cell is in frame and not yet the focus.",
+      "exit_state": "Oxygen has a net drift into the plasma while the red blood cell slides along the capillary. Nitrogen dots remain in the alveolar air. The sac is still rich in oxygen. The red blood cell is already carrying some oxygen. The wet wall is unchanged: two continuous sheets with no pores. Camera locked.",
+      "narration": "Stay with this one cut. Air fills the sac. On the far side, blood flows along a capillary. It has just arrived, low in oxygen, not empty. Between them sits a wet wall about half a micrometer thick: two thin continuous sheets, with no openings. Oxygen's own pressure is higher in the alveolar air than in that blood, so more oxygen drifts across than back. The wall does not pump it, and the crossing spends no energy. Nitrogen, most of the air, stays in the sac, and a large share of the oxygen stays too. What crosses dissolves in the wet lining, then enters the plasma."
+    },
+    {
+      "scene_id": "bind-inside-the-cell",
+      "version": 1,
+      "video": "/tmp/explain-e2e/e2e-bio-multi/scenes/bind-inside-the-cell/v001/video.mp4",
+      "duration_s": 40.433333,
+      "planned_s": 45.0,
+      "entry_state": "The same cutaway. Oxygen has a net drift into the plasma while the red blood cell slides along the capillary. The red blood cell is already carrying some oxygen. The wet wall is unchanged: two continuous sheets with no pores. Camera locked.",
+      "exit_state": "The red blood cell is leaving the capillary more fully loaded: most hemoglobin sites hold oxygen. A few oxygen dots stay free in the plasma. The sac is still rich in oxygen. Nitrogen dots remain in the alveolar air. The wet wall is still between the air and the blood. Camera locked.",
+      "narration": "The blood side is two rooms. This thin wall is not the red cell's membrane. Oxygen enters the plasma first. Only about one and a half to two percent of the oxygen in blood stays dissolved. Most diffuses onward into a red blood cell that arrived already holding some. Inside, hemoglobin binds that oxygen. Each hemoglobin can hold up to four molecules, and as the cell leaves, most of those sites are filled. Binding does not pull oxygen across the wall. Taking it out of the liquid keeps the dissolved pressure from rising, so more oxygen keeps drifting in. A few molecules stay free in the plasma, and the sac does not empty."
+    }
+  ],
+  "video": "/tmp/explain-e2e/e2e-bio-multi/cuts/cut-1/video.mp4",
+  "final_pass": {
+    "duration_s": 105.091,
+    "narration": [
+      {
+        "scene_id": "arrive-at-the-sac",
+        "narration": "A breath does one job. Muscles pull air in through the nose or mouth and send it down a run of tubes. Those tubes warm the air and wet it. Oxygen does not enter the blood there. The air keeps going until it reaches one tiny sac, an alveolus, among many, wrapped in hair-thin vessels. Inside, the air is still mostly nitrogen, with oxygen mixed through it. The path into the blood starts at this sac."
+      },
+      {
+        "scene_id": "drift-across-the-wall",
+        "narration": "Stay with this one cut. Air fills the sac. On the far side, blood flows along a capillary. It has just arrived, low in oxygen, not empty. Between them sits a wet wall about half a micrometer thick: two thin continuous sheets, with no openings. Oxygen's own pressure is higher in the alveolar air than in that blood, so more oxygen drifts across than back. The wall does not pump it, and the crossing spends no energy. Nitrogen, most of the air, stays in the sac, and a large share of the oxygen stays too. What crosses dissolves in the wet lining, then enters the plasma."
+      },
+      {
+        "scene_id": "bind-inside-the-cell",
+        "narration": "The blood side is two rooms. This thin wall is not the red cell's membrane. Oxygen enters the plasma first. Only about one and a half to two percent of the oxygen in blood stays dissolved. Most diffuses onward into a red blood cell that arrived already holding some. Inside, hemoglobin binds that oxygen. Each hemoglobin can hold up to four molecules, and as the cell leaves, most of those sites are filled. Binding does not pull oxygen across the wall. Taking it out of the liquid keeps the dissolved pressure from rising, so more oxygen keeps drifting in. A few molecules stay free in the plasma, and the sac does not empty."
+      }
+    ],
+    "boundaries": [
+      {
+        "from": "arrive-at-the-sac",
+        "to": "drift-across-the-wall",
+        "exit_state": "One alveolus cutaway is held: alveolar air with nitrogen dots and oxygen dots, a continuous wet wall, plasma in a capillary, and one red blood cell in that capillary already carrying some oxygen. Camera locked. The cell is in frame and not yet the focus.",
+        "entry_state": "The same alveolus cutaway is held: alveolar air with nitrogen dots and oxygen dots, a continuous wet wall, plasma in a capillary, and one red blood cell in that capillary already carrying some oxygen. Camera locked. No oxygen has crossed the wall yet. The cell is in frame and not yet the focus.",
+        "shared_words": [
+          "air",
+          "already",
+          "alveolar",
+          "alveolus",
+          "blood",
+          "camera",
+          "capillary",
+          "carrying",
+          "cell",
+          "continuous",
+          "cutaway",
+          "dots",
+          "focus",
+          "frame",
+          "held",
+          "locked",
+          "nitrogen",
+          "oxygen",
+          "plasma",
+          "red",
+          "some",
+          "wall",
+          "wet",
+          "yet"
+        ],
+        "flag": "linked"
+      },
+      {
+        "from": "drift-across-the-wall",
+        "to": "bind-inside-the-cell",
+        "exit_state": "Oxygen has a net drift into the plasma while the red blood cell slides along the capillary. Nitrogen dots remain in the alveolar air. The sac is still rich in oxygen. The red blood cell is already carrying some oxygen. The wet wall is unchanged: two continuous sheets with no pores. Camera locked.",
+        "entry_state": "The same cutaway. Oxygen has a net drift into the plasma while the red blood cell slides along the capillary. The red blood cell is already carrying some oxygen. The wet wall is unchanged: two continuous sheets with no pores. Camera locked.",
+        "shared_words": [
+          "along",
+          "already",
+          "blood",
+          "camera",
+          "capillary",
+          "carrying",
+          "cell",
+          "continuous",
+          "drift",
+          "locked",
+          "net",
+          "oxygen",
+          "plasma",
+          "pores",
+          "red",
+          "sheets",
+          "slides",
+          "some",
+          "two",
+          "unchanged",
+          "wall",
+          "wet",
+          "while"
+        ],
+        "flag": "linked"
+      }
+    ],
+    "pacing": [
+      {
+        "scene_id": "arrive-at-the-sac",
+        "planned_s": 33.0,
+        "actual_s": 26.133333,
+        "delta_s": -6.87,
+        "flag": "pacing"
+      },
+      {
+        "scene_id": "drift-across-the-wall",
+        "planned_s": 42.0,
+        "actual_s": 38.467,
+        "delta_s": -3.53,
+        "flag": "ok"
+      },
+      {
+        "scene_id": "bind-inside-the-cell",
+        "planned_s": 45.0,
+        "actual_s": 40.433333,
+        "delta_s": -4.57,
+        "flag": "ok"
+      }
+    ],
+    "note": "The director owns this cut. Check narration, pacing, and the boundary flags before calling it final."
+  }
+}

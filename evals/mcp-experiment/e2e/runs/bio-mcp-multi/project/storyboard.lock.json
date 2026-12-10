@@ -1,0 +1,353 @@
+{
+  "title": "Sac, plasma, then the cell",
+  "domain": "biology",
+  "style": "schematic",
+  "palette": "manim",
+  "seed": 22,
+  "voice": "af_heart",
+  "tts": "auto",
+  "concept": {
+    "claim": "Oxygen goes from inhaled air into an alveolus, diffuses across a thin wall into the blood because its own pressure is higher in the alveolar air than in the blood just arriving, and binds to hemoglobin inside the red blood cell.",
+    "unknowns": [
+      "The shared wall is about 0.5 micrometers in OpenStax and about 0.3 to 0.5 micrometers in StatPearls. The narration says about half a micrometer and means the whole wall, not the lining cell alone.",
+      "Dissolved oxygen is about 1.5 percent of transported oxygen in OpenStax and about 2 percent in the NCBI oxygen-transport chapter. The narration says about one and a half to two percent.",
+      "How many dots to draw is not a measured census. The dots stand for partial pressure and for the dissolved share, not a count of molecules."
+    ],
+    "artistic_license": [
+      "The wall is drawn thicker than life so both cell sheets can be seen.",
+      "The close-up is magnified and not to scale.",
+      "Molecule dots are enlarged, and their number is not a count.",
+      "One alveolus and one red cell stand for many.",
+      "Drift is slowed so the crossing can be watched."
+    ]
+  },
+  "visual_style": {
+    "camera": "locked",
+    "palette": "manim",
+    "typeface": "KaTeX_Main",
+    "color_bind": {
+      "oxygen": "#58C4DD",
+      "nitrogen": "#888888",
+      "wall": "#83C167",
+      "plasma": "#C7E9F1",
+      "red_cell": "#FC6255",
+      "hemoglobin": "#9A72AC",
+      "heme": "#F0AC5F"
+    }
+  },
+  "color_bind": {
+    "oxygen": "#58C4DD",
+    "nitrogen": "#888888",
+    "wall": "#83C167",
+    "plasma": "#C7E9F1",
+    "red_cell": "#FC6255",
+    "hemoglobin": "#9A72AC",
+    "heme": "#F0AC5F"
+  },
+  "license": {
+    "message": "Schematic. The wall is drawn thicker than life so both sheets can be seen. Dots stand for oxygen's pressure, not a count of molecules. The close-up is magnified and not to scale.",
+    "severity": "artistic-license"
+  },
+  "sources": [
+    {
+      "id": "openstax-22-1",
+      "claim": "Conducting airways route air and warm and humidify it. Oxygen does not enter the blood there. An alveolus is one sac about 200 micrometers in diameter. The alveolar epithelium and the capillary membrane together are about 0.5 micrometers thick."
+    },
+    {
+      "id": "openstax-22-4",
+      "claim": "Oxygen diffuses because its partial pressure is higher in alveolar air than in blood just arriving in the pulmonary capillaries. Energy is not required to move oxygen across the membranes. About 1.5 percent of the oxygen transported in blood stays dissolved, and most is carried by hemoglobin. A large share of the oxygen in a breath is still in the alveolar air afterward."
+    },
+    {
+      "id": "openstax-22-5",
+      "claim": "Oxygen that has crossed into the capillary diffuses into the red blood cell, and hemoglobin binds it. Hemoglobin is a protein inside the red cell, with four heme groups, so one hemoglobin can hold up to four oxygen molecules. Binding is reversible. On leaving the lung, saturation is generally about 95 to 99 percent, so most sites are filled, not every hemoglobin holding exactly four. Arriving red cells already carry some bound oxygen."
+    },
+    {
+      "id": "nhlbi-breathing",
+      "claim": "Breathing in is muscle work. The diaphragm moves downward and the rib muscles lift the rib cage, which draws air in. That movement of air is separate from oxygen passing into the blood."
+    },
+    {
+      "id": "nhlbi-respiratory",
+      "claim": "Oxygen from inhaled air passes through the thin walls of the alveoli into the surrounding capillaries, where red blood cells pick it up. Blood arriving at those capillaries is low in oxygen, not empty."
+    },
+    {
+      "id": "pittman-ch4",
+      "claim": "The blood-gas barrier is about 0.5 micrometers thick. About 2 percent of the oxygen in blood is dissolved in plasma and in red-cell water, and about 98 percent is bound to hemoglobin. Binding inside the red cell keeps dissolved oxygen from rising, so more oxygen can keep diffusing in."
+    },
+    {
+      "id": "statpearls-po2",
+      "claim": "The alveolar-capillary membrane is about 0.3 to 0.5 micrometers thick. Partial pressure measures oxygen dissolved in the liquid, not the oxygen bound to hemoglobin."
+    },
+    {
+      "id": "weibel-2016",
+      "claim": "The blood-gas barrier is two continuous tight cell sheets. The alveolar surface is liquid-lined, so oxygen leaves the gas, dissolves in that film, and only then diffuses through the cells."
+    },
+    {
+      "id": "libretexts-zone",
+      "claim": "The respiratory membrane is two layers of simple squamous epithelium with a shared basement membrane: type I cells on the air side and capillary endothelium on the blood side, together about 0.5 micrometers thick."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "muscles-push-oxygen",
+      "counter": "The breath is bulk flow along tubes into the sac. On the cutaway, oxygen dots wander, and the net drift is across the wall. No arrow from the muscles pushes a molecule through the sheet."
+    },
+    {
+      "id": "tubes-are-the-entry",
+      "counter": "Callouts on the tubes say they warm and wet the air. Oxygen dots stay in the air until the alveolus. None cross a tube wall."
+    },
+    {
+      "id": "wall-has-pores",
+      "counter": "The shared wall is two continuous sheets with no gaps and no channel. Oxygen does not fall through a pore."
+    },
+    {
+      "id": "wall-pumps",
+      "counter": "The wall has no pump protein and no energy mark. Molecules drift both ways, with more oxygen moving toward the blood."
+    },
+    {
+      "id": "nitrogen-pours-in",
+      "counter": "Gray nitrogen dots stay in the alveolar air. Only oxygen shows a net drift into the plasma."
+    },
+    {
+      "id": "sac-empties",
+      "counter": "At the end the sac still holds a large share of its oxygen dots. The air side never goes bare."
+    },
+    {
+      "id": "wall-is-the-red-cell",
+      "counter": "The thin wall stays between the air and the plasma. The red cell is a separate disk on the blood side. Hemoglobin sits only inside that disk, never in the wall and never loose in the plasma."
+    },
+    {
+      "id": "dissolved-is-the-load",
+      "counter": "A few oxygen dots remain free in the plasma. Most sit on hemoglobin inside the cell, so the plasma never looks as loaded as the cell."
+    },
+    {
+      "id": "hemoglobin-pulls",
+      "counter": "Hemoglobin and its four sites stay inside the red cell. They never reach into the alveolus. Binding is shown only after oxygen is already in the cell."
+    },
+    {
+      "id": "cell-arrives-empty",
+      "counter": "The red cell enters the capillary already carrying some oxygen on hemoglobin. Leaving, most of the four sites are filled. The picture does not claim that every hemoglobin holds exactly four."
+    }
+  ],
+  "principles": [
+    "Breathing moves air in bulk. It does not push oxygen across the alveolar wall.",
+    "The tubes warm and moisten air. Oxygen enters the blood at the alveolus.",
+    "Oxygen diffuses because its own partial pressure is higher in alveolar air than in the blood just arriving. The wall does not pump it, and the crossing spends no cellular energy.",
+    "The barrier is a wet sheet about half a micrometer thick, two continuous cell layers with no pores. It is not the red cell's membrane.",
+    "Oxygen enters the plasma first. About 1.5 to 2 percent stays dissolved. Most diffuses into the red blood cell.",
+    "Hemoglobin inside the red cell can hold up to four oxygen molecules. On leaving the lung most sites are filled. Binding does not pull oxygen across the wall. It keeps dissolved oxygen from rising, so diffusion continues.",
+    "The red cell arrives already carrying some oxygen. Nitrogen stays in the sac, and the sac does not empty."
+  ],
+  "objectives": [
+    "Follow a breath only far enough to see that the tubes deliver air to one alveolus and do not pass oxygen into the blood.",
+    "See oxygen drift across a thin wet wall into plasma because its own pressure is higher in the alveolar air than in the arriving blood, while nitrogen stays in the sac.",
+    "Keep alveolar air, plasma, and the red blood cell in that order, and see that the thin wall is not the red cell's membrane.",
+    "See hemoglobin inside the red cell bind oxygen, up to four molecules, with most sites filled as the cell leaves and a small share still dissolved."
+  ],
+  "scale": {
+    "cellMicrometers": 200,
+    "cellWorldUnits": 500
+  },
+  "time_scale": {
+    "mode": "slowed",
+    "detail": "molecular drift is slowed"
+  },
+  "scenes": [
+    {
+      "id": "arrive-at-the-sac",
+      "purpose": "Show that a breath only delivers air, that the tubes warm and wet it without passing oxygen into the blood, and that the path into the blood starts in one alveolus.",
+      "narration": "A breath does one job. Muscles pull air in through the nose or mouth and send it down a run of tubes. Those tubes warm the air and wet it. Oxygen does not enter the blood there. The air keeps going until it reaches one tiny sac, an alveolus, among many, wrapped in hair-thin vessels. Inside, the air is still mostly nitrogen, with oxygen mixed through it. The path into the blood starts at this sac.",
+      "duration_s": 33.0,
+      "entry_state": "Empty frame. No tubes, no sac, and no labels yet. Camera locked.",
+      "exit_state": "One alveolus cutaway is held: alveolar air with nitrogen dots and oxygen dots, a continuous wet wall, plasma in a capillary, and one red blood cell in that capillary already carrying some oxygen. Camera locked. The cell is in frame and not yet the focus.",
+      "approach": "custom",
+      "components": [
+        "camera",
+        "caption",
+        "callout",
+        "cornerStow",
+        "brownianField",
+        "scaleBar",
+        "timeScale",
+        "licenseNote"
+      ],
+      "visual_notes": "Camera stays locked. Draw one unlabeled route from nose or mouth into a sac, not a named list of tubes. Park that route with cornerStow when the cutaway takes the frame. Use a scale bar for the whole alveolus, about 200 micrometers, only while the whole sac is the subject, then remove it. Nitrogen dots outnumber oxygen dots, and both stay in the air. Do not draw oxygen crossing a tube wall. Do not draw a second gas.",
+      "beats": [
+        {
+          "id": "breath-delivers",
+          "narration": "A breath does one job. Muscles pull air in through the nose or mouth and send it down a run of tubes. Those tubes warm the air and wet it. Oxygen does not enter the blood there.",
+          "takeaway": "Muscles and tubes only deliver air. Oxygen does not enter the blood in those tubes.",
+          "duration_s": 16,
+          "components": [
+            "camera",
+            "caption",
+            "callout",
+            "timeScale",
+            "licenseNote"
+          ],
+          "source_ids": [
+            "openstax-22-1",
+            "nhlbi-breathing"
+          ]
+        },
+        {
+          "id": "one-alveolus",
+          "narration": "The air keeps going until it reaches one tiny sac, an alveolus, among many, wrapped in hair-thin vessels. Inside, the air is still mostly nitrogen, with oxygen mixed through it. The path into the blood starts at this sac.",
+          "takeaway": "Inhaled air arrives in one alveolus, still mostly nitrogen, with oxygen mixed through it.",
+          "duration_s": 17,
+          "components": [
+            "camera",
+            "caption",
+            "callout",
+            "cornerStow",
+            "brownianField",
+            "scaleBar",
+            "timeScale",
+            "licenseNote"
+          ],
+          "source_ids": [
+            "openstax-22-1",
+            "nhlbi-respiratory"
+          ]
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "drift-across-the-wall",
+      "purpose": "Hold one cutaway and show oxygen drifting across a thin wet wall into plasma because its own pressure is higher in the alveolar air, while nitrogen and a large share of the oxygen stay in the sac and the wall does not pump.",
+      "narration": "Stay with this one cut. Air fills the sac. On the far side, blood flows along a capillary. It has just arrived, low in oxygen, not empty. Between them sits a wet wall about half a micrometer thick: two thin continuous sheets, with no openings. Oxygen's own pressure is higher in the alveolar air than in that blood, so more oxygen drifts across than back. The wall does not pump it, and the crossing spends no energy. Nitrogen, most of the air, stays in the sac, and a large share of the oxygen stays too. What crosses dissolves in the wet lining, then enters the plasma.",
+      "duration_s": 42.0,
+      "entry_state": "The same alveolus cutaway is held: alveolar air with nitrogen dots and oxygen dots, a continuous wet wall, plasma in a capillary, and one red blood cell in that capillary already carrying some oxygen. Camera locked. No oxygen has crossed the wall yet. The cell is in frame and not yet the focus.",
+      "exit_state": "Oxygen has a net drift into the plasma while the red blood cell slides along the capillary. Nitrogen dots remain in the alveolar air. The sac is still rich in oxygen. The red blood cell is already carrying some oxygen. The wet wall is unchanged: two continuous sheets with no pores. Camera locked.",
+      "approach": "custom",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "highlight",
+        "callout",
+        "caption",
+        "licenseNote",
+        "timeScale"
+      ],
+      "visual_notes": "Keep the camera locked on this cutaway for the whole scene. Draw the wall as two membraneBilayer sheets with empty gaps and no channel. The sheets stand for the alveolar lining and the capillary lining, thickened so both are visible. The spoken thickness is the whole wall, about half a micrometer. The close-up is magnified and not to scale, so do not put a measurement bar on the thickened wall. Oxygen dots show a net drift into the plasma, perpendicular to the blood flow. Nitrogen dots stay in the sac. A large share of the oxygen dots stay in the sac. Individual dots may wander back. No pores, no pump, no second gas. Show timeScale as slowed and keep the license note on screen.",
+      "beats": [
+        {
+          "id": "the-wet-wall",
+          "narration": "Stay with this one cut. Air fills the sac. On the far side, blood flows along a capillary. It has just arrived, low in oxygen, not empty. Between them sits a wet wall about half a micrometer thick: two thin continuous sheets, with no openings.",
+          "takeaway": "One cutaway holds alveolar air, a wet wall about half a micrometer thick, and blood that arrived low in oxygen, not empty.",
+          "duration_s": 18,
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "callout",
+            "caption",
+            "licenseNote",
+            "timeScale"
+          ],
+          "source_ids": [
+            "openstax-22-1",
+            "nhlbi-respiratory",
+            "statpearls-po2",
+            "weibel-2016",
+            "libretexts-zone"
+          ]
+        },
+        {
+          "id": "net-drift",
+          "narration": "Oxygen's own pressure is higher in the alveolar air than in that blood, so more oxygen drifts across than back. The wall does not pump it, and the crossing spends no energy. Nitrogen, most of the air, stays in the sac, and a large share of the oxygen stays too. What crosses dissolves in the wet lining, then enters the plasma.",
+          "takeaway": "Oxygen drifts across because its own pressure is higher in the sac. The wall does not pump it. Nitrogen stays, and what crosses enters the plasma.",
+          "duration_s": 24,
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "highlight",
+            "callout",
+            "caption",
+            "timeScale",
+            "licenseNote"
+          ],
+          "source_ids": [
+            "openstax-22-4",
+            "pittman-ch4",
+            "weibel-2016"
+          ]
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "bind-inside-the-cell",
+      "purpose": "Show that the wall is not the red cell's membrane, that only a small share of oxygen stays dissolved in plasma, and that hemoglobin inside the cell binds the rest without pulling it across the wall.",
+      "narration": "The blood side is two rooms. This thin wall is not the red cell's membrane. Oxygen enters the plasma first. Only about one and a half to two percent of the oxygen in blood stays dissolved. Most diffuses onward into a red blood cell that arrived already holding some. Inside, hemoglobin binds that oxygen. Each hemoglobin can hold up to four molecules, and as the cell leaves, most of those sites are filled. Binding does not pull oxygen across the wall. Taking it out of the liquid keeps the dissolved pressure from rising, so more oxygen keeps drifting in. A few molecules stay free in the plasma, and the sac does not empty.",
+      "duration_s": 45.0,
+      "entry_state": "The same cutaway. Oxygen has a net drift into the plasma while the red blood cell slides along the capillary. The red blood cell is already carrying some oxygen. The wet wall is unchanged: two continuous sheets with no pores. Camera locked.",
+      "exit_state": "The red blood cell is leaving the capillary more fully loaded: most hemoglobin sites hold oxygen. A few oxygen dots stay free in the plasma. The sac is still rich in oxygen. Nitrogen dots remain in the alveolar air. The wet wall is still between the air and the blood. Camera locked.",
+      "approach": "custom",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "proteinBlob",
+        "bindingEvent",
+        "brownianField",
+        "highlight",
+        "caption",
+        "callout",
+        "licenseNote",
+        "timeScale"
+      ],
+      "visual_notes": "Same locked cutaway. The red cell is a disk with no nucleus, so do not use cellCrossSection. Do not use ligand: its kinds are sodium, potassium, ATP, and phosphate, not oxygen. Hemoglobin is a proteinBlob only inside the disk, with four heme sites. bindingEvent attaches oxygen only after it is inside the cell. Some sites are already filled when the cell enters. As it leaves, most sites are filled, not every site on every molecule. A few oxygen dots remain free in the plasma. The wall does not move and gains no pores. The sac does not empty. Keep the license note and the slowed time scale on screen.",
+      "beats": [
+        {
+          "id": "plasma-then-cell",
+          "narration": "The blood side is two rooms. This thin wall is not the red cell's membrane. Oxygen enters the plasma first. Only about one and a half to two percent of the oxygen in blood stays dissolved. Most diffuses onward into a red blood cell that arrived already holding some.",
+          "takeaway": "The thin wall is not the red cell's membrane. Oxygen enters plasma first, and only about 1.5 to 2 percent stays dissolved.",
+          "duration_s": 20,
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "brownianField",
+            "highlight",
+            "caption",
+            "callout",
+            "licenseNote",
+            "timeScale"
+          ],
+          "source_ids": [
+            "openstax-22-4",
+            "openstax-22-5",
+            "pittman-ch4",
+            "nhlbi-respiratory"
+          ]
+        },
+        {
+          "id": "onto-hemoglobin",
+          "narration": "Inside, hemoglobin binds that oxygen. Each hemoglobin can hold up to four molecules, and as the cell leaves, most of those sites are filled. Binding does not pull oxygen across the wall. Taking it out of the liquid keeps the dissolved pressure from rising, so more oxygen keeps drifting in. A few molecules stay free in the plasma, and the sac does not empty.",
+          "takeaway": "Hemoglobin inside the cell binds oxygen, up to four molecules, with most sites filled on the way out. Binding does not pull oxygen across the wall.",
+          "duration_s": 25,
+          "components": [
+            "camera",
+            "membraneBilayer",
+            "proteinBlob",
+            "bindingEvent",
+            "brownianField",
+            "highlight",
+            "caption",
+            "callout",
+            "licenseNote",
+            "timeScale"
+          ],
+          "source_ids": [
+            "openstax-22-5",
+            "pittman-ch4",
+            "statpearls-po2"
+          ]
+        }
+      ],
+      "assets": []
+    }
+  ],
+  "selected_plan": "sac-plasma-cell"
+}

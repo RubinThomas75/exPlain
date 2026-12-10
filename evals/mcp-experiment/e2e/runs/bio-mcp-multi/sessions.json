@@ -1,0 +1,24 @@
+{
+  "cell": "bio-mcp-multi",
+  "summary": {"id": "bc-2fa14344-0cc1-53fd-a6c9-37e7cf38855b", "name": "Merge bio research summary", "done": true},
+  "research": [
+    {"angle": "core-definition", "id": "bc-b7ec7280-127e-5148-b610-ac41bb403c0b", "name": "Bio research core definition", "done": true},
+    {"angle": "mechanism-in-steps", "id": "bc-f31a30a4-7236-50b6-8f52-ee49a51dd1cc", "name": "Bio research mechanism steps", "done": true},
+    {"angle": "misconceptions", "id": "bc-1a9fb68b-4fe4-508d-a53d-e91e000a126f", "name": "Bio research misconceptions", "done": true},
+    {"angle": "visual-analogies", "id": "bc-0f286162-6cce-503b-8ed9-e6894e3256b7", "name": "Bio research visual analogies", "done": true},
+    {"angle": "fact-check", "id": "bc-ebed8e1b-72cf-5543-b951-63c9da98aec8", "name": "Bio research fact check", "done": true}
+  ],
+  "judge": {"id": "bc-bc77b3d9-f189-50e6-8a4c-5cb88ce29317", "name": "Judge bio ideation plans", "selected": "sac-plasma-cell", "done": true},
+  "director": {"id": "bc-e66eaa6a-e3da-5724-a0f4-38b47f13f9f2", "name": "Lock bio multi storyboard", "done": true},
+  "reviewer": {"id": "bc-097ba07b-7f7a-57ba-b5fb-219a4130ed03", "name": "Review bio multi cut"},
+  "builders": [
+    {"scene": "arrive-at-the-sac", "id": "bc-602d6c74-42ce-53b7-a35c-b731cc62c914", "name": "Build arrive-at-the-sac", "done": true, "version": 1, "duration_s": 26.133},
+    {"scene": "drift-across-the-wall", "id": "bc-f87e410a-d795-59b7-82cc-fe68d8e1df2b", "name": "Build drift-across-the-wall", "done": true, "version": 1, "duration_s": 38.467},
+    {"scene": "bind-inside-the-cell", "id": "bc-22ddfea6-74a8-5897-93a4-15fc46fd3ca6", "name": "Build bind-inside-the-cell", "done": true, "version": 1, "duration_s": 40.433}
+  ],
+  "ideation": [
+    {"id": "bc-82f44114-b879-524f-9428-d3f2faec7449", "name": "Bio ideation plan one", "plan": "air-plasma-heme", "done": true},
+    {"id": "bc-3f4ed5cf-a7af-5a68-93dd-89094c10b35f", "name": "Bio ideation plan two", "plan": "three-places-one-sac", "done": true},
+    {"id": "bc-4fcbe3eb-d20f-5edc-ba2a-16f3514e806a", "name": "Bio ideation plan three", "plan": "sac-plasma-cell", "done": true}
+  ]
+}

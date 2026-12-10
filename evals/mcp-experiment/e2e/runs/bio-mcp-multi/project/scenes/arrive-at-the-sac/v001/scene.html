@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>exPlain scene</title>
+<style>
+  html, body { margin: 0; background: #000; color: #fff; }
+  svg { display: block; width: 1280px; height: 720px; background: #000; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .control button { font: 600 14px "Latin Modern Roman", "Times New Roman", serif; background: #fff; color: #000; border: 0; border-radius: 4px; padding: 7px 12px; }
+  .control input { width: 100%; }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px "Latin Modern Roman", "Times New Roman", serif; }
+</style>
+<!--EXPLAIN_COMPONENTS shared biology-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="Scene">
+  <rect id="bg" width="1280" height="720" fill="#000000"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+function assetURL(id, seconds) {
+  const asset = (timeline.assets || []).find((item) => item.id === id);
+  if (!asset) return "";
+  if (asset.kind === "clip") {
+    const index = Math.min(asset.count - 1, Math.max(0, Math.floor((seconds || 0) * (asset.fps || 30))));
+    return asset.prefix + String(index + 1).padStart(6, "0") + ".png";
+  }
+  return asset.href || "";
+}
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const t = seconds;
+  const index = clock.index;
+  const beat = clock.beat;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", "#000000");
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+  const theme = Explain.palette(timeline.palette || "manim");
+  const color = timeline.color_bind;
+  const seed = timeline.seed;
+
+  function spanOf(id) {
+    const item = timeline.beats.find((entry) => entry.id === id);
+    const fps = timeline.fps || 30;
+    const dur = item.frames ? item.frames / fps : item.duration_s;
+    const start = item.start || 0;
+    return { start, dur, end: start + dur };
+  }
+
+  function at(span, frac) {
+    return span.start + span.dur * frac;
+  }
+
+  const breath = spanOf("breath-delivers");
+  const alveolus = spanOf("one-alveolus");
+
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+
+  const routeBox = { cx: 640, cy: 372, w: 980, h: 640 };
+  const stowStart = at(alveolus, 0.18);
+  const stow = Explain.cornerStow(t, stowStart, routeBox, {
+    runTime: 1.45,
+    scale: 0.14,
+    corner: "topLeft",
+    margin: 18,
+  });
+
+  const chrome = Explain.play(t, 0.45, 0.85);
+  const trunkReveal = Explain.play(t, at(breath, 0.035), breath.dur * 0.11);
+  const splitReveal = Explain.play(t, at(breath, 0.18), breath.dur * 0.11);
+  const termReveal = Explain.play(t, at(breath, 0.32), breath.dur * 0.12);
+  const muscle = Explain.play(t, at(breath, 0.14), breath.dur * 0.16);
+  const body = Explain.play(t, at(breath, 0.11), breath.dur * 0.08);
+  const beat1Labels = 1 - Explain.play(t, alveolus.start, 0.45);
+  const labelFade = beat1Labels * (1 - Explain.play(t, stowStart - 0.1, 0.35));
+
+  const sacIn = Explain.play(t, at(alveolus, 0.2), 1.15);
+  const sacOut = Explain.play(t, at(alveolus, 0.52), 1.05);
+  const sacOpacity = sacIn * (1 - sacOut);
+  const cutOpacity = Explain.play(t, at(alveolus, 0.56), 1.2);
+
+  const SAC = { x: 640, y: 300, r: 250 };
+  const clusters = [
+    { x: 392, y: 498, chosen: false },
+    { x: 548, y: 524, chosen: true },
+    { x: 732, y: 524, chosen: false },
+    { x: 888, y: 498, chosen: false },
+  ];
+  const chosen = clusters[1];
+  const petal = [
+    { x: 0, y: -15 },
+    { x: -14, y: 11 },
+    { x: 14, y: 11 },
+  ];
+  const dotPath = [
+    { x: 640, y: 150 },
+    { x: 640, y: 268 },
+    { x: 478, y: 372 },
+    { x: 548, y: 492 },
+  ];
+  const dotHomes = [
+    { x: -2, y: -6 },
+    { x: -13, y: 8 },
+    { x: 12, y: 7 },
+    { x: -5, y: 16 },
+    { x: 15, y: -4 },
+    { x: 3, y: -14 },
+  ];
+
+  function spreadHomes(count, region, salt) {
+    const homes = [];
+    for (let i = 0; i < count; i++) {
+      const found = ExplainBiology.scatterHomes(seed + salt * 100 + i * 13, 1, region);
+      if (found[0]) homes.push(found[0]);
+    }
+    return homes;
+  }
+
+  function callout(parent, text, anchor, place, opacity, gap) {
+    if (!(opacity > 0.02)) return;
+    const geometry = Explain.calloutGeometry({
+      text,
+      anchor,
+      place,
+      gap: gap == null ? 16 : gap,
+      maxWords: 3,
+    });
+    Explain.drawCallout(parent, geometry, {
+      color: theme.text,
+      leader: theme.light,
+      opacity,
+      size: 22,
+      font: Explain.TYPE.label,
+      halo: 0,
+    });
+  }
+
+  function drawTube(parent, points, reveal) {
+    if (!(reveal > 0.02)) return;
+    const d = Explain.polylinePath(points);
+    const dash = Explain.strokeReveal(Explain.polylineLength(points), reveal);
+    Explain.drawPath(parent, d, {
+      color: theme.text,
+      width: 22,
+      opacity: 1,
+      dash: dash.dasharray,
+      offset: dash.dashoffset,
+    });
+    Explain.drawPath(parent, d, {
+      color: theme.bg,
+      width: 12,
+      opacity: 1,
+      dash: dash.dasharray,
+      offset: dash.dashoffset,
+    });
+  }
+
+  function drawLoops(parent, cx, cy, radius, count, rx, ry, opacity, start) {
+    if (!(opacity > 0.02)) return;
+    let drawn = 0;
+    for (let i = 0; i < count; i++) {
+      const ang = -Math.PI / 2 + (i / count) * Math.PI * 2;
+      if (count > 6 && Math.sin(ang) > 0.72) continue;
+      const shown = Explain.laggedStart(t, drawn, start, 0.55, 0.12);
+      drawn += 1;
+      const vx = cx + Math.cos(ang) * radius;
+      const vy = cy + Math.sin(ang) * radius;
+      Explain.svg(parent, "ellipse", {
+        cx: vx,
+        cy: vy,
+        rx,
+        ry,
+        fill: "none",
+        stroke: color.red_cell,
+        "stroke-width": 1.4,
+        opacity: Explain.num(opacity * shown),
+        transform: `rotate(${Explain.num((ang * 180) / Math.PI)} ${Explain.num(vx)} ${Explain.num(vy)})`,
+      });
+    }
+  }
+
+  const route = Explain.svg(world, "g", {});
+  route.setAttribute("transform", Explain.cornerStowTransform(stow, routeBox));
+
+  if (body > 0.02) {
+    const yBase = Explain.lerp(608, 646, muscle);
+    const bow = Explain.lerp(-52, 8, muscle);
+    Explain.drawPath(
+      route,
+      `M 330 ${Explain.num(yBase)} Q 640 ${Explain.num(yBase + bow)} 950 ${Explain.num(yBase)}`,
+      { color: theme.secondary, width: Explain.STROKE.outline, opacity: body },
+    );
+    for (const side of [-1, 1]) {
+      const x = 640 + side * Explain.lerp(308, 338, muscle);
+      const y0 = Explain.lerp(168, 146, muscle);
+      const y1 = Explain.lerp(552, 528, muscle);
+      const bowX = side * Explain.lerp(52, 72, muscle);
+      const mid = (y0 + y1) / 2;
+      Explain.drawPath(
+        route,
+        `M ${Explain.num(x)} ${Explain.num(y0)} Q ${Explain.num(x + bowX)} ${Explain.num(mid)} ${Explain.num(x)} ${Explain.num(y1)}`,
+        { color: theme.secondary, width: Explain.STROKE.outline, opacity: body },
+      );
+    }
+    if (muscle > 0.2) {
+      const tipY = yBase + bow * 0.55 + 28;
+      const tailY = tipY - 26;
+      Explain.drawLine(route, {
+        x1: 640, y1: tailY, x2: 640, y2: tipY,
+        color: theme.text, width: 2.2, opacity: body * Math.min(1, (muscle - 0.2) / 0.35),
+      });
+      Explain.drawPath(route, Explain.arrowHeadPath(640, tailY, 640, tipY, 9), {
+        fill: theme.text,
+        color: theme.text,
+        width: 1,
+        opacity: body * Math.min(1, (muscle - 0.2) / 0.35),
+      });
+    }
+  }
+
+  if (trunkReveal > 0.02) {
+    Explain.svg(route, "ellipse", {
+      cx: 640, cy: 112, rx: 30, ry: 16,
+      fill: "none",
+      stroke: theme.text,
+      "stroke-width": 2.4,
+      opacity: Explain.num(trunkReveal),
+    });
+    drawTube(route, [{ x: 640, y: 132 }, { x: 640, y: 268 }], trunkReveal);
+    drawTube(route, [{ x: 640, y: 268 }, { x: 478, y: 372 }], splitReveal);
+    drawTube(route, [{ x: 640, y: 268 }, { x: 802, y: 372 }], splitReveal);
+    drawTube(route, [{ x: 478, y: 372 }, { x: 392, y: 468 }], termReveal);
+    drawTube(route, [{ x: 478, y: 372 }, { x: 548, y: 492 }], termReveal);
+    drawTube(route, [{ x: 802, y: 372 }, { x: 732, y: 492 }], termReveal);
+    drawTube(route, [{ x: 802, y: 372 }, { x: 888, y: 468 }], termReveal);
+  }
+
+  const pulse = Explain.indicate(t, at(alveolus, 0.03), 1.15);
+  clusters.forEach((cluster, index) => {
+    const shown = Explain.laggedStart(t, index, at(breath, 0.36), breath.dur * 0.1, 0.16);
+    if (!(shown > 0.02)) return;
+    const group = Explain.svg(route, "g", { opacity: Explain.num(shown) });
+    if (cluster.chosen) {
+      group.setAttribute(
+        "transform",
+        `translate(${cluster.x} ${cluster.y}) scale(${Explain.num(pulse.scale)}) translate(${-cluster.x} ${-cluster.y})`,
+      );
+    }
+    for (const spot of petal) {
+      Explain.svg(group, "ellipse", {
+        cx: cluster.x + spot.x,
+        cy: cluster.y + spot.y,
+        rx: cluster.chosen ? 16 : 14,
+        ry: cluster.chosen ? 16 : 14,
+        fill: theme.bg,
+        stroke: theme.text,
+        "stroke-width": cluster.chosen ? 2.4 : 2,
+      });
+    }
+    if (cluster.chosen && pulse.mix > 0.02) {
+      Explain.drawCircle(group, {
+        x: cluster.x,
+        y: cluster.y,
+        r: 40,
+        fill: "none",
+        stroke: color.oxygen,
+        width: 2,
+        opacity: pulse.mix,
+      });
+    }
+  });
+
+  const smallVesselOpacity = Explain.play(t, at(alveolus, 0.05), 0.8) * (1 - Explain.play(t, stowStart, 0.3));
+  for (const cluster of clusters) {
+    drawLoops(
+      route,
+      cluster.x,
+      cluster.y,
+      cluster.chosen ? 46 : 40,
+      4,
+      12,
+      5.5,
+      smallVesselOpacity * (cluster.chosen ? 1 : 0.55),
+      at(alveolus, 0.05),
+    );
+  }
+
+  const flowStart = at(breath, 0.34);
+  const flowDur = breath.dur * 0.22;
+  for (let i = 0; i < dotHomes.length; i++) {
+    const u = Explain.play(t, flowStart + i * breath.dur * 0.028, flowDur);
+    if (!(u > 0.015)) continue;
+    const along = Explain.pointAlongPolyline(dotPath, Math.min(1, u / 0.86));
+    const settle = Explain.smooth(Explain.progress(u, 0.86, 1));
+    const home = dotHomes[i];
+    Explain.drawCircle(route, {
+      x: Explain.lerp(along.x, chosen.x + home.x, settle),
+      y: Explain.lerp(along.y, chosen.y + home.y, settle),
+      r: 4.2,
+      fill: color.oxygen,
+      opacity: 1,
+    });
+  }
+
+  const nose = Explain.play(t, at(breath, 0.08), 0.45) * (1 - Explain.play(t, at(breath, 0.36), 0.4)) * labelFade;
+  const pull = Explain.play(t, at(breath, 0.16), 0.4) * (1 - Explain.play(t, at(breath, 0.5), 0.4)) * labelFade;
+  const warm = Explain.play(t, at(breath, 0.56), 0.55) * labelFade;
+  const stays = Explain.play(t, at(breath, 0.74), 0.5) * labelFade;
+  callout(route, "nose or mouth", { x: 678, y: 112 }, "right", nose, 12);
+  callout(route, "pulls air", { x: 860, y: 630 }, "right", pull, 14);
+  callout(route, "warms air", { x: 640, y: 196 }, "left", warm, 18);
+  callout(route, "wets air", { x: 500, y: 372 }, "left", warm, 16);
+  callout(route, "not into blood", { x: chosen.x, y: chosen.y + 26 }, "below", stays, 6);
+
+  const alveolusLabel = Explain.play(t, at(alveolus, 0.04), 0.4) * (1 - Explain.play(t, stowStart - 0.05, 0.3));
+  const vesselLabel = Explain.hold(t, at(alveolus, 0.08), stowStart, 0.18);
+  callout(route, "alveolus", { x: chosen.x, y: chosen.y - 34 }, "above", alveolusLabel, 10);
+  callout(route, "hair-thin vessels", { x: chosen.x, y: chosen.y + 34 }, "below", vesselLabel, 8);
+
+  if (sacOpacity > 0.02) {
+    const sac = Explain.svg(world, "g", { opacity: Explain.num(sacOpacity) });
+    Explain.drawCircle(sac, {
+      x: SAC.x, y: SAC.y, r: SAC.r,
+      fill: theme.bg, stroke: theme.text, width: 2.6,
+    });
+    drawLoops(sac, SAC.x, SAC.y, SAC.r + 22, 8, 26, 9, 1, at(alveolus, 0.22));
+    const sacRegion = {
+      x: SAC.x - 190,
+      y: SAC.y - 190,
+      w: 380,
+      h: 380,
+      inside(x, y) {
+        return ExplainBiology.ellipseContains(SAC.x, SAC.y, 168, 168, x, y);
+      },
+    };
+    const nHomes = spreadHomes(18, sacRegion, 1);
+    const oHomes = spreadHomes(6, sacRegion, 2);
+    const nitrogen = ExplainBiology.brownianField({
+      homes: nHomes, seed, t, radius: 10, timeScale: 0.28, tag: "n2-sac",
+    });
+    const oxygen = ExplainBiology.brownianField({
+      homes: oHomes, seed, t, radius: 10, timeScale: 0.28, tag: "o2-sac",
+    });
+    for (const dot of nitrogen) {
+      Explain.drawCircle(sac, { x: dot.x, y: dot.y, r: 7, fill: color.nitrogen });
+    }
+    for (const dot of oxygen) {
+      Explain.drawCircle(sac, { x: dot.x, y: dot.y, r: 8, fill: color.oxygen });
+    }
+    callout(sac, "one alveolus", { x: SAC.x + SAC.r - 10, y: SAC.y - 80 }, "right", 1 - cutOpacity, 16);
+  }
+
+  if (sacOpacity > 0.04) {
+    const bar = Explain.scaleBar({
+      zoom: 1,
+      micrometersPerWorldUnit: 200 / 500,
+      targetPx: 130,
+      unit: "µm",
+    });
+    const barLayer = Explain.svg(screen, "g", { opacity: Explain.num(sacOpacity) });
+    Explain.drawScaleBar(barLayer, bar, {
+      x: SAC.x + bar.px / 2,
+      y: SAC.y + SAC.r + 34,
+      color: theme.scale,
+      halo: 0,
+    });
+  }
+
+  if (cutOpacity > 0.02) {
+    const cut = Explain.svg(world, "g", { opacity: Explain.num(cutOpacity) });
+    const wallX = 600;
+    const wallLength = 840;
+    const left = wallX - wallLength / 2;
+    Explain.svg(cut, "rect", {
+      x: left,
+      y: 292,
+      width: wallLength,
+      height: 20,
+      rx: 8,
+      fill: color.plasma,
+      opacity: 0.9,
+    });
+    Explain.svg(cut, "rect", {
+      x: left,
+      y: 368,
+      width: wallLength,
+      height: 64,
+      fill: color.wall,
+      opacity: 0.2,
+    });
+    const upper = ExplainBiology.membraneBilayer({
+      x: wallX, y: 332, length: wallLength, thickness: 40, lipids: 26, seed, t, gaps: [],
+    });
+    const lower = ExplainBiology.membraneBilayer({
+      x: wallX, y: 468, length: wallLength, thickness: 40, lipids: 26, seed, t, gaps: [],
+    });
+    ExplainBiology.drawMembrane(cut, upper, { head: color.wall, tail: theme.dim, opacity: 1 });
+    ExplainBiology.drawMembrane(cut, lower, { head: color.wall, tail: theme.dim, opacity: 1 });
+    Explain.svg(cut, "rect", {
+      x: left,
+      y: 500,
+      width: wallLength,
+      height: 104,
+      fill: color.plasma,
+      opacity: 0.62,
+    });
+    Explain.drawLine(cut, {
+      x1: left, y1: 604, x2: left + wallLength, y2: 604,
+      color: theme.dim, width: 1.6, opacity: 0.85,
+    });
+
+    const airRegion = { x: 340, y: 158, w: 620, h: 108 };
+    const airHomesN = spreadHomes(14, airRegion, 3);
+    const airHomesO = spreadHomes(5, airRegion, 4);
+    const airN = ExplainBiology.brownianField({
+      homes: airHomesN, seed, t, radius: 7, timeScale: 0.26, tag: "n2-air",
+    });
+    const airO = ExplainBiology.brownianField({
+      homes: airHomesO, seed, t, radius: 7, timeScale: 0.26, tag: "o2-air",
+    });
+    for (const dot of airN) Explain.drawCircle(cut, { x: dot.x, y: dot.y, r: 6, fill: color.nitrogen });
+    for (const dot of airO) Explain.drawCircle(cut, { x: dot.x, y: dot.y, r: 6.5, fill: color.oxygen });
+
+    const cell = { x: 860, y: 552 };
+    Explain.svg(cut, "ellipse", {
+      cx: cell.x, cy: cell.y, rx: 62, ry: 25,
+      fill: color.red_cell,
+    });
+    Explain.svg(cut, "ellipse", {
+      cx: cell.x, cy: cell.y, rx: 22, ry: 8,
+      fill: theme.bg, opacity: 0.38,
+    });
+    const carried = [
+      { x: cell.x - 16, y: cell.y - 1 },
+      { x: cell.x + 2, y: cell.y - 6 },
+      { x: cell.x + 18, y: cell.y + 4 },
+    ];
+    for (const dot of carried) {
+      Explain.drawCircle(cut, { x: dot.x, y: dot.y, r: 4.6, fill: color.oxygen });
+    }
+
+    const labels = Explain.play(t, at(alveolus, 0.68), 0.65);
+    callout(cut, "alveolar air", { x: 360, y: 210 }, "left", labels, 12);
+    callout(cut, "wet wall", { x: left + wallLength, y: 400 }, "right", labels, 16);
+    callout(cut, "plasma", { x: left + 70, y: 552 }, "left", labels, 10);
+  }
+
+  world.append(route);
+
+  const layout = Explain.composition(beat.id === "one-alveolus" ? "bottomCenter" : "pictureOnly");
+  if (layout.caption) {
+    let captionText = "";
+    let captionOpacity = 0;
+    const sizeLine = Explain.hold(t, at(alveolus, 0.26), at(alveolus, 0.38), 0.2);
+    const mix = Explain.hold(t, at(alveolus, 0.38), at(alveolus, 0.54), 0.2);
+    const pathLine = Explain.play(t, at(alveolus, 0.64), 0.55);
+    if (pathLine >= mix && pathLine >= sizeLine && pathLine > 0.02) {
+      captionText = "The path into the blood starts here";
+      captionOpacity = pathLine;
+    } else if (mix >= sizeLine && mix > 0.02) {
+      captionText = "Mostly nitrogen, oxygen mixed in";
+      captionOpacity = mix;
+    } else if (sizeLine > 0.02) {
+      captionText = "About 200 micrometers across";
+      captionOpacity = sizeLine;
+    }
+    if (captionOpacity > 0.02) {
+      const cap = Explain.caption({
+        text: captionText,
+        x: layout.caption.x,
+        y: 638,
+        size: layout.caption.size,
+      });
+      Explain.drawText(screen, {
+        x: cap.x,
+        y: cap.y,
+        text: cap.text,
+        size: cap.size,
+        color: theme.text,
+        anchor: layout.caption.anchor,
+        font: Explain.TYPE.display,
+        opacity: captionOpacity,
+        halo: 0,
+      });
+    }
+  }
+
+  if (chrome > 0.02) {
+    const timeNote = Explain.timeScaleCaption({ mode: "slowed", detail: "molecular drift is slowed" });
+    Explain.drawTimeScale(screen, timeNote, { x: 860, y: 40, color: theme.secondary, halo: 0 });
+    const license = Explain.licenseNote({
+      message: "Schematic. The wall is drawn thicker than life so both sheets can be seen. Dots stand for oxygen's pressure, not a count of molecules. The close-up is magnified and not to scale.",
+      severity: "artistic-license",
+    });
+    const splitAt = license.message.indexOf("Dots stand");
+    Explain.drawText(screen, {
+      x: 36, y: 686, text: license.message.slice(0, splitAt).trim(), size: 13, color: theme.license,
+      opacity: chrome, font: "system-ui, sans-serif", weight: 500, halo: 0,
+    });
+    Explain.drawText(screen, {
+      x: 36, y: 706, text: license.message.slice(splitAt).trim(), size: 13, color: theme.license,
+      opacity: chrome, font: "system-ui, sans-serif", weight: 500, halo: 0,
+    });
+  }
+};
+const preview = document.getElementById("seek");
+const label = document.getElementById("time");
+const transcript = document.getElementById("transcript");
+function show(seconds) {
+  window.__seek(seconds);
+  const clock = Explain.beatClock(timeline, seconds);
+  if (label) label.textContent = seconds.toFixed(2);
+  if (transcript) transcript.textContent = clock.beat ? clock.beat.narration : "";
+  if (preview && document.activeElement !== preview) preview.value = seconds;
+}
+document.getElementById("play").addEventListener("click", () => {
+  const start = performance.now() - Number(preview.value) * 1000;
+  const step = (now) => {
+    const seconds = Math.min(timeline.duration, (now - start) / 1000);
+    show(seconds);
+    if (seconds < timeline.duration) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+preview.addEventListener("input", () => show(Number(preview.value)));
+window.addEventListener("load", () => { preview.max = timeline.duration; show(0); });
+</script>
+</html>

@@ -1,0 +1,27 @@
+{
+  "id": "three-places-one-sac",
+  "title": "Three places in one air sac",
+  "angle": "one cross-section",
+  "key_ideas": [
+    "Breathing only moves air. The diaphragm and rib muscles draw a breath through the windpipe and bronchial tubes, which warm it and carry it. Oxygen does not enter the blood in those pipes. It enters at an alveolus, one small air sac.",
+    "Air in the sac is not the breath just inhaled. Dry outdoor air is 20.9 percent oxygen, about 159 mm Hg. Alveolar air still holds 13.7 percent, about 104 mm Hg, because the airways have added water vapor and gas exchange is already going on. Most of the sac is nitrogen. Nitrogen barely dissolves, so the mixture does not pour into the blood, and bubbles do not cross on this normal path.",
+    "The sac and a capillary share one wall: alveolar lining, basement membrane, and capillary lining, together about half a micrometer thick. One source gives 0.3 to 0.5 micrometers. The sheets are continuous and wet on the air side. There are no pores. Oxygen leaves the gas, dissolves in that liquid film, and only then diffuses through the cells. Diffusion in liquid is on the order of ten thousand times slower than in air, which is why the wall has to be that thin.",
+    "Blood arriving in the capillary is low in oxygen, about 40 mm Hg, not empty. Its red cells already hold some bound oxygen. Net diffusion goes from the higher oxygen pressure in the sac toward the lower pressure in that blood. Breathing muscles do not push it, and the wall spends no cellular energy pumping it. Molecules still wander back. The net drift fades once loose oxygen pressure in the capillary has nearly caught the sac, about a third of the way along a pass of about three-quarters of a second. Sources differ on the last detail: one says the two pressures are then essentially equal, and OpenStax lists blood leaving the lungs near 100 mm Hg against about 104 in the alveolus.",
+    "Inside the blood the oxygen visits two places, in that order. A little stays dissolved in the plasma. That loose share is what partial pressure measures, and it is only about 1.5 percent of carried oxygen in OpenStax and about 2 percent in the NCBI chapter: roughly 0.3 milliliters per 100 milliliters, against about 20 milliliters once hemoglobin is included. Most of the oxygen diffuses into the red blood cell and binds hemoglobin, a protein inside the cell, not in the wall and not free in plasma. Each hemoglobin can hold up to four oxygen molecules. Binding is reversible, and the first oxygen makes the next easier, so the cell leaves nearly full, about 95 to 99 percent saturated, not with exactly four on every molecule. Binding does not reach into the air or pull oxygen across. By taking oxygen out of solution it keeps the loose pressure from rising after only that trace has crossed, so more oxygen keeps diffusing in. The path stops when hemoglobin in this capillary has bound it."
+  ],
+  "order": [
+    "Start from a breath the viewer already knows, then leave the pipes: they only delivered air to one sac.",
+    "Hold one cross-section for the rest of the piece: alveolar air, the thin wall, plasma, and one red cell.",
+    "Show oxygen dissolve across while nitrogen stays in the air, and show the arriving cell already partly loaded.",
+    "Let loose oxygen in the plasma rise only a little while hemoglobin inside the cell fills. End on that held picture: loose pressures nearly matched, the cell nearly full, the oxygen bound inside it."
+  ],
+  "leave_out": [
+    "Carbon dioxide, any swap, bicarbonate, and the Bohr and Haldane effects. No second gas leaves the blood on screen, so the crossing is not staged as a trade. Those routes are a later lesson.",
+    "The named airway list and conducting-zone vocabulary. Sources list the pipes differently, and either list is only the route to the sac.",
+    "Whole-lung area and the tennis-court comparison. That surface is every alveolus added together, about 70 square meters in one source and about 70 to 100 in another. This frame is one sac.",
+    "The old claim that the lung secretes oxygen, Fick's law and Henry's law by name, the Hill coefficient, myoglobin, methemoglobin, and carbon monoxide. The picture already shows passive drift, a small dissolved share, and reversible binding.",
+    "The lining cell's own thickness, about 25 nanometers, and whether those cells cover 95 or 97 percent of the surface. The thickness on screen is the shared wall.",
+    "Release of oxygen in the tissues. The explanation ends at binding in this capillary."
+  ],
+  "central_visual": "The viewer never leaves a cutaway of one alveolus: air on one side, a hairline wet wall, plasma, and one red blood cell sliding through the capillary. Oxygen marks start dense in the alveolar air and sparse in the arriving blood. Nitrogen marks stay in the air. The cell arrives with some hemoglobin sites already taken. As it passes, oxygen marks leave the gas, appear loose in the plasma, and most of them move into the cell and bind, so the cell goes from partly occupied to nearly full. Loose marks on the blood side increase only slightly, then the wander no longer has a visible net direction. The wall does not open a hole, and nothing in the cell reaches back into the air. That change shows the three places in order. Oxygen drifts down its own pressure difference into the plasma, and binding inside the red cell, not a pump, is what lets the blood carry this breath's oxygen."
+}
