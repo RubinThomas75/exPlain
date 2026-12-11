@@ -1,0 +1,63 @@
+{
+  "cell": "math",
+  "design": "lead-researcher",
+  "sessions": 5,
+  "agent_turns": 107,
+  "model_calls": 107,
+  "turn_definition": "sum of messages with role assistant across the 5 Task transcripts, including turns whose text is empty",
+  "model_call_definition": "same count; transcripts have no separate provider call id",
+  "assistant_messages_with_text": 19,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cached_tokens": null,
+  "token_reason": "None of the 5 Task transcripts has a token field.",
+  "tool_results_in_transcript": 53,
+  "mcp_pipeline_calls_logged": 9,
+  "mcp_pipeline_calls_service": 9,
+  "picked_plan": "piece-equals-leftover",
+  "plan_ids": [
+    "half-the-remainder",
+    "piece-equals-leftover",
+    "twin-leftover"
+  ],
+  "helpers_spawned": 0,
+  "output_bytes": {
+    "research_summary": 2433,
+    "research_angles": {},
+    "plans": {
+      "half-the-remainder": 2998,
+      "piece-equals-leftover": 3079,
+      "twin-leftover": 2955
+    }
+  },
+  "stages_s": [
+    {
+      "name": "brief",
+      "seconds": 0.202
+    },
+    {
+      "name": "research",
+      "seconds": 182.253
+    },
+    {
+      "name": "ideation",
+      "seconds": 106.28
+    },
+    {
+      "name": "pick",
+      "seconds": 289.806
+    }
+  ],
+  "prompt_to_pick_s": 578.54,
+  "summary_writes": [
+    {
+      "t": 1796968782.212062,
+      "seconds_after_stage_research": -7.218
+    },
+    {
+      "t": 1796968803.828826,
+      "seconds_after_stage_research": 14.399
+    }
+  ],
+  "handoff_note": "The lead started no helpers. It judged the mechanism was already in the brief and confirmed the published sum by opening sources itself. It stored the summary twice; the stage research mark matches the first write, and a second add_research replaced summary.md after that mark. Nested Task sessions on this host cannot start further sessions; this lead did not ask for any."
+}

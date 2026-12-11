@@ -1,0 +1,10 @@
+{
+  "agent_turns": 172,
+  "tokens": null,
+  "model_calls": 172,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cached_tokens": null,
+  "sessions": 9,
+  "note": "agent_turns is the count of assistant messages across the 9 Task transcripts. Those transcripts have no token fields."
+}
