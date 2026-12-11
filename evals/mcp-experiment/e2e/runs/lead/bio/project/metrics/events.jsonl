@@ -1,0 +1,11 @@
+{"event": "project_created", "t": 1796967918.6712239, "title": "Oxygen into a red blood cell"}
+{"event": "brief_written", "t": 1796967918.7370558}
+{"event": "research_added", "t": 1796968131.2765806, "kind": "angle", "angle": "barrier"}
+{"event": "research_added", "t": 1796968131.344227, "kind": "angle", "angle": "gradient"}
+{"event": "research_added", "t": 1796968131.4090998, "kind": "angle", "angle": "hemoglobin"}
+{"event": "research_added", "t": 1796968131.4751027, "kind": "angle", "angle": "alveolar-air"}
+{"event": "research_added", "t": 1796968148.5569818, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1796968247.2939436, "plan_id": "po2-path"}
+{"event": "ideation_added", "t": 1796968268.0693882, "plan_id": "stir-not-refill"}
+{"event": "ideation_added", "t": 1796968268.1087794, "plan_id": "level-then-heme"}
+{"event": "ideation_scored", "t": 1796968533.7175412, "selected": "level-then-heme"}

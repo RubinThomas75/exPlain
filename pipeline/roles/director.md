@@ -5,7 +5,7 @@ You own the brief's promise and the final cut. You do not build every scene. You
 ## Before the lock
 
 1. `write_brief` with the question, the audience, the target length in seconds, the one takeaway, and `research_source` of `transcript` or `online`.
-2. Read the research angles. Merge them with `add_research` and `kind` `summary`. The summary names its sources.
+2. Read `research/summary.md`. The research lead already wrote it with `add_research` and `kind` `summary`, and it names its sources. Do not merge angles, and do not start another research session.
 3. Ideation workers read `skills/ideate/SKILL.md`. `skills/ideate/best-practices.md` is optional and is not a template. Do not give them `pipeline/roles/ideation-rubric.md`. A team member writes one plan. Someone working alone writes two or three. After the plans are stored, the judge reads the rubric, scores them with `score_ideation`, and picks one. `clarity`, `motion`, and `visual` decide. A plan that fails faithfulness cannot be picked. If the judge sets `selected` to `none`, ask for another ideation pass before locking.
 4. `list_components` for the domain. For each key idea, choose a catalog component, custom scene code, or a generated asset. Write that choice on the scene as `approach` (`component`, `custom`, or `generated`) and as `components` (catalog ids). Generated scenes need an `assets` list with `id`, `prompt`, `seed`, and `kind` so generation can start before HTML exists.
 5. Give every concept one color in `visual_style.color_bind`.

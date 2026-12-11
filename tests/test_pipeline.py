@@ -325,6 +325,7 @@ class PipelineTests(unittest.TestCase):
             "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "test", "version": "0"}},
         })
         self.assertIn("skills/ideate/SKILL.md", init["result"]["instructions"])
+        self.assertIn("skills/research/SKILL.md", init["result"]["instructions"])
         listing = dispatch({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         names = {tool["name"] for tool in listing["result"]["tools"]}
         for required in ("create_project", "lock_storyboard", "list_components", "submit_scene", "assemble_cut", "get_metrics"):

@@ -1,0 +1,20 @@
+{
+  "id": "piece-equals-leftover",
+  "title": "Each new piece matches the gap it leaves",
+  "angle": "Piece equals leftover",
+  "key_ideas": [
+    "A bar of length 1 is cut by taking half of what is still empty. After the first cut, 1/2 is shaded and 1/2 is left, and those two lengths still add to the whole bar.",
+    "Just after each cut, the leftover equals the piece just taken. The next cut takes half of that leftover, so the pieces are 1/2, 1/4, 1/8, 1/16, and so on.",
+    "After n pieces the shaded length is 1 - 1/2^n and the leftover is 1/2^n. The totals 1/2, 3/4, 7/8, 15/16, and 31/32 are that pattern. Every finite total is still less than 1 by exactly the leftover.",
+    "The leftover halves at every step, so it becomes smaller than any chosen positive length \u2014 after 10 pieces it is 1/1024 \u2014 and it does not level off at a fixed gap. The infinite sum is those running totals approaching 1, because the missing length approaches nothing."
+  ],
+  "order": "Start from one whole bar and the first half, which a viewer who knows fractions can already see. Repeat a single change: the newest piece and the leftover are shown equal, then only the leftover is cut in half and the shaded total is rewritten as one minus that leftover. Once 1/2, 3/4, and 7/8 make the pattern plain, set the leftover against a chosen tiny length, including the 1/1024 left after ten cuts, so the gap is seen to shrink past every positive size. Close on the running totals approaching 1.",
+  "leave_out": [
+    "The closed form (1/2)/(1 - 1/2) = 1. Shaded plus leftover already shows why the totals approach 1, without ratio machinery this audience has not studied.",
+    "The geometric sum that starts at 1 and equals 2. This series starts at 1/2; a different first term is a different sum.",
+    "The doubling check that rearranges to the same 1 - 1/2^n. The bar already displays that identity as shaded length plus leftover.",
+    "Zeno's dichotomy and whether a line can be divided into infinitely many parts. The piece lengths add to 1; that separate question stays untouched.",
+    "A cake cut with a knife. A real knife removes some width, so the pieces would not meet with no overlap and the leftover would not exactly equal the piece just cut. Any finite stage drawn as already full, or a finished sum drawn with a gap that stays a fixed positive length, is a false picture of this bar."
+  ],
+  "central_visual": "One horizontal bar of length 1. Each step shades the left half of the unshaded stretch, then holds still so the new piece and the remaining gap are visibly the same length. The next step splits only that gap. A single running comparison, shaded length beside leftover, updates to 1/2 and 1/2, then 3/4 and 1/4, then 7/8 and 1/8. The gap keeps halving until it slips under a mark the viewer picked. Watching the gap match the newest piece and then halve shows why each term is half of what remains, why every finite total is still short of 1, and why the missing length does not settle at a positive gap, so the shaded length approaches the whole bar."
+}

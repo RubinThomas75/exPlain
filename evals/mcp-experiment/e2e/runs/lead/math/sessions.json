@@ -1,0 +1,43 @@
+{
+  "cell": "math",
+  "design": "lead-researcher",
+  "lead": {
+    "id": "bc-6e3bc3a5-618d-50fb-9acf-3e530528d26b",
+    "name": "Math research lead",
+    "done": true,
+    "assistant_messages": 46,
+    "helpers_spawned": 0,
+    "why_no_helpers": "The brief already states that each new term is half of what remains. The partial sums and the leftover 1/2^n follow from adding fractions. The lead opened two sources to confirm the published statement instead of starting a helper session."
+  },
+  "helpers": [],
+  "ideation": [
+    {
+      "id": "bc-6277a821-39a4-5d35-8024-a0ba84533aa6",
+      "name": "Math ideation plan one",
+      "plan": "half-the-remainder",
+      "assistant_messages": 10,
+      "done": true
+    },
+    {
+      "id": "bc-8d926447-1306-5cde-abe8-fb30fd14c169",
+      "name": "Math ideation plan two",
+      "plan": "twin-leftover",
+      "assistant_messages": 10,
+      "done": true
+    },
+    {
+      "id": "bc-8c412470-3166-5895-9a8a-529c3794bc75",
+      "name": "Math ideation plan three",
+      "plan": "piece-equals-leftover",
+      "assistant_messages": 10,
+      "done": true
+    }
+  ],
+  "judge": {
+    "id": "bc-b66fa82f-5db1-5b03-baa7-230d38fe697d",
+    "name": "Judge math ideation plans",
+    "selected": "piece-equals-leftover",
+    "assistant_messages": 31,
+    "done": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "twin-leftover",
+  "title": "Each cut leaves a twin",
+  "angle": "Leftover matches the piece just cut",
+  "key_ideas": [
+    "A bar of length 1 is cut in half: the shaded piece is 1/2, and the unshaded leftover is the same length.",
+    "Every new piece is half of what is still unshaded. Right after the cut, that piece and the leftover are equal, and the next piece takes half of the leftover.",
+    "Shaded length plus leftover is always the whole bar, so the running totals are 1/2, 3/4, 7/8, 15/16: each one is 1 minus a leftover of 1/2^n.",
+    "The leftover halves every step. After 10 pieces it is 1/1024, and it becomes smaller than any chosen positive length instead of leveling off at a fixed gap.",
+    "The infinite sum is these running totals. They approach 1 because the leftover approaches nothing, while every finite total is still less than 1."
+  ],
+  "order": "Open on one unit bar and a single cut that leaves two equal halves. Repeat the cut only on the unshaded part, and after each cut show that the new piece matches the leftover. Read the shaded length as the whole bar minus that leftover, then keep halving the leftover until it is smaller than any length you name. The running total therefore approaches the whole bar.",
+  "leave_out": [
+    "The closed form (1/2)/(1-1/2) = 1, and the geometric sum that starts at 1 and equals 2. This series starts at 1/2; the bar already shows its total, and the other series is a different sum.",
+    "The doubling check, where twice the total so far equals 1 plus that total with its last term removed. It rearranges to the same 1 - 1/2^n, so it would be a second proof beside the picture.",
+    "Zeno's dichotomy and whether a continuum can be divided into infinitely many parts. Lining these fractions up with a trip shows their lengths add to 1, and that leaves the continuum question untouched.",
+    "A cake, a knife, or a square cut the same way. A real cut removes width, so the pieces would not meet exactly. A square matches the fractions, but equal lengths on one ideal bar are clearer, and the pieces meet without overlap.",
+    "The names series, convergence, and limit. Someone who knows fractions can follow the cuts; those names are extra vocabulary, not the mechanism."
+  ],
+  "central_visual": "One horizontal bar of length 1. Each cut shades half of the remaining white end, and the new shaded piece is the same length as the white leftover beside it. The next cut splits only that leftover, so the white end halves and a smaller matching pair appears. A caption reads the shaded length as the whole minus the leftover: 1/2, 3/4, 7/8, and later 1023/1024 with 1/1024 still white. Watching the white end shrink shows why each term is half of what remains and why the shaded part approaches the whole bar. The bar is ideal: pieces meet and do not overlap. A finite stage is never drawn as already full, and the white end never freezes as a fixed positive gap."
+}

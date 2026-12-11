@@ -283,7 +283,7 @@ class Service:
             if not (path / "brief.json").is_file():
                 raise PipelineError("Write the brief before locking.")
             if not (path / "research" / "summary.md").is_file():
-                raise PipelineError("Merge research into research/summary.md with add_research kind=summary.")
+                raise PipelineError("Write research/summary.md with add_research kind=summary before locking.")
             plans = self._plans(path)
             if len(plans) < 2:
                 raise PipelineError("Add at least two ideation plans before locking.")
