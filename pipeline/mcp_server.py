@@ -24,7 +24,10 @@ from pipeline.service import Service
 PROTOCOL = "2024-11-05"
 INSTRUCTIONS = (
     "exPlain scene pipeline. Read pipeline/roles for the director, scene builder, "
-    "reviewer, and coordinator. Ideation workers read skills/ideate/SKILL.md. "
+    "reviewer, and coordinator. The research lead reads skills/research/SKILL.md, "
+    "writes the summary itself, and starts helper sessions only for questions that "
+    "need a lookup. There is no fixed research roster and no separate merge session. "
+    "Ideation workers read skills/ideate/SKILL.md. "
     "skills/ideate/best-practices.md is optional and is not a template. They do "
     "not read pipeline/roles/ideation-rubric.md. The judge and the reviewer read "
     "that rubric when scoring plans. Call list_components for the catalog. Do not "
@@ -62,7 +65,7 @@ TOOLS = [
      ["project_id", "question", "audience", "target_length_s", "takeaway", "research_source"],
      {"project_id": _str(), "question": _str(), "audience": _str(), "target_length_s": _num(), "takeaway": _str(),
       "research_source": {"type": "string", "enum": ["transcript", "online"]}}),
-    ("add_research", "Append one research angle, or kind=summary for the merged sourced summary.",
+    ("add_research", "Store one research note, or kind=summary for the summary the lead writes for ideation.",
      ["project_id", "angle", "body"],
      {"project_id": _str(), "angle": _str(), "body": _str(), "kind": {"type": "string", "enum": ["angle", "summary"]}, "sources": _arr()}),
     ("add_ideation_plan", "Store one competing explanation plan. Read skills/ideate/SKILL.md first.",

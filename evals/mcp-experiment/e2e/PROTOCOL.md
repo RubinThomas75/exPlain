@@ -104,3 +104,23 @@ The orchestrator starts a separate session per role. You do only the role named 
 Workers call the same `mcp_call.py` command. Research workers call `add_research` and do not write plans. Ideation workers read `skills/ideate/SKILL.md`, not `pipeline/roles/ideation-rubric.md`, and each submits one plan with `add_ideation_plan`. The judge reads the rubric and calls `score_ideation`. The director locks the storyboard and assembles cuts. Each scene builder reads `pipeline/roles/scene-builder.md`, authors only its scene, and calls `submit_scene` or `replace_scene`. The reviewer reads `pipeline/roles/reviewer.md`, watches the cut, and calls `add_review_note`. Builders do not approve the cut. The director does.
 
 Ideation workers do not call `update_storyboard` and do not edit `skills/ideate/best-practices.md`.
+
+## Lead-researcher front
+
+This section is the written procedure for the partial cells in `runs/lead/`. It does not change the today or multi-agent sections above, and it is not a reason to rerun those cells. Do not produce a video.
+
+Scope is the prompt through the picked plan. Stop before the visual plan. Do not storyboard, build, render, or export.
+
+One cell runs at a time. Each cell starts from its prompt in `evals/mcp-experiment/prompts.json` and from an empty project. Do not reuse research, plans, or files from another cell. While producing the cell, do not read another directory under `evals/mcp-experiment/e2e/runs/`, or the paths listed under "Do not read".
+
+Set `EXPLAIN_E2E_RUNS` to `evals/mcp-experiment/e2e/runs/lead` and use the cell id `bio` or `math`, so marks land in `runs/lead/bio` or `runs/lead/math`.
+
+The brief is `create_project` and `write_brief` from that prompt. `research_source` is `online`.
+
+Research is one lead session. The lead reads `skills/research/SKILL.md` and follows it. The lead decides which questions need a lookup and is the session that starts helper sessions, in parallel, only for those questions. The coordinator does not assign a research roster and does not start a merge session. The lead writes the summary with `add_research` and `kind` `summary`. A helper, when started, gets one narrow question and returns facts, sources, and caveats, not a report. If the host cannot start sessions, the lead does the lookup itself.
+
+Ideation follows the coordinator. Two or three workers each read `skills/ideate/SKILL.md` and not `pipeline/roles/ideation-rubric.md`, and each submits one plan with `add_ideation_plan`. A judge who wrote none of the plans then reads the rubric and calls `score_ideation`.
+
+Stage marks, at the moment the stage finishes: `brief`, `research`, `ideation`, `pick`. Also record orchestrator marks `prompt`, `research-start`, `research-notes-done`, `ideation-start`, and `judge-start`. When a helper session starts, record `helper-spawn-<slug>`. When it returns, record `helper-return-<slug>`.
+
+Call pipeline tools only through `python3 evals/mcp-experiment/e2e/mcp_call.py CELL TOOL JSON`.
