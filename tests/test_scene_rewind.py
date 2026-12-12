@@ -29,7 +29,7 @@ class RewindTests(unittest.TestCase):
     def test_examples_survive_seek_and_rewind(self):
         if not CHROME or not FFMPEG:
             self.skipTest("chrome and ffmpeg are required")
-        examples = ("how-explain-works", "derivative-x2", "sodium-potassium-pump")
+        examples = ("how-explain-works", "smart-home-assistant", "derivative-x2", "sodium-potassium-pump")
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             for name in examples:

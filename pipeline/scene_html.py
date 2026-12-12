@@ -10,6 +10,7 @@ DOMAIN_MODULES = {
     "math": "shared math",
     "biology": "shared biology",
     "software": "shared software",
+    "product": "shared software product",
 }
 
 _SHELL = """<!doctype html>
@@ -57,7 +58,8 @@ window.__seek = function (seconds) {
   const beat = clock.beat;
   Explain.clear(world);
   Explain.clear(screen);
-  document.getElementById("bg").setAttribute("fill", "#000000");
+  const bg = (Explain.PALETTES[timeline.palette] || Explain.PALETTES.manim).bg;
+  document.getElementById("bg").setAttribute("fill", bg);
   world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
 __SEEK__
 };

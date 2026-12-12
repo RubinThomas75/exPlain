@@ -21,6 +21,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PROMPT_PATH = Path(__file__).resolve().parent / "prompt.md"
 MATH_NOTE = "Are equations transformed in place (term morphing) or swapped?"
+PRODUCT_NOTE = (
+    "This is a product-domain video: evaluate it against the light editorial product style "
+    "(#f4f7fa neutral canvas, elevated white cards, clean sans-serif hierarchy, one product-blue accent, "
+    "monospace pills for tool calls, persistent spatial anchors, and silent-first clarity of the user-facing flow) "
+    "rather than black-background Computer Modern."
+)
 
 
 def load_prompt():
@@ -30,7 +36,12 @@ def load_prompt():
 
 
 def fill_prompt(question, domain):
-    note = MATH_NOTE if domain == "math" else ""
+    if domain == "math":
+        note = MATH_NOTE
+    elif domain == "product":
+        note = PRODUCT_NOTE
+    else:
+        note = ""
     return load_prompt().replace("{QUESTION}", question).replace("{DOMAIN_NOTE}", note)
 
 
@@ -103,7 +114,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video", type=Path)
     parser.add_argument("--question", required=True)
-    parser.add_argument("--domain", default="", choices=["", "biology", "math", "software"])
+    parser.add_argument("--domain", default="", choices=["", "biology", "math", "product", "software"])
     parser.add_argument("--out", type=Path, help="Where to write the judge markdown")
     parser.add_argument("--model", default=os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"))
     parser.add_argument("--frames-dir", type=Path, help="Fallback stills directory")

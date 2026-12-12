@@ -2,7 +2,7 @@
 
 The block below is the prompt used to review the owner's sample videos on 2026-12-05. Run it with a video-capable model and the video attached. Replace `{QUESTION}` and `{DOMAIN_NOTE}`.
 
-`{DOMAIN_NOTE}` for math is: Are equations transformed in place (term morphing) or swapped? Leave `{DOMAIN_NOTE}` blank for other domains.
+`{DOMAIN_NOTE}` for math is: Are equations transformed in place (term morphing) or swapped? For product, it overrides the black-background 3Blue1Brown visual target with the light-canvas product-flow style (neutral light ground, white cards, sans-serif hierarchy, one product-blue accent, persistent spatial anchors, and silent-first clarity). Leave `{DOMAIN_NOTE}` blank for other domains.
 
 The six grades in the prompt are the ones in [the rubric](../rubric.md). The rubric adds a seventh score, correctness, which this prompt does not ask for. Fill that seventh score when you are scoring a storyboard this repo can check.
 

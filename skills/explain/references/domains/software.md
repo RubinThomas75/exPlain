@@ -1,6 +1,6 @@
 # Software video
 
-Use this pipeline for code, systems, products, and other mechanisms whose pictures are objects moving through a design. It uses the same shared core as math and biology, including `plotFunction` when a mechanism is a graph. Read the [video contract](../video.md), the [style guide](../style.md), and the [component API](../components.md). The software module adds documents, flows, panels, and nodes. The default palette is `manim`.
+Use this pipeline for code, algorithms, protocols, and internal system architecture whose pictures are objects moving through an engineering design. When the explanation is about how a **product** works from a user-facing flow — even if it includes some engineering detail — use the [product pipeline](product.md) instead. Software uses the same shared core as product, math, and biology, including `plotFunction` when a mechanism is a graph. Read the [video contract](../video.md), the [style guide](../style.md), and the [component API](../components.md). The software module adds documents, flows, panels, and nodes. The default palette is `manim`.
 
 ## Stages
 

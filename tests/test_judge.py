@@ -24,6 +24,9 @@ class JudgePromptTests(unittest.TestCase):
         self.assertNotIn("term morphing", filled)
         math = run_judge.fill_prompt("Why does the harmonic series diverge?", "math")
         self.assertIn("term morphing", math)
+        product = run_judge.fill_prompt("How does a personal assistant book a repair?", "product")
+        self.assertIn("product-domain", product)
+        self.assertNotIn("term morphing", product)
 
     def test_missing_key_is_a_blank_string(self):
         saved = {name: os.environ.pop(name, None) for name in ("GEMINI_API_KEY", "GOOGLE_API_KEY")}

@@ -10,9 +10,9 @@ Shared helpers: `progress`, `smooth` (manim's bezier ease-in-out), `linear`, `do
 
 `bindValue(value, bindings)` is the value tracker: every derived shape is a function of that one number. `cornerStow` shrinks a box into a corner instead of panning. `texMorph` slides matching equation glyphs and fades new operators in around them.
 
-`strokeReveal(length, reveal)` is the dash array and offset that draws a stroke on. `polylineLength` and `pointAlongPolyline(points, fraction)` measure a polyline. `composition(name)` is `pictureOnly`, `topCenter`, `leftColumn`, `rightRail`, or `bottomCenter`. `TYPE.math`, `TYPE.display`, and `TYPE.label` are the font stacks. Math type prefers Latin Modern Roman.
+`strokeReveal(length, reveal)` is the dash array and offset that draws a stroke on. `polylineLength` and `pointAlongPolyline(points, fraction)` measure a polyline. `composition(name)` is `pictureOnly`, `topCenter`, `leftColumn`, `rightRail`, or `bottomCenter`. `TYPE.math`, `TYPE.display`, `TYPE.label`, `TYPE.sans`, and `TYPE.mono` are the font stacks. Math type prefers Latin Modern Roman; product scenes use `TYPE.sans` and `TYPE.mono`.
 
-Palettes are `palette(name)`: `manim`, `biologySchematic`, `software`, `paper`, `dusk`. The registry lists them. Pass colors into components. A scene may bind entities with `color_bind`. It should not invent a second full palette of unnamed hex values.
+Palettes are `palette(name)`: `manim`, `biologySchematic`, `software`, `product`, `paper`, `dusk`. The registry lists them. Pass colors into components. A scene may bind entities with `color_bind`. It should not invent a second full palette of unnamed hex values.
 
 ## How a scene gets the code
 
@@ -23,7 +23,7 @@ Component modules are ES modules so tests can import them. The exporter inlines 
 <!--EXPLAIN_TIMELINE-->
 ```
 
-List the domain module. `shared` is pulled in automatically if something imports it, and naming it is fine too. After inlining, the scene script calls `Explain`, `ExplainSoftware`, `ExplainMath`, or `ExplainBiology`. The marker stays out of the recording. A scene with no marker is left untouched.
+List the domain module. `shared` is pulled in automatically if something imports it, and naming it is fine too. After inlining, the scene script calls `Explain`, `ExplainSoftware`, `ExplainProduct`, `ExplainMath`, or `ExplainBiology`. The marker stays out of the recording. A scene with no marker is left untouched.
 
 To add a domain (physics, chemistry, anything else): add `components/<domain>/<domain>.mjs`, a pipeline note under `skills/explain/references/domains/`, and entries in `components/registry.json` for the module, the domain, and the component ids. Reuse the camera, timeline, labels, highlight, noise, scale bar, and license note. Do not copy them.
 
@@ -46,7 +46,7 @@ Drawing helpers (`drawText`, `drawLine`, `drawCircle`, `drawPath`, `drawCallout`
 
 ## Software
 
-All three domains call the shared module above. Software adds the objects a system diagram needs.
+All four domains call the shared module above. Software adds the objects a system diagram needs.
 
 | Id | Function | Role |
 | --- | --- | --- |
@@ -59,6 +59,20 @@ All three domains call the shared module above. Software adds the objects a syst
 | videoPanel | `videoPanel` | Player chrome. `playhead` is 0..1 along the bar. |
 | codePanel | `codePanel` | Code or terminal window. `reveal` shows a prefix of `lines`. Optional `prompt`. |
 | node | `nodeGeometry` | Circle plus a symbol: `document`, `process`, `store`, `code`, `result`, `clock`. `symbolPath` returns the icon. |
+
+## Product
+
+Product scenes can call `Explain`, `ExplainSoftware`, and `ExplainProduct` on the light-canvas `product` palette.
+
+| Id | Function | Role |
+| --- | --- | --- |
+| surfaceCard | `surfaceCard` | Elevated white product card or soft tinted `zone` container with optional active blue focus ring, badge, KPI readout, and status lines. |
+| appPill | `appPill` | Rounded app/channel boundary pill (`Chat`, `Email`, `Calendar`) or monospace engineering tool-call chip (`mono: true`). |
+| messageFlow | `messageFlow` | Smooth cubic connector with a traveling message or tool-call pill gliding at `progress` (0..1). |
+| timelineBar | `timelineBar` | Persistent horizontal scenario timeline with playhead, milestones, optional hatched time-skip gap (`skip`), labels, and activity ticks. |
+| metricBar | `metricBar` | Horizontal state meter with label and smooth semantic fill (`warm`, `accent`, `good`, `bad`). |
+| eventLog | `eventLog` | Stacked live event feed rows with timestamp, optional semantic tag chip, and summary text. |
+| phoneMockup | `phoneMockup` | Minimalist phone frame with chat bubbles and optional typing indicator, ready to dock into a corner via `Explain.cornerStow`. |
 
 ## Math
 

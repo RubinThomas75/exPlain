@@ -24,10 +24,9 @@ def exports(module_path):
 
 class StoryboardSchemaTests(unittest.TestCase):
     def test_examples_pass(self):
-        for name in ("how-explain-works", "derivative-x2", "sodium-potassium-pump"):
+        for name in ("how-explain-works", "smart-home-assistant", "derivative-x2", "sodium-potassium-pump"):
             with self.subTest(name=name):
-                plan = storyboard(name) if name != "how-explain-works" else json.loads(
-                    (ROOT / "examples/how-explain-works/storyboard.json").read_text(encoding="utf-8"))
+                plan = storyboard(name)
                 self.assertEqual(check_storyboard(plan), [])
 
     def test_software_storyboard_only_needs_narration(self):
@@ -36,6 +35,17 @@ class StoryboardSchemaTests(unittest.TestCase):
         plan = storyboard("how-explain-works")
         plan["beats"][0]["components"] = ["documentSheet", "not-a-panel"]
         self.assertTrue(any("not-a-panel" in error for error in check_storyboard(plan)))
+
+    def test_product_storyboard_allows_product_and_software_components(self):
+        self.assertEqual(check_storyboard({"domain": "product", "beats": [{"narration": "User opens the app."}]}), [])
+        plan = storyboard("smart-home-assistant")
+        plan["beats"][0]["components"] = ["surfaceCard", "codePanel", "caption"]
+        self.assertEqual(check_storyboard(plan), [])
+        plan["beats"][0]["components"] = ["surfaceCard", "dnaHelix"]
+        self.assertTrue(any("dnaHelix" in error for error in check_storyboard(plan)))
+        bad_color = storyboard("smart-home-assistant")
+        bad_color["color_bind"]["assistant"] = "blue"
+        self.assertTrue(any("#rrggbb" in error for error in check_storyboard(bad_color)))
 
     def test_math_rejects_a_wrong_derivative_and_unknown_components(self):
         plan = storyboard("derivative-x2")
@@ -94,9 +104,11 @@ class RegistryTests(unittest.TestCase):
             "components/math/math.mjs",
             "components/biology/biology.mjs",
             "components/software/software.mjs",
+            "components/product/product.mjs",
             "examples/derivative-x2/scene.html",
             "examples/sodium-potassium-pump/scene.html",
             "examples/how-explain-works/scene.html",
+            "examples/smart-home-assistant/scene.html",
         ):
             text = (ROOT / relative).read_text(encoding="utf-8")
             self.assertNotIn("Math.random", text, relative)
@@ -129,6 +141,16 @@ class RegistryTests(unittest.TestCase):
             subprocess.check_call(["node", "--check", str(script_path)])
         biology = inline_components((ROOT / "examples/sodium-potassium-pump/scene.html").read_text(encoding="utf-8"), ROOT)
         self.assertIn("const ExplainBiology =", biology)
+        product = inline_components((ROOT / "examples/smart-home-assistant/scene.html").read_text(encoding="utf-8"), ROOT)
+        self.assertIn("const Explain =", product)
+        self.assertIn("const ExplainSoftware =", product)
+        self.assertIn("const ExplainProduct =", product)
+        self.assertNotIn("<!--EXPLAIN_COMPONENTS", product)
+        product_script = product.split("<script>", 1)[1].split("</script>", 1)[0]
+        with tempfile.TemporaryDirectory() as temp:
+            script_path = Path(temp) / "product-inlined.js"
+            script_path.write_text(product_script, encoding="utf-8")
+            subprocess.check_call(["node", "--check", str(script_path)])
 
     def test_component_functions_are_deterministic(self):
         subprocess.check_call(["node", str(ROOT / "tests/component_determinism.mjs")], cwd=ROOT)

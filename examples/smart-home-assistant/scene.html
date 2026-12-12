@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a personal home assistant works</title>
+<style>
+  :root { color-scheme: light; background: #f4f7fa; color: #18202c; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
+  * { box-sizing: border-box }
+  body { margin: 0 }
+  svg { display: block; width: 100%; height: auto; background: #f4f7fa }
+  .control { max-width: 1280px; margin: auto; display: grid; padding: 18px 32px 24px;
+    grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; background: #ffffff; border-top: 1px solid #dbe2ea }
+  .control button { font: inherit; font-weight: 600; background: #1261e6; color: #ffffff; border: 0; border-radius: 6px; padding: 7px 14px; cursor: pointer }
+  .control input { width: 100%; accent-color: #1261e6 }
+  #transcript { margin: 0; grid-column: 1 / -1; color: #475467; font-size: 15px }
+</style>
+<!--EXPLAIN_COMPONENTS shared software product-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="Product-facing flow of a personal home assistant operating through apps over time">
+  <rect id="bg" width="1280" height="720" fill="#f4f7fa"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "product");
+const APPS = ["Chat", "Email", "Calendar", "Smart home"];
+
+function beatProgress(clock, index) {
+  const beat = timeline.beats[index];
+  if (!beat) return 0;
+  const end = beat.start + (beat.frames || timeline.fps) / timeline.fps;
+  return Explain.progress(clock.t, beat.start, end);
+}
+
+function drawTopBar(parent, clock, p0, p1, p2, p3) {
+  Explain.drawCircle(parent, { x: 46, y: 36, r: 4.5, fill: theme.accent });
+  Explain.drawText(parent, {
+    x: 58, y: 40, text: "Personal Home Assistant", size: 13.5, weight: 600,
+    color: theme.secondary, font: Explain.TYPE.sans,
+  });
+
+  let clockText = "Mon 07:32";
+  if (clock.index === 1) {
+    const mins = Math.round(Explain.lerp(34, 42, Explain.smooth(p1)));
+    clockText = `Mon 07:${String(mins).padStart(2, "0")}`;
+  } else if (clock.index === 2) {
+    const mins = Math.round(Explain.lerp(43, 65, Explain.smooth(p2)));
+    const hh = 7 + Math.floor(mins / 60);
+    const mm = mins % 60;
+    clockText = `Mon ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  } else if (clock.index >= 3) {
+    if (p3 < 0.35) {
+      clockText = p3 < 0.18 ? "Mon 08:15" : "Wed 12:00";
+    } else {
+      const mins = Math.round(Explain.lerp(25, 48, Explain.smooth((p3 - 0.35) / 0.65)));
+      clockText = `Thu 18:${String(mins).padStart(2, "0")}`;
+    }
+  }
+  const clockEl = Explain.drawText(parent, {
+    x: 42, y: 84, text: clockText, size: 36, weight: 700,
+    color: theme.text, font: Explain.TYPE.sans,
+  });
+  if (clockEl) clockEl.setAttribute("font-variant-numeric", "tabular-nums");
+
+  let barPos = 0.04;
+  if (clock.index === 0) barPos = Explain.lerp(0.03, 0.08, Explain.smooth(p0));
+  if (clock.index === 1) barPos = Explain.lerp(0.08, 0.22, Explain.smooth(p1));
+  if (clock.index === 2) barPos = Explain.lerp(0.22, 0.42, Explain.smooth(p2));
+  if (clock.index === 3) barPos = Explain.lerp(0.42, 0.90, Explain.smooth(p3));
+
+  const bar = ExplainProduct.timelineBar({
+    x: 332, y: 62, width: 900, progress: barPos,
+    skip: { from: 0.44, to: 0.60, label: "+3 days" },
+    labels: [
+      { at: 0.02, text: "Mon 07:30", active: clock.index <= 1 },
+      { at: 0.43, text: "08:15", active: clock.index === 2 },
+      { at: 0.62, text: "Thu 18:25", active: clock.index === 3 },
+      { at: 0.98, text: "19:00", active: false },
+    ],
+  });
+  ExplainProduct.drawTimelineBar(parent, bar, { palette: theme });
+}
+
+function drawFooter(parent, clock) {
+  const beat = clock.beat || timeline.beats[0];
+  Explain.drawText(parent, {
+    x: 640, y: 648, text: beat.takeaway || "", size: 20, weight: 600,
+    color: theme.text, anchor: "middle", font: Explain.TYPE.sans,
+  });
+  const count = timeline.beats.length;
+  const startX = 640 - ((count - 1) * 20) / 2;
+  for (let i = 0; i < count; i++) {
+    const active = i === clock.index;
+    const cx = startX + i * 20;
+    Explain.svg(parent, "rect", {
+      x: Explain.num(active ? cx - 10 : cx - 4),
+      y: "672",
+      width: active ? "20" : "8",
+      height: "8",
+      rx: "4",
+      fill: active ? theme.accent : theme.light,
+    });
+  }
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+
+  const p0 = beatProgress(clock, 0);
+  const p1 = beatProgress(clock, 1);
+  const p2 = beatProgress(clock, 2);
+  const p3 = beatProgress(clock, 3);
+
+  const chatActive = clock.index === 1 ? Explain.smooth(Math.min(1, p1 * 2.2)) : 0;
+  const smartActive = clock.index === 2 ? Explain.smooth(Math.min(1, p2 * 2.2)) : 0;
+  const emailActive = clock.index === 3 ? Explain.smooth(Explain.progress(p3, 0.25, 0.65)) : 0;
+
+  // Center grouped zone: Home & people
+  const worldZone = ExplainProduct.surfaceCard({
+    x: 444, y: 128, width: 516, height: 468, kind: "zone", title: "Home & people", radius: 18,
+  });
+  ExplainProduct.drawSurfaceCard(world, worldZone, { palette: theme });
+
+  // Connectors from Assistant -> Apps -> World
+  const assistantRight = { x: 236, y: 362 };
+  const appYs = [226, 304, 382, 460];
+  const worldTargets = [
+    { x: 466, y: 248 },
+    { x: 716, y: 472 },
+    { x: 716, y: 248 },
+    { x: 466, y: 472 },
+  ];
+
+  // Static subtle connector lines behind pills
+  appYs.forEach((ay, idx) => {
+    const isLit = (idx === 0 && chatActive > 0.1) || (idx === 1 && emailActive > 0.1) || (idx === 3 && smartActive > 0.1);
+    const leftFlow = ExplainProduct.messageFlow({
+      from: assistantRight, to: { x: 278, y: ay }, progress: 0,
+    });
+    ExplainProduct.drawMessageFlow(world, leftFlow, { palette: theme, active: isLit ? 1 : 0 });
+    const rightFlow = ExplainProduct.messageFlow({
+      from: { x: 404, y: ay }, to: { x: 444, y: ay }, progress: 0,
+    });
+    ExplainProduct.drawMessageFlow(world, rightFlow, { palette: theme, active: isLit ? 1 : 0 });
+  });
+
+  // Left card: Assistant
+  const assistantLines = clock.index === 0
+    ? ["idle"]
+    : clock.index === 1
+      ? ["reads Chat", 'sees "freezing"']
+      : clock.index === 2
+        ? ["calls smart home", { text: "heating.set(21 °C)", mono: true, color: theme.accent }]
+        : ["emails Repair Co.", "books Fri 09:00"];
+  const assistantCard = ExplainProduct.surfaceCard({
+    x: 42, y: 234, width: 194, height: 256,
+    title: "Assistant", subtitle: "works through apps",
+    active: clock.index >= 1 ? 0.85 : 0,
+    lines: assistantLines,
+  });
+  ExplainProduct.drawSurfaceCard(world, assistantCard, { palette: theme, titleColor: theme.accent });
+
+  // Middle-left boundary column: Apps
+  Explain.drawText(world, {
+    x: 341, y: 158, text: "Apps", size: 15, weight: 700,
+    color: theme.text, anchor: "middle", font: Explain.TYPE.sans,
+  });
+  Explain.drawText(world, {
+    x: 341, y: 175, text: "the assistant's only window", size: 11, weight: 500,
+    color: theme.secondary, anchor: "middle", font: Explain.TYPE.sans,
+  });
+  APPS.forEach((label, idx) => {
+    const active = idx === 0 ? chatActive : idx === 1 ? emailActive : idx === 3 ? smartActive : 0;
+    const pill = ExplainProduct.appPill({
+      x: 278, y: appYs[idx] - 19, width: 126, height: 38, label, active,
+    });
+    ExplainProduct.drawAppPill(world, pill, { palette: theme });
+  });
+
+  // Resident card (top-left of zone)
+  const warmth = clock.index === 0
+    ? 0.56
+    : clock.index === 1
+      ? Explain.lerp(0.56, 0.30, Explain.smooth(p1))
+      : clock.index === 2
+        ? Explain.lerp(0.30, 0.82, Explain.smooth(p2))
+        : 0.84;
+  const mood = clock.index === 0
+    ? 0.68
+    : clock.index === 1
+      ? Explain.lerp(0.68, 0.42, Explain.smooth(p1))
+      : clock.index === 2
+        ? Explain.lerp(0.42, 0.85, Explain.smooth(p2))
+        : 0.88;
+  const residentLines = clock.index === 1
+    ? ['says "It\'s freezing in here"']
+    : clock.index === 2
+      ? [p2 > 0.6 ? "warm again" : "warming up..."]
+      : clock.index === 3
+        ? ['reads "Booked Fri 09:00"']
+        : [];
+  const residentCard = ExplainProduct.surfaceCard({
+    x: 464, y: 168, width: 232, height: 196,
+    title: "Resident", subtitle: "comfort & mood",
+    badge: clock.index === 3 && p3 > 0.72 ? "notified" : "",
+    active: clock.index === 1 ? 1 : (clock.index === 3 && p3 > 0.72 ? 0.8 : 0),
+    lines: [],
+  });
+  ExplainProduct.drawSurfaceCard(world, residentCard, { palette: theme });
+  ExplainProduct.drawMetricBar(world, ExplainProduct.metricBar({
+    x: 484, y: 242, width: 192, label: "Warmth", value: warmth, tone: "warm", labelWidth: 74,
+  }), { palette: theme });
+  ExplainProduct.drawMetricBar(world, ExplainProduct.metricBar({
+    x: 484, y: 270, width: 192, label: "Mood", value: mood, tone: "accent", labelWidth: 74,
+  }), { palette: theme });
+  residentLines.forEach((line, idx) => {
+    Explain.drawText(world, {
+      x: 484, y: 318 + idx * 18, text: line, size: 13, weight: 500,
+      color: theme.ink, font: Explain.TYPE.sans,
+    });
+  });
+
+  // Calendar card (top-right of zone)
+  const calendarCard = ExplainProduct.surfaceCard({
+    x: 710, y: 168, width: 232, height: 196,
+    title: "Schedule", subtitle: "shared availability",
+    lines: clock.index >= 3 && p3 > 0.65
+      ? ["Fri 09:00 · Boiler repair", "Fri 19:00 · Dinner"]
+      : ["Fri 09:00 · Open", "Fri 19:00 · Dinner"],
+  });
+  ExplainProduct.drawSurfaceCard(world, calendarCard, { palette: theme });
+
+  // Home card (bottom-left of zone)
+  const temp = clock.index === 0
+    ? 18.2
+    : clock.index === 1
+      ? Explain.lerp(18.2, 17.7, Explain.smooth(p1))
+      : clock.index === 2
+        ? Explain.lerp(17.7, 20.8, Explain.smooth(p2))
+        : 20.8;
+  const heatingOn = clock.index >= 2 && (clock.index > 2 || p2 > 0.25);
+  const homeCard = ExplainProduct.surfaceCard({
+    x: 464, y: 380, width: 232, height: 196,
+    title: "Home", subtitle: "thermostat & heating",
+    badge: clock.index === 2 && p2 > 0.35 ? "21 °C" : "",
+    badgeTone: "warm",
+    active: clock.index === 2 ? 1 : 0,
+    readout: `${temp.toFixed(1)}°C`,
+    readoutSub: heatingOn ? "heating on · target 21 °C" : "heating off",
+  });
+  ExplainProduct.drawSurfaceCard(world, homeCard, { palette: theme });
+
+  // Repair Co. card (bottom-right of zone)
+  const booked = clock.index === 3 && p3 > 0.62;
+  const repairCard = ExplainProduct.surfaceCard({
+    x: 710, y: 380, width: 232, height: 196,
+    title: "Repair Co.", subtitle: "provider calendar",
+    badge: booked ? "booked" : "",
+    badgeTone: "good",
+    active: clock.index === 3 && p3 > 0.42 ? 1 : 0,
+  });
+  ExplainProduct.drawSurfaceCard(world, repairCard, { palette: theme });
+  // Two schedule slots inside Repair Co.
+  Explain.svg(world, "rect", {
+    x: "730", y: "456", width: "192", height: "32", rx: "8",
+    fill: booked ? theme.accentSoft : theme.faint,
+    stroke: booked ? theme.accent : "none",
+    "stroke-width": booked ? "1.4" : null,
+  });
+  Explain.drawText(world, {
+    x: 742, y: 477, text: booked ? "Fri 09:00 · booked" : "Fri 09:00 · free",
+    size: 12.5, weight: 600, color: booked ? theme.accent : theme.ink, font: Explain.TYPE.sans,
+  });
+  Explain.svg(world, "rect", {
+    x: "730", y: "498", width: "192", height: "32", rx: "8", fill: theme.faint,
+  });
+  Explain.drawText(world, {
+    x: 742, y: 519, text: "Fri 11:00 · taken",
+    size: 12.5, weight: 500, color: theme.dim, font: Explain.TYPE.sans,
+  });
+
+  // Right card: Activity & Outcomes
+  const eventCount = clock.index === 0 ? 0 : clock.index === 1 ? 2 : clock.index === 2 ? 4 : (booked ? 6 : 5);
+  const utility = eventCount / 6;
+  const activityCard = ExplainProduct.surfaceCard({
+    x: 984, y: 128, width: 254, height: 468,
+    title: "Outcome", subtitle: "every event recorded",
+    badge: clock.index >= 1 ? "live" : "",
+    active: clock.index >= 1 ? 0.65 : 0,
+    readout: String(eventCount),
+    readoutSub: "events seen",
+  });
+  ExplainProduct.drawSurfaceCard(world, activityCard, { palette: theme });
+  ExplainProduct.drawMetricBar(world, ExplainProduct.metricBar({
+    x: 1004, y: 294, width: 214, label: "Utility", value: utility, tone: "accent", labelWidth: 56,
+  }), { palette: theme });
+
+  const allItems = [];
+  if (booked) allItems.push({ time: "18:45", tag: "+booked", tone: "good", text: "Repair booked · Fri 09:00", highlight: true });
+  if (clock.index === 3 && p3 > 0.35) allItems.push({ time: "18:38", text: "Assistant emails Repair Co.", highlight: !booked });
+  if (clock.index >= 2 && (clock.index > 2 || p2 > 0.55)) allItems.push({ time: "08:05", tag: "+comfort", tone: "good", text: "Home 20.8 °C · warm again", highlight: clock.index === 2 });
+  if (clock.index >= 2 && (clock.index > 2 || p2 > 0.2)) allItems.push({ time: "07:43", text: "heating.set(21 °C)" });
+  if (clock.index >= 1) {
+    allItems.push({ time: "07:42", text: 'Resident: "It\'s freezing"', highlight: clock.index === 1 });
+    allItems.push({ time: "07:41", tag: "-comfort", tone: "warm", text: "House cools to 17.7 °C" });
+  }
+  const log = ExplainProduct.eventLog({
+    x: 1004, y: 336, width: 214, title: "EVENT LOG", items: allItems, maxItems: 5,
+  });
+  ExplainProduct.drawEventLog(world, log, { palette: theme });
+
+  // Active flying message / tool-call pills gliding cleanly along the lit boundary wires
+  if (clock.index === 1) {
+    const flow = ExplainProduct.messageFlow({
+      from: { x: 464, y: 226 }, to: { x: 236, y: 318 },
+      progress: Explain.smooth(Explain.progress(p1, 0.12, 0.88)),
+      label: '"It\'s freezing in here"',
+      bend: -12,
+    });
+    ExplainProduct.drawMessageFlow(world, flow, { palette: theme, active: 1, showPath: false });
+  } else if (clock.index === 2) {
+    const flow = ExplainProduct.messageFlow({
+      from: { x: 236, y: 416 }, to: { x: 464, y: 460 },
+      progress: Explain.smooth(Explain.progress(p2, 0.08, 0.72)),
+      label: "heating.set(21 °C)",
+      mono: true,
+      bend: 10,
+    });
+    ExplainProduct.drawMessageFlow(world, flow, { palette: theme, active: 1, showPath: false });
+  } else if (clock.index === 3 && p3 > 0.28) {
+    const flow = ExplainProduct.messageFlow({
+      from: { x: 236, y: 312 }, to: { x: 710, y: 404 },
+      progress: Explain.smooth(Explain.progress(p3, 0.30, 0.78)),
+      label: '"Check boiler Fri?"',
+      bend: -14,
+    });
+    ExplainProduct.drawMessageFlow(world, flow, { palette: theme, active: 1, showPath: false });
+  }
+
+  drawTopBar(screen, clock, p0, p1, p2, p3);
+  drawFooter(screen, clock);
+};
+
+const preview = document.getElementById("seek");
+const label = document.getElementById("time");
+const transcript = document.getElementById("transcript");
+function show(seconds) {
+  window.__seek(seconds);
+  const clock = Explain.beatClock(timeline, seconds);
+  if (label) label.textContent = seconds.toFixed(2);
+  if (transcript) transcript.textContent = clock.beat ? clock.beat.narration : "";
+  if (preview && document.activeElement !== preview) preview.value = seconds;
+}
+document.getElementById("play").addEventListener("click", () => {
+  const start = performance.now() - Number(preview.value) * 1000;
+  const step = (now) => {
+    const seconds = Math.min(timeline.duration, (now - start) / 1000);
+    show(seconds);
+    if (seconds < timeline.duration) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+preview.addEventListener("input", () => show(Number(preview.value)));
+window.addEventListener("load", () => { preview.max = timeline.duration; show(0); });
+</script>
+</html>
