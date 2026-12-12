@@ -1,0 +1,19 @@
+{
+  "id": "shrinking-window-loop-trace",
+  "title": "The Shrinking Search Bracket: Tracing Binary Search Step by Step",
+  "angle": "Trace one 16-name alphabetical roster with explicit low, mid, and high markers framing a bracket that physically halves each loop turn\u2014covering both a found target and an empty-bracket stop (low > high), plus why sorting and excluding mid are mandatory.",
+  "key_ideas": [
+    "Sorted order is mandatory: alphabetical order guarantees every earlier name sits left of mid and every later name sits right; on an unsorted list, halving can discard the target.",
+    "Three pointers frame the window: low and high clamp the active candidates, while mid checks the center slot ((low + high) // 2) to split them.",
+    "Exclude mid to guarantee progress: set high = mid - 1 if the target is earlier, or low = mid + 1 if later, so the bracket strictly shrinks and never stalls on 1\u20132 names.",
+    "Two clean exits: loop while low <= high, returning immediately on a match or stopping with 'not found' the moment low crosses past high."
+  ],
+  "order": "0:00\u20130:15 Hook & prerequisite: Show a 16-name sorted roster (0\u201315) and briefly scramble it to show why halving fails without sorted order. 0:15\u20130:30 Bracket setup: Clamp low=0, high=15, and place mid=7. 0:30\u20131:15 Found trace ('Maya'): Step through 3 turns of a 4-line while loop, collapsing the bracket by half each comparison until list[mid] matches. 1:15\u20131:45 Missing trace ('Liam'): Narrow to 1 slot, miss, and watch low cross past high so the loop halts cleanly. 1:45\u20132:00 Takeaway: 4 checks vs. 16 (doubling adds 1 check), plus the sorted-list limit.",
+  "leave_out": [
+    "Big-O (O(log n)) and logarithm math\u2014keep scaling intuitive ('doubling the list adds one check').",
+    "Recursion and call stacks\u2014use one plain while low <= high loop.",
+    "Midpoint overflow tricks, duplicate-bound variants (lower/upper bound), and collation quirks.",
+    "How to sort the list beforehand."
+  ],
+  "central_visual": "A 16-card alphabetical strip (indices 0\u201315) paired with a live 4-line while low <= high loop below it. A lit bracket spans low to high with a mid slicer in the center. Each comparison dims and drops the ruled-out half\u2014including mid\u2014as low snaps to mid + 1 or high snaps to mid - 1, physically compressing the bracket in sync with the highlighted line. On a missing name, low and high visibly cross (low > high) and the bracket vanishes, proving termination."
+}

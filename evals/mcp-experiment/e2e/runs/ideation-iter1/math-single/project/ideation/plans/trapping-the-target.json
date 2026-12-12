@@ -1,0 +1,19 @@
+{
+  "id": "trapping-the-target",
+  "title": "The Skeptic's Wall: Trapping an Infinite Sum at 1",
+  "angle": "Bottom-up 1D squeeze and skeptic's challenge: walk partial sums across a 0-to-1 number line by halving the remaining gap each step, then defeat every attempt to place the answer even slightly below 1.",
+  "key_ideas": [
+    "Define the sum via running totals: instead of trying to finish infinite additions, track the partial sums (1/2, 3/4, 7/8, 15/16) as steps along a number line from 0 toward 1.",
+    "Half of what remains: each step covers exactly half the remaining distance to 1, so the marker never crosses 1 while the remaining gap shrinks by half every move (1/2, 1/4, 1/8, 1/16...).",
+    "The skeptic's wall test: suppose you claim the sum stops short of 1\u2014drop a barrier at 0.999 or 0.999999. Because the leftover falls below 1/1024 by step 10 and under one in a million by step 20, the running totals leap past every wall below 1.",
+    "Two limits to flag: (a) no finite step lands on 1, yet the infinite sum is defined as the unique target the running totals approach\u2014exactly 1; (b) shrinking terms alone aren't enough\u20141/2 + 1/3 + 1/4 + ... shrinks too, yet blows right past 1 because it doesn't halve the gap."
+  ],
+  "order": "0\u201315s: Pose the two gut doubts\u2014why doesn't adding forever explode past 1, and if you never reach 1, isn't it slightly less? 15\u201345s: Plot partial sums 1/2, 3/4, 7/8, 15/16 on a 0-to-1 line, highlighting that each jump is half the remaining gap. 45\u201380s: Invite the viewer to place a wall below 1 (0.999, then 0.999999) and watch the marker clear step 10 (1023/1024) and step 20, ruling out every number under 1. 80\u2013105s: Clarify that 'infinite sum = 1' means this exact target, and flash a 10-second contrast with 1/2 + 1/3 + 1/4 + ... crossing past 1 so viewers don't think all shrinking fractions stop. 105\u2013120s: Land the takeaway\u2014each term halves what remains, driving the leftover to zero as partial sums approach 1.",
+  "leave_out": [
+    "Formal epsilon-N limit notation (the skeptic's wall conveys the exact logic without symbols).",
+    "2D geometric area dissections or pizza/cake metaphors (stay strictly on the 1D number line so distance and ordering stay uncluttered).",
+    "Algebraic trick 2S = 1 + S (bypasses the partial-sum intuition that directly answers 'never reaches 1').",
+    "Zeno's Achilles/tortoise time-step framing (avoid confounding distance with elapsed time)."
+  ],
+  "central_visual": "A clean horizontal number line from 0 to 1 where a glowing marker hops through partial sums (1/2, 3/4, 7/8, 15/16). Ahead of the marker, a highlighted 'leftover bar' spanning to 1 literally folds in half and flips down to become the next jump, making 'half of what remains' unmistakable. During the skeptic test, a red vertical wall drops just left of 1 (at 0.999); the view zooms into the sliver near 1 and the folding jumps hop cleanly over the wall at step 10 (1023/1024), then repeat for a closer wall\u2014contrasted briefly with a ghost line for 1/2 + 1/3 + 1/4 + ... pushing right through 1."
+}

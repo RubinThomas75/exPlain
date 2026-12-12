@@ -1,0 +1,19 @@
+{
+  "id": "shrinking-leftover-square",
+  "title": "Carving the Leftover: Why the Whole Square Fills Up",
+  "angle": "Top-down area conservation: start with one whole square and repeatedly claim half of whatever blank space remains, making boundedness immediate and exposing why no tiny empty corner can survive.",
+  "key_ideas": [
+    "Start from 1, not infinity: splitting a complete unit square in half, then half of the empty half (1/4), then half again (1/8), shows instantly why adding infinitely many pieces can never overflow 1.",
+    "The halving invariant: after n cuts, the running total (partial sum) is 1/2, 3/4, 7/8, 15/16, and the leftover white corner always equals the exact fraction just added (1/2^n).",
+    "Why it equals 1, not 'almost 1': name any tiny white speck you think remains\u2014by step 10 the corner is 1/1024, by step 20 under one in a million\u2014the cuts swallow any positive gap, leaving 1 as the only possible total.",
+    "Where the cutting analogy breaks: real paper stops at atoms and no finite cut fills the final corner; mathematically, an infinite sum is defined as the target (limit) the running totals approach, not the result of a final physical slice."
+  ],
+  "order": "0\u201315s: Hook with the paradox of summing infinitely many positive fractions to get 1. 15\u201350s: Introduce the unit square and animate cuts 1/2, 1/4, 1/8, 1/16, syncing running totals with the shrinking leftover corner. 50\u201385s: Confront 'doesn't a tiny piece stay empty?' by zooming into the corner past 1/1024 (step 10) and 1/1,048,576 (step 20) to show no positive leftover can survive. 85\u2013105s: Clarify the analogy limit\u2014finite cuts stay under 1, while the infinite sum means the limit they close in on. 105\u2013120s: Recap the core rule\u2014each new term halves what remains, so the leftover shrinks to nothing and the partial sums approach 1.",
+  "leave_out": [
+    "General geometric series formula a/(1-r) and sigma notation (adds symbols without deepening the core intuition).",
+    "Algebraic doubling trick 2S = 1 + S (introduces a second proof style that crowds a 2-minute spatial narrative).",
+    "Harmonic series or other divergent series (keep focus tight on why this leftover vanishes rather than opening a taxonomy of series).",
+    "Base-2 decimals (0.111..._2) and Zeno's motion paradox (time/speed distractions pull focus away from pure area conservation)."
+  ],
+  "central_visual": "A single unit square (area = 1) begins empty and is filled step by step by alternating vertical and horizontal cuts that always bisect the remaining white region (1/2, 1/4, 1/8, 1/16...). Beside it, a two-column counter pairs each running total (1/2, 3/4, 7/8, 15/16) with the matching leftover area (1/2, 1/4, 1/8, 1/16). In the second half, the camera zooms continuously into the shrinking white corner while a 'proposed leftover' box is placed inside it\u2014showing the colored spiral overtake and swallow the box in just a few more halvings, visually proving no positive gap remains."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "quarter-second-budget",
+  "title": "The Quarter-Second Reload",
+  "angle": "Frames gas exchange as an engineering speed puzzle: a red blood cell gets only ~0.75 seconds in a lung capillary\u2014and ~0.25 seconds during exercise\u2014with zero pumps moving oxygen, so every anatomical and chemical feature is explained as the solution that beats the clock.",
+  "key_ideas": [
+    "Speed constraint: at rest a red blood cell spends ~0.75 s passing an alveolus (and ~0.25 s during heavy exercise), yet must reload oxygen with no active pumps or cellular energy.",
+    "Geometry buys speed: ~300\u2013480 million alveoli create ~70\u2013100 m^2 of contact across a ~0.3\u20130.5 um wall, and ~6 um capillaries force ~8 um red blood cells single-file right against the barrier.",
+    "Random crowding drives crossing: alveolar PO2 (~100 mmHg) exceeds arriving venous blood (~40 mmHg), so passive bidirectional random motion yields rapid net diffusion into plasma (not a one-way push or suction).",
+    "Hemoglobin keeps the clock winning: watery plasma holds little O2 (~1.5%), but ~270 million hemoglobin molecules per cell (4 iron sites each) bind O2 out of free solution, keeping plasma PO2 low so ~98.5% of blood's O2 loads\u2014topping cells from ~75% to ~98% full in just ~0.25 s."
+  ],
+  "order": "1) Hook with the 0.75 s capillary stopwatch and 'no pumps' rule (0:00\u20130:20). 2) Reveal how lung geometry shrinks diffusion distance to ~0.3\u20130.5 um and presses single-file RBCs against the wall (0:20\u20130:45). 3) Show passive diffusion down the 100-to-40 mmHg PO2 drop, clarifying bidirectional motion and that arriving blood is ~75% full, not empty (0:45\u20131:15). 4) Introduce hemoglobin as the intracellular sink that prevents plasma from saturating early, showing equilibrium hit by 0.25 s with a 3x safety margin for exercise (1:15\u20132:00).",
+  "leave_out": [
+    "Fick's law equation and formal diffusion coefficients",
+    "Named histological layers of the alveolar-capillary barrier (pneumocyte types, surfactant, basement membrane)",
+    "Sigmoidal O2-hemoglobin dissociation curve, cooperative binding mechanics, and Bohr/pH/temperature shifts",
+    "Carbon dioxide transport, bicarbonate chemistry, and lung diseases (COPD, fibrosis)",
+    "Branching airway anatomy above the alveolus"
+  ],
+  "central_visual": "A live capillary race-track cross-section with a 0.00\u20130.75 s stopwatch as one ~8 um red blood cell squeezes through a ~6 um capillary beside an alveolus. Paired meters track dissolved plasma PO2 (40->100 mmHg) and hemoglobin fill (75%->98%). At 0.25 s (one-third across), net O2 inflow levels off while random two-way crossings visibly continue\u2014proving equilibrium isn't 'stopping.' A brief 'no hemoglobin' replay shows plasma PO2 spiking to 100 mmHg almost instantly with almost no O2 loaded, demonstrating why hemoglobin is needed to beat the clock."
+}

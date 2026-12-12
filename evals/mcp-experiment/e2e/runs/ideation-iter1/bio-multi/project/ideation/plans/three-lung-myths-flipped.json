@@ -1,0 +1,19 @@
+{
+  "id": "three-lung-myths-flipped",
+  "title": "Three Myths About How Breath Enters Blood",
+  "angle": "Misconception flip: knock down three intuitive wrong pictures\u2014an emptying balloon, holes/pumps pushing air into blood, and O2 fizzing in liquid blood\u2014to reveal alveolar mixing, passive diffusion across an intact ultra-thin wall, and reversible hemoglobin capture.",
+  "key_ideas": [
+    "Myth 1 (Emptying balloon) -> Alveolar mixing: Lungs never empty; inhaled air mixes with leftover air in tiny air sacs (alveoli), keeping a steady pool of O2 at the wall.",
+    "Myth 2 (Holes or pumps) -> Passive diffusion: No pores or pumps push air in (bubbles would block vessels). Crowded O2 drifts passively down its gradient across an intact, ultra-thin wall into plasma.",
+    "Myth 3 (Soda fizz) -> Reversible hemoglobin capture: Plasma dissolves little O2, so O2 enters red blood cells and reversibly binds hemoglobin (up to 4 O2 each)\u2014like a shuttle that loads and unloads, though driven by spontaneous chemistry, not grabbing hands.",
+    "Capture keeps diffusion going: Tucking O2 onto hemoglobin keeps dissolved plasma O2 low, sustaining the crowd-to-sparse gradient."
+  ],
+  "order": "0:00-0:15 Hook: How does air enter blood without bubbles? 0:15-0:40 Myth 1: Replace emptying-balloon picture with fresh air mixing into partly full alveoli. 0:40-1:15 Myth 2: Zoom to the intact alveolar-capillary wall; cross out pores/pumps and show passive O2 drift into plasma. 1:15-1:45 Myth 3: Show plasma maxing out fast, then O2 entering red blood cells to bind hemoglobin (up to 4 O2, reversible; note where shuttle analogy stops) while keeping plasma sparse. 1:45-2:00 Recap: One continuous O2 path from alveolus across thin wall into hemoglobin.",
+  "leave_out": [
+    "Partial-pressure math (mmHg, Fick's/Dalton's laws)",
+    "Hemoglobin chemistry (heme iron, cooperativity, Bohr effect, dissociation curves)",
+    "Breathing muscles, surfactant biochemistry, detailed airway taxonomy",
+    "CO2 bicarbonate transport and cellular respiration"
+  ],
+  "central_visual": "A 'Myth vs. Reality' zoom on one alveolus flush against a single-file capillary. Three brief cartoon myths (deflating balloon, pinhole nozzles, fizzy liquid) wipe away to reveal one continuous cross-section: O2 dots mix in a partly full alveolus, drift randomly across an unbroken ultra-thin wall down a visible density drop, and enter red blood cells to fill 4-slot hemoglobin icons while plasma stays sparse\u2014showing why capture sustains passive diffusion without holes or pumps."
+}

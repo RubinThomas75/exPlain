@@ -1,0 +1,60 @@
+{
+  "selected": "rival-ceiling-challenge",
+  "another_pass": false,
+  "rationale": "All three plans are faithful, but rival-ceiling-challenge best serves clarity and motion while maintaining strong visual focus: it directly resolves both novice doubts (overflow vs. stalling short of 1) by pairing a visibly halving leftover bracket with concrete rival ceilings (99/100 beaten in 7 steps, then 100x zoom to 999/1000) so the audience earns what 'equals 1' means without calculus jargon. unit-square-halving has the cleanest single visual object but is underspecified on proving how 2D area rules out any smaller target; shortfall-arithmetic-trace is algebraically solid but visually denser and crowds an extra 2S=1+S proof into the final 20s.",
+  "scores": [
+    {
+      "plan_id": "rival-ceiling-challenge",
+      "note": "Explanatory choice: reframes the limit as an adversarial Rival Ceiling Challenge on a 0-to-1 number line, proving every candidate <1 gets knocked out in finitely many halving steps while 1 holds. Main risk: 1D segments compress quickly near 1 before the zoom, and the final 30s packs both the harmonic ghost clip and timeless-limit caveat tightly.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "shortfall-arithmetic-trace",
+      "note": "Explanatory choice: pure two-column fraction ledger proving 1 - 1/2^n via shortfall splitting (1/4 -> 2/8 -> 1/8 + 1/8) followed by an earned 2S = 1 + S check. Main risk: symbolic-only visuals lack spatial intuition for the vanishing leftover, and cramming the doubling proof plus its divergent-sum caveat into the last 20s crowds the close.",
+      "clarity": 3,
+      "motion": 3,
+      "visual": 3,
+      "omissions": 3,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 9,
+      "total": 9
+    },
+    {
+      "plan_id": "unit-square-halving",
+      "note": "Explanatory choice: one fixed 1x1 unit square cut alternately so shaded + white = 1, zooming into the white corner to hit a deliberate pixel-scale boundary cue. Main risk: proving that shrinking 2D corner area beats any chosen margin below 1 is visually underspecified and lacks concrete fraction checkpoints.",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 5,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 13,
+      "total": 13
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "selected": "dissolved-oxygen-bottleneck",
+  "another_pass": false,
+  "rationale": "All three plans are faithful to the research, but dissolved-oxygen-bottleneck wins clearly on clarity, motion, and visual. Its side-by-side counterfactual ('Plasma Only' vs. 'Plasma + Red Blood Cell') uses motion directly to reveal the core causal relationship\u2014showing how binding O2 onto hemoglobin holds dissolved pressure low so diffusion keeps running\u2014inside one clean, uncluttered split-frame visual world, while pruning anatomical and numeric trivia ruthlessly for a 2-minute lay audience.",
+  "scores": [
+    {
+      "plan_id": "quarter-second-budget",
+      "note": "Frames gas exchange as an engineering speed puzzle (0.75 s capillary pass, 0.25 s equilibration, no pumps) with a strong 'no hemoglobin' replay; main risk is overloading a lay viewer with too many numbers and a cluttered multi-meter dashboard (stopwatch + PO2 + saturation + particles) in 120 seconds.",
+      "clarity": 3,
+      "motion": 4,
+      "visual": 3,
+      "omissions": 4,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 10,
+      "total": 10
+    },
+    {
+      "plan_id": "dissolved-oxygen-bottleneck",
+      "note": "Uses a side-by-side counterfactual (plasma alone vs. plasma + RBC) so the viewer sees why hemoglobin sustains passive diffusion despite never touching air; main risk is jumping into the microscopic paradox too abruptly\u2014opening beat must briefly anchor inhaled air reaching an alveolus and explain 'dissolved pressure' in plain language without jargon.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "scale-descent-journey",
+      "note": "Follows one O2 molecule through a natural breath-to-iron-atom macro-to-micro zoom and smartly widens at the wall to break the 'purposeful molecule' illusion; main risk is that continuous zooming is mostly spatial travel rather than causal motion, leaves the deeper role of hemoglobin under-explained, and is harder to animate smoothly across five scale regimes in 2 minutes.",
+      "clarity": 4,
+      "motion": 3,
+      "visual": 4,
+      "omissions": 4,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 3,
+      "deciding": 11,
+      "total": 11
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

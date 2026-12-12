@@ -1,0 +1,19 @@
+{
+  "id": "broken-without-sort",
+  "title": "Why Binary Search Breaks Until You Sort",
+  "angle": "Try the middle-name discard trick on an unsorted list and watch it silently throw away the target; then snap the list into A-Z order so sorted order registers as the logical guarantee that makes discarding half safe every step.",
+  "key_ideas": [
+    "Broken without order: on an unsorted list, discarding a side after checking the middle silently drops the target because any name can hide anywhere.",
+    "Sorted order is the guarantee: A-Z order proves one entire side cannot hold the target, so we safely move a bound past mid (low = mid + 1 or high = mid - 1).",
+    "Clean exit: each loop halves the active window until mid matches the target or low crosses high, proving the name is missing.",
+    "Limit of the trick: ~20 checks can search a million sorted names, but sorting a messy list just for one lookup costs more work than scanning once."
+  ],
+  "order": "1. Hook (0:00-0:25): Run the middle-discard rule on 12 shuffled names for 'Maya' and reveal it tossing 'Maya' away. 2. Fix (0:25-0:45): Snap the cards A-Z to expose the guarantee. 3. Loop (0:45-1:25): Find 'Maya' in 3 steps, shifting bounds to mid + 1 or mid - 1 so mid stays excluded. 4. Missing name (1:25-1:45): Search for 'Noah' until low passes high. 5. Scope & close (1:45-2:00): Show 1M names in ~20 checks, note upfront sort cost for one-off searches, and land the takeaway.",
+  "leave_out": [
+    "Big-O notation, O(log n), and logarithms",
+    "Recursion vs. loops and midpoint overflow bugs",
+    "Duplicate-element lower/upper bound variants",
+    "Sorting algorithm internals (quicksort, mergesort)"
+  ],
+  "central_visual": "Twelve name cards framed by sliding low/high brackets and a mid pointer. Starting shuffled, a faint marker tracks 'Maya' as the middle check sweeps her into the dimmed discard pile with a red miss flash. The cards then slide into A-Z order: each loop step grays out the impossible half and moves a bracket strictly past mid (mid + 1 or mid - 1) so the lit window halves cleanly until mid hits 'Maya' or the brackets cross for absent 'Noah'."
+}

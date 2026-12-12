@@ -647,7 +647,7 @@ class Service:
             raise PipelineError(f"Scene {scene_id} has no version {version}.")
         return read_json(meta_path)
 
-    def preview_scene(self, project_id, scene_id, version=None):
+    def _prepare_preview(self, project_id, scene_id, version=None):
         path = self._dir(project_id)
         meta = self._version_meta(path, scene_id, version)
         if meta.get("status") != "done":
@@ -660,8 +660,6 @@ class Service:
             write_preview(video, preview)
         if not sheet.is_file():
             write_contact_sheet(video, sheet)
-        with file_lock(path / ".lock"):
-            self._count(path, "preview_scene", True)
         return {
             "ready": True,
             "scene_id": scene_id,
@@ -672,8 +670,16 @@ class Service:
             "duration_s": meta.get("duration_s"),
         }
 
+    def preview_scene(self, project_id, scene_id, version=None):
+        preview = self._prepare_preview(project_id, scene_id, version)
+        if preview.get("ready"):
+            path = self._dir(project_id)
+            with file_lock(path / ".lock"):
+                self._count(path, "preview_scene", True)
+        return preview
+
     def inspect_scene(self, project_id, scene_id, version=None, full_res=False, question=None):
-        preview = self.preview_scene(project_id, scene_id, version)
+        preview = self._prepare_preview(project_id, scene_id, version)
         if not preview.get("ready"):
             return preview
         path = self._dir(project_id)

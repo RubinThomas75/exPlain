@@ -1,0 +1,60 @@
+{
+  "selected": "shrinking-leftover-square",
+  "another_pass": false,
+  "rationale": "Among three faithful plans, shrinking-leftover-square wins on clarity, motion, and visual coherence for a fractions-comfortable audience new to series. Starting from one whole square makes boundedness and the halving-leftover invariant immediately legible in a single uncluttered frame, and zooming into the remaining corner turns the limit argument ('no positive gap can survive') into direct visual causality without crowding the 2-minute budget with a second series or algebraic tail-cancellation.",
+  "scores": [
+    {
+      "plan_id": "shrinking-leftover-square",
+      "note": "Top-down unit-square bisection plus corner zoom gives the cleanest single-world explanation of halving leftovers and why no positive gap survives; main risk is viewers mistaking 'looks visually full' for a proof if the proposed-leftover zoom and limit caveat are rushed.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 4,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "trapping-the-target",
+      "note": "1D number line with a folding gap bar and skeptic's wall directly encodes the limit idea and adds a useful harmonic-series contrast; main risk is losing global 0-to-1 scale during deep 1D zooms and feeling slightly crowded by the late 10-second harmonic detour.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 4,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 13,
+      "total": 13
+    },
+    {
+      "plan_id": "self-similar-equation",
+      "note": "Pairs fraction-pattern convergence checking with the 2S = 1 + S bar-stretching symmetry and a responsible divergence warning; main risk is overloading a 2-minute lay explanation with two distinct proof mechanisms, denser equation visuals, and infinite-tail cancellation that can feel like sleight of hand.",
+      "clarity": 3,
+      "motion": 4,
+      "visual": 3,
+      "omissions": 3,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 10,
+      "total": 10
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

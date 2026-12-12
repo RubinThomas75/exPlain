@@ -47,6 +47,30 @@ def call(cell, tool, arguments, url=None):
         raw = b""
         error = str(exc.reason)
     elapsed = round(time.perf_counter() - started, 3)
+    payload = None
+    err_text = None
+    if raw:
+        try:
+            payload = json.loads(raw.decode("utf-8"))
+        except json.JSONDecodeError:
+            ok = False
+            error = error or "invalid json"
+            err_text = raw.decode("utf-8", errors="replace")
+    if isinstance(payload, dict):
+        if payload.get("error"):
+            ok = False
+            err_obj = payload["error"]
+            err_text = err_obj.get("message") if isinstance(err_obj, dict) else str(err_obj)
+            error = error or (err_text or "jsonrpc error")[:500]
+        else:
+            result = payload.get("result")
+            if isinstance(result, dict) and result.get("isError"):
+                ok = False
+                text = ""
+                for item in result.get("content") or []:
+                    text += item.get("text") or ""
+                err_text = text or json.dumps(payload)
+                error = error or err_text[:500]
     _append(cell_dir(cell) / "mcp-calls.jsonl", {
         "t": time.time(),
         "tool": tool,
@@ -58,21 +82,12 @@ def call(cell, tool, arguments, url=None):
     if error and not raw:
         print(error, file=sys.stderr)
         return 1
-    try:
-        payload = json.loads(raw.decode("utf-8"))
-    except json.JSONDecodeError:
-        print(raw.decode("utf-8", errors="replace"), file=sys.stderr)
-        return 1
-    result = payload.get("result") if isinstance(payload, dict) else None
-    if isinstance(result, dict) and result.get("isError"):
-        text = ""
-        for item in result.get("content") or []:
-            text += item.get("text") or ""
-        print(text or json.dumps(payload), file=sys.stderr)
+    if not ok:
+        print(err_text or error or json.dumps(payload), file=sys.stderr)
         return 1
     json.dump(payload, sys.stdout, indent=2)
     sys.stdout.write("\n")
-    return 0 if ok else 1
+    return 0
 
 
 def main(argv):

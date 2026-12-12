@@ -1,0 +1,20 @@
+{
+  "id": "rival-ceiling-challenge",
+  "title": "Try to Beat 1: The Rival Ceiling Challenge",
+  "angle": "Confront a skeptic's two rival doubts\u2014infinitely many pieces should overflow 1, or partial sums always below 1 must stall shy of it\u2014by challenging any rival ceiling under 1 to survive finite halving steps.",
+  "key_ideas": [
+    "The skeptic's paradox: partial sums (1/2, 3/4, 7/8, 15/16) stay strictly below 1, tempting two opposite errors\u2014overflowing past 1, or stopping just shy of it.",
+    "Half-of-what-remains lock: each new term is half the leftover gap to 1 (gaps 1/2, 1/4, 1/8...), so no finite sum ever reaches or crosses 1, ruling out overflow or >1.",
+    "Rival-ceiling test: pick any candidate below 1 (like 99/100 or 999/1000); halving beats its gap in finitely many steps (7 steps pass 99/100 since 1/128 < 1/100). Crossing every ceiling <1 while never crossing 1 forces 1 as the exact limit\u2014what 'equals 1' means.",
+    "Where intuition stops: shrinking terms alone don't converge (1/2+1/3+1/4+... shrinks yet passes every wall\u2014halving the gap is essential), and this limit isn't a physical clock ticking through a final step."
+  ],
+  "order": "0:00-0:20 Pose both skeptic doubts on 1/2+1/4+1/8+... (blow-up vs. stopping short). 0:20-0:45 Reframe each term as half the leftover gap to 1, locking all finite partial sums strictly under 1. 0:45-1:30 Run the Rival Ceiling Challenge at 99/100, then zoom in to 999/1000; watch finite steps overtake every pin while 1 holds, defining the sum as that unique limit. 1:30-2:00 Close with both caveats (shrinking isn't enough; timeless limit vs. equal-time ticks) and the takeaway.",
+  "leave_out": [
+    "Sigma notation, epsilon-N definitions, and the geometric series formula a/(1-r)",
+    "Algebraic S = 1/2 + (1/2)S trick (presumes convergence before earning it)",
+    "Harmonic divergence proof (mention only as a one-line boundary caveat)",
+    "Zeno's paradox and equal-time motion stories",
+    "Decimal debates like 0.999... = 1"
+  ],
+  "central_visual": "A 0-to-1 number line ending in a solid wall at 1. A growing bar adds color-coded jumps (1/2, 1/4, 1/8...) while a highlighted 'leftover gap' bracket between the tip and 1 visibly halves before each move\u2014showing why no finite step breaches 1. A red 'rival ceiling' pin then drops left of 1 (at 99/100, then zooming 100x to 999/1000); halving clicks fold the gap until the bar overtakes and knocks out each pin in finitely many steps while 1 holds. A brief ghost clip flashes 1/2, 1/3, 1/4... crossing 1 to show halving the remainder is the lock."
+}

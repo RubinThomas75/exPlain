@@ -1,0 +1,19 @@
+{
+  "id": "self-similar-equation",
+  "title": "The Self-Repeating Sum: Check the Leftover, Then Double It",
+  "angle": "Arithmetic pattern plus structural symmetry: expose the exact remainder rule in the first four fraction totals to prove the sum settles safely, then unlock the 'aha' doubling trick where the infinite tail cancels itself.",
+  "key_ideas": [
+    "Spot the exact fraction pattern: adding 1/2, 3/4, 7/8, 15/16 reveals that the numerator is always one shy of the denominator, so the missing piece to 1 always equals the newest term (1/2^n).",
+    "Earn the right to treat it as a number: because each new fraction is half of what remains, the running totals stay strictly under 1 while the leftover vanishes (1/1024 at step 10, under 1/1,000,000 at step 20)\u2014meaning the partial sums genuinely approach one fixed target S.",
+    "The mirror-doubling payoff: once S is a real finite target, doubling every term in S = 1/2 + 1/4 + 1/8 + ... turns 1/2 into 1 and shifts every smaller fraction up one slot, giving 2S = 1 + S, so S = 1.",
+    "Where naive algebra breaks: explicitly warn that algebraic tricks on infinite sums only work after checking convergence\u2014running the same doubling move on 1 + 2 + 4 + 8 + ... produces the absurd answer -1."
+  ],
+  "order": "0\u201315s: Hook\u2014can pure fraction arithmetic and one clever mirror trick prove an infinite sum equals 1? 15\u201350s: Add the first four partial sums (1/2, 3/4, 7/8, 15/16) and highlight the twin-remainder rule\u2014each step takes half of what's left, shrinking the leftover toward nothing (step 10: 1/1024) so the totals converge to a fixed value S. 50\u201385s: Double the entire sum visually and algebraically: 2S = 1 + (1/2 + 1/4 + 1/8 + ...) = 1 + S, canceling the identical infinite tails to reveal S = 1. 85\u2013105s: Flag the crucial guardrail\u2014show in one beat why skipping the leftover check breaks on 1 + 2 + 4 + ... (= -1) and remind viewers S is the limit of partial sums, not a final step. 105\u2013120s: Tie both halves together\u2014the halving leftover guarantees the partial sums approach one target, and self-similarity pins it to 1.",
+  "leave_out": [
+    "General geometric series derivation for arbitrary ratio r (focus solely on ratio 1/2 where doubling is effortless).",
+    "2D square/pie dissections and physical motion paradoxes (keep attention on fraction structure and scaling symmetry).",
+    "Harmonic series divergence proof (the 1 + 2 + 4 + ... counterexample is faster and directly guards against illegal infinite algebra).",
+    "Binary notation 0.111..._2 (an extra base system adds cognitive load for an audience comfortable with fractions)."
+  ],
+  "central_visual": "Stacked proportional fraction bars paired with live equations. First, a single row builds 1/2 + 1/4 + 1/8 + 1/16 inside a 1-unit frame while a ghosted 'leftover' block to the right visibly splits in half each time and matches the newest term, proving the running totals converge toward a fixed target S. Then the entire S bar smoothly stretches horizontally to twice its length (2S): the 1/2 block becomes a full 1-unit block on the left, while 1/4, 1/8, 1/16... expand into 1/2, 1/4, 1/8...\u2014aligning identically above a copy of the original S bar so the matching infinite tails fade out together, leaving only the single 1 block."
+}

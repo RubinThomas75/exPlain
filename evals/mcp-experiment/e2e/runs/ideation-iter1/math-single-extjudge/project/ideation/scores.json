@@ -1,0 +1,60 @@
+{
+  "selected": "halving-the-leftover-square",
+  "another_pass": false,
+  "rationale": "halving-the-leftover-square best serves clarity, motion, and visual while remaining completely faithful to the research. Framing the sum inside a single 1x1 unit square lets an audience comfortable with fractions see the twin invariant (each new piece equals the remaining blank space) at a glance, keeps the whole unit and earlier fractions simultaneously legible even when the step-10 loupe zooms into the corner, and avoids the decimal/harmonic-series clutter of no-smaller-ceiling and the crowded two-act algebra pivot of missing-piece-and-doubling-echo.",
+  "scores": [
+    {
+      "plan_id": "halving-the-leftover-square",
+      "note": "Explanatory choice: reframes the sum inside a 1x1 square around the shrinking blank twin, using alternating bisections, twin equality flashes, and a step-10 magnifying loupe so both the ceiling at 1 and vanishing leftover are self-evident. Main risk: the 15-second precision landing must bridge 'the leftover shrinks toward zero' to 'the infinite sum equals 1' clearly enough that skeptical viewers do not think it stops just shy of 1.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "missing-piece-and-doubling-echo",
+      "note": "Explanatory choice: pairs common-denominator fraction ledgers (1 - 1/2^n) with an earned 2S = 1 + S tile-shifting confirmation and its 1 + 2 + 4 + ... = -1 caveat. Main risk: splitting 120 seconds across two different visual systems (a text-heavy vertical ledger then horizontal sliding tiles) and ending on a divergent-series warning crowds the frame and risks confusing viewers who have not studied series.",
+      "clarity": 3,
+      "motion": 3,
+      "visual": 3,
+      "omissions": 3,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 9,
+      "total": 9
+    },
+    {
+      "plan_id": "no-smaller-ceiling",
+      "note": "Explanatory choice: dramatizes convergence as a two-sided pinch on [0, 1] where halving hops never touch a steel wall at 1 while shattering lower red glass ceilings at 0.9, 0.999, and 0.999999. Main risk: deep 1D zooms near 1 lose visual sight of the full [0, 1] interval, the hook's '0.999... and a hair short' phrasing risks reinforcing the misconception that 0.999... < 1, and packing both the time-per-step trap and the unproved harmonic series into the final 35s crowds the landing.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 4,
+      "order": 4,
+      "faithfulness": 4,
+      "sceneability": 5,
+      "deciding": 13,
+      "total": 13
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

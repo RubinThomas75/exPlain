@@ -1,0 +1,20 @@
+{
+  "id": "halving-the-leftover-square",
+  "title": "Watch the Blank Space Vanish",
+  "angle": "Spatial-complement intuition: flip focus from the growing pile of fractions to the shrinking blank twin inside a unit square, making both the ceiling at 1 and the vanishing leftover immediately visible.",
+  "key_ideas": [
+    "Flip the question from 'how big is the sum?' to 'how much of 1 is still blank?' inside a single 1x1 unit square.",
+    "The twin invariant: after shading 1/2, the blank leftover is 1/2; shading half of that adds 1/4 (total 3/4) and leaves 1/4; then 7/8 with 1/8 left, 15/16 with 1/16 left. Because each new piece is literally half of what remains, the total can never spill outside 1.",
+    "Halving outpaces any remaining gap: by step 10 the filled area is 1023/1024 and the blank corner is under 1/1000; zooming into that corner shows the exact same halving rule shrinking the leftover toward zero.",
+    "What 'equals 1' means (and where the analogy breaks): no finite number of cuts ever removes the last sliver, yet the infinite sum is defined as the exact target area (1) the partial sums close in on. Unlike real paper or screen pixels, which hit atoms or resolution limits, mathematical fractions can be halved forever."
+  ],
+  "order": "1. Hook (0-15s): Adding endlessly many positive fractions sounds like it should grow forever or feel impossible, yet it lands on exactly 1. 2. Reframe (15-35s): Introduce a 1x1 square labeled 1 and invite the viewer to watch the unshaded remainder instead of the sum. 3. Four slow cuts (35-75s): Shade 1/2, 1/4, 1/8, 1/16 while calling out partial sums (1/2, 3/4, 7/8, 15/16) and highlighting that each new piece equals the remaining blank twin, proving it never exceeds 1. 4. Zoom and limit (75-105s): Fast-forward to step 10 (1023/1024) with a zoom loupe showing the leftover shrinking to nothing. 5. Precision landing (105-120s): Separate finite partial sums (always < 1) from the infinite sum (their exact limit, 1), and flag that physical paper/pixels stop dividing where pure math does not.",
+  "leave_out": [
+    "Sigma notation and the general geometric series formula a/(1-r)",
+    "The algebraic doubling trick (2S = 1 + S), which shifts focus away from the geometric mechanism",
+    "Zeno's paradox and time-per-step framing",
+    "Harmonic series divergence proof (keep focus tightly on the halving leftover)",
+    "Epsilon-delta limit definitions"
+  ],
+  "central_visual": "A 1x1 square inside a crisp border labeled '1'. On each beat, a cut bisects only the remaining unshaded region (alternating vertical and horizontal cuts), shading one half while flashing a brief equality glow between the newly shaded piece and its identical unshaded twin (1/2=1/2, 1/4=1/4, 1/8=1/8, 1/16=1/16) as a counter ticks 1/2 -> 3/4 -> 7/8 -> 15/16. At step 10 (1023/1024), a magnifying loupe expands the tiny blank corner to show the exact same halving cut repeating inside it. Watching the blank twin shrink inside an unbreakable outer frame visually proves both halves of the takeaway: the sum can never exceed 1, and the leftover has nowhere to go but zero."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "target-elimination-track",
+  "title": "The Half-Gap Track: Ruling Out Every Number Below 1",
+  "angle": "Frame partial sums as strides on a 0-to-1 track covering half the remaining gap each step. Invite the viewer to plant a flag anywhere short of 1 and watch a finite stride cross it\u2014eliminating every candidate below 1 while proving no step ever crosses 1.",
+  "key_ideas": [
+    "Half-the-gap rule: strides land at 1/2, 3/4, 7/8, 15/16, 31/32; each term covers half the remaining gap, so the leftover always equals the stride just taken.",
+    "Hard ceiling at 1: leaving half the remaining distance ahead means no finite partial sum ever reaches or exceeds 1.",
+    "Flag-elimination test: plant a flag at any x < 1 (0.999, 0.999999). Repeated halving beats every gap finitely: n=10 hits 1023/1024 (gap < 1/1000), n=20 gap < 10^-6, n=30 gap < 10^-9.",
+    "Exact 1 & analogy limit: eliminating everything above or below 1 leaves exactly 1 (not 'almost 1'). Analogy stops at motion: steps are static partial sums, not equal-duration physical ticks (Zeno)."
+  ],
+  "order": "1. Hook (0-15s): Pose 1/2+1/4+1/8+...\u2014why does adding forever neither pass 1 nor stall short? 2. Track & ceiling (15-45s): Animate strides 1-5 halving the gap, proving sums stay under 1. 3. Flag test (45-85s): Plant flags at 0.999 and 0.999999; zoom near 1 and jump to n=10, 20, 30 as strides cross them. 4. Close (85-120s): Exact 1 by elimination, note steps aren't real-time ticks, restate takeaway.",
+  "leave_out": [
+    "Sigma notation, epsilon-N definitions, and the a/(1-r) formula",
+    "The algebraic S - (1/2)S trick (hides why the gap vanishes)",
+    "Deep Zeno philosophy/physics (dismiss equal-time ticks in one line)",
+    "Harmonic-series detour (don't unpack why shrinking terms alone aren't enough)",
+    "2D square/pie area splits (keep 1D track focus for flag-passing)"
+  ],
+  "central_visual": "A horizontal 0-to-1 track with a moving marker, filled 'covered' bar on the left, and glowing 'remaining gap' to 1. Each stride bisects the remaining gap and leaps to its midpoint while updating a compact total/gap readout (1/2, 3/4, 7/8, 15/16, 31/32). For the challenge, a red flag drops just left of 1 (0.999, then 0.999999), the camera zooms into the sliver near 1, and a fast counter ticks to n=10 (1023/1024) and n=20 (gap < 10^-6) as the marker leaps past the flag\u2014showing no shortfall survives halving while 1 stays the exact target."
+}

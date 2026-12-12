@@ -22,7 +22,8 @@ def archive(cell, project_id, projects_root=None):
     source = root / project_id
     if not source.is_dir():
         raise SystemExit(f"no project at {source}")
-    dest = Path(__file__).resolve().parent / "runs" / cell / "project"
+    runs = Path(os.environ.get("EXPLAIN_E2E_RUNS") or (Path(__file__).resolve().parent / "runs"))
+    dest = runs / cell / "project"
     if dest.exists():
         shutil.rmtree(dest)
     for path in source.rglob("*"):
@@ -37,7 +38,7 @@ def archive(cell, project_id, projects_root=None):
         shutil.copyfile(path, target)
     service = Service(repo=REPO, root=root)
     metrics = service.get_metrics(project_id)
-    out = Path(__file__).resolve().parent / "runs" / cell / "pipeline-metrics.json"
+    out = runs / cell / "pipeline-metrics.json"
     out.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     print(out)
     return metrics

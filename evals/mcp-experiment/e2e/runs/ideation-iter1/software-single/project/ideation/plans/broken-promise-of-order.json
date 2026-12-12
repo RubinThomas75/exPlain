@@ -1,0 +1,21 @@
+{
+  "id": "broken-promise-of-order",
+  "title": "Why Sorting Buys a Superpower (and What Breaks It)",
+  "angle": "Failure-first contrast: instead of starting with code, expose what goes wrong when you try to discard half of an unsorted list so the viewer feels why sorted order is the exact legal guarantee that makes halving work.",
+  "key_ideas": [
+    "Checking one middle name only helps if you are allowed to ignore an entire half without looking\u2014and on an unsorted list, that shortcut silently throws away the target and falsely reports 'not found'.",
+    "Sorted alphabetical order turns the middle name into a strict wall: if the target comes alphabetically after the middle name, every name at or before the middle is provably too early and can be ruled out safely.",
+    "Repeating that middle-check-and-discard loop shrinks the remaining candidates every turn until you either land on the name or run out of candidates (confirming it is absent).",
+    "Two hidden limits where simple intuition breaks: sorting costs far more than a single scan (so binary search pays off when the list is already sorted or searched often), and you still need direct index access to jump straight to the middle.",
+    "Each check cuts the remaining work in half, so doubling the list adds at most 1 extra comparison: 16 names take at most 5 checks, 1,000 take 10, and 1,000,000 take 20."
+  ],
+  "order": "1. The puzzle (0:00\u20130:20): Contrast scanning 1,000,000 names one by one with finding a name in 20 checks, asking what lets you skip 500,000 names on step one. 2. Break it first (0:20\u20130:50): Run the middle-check shortcut on a shuffled 15-name list while the viewer can secretly see where the target sits; watch the first check lock out the side holding the target and falsely report 'not found'. 3. Fix it with sorting (0:50\u20131:30): Run the exact same middle-check loop on the sorted version, watching every shutter drop exclusively on impossible names until the target is trapped in 4 checks (and noting the loop stops cleanly at 0 candidates if the name is missing). 4. Payoff & caveats (1:30\u20132:00): Show the halving race up to 1,000,000 names (20 checks vs. 1,000,000), briefly flagging the two real-world caveats (sorting upfront is not free; you must be able to jump directly to the middle slot).",
+  "leave_out": [
+    "Low/high pointer index arithmetic and floor division details",
+    "Big-O notation and formal log base 2 proofs",
+    "Recursion vs. iteration comparisons",
+    "Duplicate-name handling",
+    "How sorting algorithms work internally"
+  ],
+  "central_visual": "A split-screen comparison of the same 15 names: top row shuffled, bottom row sorted A\u2013Z, with the target name softly glowing for the viewer (hidden from the search). Both rows run the identical middle-check rule in lockstep. On the top row, the first midpoint check drops a dark shutter straight over the glowing target, immediately visualizing the silent false miss. On the bottom row, each midpoint check drops a shutter only across names guaranteed earlier or later than the target, boxing it in cleanly in at most 4 checks, before transitioning into a side-by-side progress bar racing linear scan against binary halving up to 1,000,000 names."
+}

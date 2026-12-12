@@ -1,0 +1,21 @@
+{
+  "id": "binary-odometer-shortfall-ledger",
+  "title": "The Binary Odometer & Shortfall Ledger",
+  "angle": "Treat each fraction (1/2, 1/4, 1/8, ...) as flipping on the next base-2 place value (0.1_2, 0.11_2, 0.111_2, ...) beside a running shortfall ledger. Watching each digit switch on while the missing piece halves reveals why the endless binary string leaves zero room below 1 (the exact cousin of 0.999... = 1) and why merely shrinking fractions like 1/2 + 1/3 + 1/4 + ... fail to stay bounded.",
+  "key_ideas": [
+    "Base-2 place-value ledger: just as decimal slots hold tenths and hundredths, binary slots hold 1/2, 1/4, 1/8, 1/16; adding each term flips the next digit from 0 to 1 (0.1_2, 0.11_2, 0.111_2, ...) for partial sums 1/2, 3/4, 7/8, 15/16, 31/32.",
+    "Self-matching shortfall: after n flips, the missing gap below 1 equals the last slot just lit (1/2^n), so every new term claims half of what remains\u2014never overshooting 1 while halving the leftover each step.",
+    "Zero room below 1: by 10 slots the gap is under 1/1000, by 20 under a millionth, by 30 under a billionth; no number below 1 survives repeated halving, so the infinite sum (the limit) is exactly 1\u2014the base-2 twin of 0.999... = 1, not 'almost 1.'",
+    "Shrinking alone isn't enough: 1/2 + 1/3 + 1/4 + ... has shrinking pieces too, yet it breaks past 1 on the third term because its steps don't stay tied to half the remaining gap.",
+    "Analogy boundary: any physical odometer has finitely many wheels and stops strictly below 1; equality holds in the infinite limit, not by rolling over at a mythical final digit."
+  ],
+  "order": "0:00\u20130:20 Hook with familiar base-10 place values and introduce binary slots (1/2, 1/4, 1/8, ...). 0:20\u20130:50 Step through flips 1\u20135 alongside the shortfall ledger so viewers see each term take half the gap and leave an equal gap. 0:50\u20131:25 Fast-forward to 10, 20, 30 slots to crush any candidate value below 1, connect 0.111..._2 = 1 to 0.999... = 1, and flag where finite odometer wheels stop short. 1:25\u20131:45 Contrast with 1/2 + 1/3 + 1/4 + ... smashing past 1. 1:45\u20132:00 Close on the core takeaway.",
+  "leave_out": [
+    "Sigma notation, geometric series formula a/(1-r), and formal epsilon-N proofs",
+    "Algebraic doubling trick 2S = 1 + S (invalid before convergence is proved)",
+    "Binary arithmetic, carrying rules, or base-conversion drills",
+    "Full divergence proof for the harmonic series (just show 1/2 + 1/3 + 1/4 > 1)",
+    "Zeno's paradox or motion stories that distract from place-value mechanics"
+  ],
+  "central_visual": "A split-screen Binary Odometer & Shortfall Ledger: across the top, place-value wheels labeled 1/2, 1/4, 1/8, 1/16, 1/32, ... start at 0.00000..._2; below sits a two-column ledger ('Total' vs. 'Missing from 1') beside a 0-to-1 gap bar. As each wheel clicks from 0 to 1, the highlighted 'Missing' cell splits in half\u2014one half rises into the new wheel and total (1/2, 3/4, 7/8, 15/16, 31/32) while the other half stays as the shrinking shortfall, making each term visibly half of what remains. Speeding to wheels 10 (1023/1024), 20 (<10^-6), and 30 (<10^-9) squeezes the gap past any target pin dropped below 1 while a ghosted 0.999... strip mirrors the exact same zero-room pinch. A brief contrast strip then feeds 1/2 + 1/3 + 1/4 into the same bar and visibly breaks through the 1 wall."
+}

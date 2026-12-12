@@ -21,6 +21,8 @@ If this host cannot start sessions, look those questions up yourself. Keep the s
 
 ## What you write
 
-Write one summary, about as long as a single researcher would hand to someone who then has to invent the explanation. Keep the path, the mechanism, the numbers you checked, and where an analogy stops being true. Name the sources you or a helper actually opened. Leave out the rest. Do not paste the helper notes in underneath.
+Write one compact summary (roughly 1.5–3 KB), proportional to the brief's target length and audience. Keep the path or mechanism, the few verified numbers that genuinely matter for a 2-minute explanation, and the main places a simple analogy stops being true. Name the sources you or a helper actually opened. Leave out specialist minutiae, textbook data dumps, and helper notes pasted underneath.
+
+Stay neutral on visual framing. Do not prescribe or open with a single visual metaphor (such as "One bar of length 1..." or "A cross-section showing..."). State the mechanism and facts cleanly so ideation workers can invent genuinely different visual representations rather than collapsing onto one picture. If you note candidate representations, mention multiple briefly and neutrally, or leave visual choice to ideation.
 
 Store that summary with `add_research`, `kind` `summary`. A helper note you keep is `kind` `angle`, under a short name, and it stays the short note. It is not a second summary.

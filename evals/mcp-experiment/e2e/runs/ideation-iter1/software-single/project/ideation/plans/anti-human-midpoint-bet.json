@@ -1,0 +1,21 @@
+{
+  "id": "anti-human-midpoint-bet",
+  "title": "Why Dumb Middle-Splitting Beats Smart Letter-Guessing",
+  "angle": "Intuition-flip strategy game: start from how humans actually search a sorted directory by guessing where a letter lives, break that intuition on a skewed roster, and reveal why binary search refuses to guess and always splits the remaining count 50/50.",
+  "key_ideas": [
+    "Where the phonebook analogy breaks: humans looking up 'Zoe' or 'Samira' jump near that letter's expected spot, which stalls badly if a sorted list is lopsided (e.g., 90% of names start with 'S').",
+    "Binary search ignores letter distributions completely: on every loop pass, it probes the exact middle position of the remaining sorted names and discards the half that cannot hold the target.",
+    "That seemingly 'dumb' 50/50 rule guarantees worst-case progress no matter how names are clustered: even if a remaining slice has an even number of items (no single center), picking the lower-middle slot still removes at least half the candidates.",
+    "Because every wrong probe eliminates the middle name plus one entire side, the loop always terminates\u2014either hitting the name or shrinking to zero candidates to confirm it is absent (with a quick caveat that on duplicate names, basic binary search stops at whichever copy it hits first).",
+    "Guaranteeing 50% elimination per step turns scale upside down: doubling the roster adds at most 1 check, capping 1,000,000 sorted names at 20 checks (and 1,000,000,000 at 30)."
+  ],
+  "order": "1. Familiar intuition (0:00\u20130:20): Ask how you'd find 'Samira' in a sorted roster\u2014most people jump roughly three-quarters in. 2. Break the human habit (0:20\u20130:50): Reveal a skewed sorted roster packed with 'S' names where letter-guessing overshoots and crawls, motivating a rule that cannot be fooled by clumped data. 3. The 50/50 midpoint loop (0:50\u20131:30): Walk through binary search's repeating rule on the same skewed list\u2014always test the exact middle index (taking the lower-middle on even counts), discard the impossible half plus the middle, and repeat until found or zero candidates remain (briefly noting duplicates stop at whichever copy is struck first). 4. Worst-case guarantee & takeaway (1:30\u20132:00): Show each cut slicing the remaining bar cleanly in half\u20141,000 names in at most 10 checks, 1,000,000 in 20, 1,000,000,000 in 30\u2014and lock in the core takeaway.",
+  "leave_out": [
+    "Interpolation search math and probability distributions",
+    "Low/high pointer arithmetic and off-by-one bug debugging",
+    "Big-O notation and recursive code",
+    "Linked-list vs. array memory details",
+    "Sorting algorithms"
+  ],
+  "central_visual": "Two side-by-side vertical candidate bars representing the exact same lopsided sorted roster (mostly 'S' names), both hunting for 'Samira'. On the left, a 'Letter-Guesser' cursor leaps toward the usual S-zone and gets trapped taking tiny, uneven nibbles inside the dense S-cluster. On the right, 'Binary Search' drops a rigid 50/50 horizontal blade across the exact middle index on every turn, peeling away half the remaining bar cleanly (100% -> 50% -> 25% -> 12.5% -> ...) regardless of letter clusters, paired with a doubling meter showing 1,000 -> 10 cuts, 1,000,000 -> 20 cuts, and 1,000,000,000 -> 30 cuts."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "no-smaller-ceiling",
+  "title": "Why It Can't Stop Short of 1",
+  "angle": "Adversarial two-sided pinch on a number line: directly confront the skeptic's instinct that 'if every running total is below 1, shouldn't the answer be just shy of 1?' by proving 1 is never passed and no smaller ceiling can hold.",
+  "key_ideas": [
+    "Side 1 \u2014 It can never pass 1: starting at 0 on [0, 1], each jump covers half the remaining gap to 1 (0 -> 1/2 -> 3/4 -> 7/8 -> 15/16). Taking only half the gap always leaves the other half ahead of you, so every finite partial sum stays strictly below 1.",
+    "Side 2 \u2014 No ceiling below 1 survives: challenge the viewer to pick any smaller stopping point. Try 0.9: 4 steps reaches 15/16 = 0.9375 and passes it. Try 0.999: 10 steps reaches 1023/1024 (~0.999023) and passes it. Try 0.999999: 20 steps crosses it (gap < 1 in a million). Repeated halving beats any positive margin below 1.",
+    "The pinch defines the infinite sum: because you cannot literally finish infinitely many additions, an infinite sum is defined as the unique target its partial sums close in on. Since it never exceeds 1 and surpasses every number below 1, that target is exactly 1 \u2014 not 'almost 1.'",
+    "Where intuition breaks: don't picture each hop taking 1 second (that time-per-step analogy makes the sum seem impossible to finish; we're finding the limit of partial sums, not running a race). Also, shrinking jumps alone don't guarantee a finite stop \u2014 1 + 1/2 + 1/3 + 1/4 + ... shrinks too yet blows past every wall. Here, halving the remaining gap is what pins the limit at 1."
+  ],
+  "order": "1. Skeptic's hook (0-15s): Voice the nagging doubt \u2014 if every partial sum stops under 1, why isn't the answer 0.999... and a hair short? 2. Upper wall (15-40s): Place a marker on [0, 1] and step through 1/2, 3/4, 7/8, 15/16, showing each hop is half the leftover gap so it can never cross 1. 3. Barrier challenge (40-85s): Drop red ceilings at 0.9 (beaten at step 4), 0.999 (beaten at step 10: 1023/1024), and 0.999999 (beaten at step 20) to show no number below 1 can trap the sum. 4. Pinch & caveats (85-120s): Conclude that 1 is the only target left standing (defining exact equality = 1), then briefly flag both the time-per-step trap and why shrinking terms alone (like 1 + 1/2 + 1/3 + ...) isn't enough.",
+  "leave_out": [
+    "Formal epsilon-N notation and the term 'Archimedean property'",
+    "Area-cutting or pizza/square metaphors",
+    "The algebraic trick 2S = 1 + S",
+    "Base-2 / binary decimal notation",
+    "Proof of why the harmonic series diverges (mention it only as a one-sentence contrast)"
+  ],
+  "central_visual": "A horizontal number line from 0 to 1 with a fixed steel wall at 1 and a glowing marker starting at 0. Each hop arcs across exactly half of the bracketed remaining gap (showing leftovers 1/2, 1/4, 1/8, 1/16). Then red glass 'ceiling barriers' drop onto the line at 0.9, 0.999, and 0.999999 while the camera smoothly zooms into the neighborhood of 1; each time, a few more halving hops step cleanly past the red barrier and shatter it (15/16 > 0.9, 1023/1024 > 0.999, step 20 > 0.999999), while the steel wall at 1 is never touched. Watching every barrier below 1 break while 1 stays intact visually forces the viewer to see why 1 \u2014 and nothing smaller \u2014 is the exact limit."
+}

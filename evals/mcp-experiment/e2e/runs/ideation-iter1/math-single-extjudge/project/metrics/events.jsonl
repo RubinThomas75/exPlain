@@ -1,0 +1,7 @@
+{"event": "project_created", "t": 1797116324.106482, "title": "Infinite geometric series 1/2 + 1/4 + 1/8 + ... = 1"}
+{"event": "brief_written", "t": 1797116324.1744547}
+{"event": "research_added", "t": 1797116379.0563152, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1797116445.2502148, "plan_id": "halving-the-leftover-square"}
+{"event": "ideation_added", "t": 1797116461.645758, "plan_id": "no-smaller-ceiling"}
+{"event": "ideation_added", "t": 1797116478.2768545, "plan_id": "missing-piece-and-doubling-echo"}
+{"event": "ideation_scored", "t": 1797116641.716428, "selected": "halving-the-leftover-square"}

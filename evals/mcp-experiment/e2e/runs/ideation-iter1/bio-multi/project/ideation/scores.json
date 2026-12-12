@@ -1,0 +1,60 @@
+{
+  "selected": "crowding-and-sink-model",
+  "another_pass": false,
+  "rationale": "Among the faithful plans, crowding-and-sink-model is strongest on all three deciding axes\u2014clarity, motion, and visual. Holding one locked alveolus-capillary cutaway lets the viewer track the entire causal chain without spatial disorientation, and its plasma-only stall beat followed by RBC entry uses motion itself to prove why passive diffusion needs hemoglobin as a reversible sink rather than merely asserting it. single-o2-zoom-trace risks seeding a guided-particle intuition before its crowd reveal and crowds a 120s runtime with multi-scale zooms, while three-lung-myths-flipped fragments its visual world and runtime across three separate cartoon misconceptions.",
+  "scores": [
+    {
+      "plan_id": "crowding-and-sink-model",
+      "note": "Explanatory choice: one locked alveolus-capillary cross-section with a plasma-only counterfactual beat that makes hemoglobin's gradient-sustaining sink effect causally visible while flagging reversibility and no suction. Main risk: visually tuning particle density and motion so random jitter clearly reads as statistical net flow into sparser (not empty) incoming blood, and keeping O2 dissolution into the moist barrier legible despite skipping surfactant detail.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 4,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "single-o2-zoom-trace",
+      "note": "Explanatory choice: continuous hero-molecule zoom from airways through the alveolar water film into a hemoglobin iron seat, pausing to reveal neighbor dots and flag statistical diffusion. Main risk: tracking one lone O2 for the first 45s can seed a directed-travel intuition before the crowd corrects it, multi-scale zoom transitions risk visual clutter, and hemoglobin's role in overcoming low plasma solubility is asserted rather than causally demonstrated.",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 4,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 4,
+      "sceneability": 4,
+      "deciding": 12,
+      "total": 12
+    },
+    {
+      "plan_id": "three-lung-myths-flipped",
+      "note": "Explanatory choice: knocks down three real misconceptions (emptying balloon, pores/pumps, soda fizz) to uniquely capture alveolar residual-air mixing alongside passive diffusion and reversible hemoglobin capture. Main risk: spending scarce 120s runtime and visual attention on three cartoon myth resets fragments the visual world and compresses the mechanistic animations.",
+      "clarity": 4,
+      "motion": 3,
+      "visual": 3,
+      "omissions": 4,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 10,
+      "total": 10
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

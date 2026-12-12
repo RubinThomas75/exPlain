@@ -225,6 +225,21 @@ class PipelineTests(unittest.TestCase):
         notes = self.service.list_review_notes(project, scene_id="leave")
         self.assertEqual(notes["notes"][0]["fixes"][0]["scene_id"], "leave")
 
+    def test_inspect_scene_does_not_double_count_preview_scene(self):
+        project = self._prepare("inspect-count")
+        self.service.lock_storyboard(project, _software_storyboard())
+        seek = "Explain.drawCircle(world, {x: 200, y: 360, r: 28, fill: timeline.color_bind.item});"
+        job = self.service.submit_scene(project, "arrive", seek_js=seek)
+        status = self.service.get_job_status(project, job["job_id"], wait_s=30)
+        self.assertEqual(status["status"], "done", status.get("error"))
+        self.service.inspect_scene(project, "arrive", version=1)
+        calls = self.service.get_metrics(project)["tool_calls_by_name"]
+        self.assertEqual(calls.get("inspect_scene"), 1)
+        self.assertEqual(calls.get("preview_scene", 0), 0)
+        self.service.preview_scene(project, "arrive", version=1)
+        calls = self.service.get_metrics(project)["tool_calls_by_name"]
+        self.assertEqual(calls.get("preview_scene"), 1)
+
     def test_record_usage_stores_only_integers(self):
         self.service.create_project("usage", "Usage")
         stored = self.service.record_usage(
