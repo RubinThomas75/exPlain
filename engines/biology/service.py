@@ -7,6 +7,7 @@ and session camera continuity (end_camera -> continue_from) isolated under:
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import re
@@ -93,7 +94,8 @@ class BiologyService:
         project_dir = self._project_dir(project_id, auto_create=True)
         atlas = self._atlas(str((spec or {}).get("atlas", "ecorche")))
 
-        incoming = dict(spec or {})
+        incoming = copy.deepcopy(spec or {})
+        incoming.pop("previous_shot", None)
         inherited_from = None
         if continue_from:
             prev_ver, prev_dir = self._version_dir(project_dir, continue_from)
@@ -105,6 +107,11 @@ class BiologyService:
             incoming["start_camera"] = end_cam
             prev_spec = read_json(prev_dir / "spec.json")
             incoming.setdefault("side", prev_spec.get("side", "right"))
+            incoming.setdefault("style", prev_spec.get("style", "classic"))
+            incoming["previous_shot"] = {
+                "side": prev_spec["side"], "color_bind": prev_spec["color_bind"],
+                "shots": [prev_spec["shots"][-1]],
+            }
             # Ensure shot 0 smoothly transitions from the previous scene's final camera pose
             if incoming.get("shots") and float(incoming["shots"][0].get("transition_s", 0)) <= 0:
                 incoming["shots"][0] = {**incoming["shots"][0], "transition_s": 2.4}
@@ -148,6 +155,7 @@ class BiologyService:
         project_dir = self._project_dir(project_id, auto_create=False)
         ver, vdir = self._version_dir(project_dir, scene_id, base_version)
         current_spec = read_json(vdir / "spec.json")
+        current_spec.setdefault("style", "classic")
         atlas = self._atlas(current_spec.get("atlas", "ecorche"))
 
         try:

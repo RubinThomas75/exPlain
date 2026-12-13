@@ -182,6 +182,14 @@ def main(argv: list[str] | None = None) -> int:
     p_search.add_argument("--layer", default=None)
     p_search.add_argument("--side", default=None)
 
+    scene = sub.add_parser("scene", help="Preview or render a JSON anatomy scene")
+    scene.add_argument("spec", type=Path)
+    scene.add_argument("--project", default="anatomy")
+    scene.add_argument("--scene-id", default="body")
+    scene.add_argument("--continue-from")
+    scene.add_argument("--keyframes-only", action="store_true")
+    scene.add_argument("--no-audio", action="store_true")
+
     p_demo = sub.add_parser("demo", help="Run the Achilles -> Biceps + steering POC end-to-end")
     p_demo.add_argument("--project", default="bio-poc-demo")
     p_demo.add_argument("--root", default=None)
@@ -193,6 +201,16 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "search":
         print(json.dumps(service.bio_search_anatomy(args.query, layer=args.layer, side=args.side), indent=2))
+        return 0
+
+    if args.cmd == "scene":
+        spec = json.loads(args.spec.read_text(encoding="utf-8"))
+        meta = service.bio_create_scene(args.project, args.scene_id, spec, args.continue_from)
+        if args.keyframes_only:
+            result = service.bio_preview_keyframes(args.project, args.scene_id, meta["version"])
+        else:
+            result = service.bio_render_scene(args.project, args.scene_id, meta["version"], audio=not args.no_audio)
+        print(json.dumps(result, indent=2))
         return 0
 
     if args.cmd == "demo":
@@ -217,12 +235,12 @@ def main(argv: list[str] | None = None) -> int:
         }
         if args.keyframes_only:
             summary["achilles_preview"] = service.bio_preview_keyframes(proj, "achilles")
-            summary["biceps_v1_preview"] = service.bio_preview_keyframes(proj, "biceps", version=1)
-            summary["biceps_v2_steered_preview"] = service.bio_preview_keyframes(proj, "biceps", version=2)
+            summary["biceps_v1_preview"] = service.bio_preview_keyframes(proj, "biceps", version=r2["version"])
+            summary["biceps_v2_steered_preview"] = service.bio_preview_keyframes(proj, "biceps", version=r3["version"])
         else:
             summary["achilles_render"] = service.bio_render_scene(proj, "achilles", audio=not args.no_audio)
-            summary["biceps_v1_render"] = service.bio_render_scene(proj, "biceps", version=1, audio=not args.no_audio)
-            summary["biceps_v2_steered_render"] = service.bio_render_scene(proj, "biceps", version=2, audio=not args.no_audio)
+            summary["biceps_v1_render"] = service.bio_render_scene(proj, "biceps", version=r2["version"], audio=not args.no_audio)
+            summary["biceps_v2_steered_render"] = service.bio_render_scene(proj, "biceps", version=r3["version"], audio=not args.no_audio)
         print(json.dumps(summary, indent=2))
         return 0
 

@@ -25,6 +25,7 @@ from engines.biology.camera import (  # noqa: E402
     resolve_view_angles,
     verify_framing,
 )
+from engines.biology.renderer import _shot_state_arrays
 from engines.biology.service import BiologyService  # noqa: E402
 from engines.biology.spec import compile_timeline, steer_spec, validate_spec  # noqa: E402
 from pipeline import mcp_server  # noqa: E402
@@ -78,6 +79,53 @@ def _synthetic_atlas() -> Atlas:
 class BiologyEngineTests(unittest.TestCase):
     def setUp(self):
         self.atlas = _synthetic_atlas()
+
+    def test_shared_body_visibility_and_steering(self):
+        spec = validate_spec({"shots": [
+            {"id": "body"},
+            {"id": "arm", "camera": {"focus": "biceps", "keep_in_view": "elbow"},
+             "reveal": ["biceps", "humerus"]},
+            {"system": "muscular"},
+            {"system": "skeletal"},
+            {"system": "combined"},
+        ]}, self.atlas)
+        self.assertEqual(spec["style"], "particles")
+        self.assertFalse(spec["show_title"] or spec["show_orientation"] or spec["show_captions"])
+        timeline = compile_timeline(spec, self.atlas)
+        def visible(shot):
+            state, _ = _shot_state_arrays(shot, self.atlas)
+            return set(np.flatnonzero(state[:, 2]))
+        empty, arm, muscle, bone, both = map(visible, timeline.shots)
+        self.assertEqual(empty, set())
+        self.assertEqual(arm, {6, 7, 9})
+        self.assertFalse(muscle & bone)
+        self.assertEqual(muscle | bone, both)
+        self.assertEqual(both, set(self.atlas.by_index))
+        updated, _ = steer_spec(spec, {"shot_id": "arm", "reveal": ["humerus"]}, self.atlas)
+        changed = compile_timeline(updated, self.atlas).shots[1]
+        self.assertEqual(visible(changed), {9})
+        self.assertEqual(changed.to_pose, timeline.shots[1].to_pose)
+
+    def test_missing_side_and_invalid_reveals(self):
+        with self.assertRaises(ValueError):
+            self.atlas.resolve("left humerus")
+        for shot in ({"system": "typo"}, {"reveal": "elbow"}, {"reveal": "missing"}):
+            with self.assertRaises(ValueError):
+                validate_spec({"shots": [shot]}, self.atlas)
+
+    def test_legacy_and_followup_visibility(self):
+        classic = validate_spec({"style": "classic", "shots": [{}]}, self.atlas)
+        self.assertEqual(classic["system"], "combined")
+        with tempfile.TemporaryDirectory() as tmp:
+            service = BiologyService(root=Path(tmp))
+            service._atlas_cache["ecorche"] = self.atlas
+            first = service.bio_create_scene("body", "one", {"shots": [{"reveal": "biceps"}]})
+            second = service.bio_create_scene("body", "two", {"shots": [{"reveal": "humerus"}]}, "one")
+            self.assertEqual(first["end_camera"], second["start_camera"])
+            saved = json.loads((Path(tmp) / "body/bio_scenes/two/v001/spec.json").read_text())
+            previous = compile_timeline(saved["previous_shot"], self.atlas)
+            state, _ = _shot_state_arrays(previous.shots[-1], self.atlas)
+            self.assertEqual(set(np.flatnonzero(state[:, 2])), {6, 7})
 
     def test_alias_and_joint_landmark_resolution(self):
         achilles = self.atlas.resolve("achilles tendon", default_side="right")
@@ -289,6 +337,22 @@ class EcorcheAliasTests(unittest.TestCase):
         from engines.biology.atlas import load_atlas_index
 
         cls.atlas = load_atlas_index(download=False)
+
+    def test_particle_rewind_and_mixed_reveal(self):
+        from engines.biology.renderer import ParticleRenderer
+
+        raw = json.loads((REPO / "examples/shared-body/scene.json").read_text())
+        renderer = ParticleRenderer("ecorche", 480, 270)
+        self.addCleanup(renderer.close)
+        timeline = compile_timeline(validate_spec(raw, renderer.atlas), renderer.atlas)
+        states = [_shot_state_arrays(shot, renderer.atlas) for shot in timeline.shots]
+        tendon, compare = timeline.shots[1:3]
+        self.assertEqual(tendon.to_pose, compare.to_pose)
+        first = renderer.render_frame_at(timeline, states, tendon.end_s - 0.1)
+        both = renderer.render_frame_at(timeline, states, compare.end_s - 0.1)
+        rewind = renderer.render_frame_at(timeline, states, tendon.end_s - 0.1)
+        self.assertEqual(first.tobytes(), rewind.tobytes())
+        self.assertNotEqual(first.tobytes(), both.tobytes())
 
     def test_every_alias_template_exists_in_atlas(self):
         from engines.biology.atlas import SIDE_ALIASES

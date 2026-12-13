@@ -11,12 +11,16 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import ssl
 import struct
+import tempfile
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import certifi
 import numpy as np
 
 ECORCHE_URL = "https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.glb"
@@ -297,9 +301,17 @@ def ensure_atlas_glb(atlas_id: str = "ecorche", download: bool = True) -> Path:
         raise FileNotFoundError(
             f"Atlas file not found at {dest}. Run with download=True or fetch {ECORCHE_URL}."
         )
-    tmp = dest.with_suffix(".glb.part")
-    urllib.request.urlretrieve(ECORCHE_URL, str(tmp))
-    tmp.replace(dest)
+    context = ssl.create_default_context()
+    context.load_verify_locations(certifi.where())
+    with tempfile.TemporaryDirectory(dir=folder) as staging:
+        tmp = Path(staging) / dest.name
+        with urllib.request.urlopen(ECORCHE_URL, context=context, timeout=60) as src, tmp.open("wb") as out:
+            shutil.copyfileobj(src, out)
+        with tmp.open("rb") as model:
+            magic, version, length = struct.unpack("<4sII", model.read(12))
+        if magic != b"glTF" or version != 2 or length != tmp.stat().st_size:
+            raise ValueError("Invalid or incomplete anatomy atlas download.")
+        tmp.replace(dest)
     return dest
 
 
@@ -566,8 +578,7 @@ class Atlas:
             ]
             if side in ("left", "right"):
                 side_hits = [e for e in candidates if e.side == side or e.side == "midline"]
-                if side_hits:
-                    candidates = side_hits
+                candidates = side_hits
             if candidates:
                 return self._combine_entries(q, candidates)
 
@@ -685,18 +696,21 @@ def load_atlas_index(atlas_id: str = "ecorche", download: bool = True) -> Atlas:
             entries = [MeshEntry.from_dict(item) for item in payload["entries"]]
             return Atlas(entries, atlas_id=atlas_id, glb_path=glb)
     _, _, entries = load_glb_geometry(glb)
-    index_path.write_text(
-        json.dumps(
-            {
-                "atlas": atlas_id,
-                "sig": glb_sig,
-                "attribution": ECORCHE_ATTRIBUTION,
-                "entries": [e.to_dict() for e in entries],
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+    with tempfile.TemporaryDirectory(dir=glb.parent) as staging:
+        staged_index = Path(staging) / index_path.name
+        staged_index.write_text(
+            json.dumps(
+                {
+                    "atlas": atlas_id,
+                    "sig": glb_sig,
+                    "attribution": ECORCHE_ATTRIBUTION,
+                    "entries": [e.to_dict() for e in entries],
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        staged_index.replace(index_path)
     return Atlas(entries, atlas_id=atlas_id, glb_path=glb)
 
 

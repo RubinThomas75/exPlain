@@ -1,6 +1,17 @@
 # Biology video
 
-Use this pipeline for cells, molecules, and physiology. Read the [video contract](../video.md), the [style guide](../style.md), and the [component API](../components.md). Lock the narration and the sources before drawing. This build renders one style: a crisp schematic on the `manim` palette. Molecules are ellipses and even bilayers, not wobbling blobs. A spike or any other graph is `plotFunction`. `biologySchematic` remains an optional palette. Do not fall back to a muddy navy with every pastel at once.
+## Human anatomy
+
+For body location and comparisons, use the 3D anatomy tools. Start with [the shared body example](../../../../examples/shared-body/scene.json). The Ecorche atlas includes bones and muscles. Check names with `bio_search_anatomy` before promising a structure. Use joints as camera landmarks. For unsupported organs, use the schematic workflow below.
+
+1. Call `bio_create_scene` with a project, scene ID and a spec containing shots. Open on the particle silhouette with `camera.focus` set to `full_body`. Add mesh names to `reveal` as the camera approaches. Keep the same framing for comparisons. Explicit highlights also make their targets solid.
+2. The default `selective` system shows only requested solids inside the shared body. Set `system` on a shot to `muscular`, `skeletal` or `combined` for wider context. Set `show_title`, `show_orientation` or `show_captions` to true when needed. Use `style: classic` for the original OpenGL view.
+3. Preview with `bio_preview_keyframes`. Use `bio_steer_scene` with a shot ID and a replacement reveal list or camera change. Clear previous highlights with `highlights: []` when hiding a highlighted structure. Render the chosen version with `bio_render_scene`. For a follow-up, give `continue_from` the prior scene ID in the same project.
+4. Run locally with `python3 -m engines.biology.cli scene examples/shared-body/scene.json --keyframes-only`. Omit the last flag for video. Install requirements and FFmpeg first. The first run downloads [Ecorche](https://github.com/Charleeh/ecorche) (BodyParts3D and Z-Anatomy, CC BY-SA 4.0). The particle surface is a stylized envelope derived from that geometry.
+
+## Schematics
+
+Use this pipeline for cells, molecules, and physiology. Read the [video contract](../video.md), the [style guide](../style.md), and the [component API](../components.md). Lock the narration and the sources before drawing. For schematics, use a crisp schematic on the `manim` palette. Molecules are ellipses and even bilayers, not wobbling blobs. A spike or any other graph is `plotFunction`. `biologySchematic` remains an optional palette. Do not fall back to a muddy navy with every pastel at once.
 
 ## Stages
 

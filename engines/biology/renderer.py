@@ -1,9 +1,4 @@
-"""High-craft stateless 3D anatomical renderer powered by ModernGL + raw FFmpeg pipe.
-
-Renders the entire 634-structure, 985k-triangle 3D atlas in a single batched draw call
-using a per-mesh GPU state texture (highlight, dim, opacity, pulse, custom tint) with
-3-point studio lighting, Fresnel rim highlights, 4x MSAA, and crisp 2D projected HUD.
-"""
+"""Shared anatomy timeline, particle and OpenGL backends, and FFmpeg export."""
 
 from __future__ import annotations
 
@@ -26,7 +21,7 @@ from engines.biology.camera import CameraPose, verify_framing
 from engines.biology.overlay import composite_hud
 from engines.biology.spec import CompiledShot, CompiledTimeline, compile_timeline, smoothstep5
 
-STATE_TEX_WIDTH = 1024
+
 
 BG_VERT = """
 #version 330
@@ -177,13 +172,11 @@ def _create_gl_context():
 
 def _shot_state_arrays(shot: CompiledShot, atlas: Atlas) -> tuple[np.ndarray, np.ndarray]:
     """Build per-node state (hl, dim, alpha, pulse) and tint (r, g, b, is_bone) arrays."""
-    state = np.zeros((STATE_TEX_WIDTH, 4), dtype=np.float32)
-    tint = np.zeros((STATE_TEX_WIDTH, 4), dtype=np.float32)
+    state = np.zeros((atlas.max_node_index + 1, 4), dtype=np.float32)
+    tint = np.zeros((atlas.max_node_index + 1, 4), dtype=np.float32)
 
     for entry in atlas.entries:
         ni = entry.node_index
-        if ni >= STATE_TEX_WIDTH:
-            continue
         layer_alpha = float(shot.layer_opacity.get(entry.layer, 1.0))
         state[ni, 0] = 0.0
         state[ni, 1] = float(shot.dim_others)
@@ -196,8 +189,6 @@ def _shot_state_arrays(shot: CompiledShot, atlas: Atlas) -> tuple[np.ndarray, np
         intensity = max(0.0, min(1.0, float(hl["intensity"])))
         pulse = 1.0 if hl["pulse"] else 0.0
         for ni in hl["node_indices"]:
-            if ni >= STATE_TEX_WIDTH:
-                continue
             state[ni, 0] = max(state[ni, 0], intensity)
             state[ni, 1] = 0.0
             state[ni, 2] = 1.0  # highlighted targets always stay visible
@@ -209,7 +200,83 @@ def _shot_state_arrays(shot: CompiledShot, atlas: Atlas) -> tuple[np.ndarray, np
     return state, tint
 
 
-class AnatomyGLRenderer:
+class AnatomyRenderer:
+    initial_state = None
+
+    def render_frame_at(
+        self,
+        timeline: CompiledTimeline,
+        shot_states: list[tuple[np.ndarray, np.ndarray]],
+        t: float,
+    ) -> Image.Image:
+        idx, shot, local_t, pose, tr_s = timeline.pose_at(t)
+        cur_state, cur_tint = shot_states[idx]
+        previous = shot_states[idx-1] if idx else self.initial_state
+        if previous is not None and shot.transition_s > 0 and local_t < shot.transition_s:
+            prev_state, prev_tint = previous
+            # Keep the body visible through the push, resolve detail as it settles.
+            w = smoothstep5((local_t / shot.transition_s - 0.30) / 0.70)
+            # Composite both depth-tested states at the SAME interpolated camera.
+            # A departing muscle cannot occlude the incoming bone during the fade.
+            before = self.render_3d_rgba(pose, prev_state, prev_tint, t)
+            after = self.render_3d_rgba(pose, cur_state, cur_tint, t)
+            base = Image.blend(before, after, w)
+        else:
+            base = self.render_3d_rgba(pose, cur_state, cur_tint, t)
+
+        mvp = pose.mvp(self.width / self.height)
+
+        # Labels fade in gracefully as the camera settles into the shot
+        if shot.transition_s > 0.1:
+            label_u = (local_t - shot.transition_s * 0.55) / max(0.35, shot.transition_s * 0.45)
+            label_opacity = smoothstep5(label_u)
+        else:
+            label_opacity = smoothstep5(local_t / 0.35)
+
+        return composite_hud(
+            base_rgba=base,
+            title=timeline.spec.get("title", "") if timeline.spec.get("show_title", True) else "",
+            side=timeline.spec.get("side", "right"),
+            pose=pose,
+            mvp=mvp,
+            labels=shot.labels,
+            arrows=shot.arrows,
+            narration=shot.narration,
+            label_opacity=label_opacity,
+            t=t,
+            show_captions=bool(timeline.spec.get("show_captions", True)),
+            show_orientation=bool(timeline.spec.get("show_orientation", True)),
+        )
+
+
+class ParticleRenderer(AnatomyRenderer):
+    def __init__(self, atlas_id, width, height):
+        from engines.biology.particles import ParticleBody
+
+        path = ensure_atlas_glb(atlas_id)
+        vertices, indices, entries = load_glb_geometry(path)
+        self.atlas = Atlas(entries, atlas_id, path)
+        self.width, self.height = width, height
+        self.body = ParticleBody(vertices, indices, width, height)
+
+    def render_3d_rgba(self, pose, state, tint, t):
+        return self.body.draw(pose, state, tint, t)
+
+    def close(self):
+        self.body = None
+
+
+def _renderer(spec, width, height):
+    # Specs saved before the style field existed retain their classic appearance.
+    backend = ParticleRenderer if spec.get("style") == "particles" else AnatomyGLRenderer
+    renderer = backend(spec.get("atlas", "ecorche"), width, height)
+    if spec.get("previous_shot"):
+        previous = compile_timeline(spec["previous_shot"], renderer.atlas)
+        renderer.initial_state = _shot_state_arrays(previous.shots[-1], renderer.atlas)
+    return renderer
+
+
+class AnatomyGLRenderer(AnatomyRenderer):
     """Reusable GPU/LLVMpipe context holding the batched 3D anatomical atlas."""
 
     def __init__(self, atlas_id: str = "ecorche", width: int = 1280, height: int = 720, samples: int | None = None):
@@ -236,7 +303,7 @@ class AnatomyGLRenderer:
             [(self.vbo, "3f 3f 3f 1f", "in_pos", "in_norm", "in_col", "in_mid")],
             self.ibo,
         )
-        self.state_tex = self.ctx.texture((STATE_TEX_WIDTH, 2), 4, dtype="f4")
+        self.state_tex = self.ctx.texture((self.atlas.max_node_index + 1, 2), 4, dtype="f4")
         self.state_tex.filter = (self.ctx.NEAREST, self.ctx.NEAREST)
         self.body_prog["u_state"].value = 0
 
@@ -308,50 +375,6 @@ class AnatomyGLRenderer:
         raw = self.resolve_fbo.read(components=4)
         return Image.frombytes("RGBA", (self.width, self.height), raw).transpose(Image.FLIP_TOP_BOTTOM)
 
-    def render_frame_at(
-        self,
-        timeline: CompiledTimeline,
-        shot_states: list[tuple[np.ndarray, np.ndarray]],
-        t: float,
-    ) -> Image.Image:
-        idx, shot, local_t, pose, tr_s = timeline.pose_at(t)
-        cur_state, cur_tint = shot_states[idx]
-        if idx > 0 and local_t < max(0.65, shot.transition_s * 0.75):
-            prev_state, prev_tint = shot_states[idx - 1]
-            blend_dur = max(0.45, min(1.0, shot.transition_s * 0.75))
-            w = smoothstep5(local_t / blend_dur)
-            state = prev_state * (1.0 - w) + cur_state * w
-            # Prefer target tint once highlight rises
-            tint = np.where((cur_state[:, 0:1] >= prev_state[:, 0:1]), cur_tint, prev_tint)
-        else:
-            state, tint = cur_state, cur_tint
-
-        base = self.render_3d_rgba(pose, state, tint, t)
-        mvp = pose.mvp(self.width / self.height)
-
-        # Labels fade in gracefully as the camera settles into the shot
-        if shot.transition_s > 0.1:
-            label_u = (local_t - shot.transition_s * 0.55) / max(0.35, shot.transition_s * 0.45)
-            label_opacity = smoothstep5(label_u)
-        else:
-            label_opacity = smoothstep5(local_t / 0.35)
-
-        return composite_hud(
-            base_rgba=base,
-            title=timeline.spec.get("title", ""),
-            side=timeline.spec.get("side", "right"),
-            pose=pose,
-            mvp=mvp,
-            labels=shot.labels,
-            arrows=shot.arrows,
-            narration=shot.narration,
-            label_opacity=label_opacity,
-            t=t,
-            show_captions=bool(timeline.spec.get("show_captions", True)),
-            show_orientation=bool(timeline.spec.get("show_orientation", True)),
-        )
-
-
 def _write_contact_sheet(images: list[tuple[str, Image.Image]], dest: Path, cols: int = 2) -> None:
     if not images:
         return
@@ -375,7 +398,7 @@ def _render_keyframes_inproc(
     measured_durations: list[float] | None = None,
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
-    renderer = AnatomyGLRenderer(atlas_id=spec.get("atlas", "ecorche"), width=width, height=height)
+    renderer = _renderer(spec, width, height)
     try:
         timeline = compile_timeline(spec, renderer.atlas, measured_durations=measured_durations, aspect=width / height)
         shot_states = [_shot_state_arrays(s, renderer.atlas) for s in timeline.shots]
@@ -436,7 +459,7 @@ def _render_chunk_inproc(
     measured_durations: list[float] | None = None,
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
-    renderer = AnatomyGLRenderer(atlas_id=spec.get("atlas", "ecorche"), width=width, height=height)
+    renderer = _renderer(spec, width, height)
     try:
         timeline = compile_timeline(spec, renderer.atlas, measured_durations=measured_durations, aspect=width / height)
         shot_states = [_shot_state_arrays(s, renderer.atlas) for s in timeline.shots]
@@ -471,9 +494,9 @@ def _render_chunk_inproc(
         renderer.close()
 
 
-def _wrap_xvfb_cmd(py_args: list[str]) -> list[str]:
+def _wrap_xvfb_cmd(py_args: list[str], style: str = "classic") -> list[str]:
     base = [sys.executable, "-m", "engines.biology.renderer", *py_args]
-    if _need_xvfb() and shutil.which("xvfb-run"):
+    if style == "classic" and _need_xvfb() and shutil.which("xvfb-run"):
         return ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", *base]
     return base
 
@@ -489,7 +512,7 @@ def render_keyframes(
     """Render fast keyframe previews + contact sheet + framing verification."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    if not _need_xvfb():
+    if spec.get("style") == "particles" or not _need_xvfb():
         return _render_keyframes_inproc(spec, out_dir, timestamps, width, height, measured_durations)
 
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as handle:
@@ -624,7 +647,7 @@ def render_video(
                 encoding="utf-8",
             )
             chunk_mp4s.append(chunk_out)
-            procs.append((wi, subprocess.Popen(_wrap_xvfb_cmd([str(req_path), str(res_path)]))))
+            procs.append((wi, subprocess.Popen(_wrap_xvfb_cmd([str(req_path), str(res_path)], spec.get("style", "classic")))))
 
         for wi, proc in procs:
             rc = proc.wait()

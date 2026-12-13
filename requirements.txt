@@ -1,3 +1,11 @@
 # Kokoro-82M narration via ONNX Runtime. Wheels cover macOS, Linux, and Windows.
 # The package bundles espeak-ng, so a system espeak install is only needed as a fallback voice.
 kokoro-onnx>=0.6.1
+
+# Anatomy rendering (headless particles and classic OpenGL)
+numpy>=1.24
+Pillow>=10
+scipy>=1.10
+numba>=0.59
+moderngl>=5.8
+certifi

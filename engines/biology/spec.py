@@ -22,6 +22,14 @@ from engines.biology.camera import (
     smoothstep5,
 )
 
+# The body is shared. A system selects solid context independently of focus.
+SYSTEM_LAYERS = {
+    "selective": (),
+    "muscular": ("deep muscles", "superficial muscles"),
+    "skeletal": ("skeleton",),
+    "combined": ("skeleton", "deep muscles", "superficial muscles"),
+}
+
 DEFAULT_COLOR_BIND: dict[str, str] = {
     "primary": "#FFB84D",
     "secondary": "#FF6B5B",
@@ -69,8 +77,15 @@ def validate_spec(raw: dict[str, Any], atlas: Atlas | None = None) -> dict[str, 
     spec["color_bind"] = color_bind
     spec.setdefault("voice", "af_heart")
     spec.setdefault("tts", "auto")
-    spec.setdefault("show_captions", True)
-    spec.setdefault("show_orientation", True)
+    style = spec.setdefault("style", "particles")
+    if style not in ("particles", "classic"):
+        raise ValueError("style must be particles or classic.")
+    spec.setdefault("show_captions", style == "classic")
+    spec.setdefault("show_orientation", style == "classic")
+    spec.setdefault("show_title", style == "classic")
+    system = spec.setdefault("system", "selective" if style == "particles" else "combined")
+    if system not in SYSTEM_LAYERS:
+        raise ValueError(f"Unknown system {system}. Choose from {list(SYSTEM_LAYERS)}.")
 
     shots = spec.get("shots")
     if not isinstance(shots, list) or not shots:
@@ -105,6 +120,14 @@ def validate_spec(raw: dict[str, Any], atlas: Atlas | None = None) -> dict[str, 
         cam.setdefault("padding", 1.18 if cam["focus"] == ["full_body"] else 1.42)
         cam.setdefault("distance_scale", 1.0)
 
+        shot_system = shot.get("system", system)
+        if shot_system not in SYSTEM_LAYERS:
+            raise ValueError(f"Unknown system {shot_system}.")
+        reveal = shot.get("reveal", [])
+        if isinstance(reveal, str):
+            reveal = [reveal]
+        if not isinstance(reveal, list) or not all(isinstance(name, str) for name in reveal):
+            raise ValueError("reveal needs anatomical names.")
         highlights = []
         for hl in shot.get("highlights") or []:
             if isinstance(hl, str):
@@ -139,20 +162,18 @@ def validate_spec(raw: dict[str, Any], atlas: Atlas | None = None) -> dict[str, 
                 "label": str(arr.get("label") or ""),
             })
 
-        layer_opacity = {
-            "skeleton": 1.0,
-            "deep muscles": 1.0,
-            "superficial muscles": 1.0,
-        }
+        layer_opacity = {}
         for k, v in (shot.get("layer_opacity") or {}).items():
+            if k not in SYSTEM_LAYERS["combined"]:
+                raise ValueError(f"Unknown layer {k}.")
             layer_opacity[str(k)] = max(0.0, min(1.0, float(v)))
 
         if atlas is not None:
+            for name in reveal + [t for hl in highlights for t in hl["targets"]]:
+                if atlas.resolve(name, default_side=side).is_landmark:
+                    raise ValueError(f"{name} is a framing landmark. Reveal a mesh instead.")
             for name in cam["focus"] + cam["keep_in_view"]:
                 atlas.resolve(name, default_side=side)
-            for hl in highlights:
-                for name in hl["targets"]:
-                    atlas.resolve(name, default_side=side)
             for lbl in labels:
                 atlas.resolve(lbl["target"], default_side=side)
             for arr in arrows:
@@ -167,6 +188,8 @@ def validate_spec(raw: dict[str, Any], atlas: Atlas | None = None) -> dict[str, 
             "camera": cam,
             "highlights": highlights,
             "dim_others": max(0.0, min(0.95, float(shot.get("dim_others", 0.35)))),
+            "system": shot_system,
+            "reveal": reveal,
             "layer_opacity": layer_opacity,
             "labels": labels,
             "arrows": arrows,
@@ -278,6 +301,11 @@ def steer_spec(spec: dict[str, Any], changes: dict[str, Any] | list[dict[str, An
                 notes.append(f"Shot '{sid}': transition scaled x{scale:.2f} -> {shot['transition_s']:.2f}s.")
             if "dim_others" in item:
                 shot["dim_others"] = float(item["dim_others"])
+            if "system" in item:
+                shot["system"] = item["system"]
+                shot["layer_opacity"] = {}
+            if "reveal" in item:
+                shot["reveal"] = item["reveal"]
             if "layer_opacity" in item:
                 shot.setdefault("layer_opacity", {}).update(item["layer_opacity"])
             if "highlights" in item:
@@ -378,7 +406,21 @@ def compile_timeline(
         if prev_pose is None:
             tr = 0.0
 
+        layers = SYSTEM_LAYERS[shot.get("system", "combined")]
+        opacity = {name: float(name in layers) for name in SYSTEM_LAYERS["combined"]}
+        opacity.update(shot["layer_opacity"])
         compiled_hl = []
+        for name in shot.get("reveal", []):
+            target = atlas.resolve(name, default_side=side)
+            for node in target.node_indices:
+                entry = atlas.by_index[node]
+                color = "#EBE4D5" if entry.layer == "skeleton" else "#D48C7C"
+                if "tendon" in entry.name.lower():
+                    color = "#F2D3A2"
+                compiled_hl.append({
+                    "node_indices": [node], "rgb": parse_hex_rgb(color, {}),
+                    "hex": color, "intensity": 0.84, "pulse": False,
+                })
         for hl in shot["highlights"]:
             node_ids: list[int] = []
             for tname in hl["targets"]:
@@ -427,7 +469,7 @@ def compile_timeline(
                 framing_targets=resolved_targets,
                 highlights=compiled_hl,
                 dim_others=float(shot["dim_others"]),
-                layer_opacity=dict(shot["layer_opacity"]),
+                layer_opacity=opacity,
                 labels=compiled_labels,
                 arrows=compiled_arrows,
             )
