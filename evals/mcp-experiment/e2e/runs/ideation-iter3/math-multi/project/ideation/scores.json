@@ -1,0 +1,60 @@
+{
+  "selected": "rival-ceilings-knockdown",
+  "another_pass": false,
+  "rationale": "All three plans are faithful to S_n=1-1/2^n and the verified milestones; the rival-ceiling track best matches the brief\u2019s two-minute goal of showing the halving leftover and partial sums crushing every stall short of 1, with the strongest clarity-and-motion pairing among the finalists.",
+  "scores": [
+    {
+      "plan_id": "doubling-tail-cancellation",
+      "note": "Finite 2S_n slide-cancel correctly yields S_n=1-1/2^n and n=4/10/20 leftovers; risk is paired-block cancellation reads algebraic for a non-series audience in two minutes.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "rival-ceilings-knockdown",
+      "note": "Skeptic ceiling knockdown uses verified S_4/S_7/S_10 and R_n=1/2^n halving faithfully; risk is gate-shatter spectacle outpacing explicit \u201chalf of what remains\u201d unless the 1/2^n bracket stays central.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "unit-square-halving",
+      "note": "Alternating cuts correctly encode half-the-blank remainder and S_n=1-1/2^n through n=16 with faithful 1/1024 and 1/1,048,576 zoom; risk is the closing \u201cequals 1\u201d blur versus finite steps only approaching 1.",
+      "clarity": 5,
+      "motion": 4,
+      "visual": 5,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "cell": "lookup-single",
+  "project_id": "iter3-lookup-s",
+  "arm": "Arm S (1 warm inherit session: repo read + research + 3 plans + self-grade)",
+  "gen_model": "inherit",
+  "judge_model": "inherit (self-grade)",
+  "sessions": 1
+}

@@ -1,0 +1,60 @@
+{
+  "selected": "shrinking-window-loop-trace",
+  "another_pass": false,
+  "rationale": "It best serves a loop-fluent novice by pairing a minimal while (low \u2264 high) loop with a verified shrinking-window trace that makes each half-discard legible. Clarity, motion, and visual storytelling stay anchored on the mandatory sorted guarantee without the letter-game detour.",
+  "scores": [
+    {
+      "plan_id": "middle-split-beats-letter-guess",
+      "note": "Letter-guessing vs blind middle-split teaches halving and matches 15\u21924 and 1M\u219220 checks, but the game frame sidesteps the core while-loop trace for loop-ready viewers.",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 5,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 13,
+      "total": 13
+    },
+    {
+      "plan_id": "shrinking-window-loop-trace",
+      "note": "Split-screen four-line loop with live low/mid/high on a 15-name search to index 12 matches summary mechanics and 15\u21927\u21923\u21921 in four checks; main risk is fitting the full index trace in ~50s.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "sorted-guarantee-discard",
+      "note": "Unsorted discard failure then A\u2013Z Maya-at-12 trace is factually aligned with mid\u00b11 and four-check worst case; six-line loop and a 45s trace block may feel tight at two minutes.",
+      "clarity": 5,
+      "motion": 4,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

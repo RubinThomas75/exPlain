@@ -1,0 +1,60 @@
+{
+  "selected": "one-scene-trace",
+  "another_pass": false,
+  "rationale": "All three plans are faithful to the verified repository code (21 MCP tools, .lock + atomic JSON writes, pre-lock gates and faithfulness >= 3, storyboard.lock.json, EXPLAIN_RENDER_SLOTS default 2 with 0.25s flock retry, 5 heuristic checks + optional Gemini, append-only reviews/notes.jsonl + targeted replace_scene, and assemble_cut final_pass). one-scene-trace wins on clarity+motion+visual (15 vs 13 and 12) because a single Gantt swimlane makes the entire takeaway visible in one unbroken 120-second visual world\u2014especially the critical handoff where Scene C enters slot-0 as Scene A exits straight into overlapped review and isolated v002 re-rendering while siblings continue undisturbed.",
+  "scores": [
+    {
+      "plan_id": "filesystem-state-machine",
+      "note": "Explains exPlain through its disk layout (.lock, atomic .tmp swaps, storyboard.lock.json, v001/v002, reviews/notes.jsonl). Main risk: a live file tree plus a separate concurrency lane splits attention and risks label clutter in 120 seconds.",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 12,
+      "total": 12
+    },
+    {
+      "plan_id": "failure-mode-guards",
+      "note": "Motivates each mechanism by pairing four concrete concurrency/quality hazards with their exact exPlain guards. Main risk: four red-hazard vignettes in two minutes can feel episodic rather than showing one continuous lifecycle from prompt to export.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 13,
+      "total": 13
+    },
+    {
+      "plan_id": "one-scene-trace",
+      "note": "Traces an example 3-scene project along one continuous Gantt swimlane from serial pre-lock gates through storyboard.lock.json fan-out, 2-slot flock handoff, overlapped review-while-rendering, and assemble_cut. Main risk: must keep lane labels crisp and clearly frame A/B/C as an illustrative 3-scene example.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "three-myths-oxygen-path",
+  "title": "Three Myths About How Oxygen Enters Your Blood",
+  "angle": "Build oxygen's 5-stop path from inhaled air to hemoglobin by overturning three wrong mental models on screen\u2014balloon lungs, pumping blood, and free-floating O2\u2014replacing each with the true mechanism.",
+  "key_ideas": [
+    "Not empty balloons: Inhaled air branches into hundreds of millions of tiny alveoli wrapped in capillaries.",
+    "No suction pump: O2 crosses a ~0.5 \u00b5m wall into liquid plasma by passive random diffusion from crowded air to uncrowded blood.",
+    "Not free-floating: Plasma maxes out quickly, so red blood cells pack hemoglobin\u2014each with 4 reversible iron sites holding up to 4 O2, carrying ~98% of blood's oxygen.",
+    "5-stop path: Inhaled air -> alveolus -> across the ~0.5 \u00b5m wall -> blood plasma -> hemoglobin in a red blood cell."
+  ],
+  "order": "0:00-0:15 Hook: Follow one inhaled O2 molecule. 0:15-0:40 Myth 1 (balloon lungs) morphs into branching airways and capillary-wrapped alveoli. 0:40-1:10 Myth 2 (blood pumps O2) breaks into passive random diffusion across the ~0.5 \u00b5m membrane into plasma. 1:10-1:45 Myth 3 (O2 floats freely) clogs plasma; red blood cells arrive and hemoglobin binds 4 O2 reversibly (~98% of blood O2). 1:45-2:00 Clean 5-stop recap from inhaled air to hemoglobin.",
+  "leave_out": [
+    "CO2 transport, bicarbonate chemistry, and pH curves",
+    "Hemoglobin dissociation curve and cooperative binding",
+    "Diaphragm mechanics and ribcage pressure",
+    "Surfactant and alveolar cell subtypes",
+    "Heart chambers and cellular respiration"
+  ],
+  "central_visual": "A myth-to-reality morphing diagram: each cartoon misconception (empty balloon, vacuum pump, loose O2 bubbles) shatters into the true anatomy, ending on one clean 5-stop zoom from inhaled air through an alveolus and ~0.5 \u00b5m membrane into plasma and onto hemoglobin's 4 iron sites."
+}

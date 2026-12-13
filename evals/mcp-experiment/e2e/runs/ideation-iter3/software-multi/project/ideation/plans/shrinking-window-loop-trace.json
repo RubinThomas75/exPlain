@@ -1,0 +1,19 @@
+{
+  "id": "shrinking-window-loop-trace",
+  "title": "Shrinking the Window: Binary Search in a 4-Line Loop",
+  "angle": "Pair a 4-line while (low <= high) loop with a sorted 15-name array. Watching low, mid, and high slide inward lets a loop-fluent viewer see each middle check cut half the window, why sorting is required, and how the loop stops.",
+  "key_ideas": [
+    "low and high frame the live window; mid = floor((low + high) / 2) checks its center.",
+    "Sorted order lets one check at mid discard half the window via low = mid + 1 or high = mid - 1.",
+    "If unsorted, jumping past mid can discard the target\u2014sorted order makes every cut safe.",
+    "Window sizes drop 15 -> 7 -> 3 -> 1 (max 4 checks); missing names stop cleanly when low > high.",
+    "Halving finds a name among 1,000,000 sorted entries in at most 20 passes."
+  ],
+  "order": "0-15s Hook: contrast scanning 15 sorted names (0..14) against a 4-line while (low <= high) loop. 15-65s Trace: find index 12 as mid hits 7 (low=8, 7 left), 11 (low=12, 3 left), 13 (high=12, 1 left), then 12 (4 checks), graying out each discarded half. 65-85s Unsorted break: move the target out of order so the jump discards it. 85-102s Missing name: search between 12 and 13 until low=13 > high=12 stops cleanly. 102-120s Zoom-out: halve 1,000,000 names in at most 20 passes and recap.",
+  "leave_out": [
+    "Big-O notation, logarithms, and formal proofs",
+    "Recursion, overflow-safe midpoints, and duplicate variants",
+    "Sorting algorithms and list construction"
+  ],
+  "central_visual": "Split screen: a highlighted 4-line while (low <= high) loop with live low/mid/high badges beside a sorted 15-name array whose [low, high] bracket shrinks as discarded halves gray out, ending with a 1,000,000-name halving bar."
+}

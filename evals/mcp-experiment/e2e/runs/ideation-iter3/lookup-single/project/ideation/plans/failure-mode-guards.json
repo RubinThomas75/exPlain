@@ -1,0 +1,18 @@
+{
+  "id": "failure-mode-guards",
+  "title": "Four Disasters exPlain Prevents Under the Hood",
+  "angle": "Invariant-first framing showing four multi-agent video failure modes and the exact exPlain guard stopping each",
+  "key_ideas": [
+    "Building before the story is solid: gated MCP checks require brief.json, research/summary.md, >=2 plans, and score_ideation (faithfulness >= 3 gate) before lock_storyboard writes storyboard.lock.json\u2014freezing ideation and scene add/remove.",
+    "Parallel Chrome renders exhausting the host: submit_scene writes immutable v001 plus a queued job and spawns detached job_runner processes acquiring non-blocking fcntl.flock on slot-0..slot-(N-1) (EXPLAIN_RENDER_SLOTS default 2, 0.25s retry).",
+    "Re-rendering every scene for one bug: while siblings render, inspect_scene checks done versions with 5 deterministic heuristics plus optional Gemini; add_review_note appends to reviews/notes.jsonl so replace_scene re-renders only that scene as v002.",
+    "Jarring cuts at export: assemble_cut requires every scene to reach done, concatenates via ffmpeg, and emits final_pass boundary-token overlap and pacing-delta flags."
+  ],
+  "order": "Introduce the 21-tool MCP layer over one .lock-protected folder, then step through four hazard-meets-guard beats: pre-lock gating + storyboard.lock.json, 2-slot flock rendering, per-scene review/replace_scene isolation, and final_pass cut checks.",
+  "leave_out": [
+    "Individual signatures of all 21 MCP tools\u2014distracts from the four core invariants.",
+    "Stdio vs HTTP framing and get_metrics telemetry\u2014secondary plumbing.",
+    "Asset caching, TTS audio normalization, and full_res frame dumps\u2014not needed to grasp gating, concurrency, and review."
+  ],
+  "central_visual": "A horizontal four-gate schematic over one project directory. Four red hazard pulses race from prompt to export: a premature build rebounds off storyboard.lock.json; three simultaneous Chrome workers hit a host wall until a 2-lane flock turnstile (slot-0, slot-1) meters them; a buggy v001 trips inspect_scene's heuristic tripwire and loops through reviews/notes.jsonl into an isolated v002 while green siblings stay untouched; a mismatched seam flashes at assemble_cut's final_pass before clean concatenation."
+}

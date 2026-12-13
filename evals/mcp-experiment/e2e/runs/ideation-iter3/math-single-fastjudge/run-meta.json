@@ -1,0 +1,8 @@
+{
+  "cell": "math-single-fastjudge",
+  "project_id": "iter3-math-sfj",
+  "arm": "Arm S + Fast Judge parity check (1x inherit gen + 1x composer-2.5-fast ZeroTool Judge)",
+  "gen_model": "inherit",
+  "judge_model": "composer-2.5-fast",
+  "sessions": 2
+}

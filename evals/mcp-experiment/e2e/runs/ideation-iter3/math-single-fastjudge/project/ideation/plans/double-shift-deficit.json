@@ -1,0 +1,23 @@
+{
+  "id": "double-shift-deficit",
+  "title": "The Doubling Shift That Exposes the Leftover",
+  "angle": "Derive the exact leftover at every finite step without handwaving infinity: laying halving blocks in a 1-unit tray and doubling the train shifts each block up one size, cancelling the middle to prove S_n = 1 - 1/2^n.",
+  "key_ideas": [
+    "Blocks of 1/2, 1/4, 1/8, and 1/16 inside a 1-unit tray each fill half of what remains, yielding partial sums 1/2, 3/4, 7/8, and 15/16.",
+    "Doubling a finite sum S_n turns 1/2 into 1, 1/4 into 1/2, and 1/8 into 1/4, shifting the train to 2S_n = 1+1/2+...+1/2^(n-1).",
+    "Aligning 2S_n over S_n cancels every shared middle block, exposing S_n = 1 - 1/2^n at every finite step.",
+    "As n grows, the lone uncanceled tail 1/2^n collapses (1/16, 1/1024, 1/1,048,576), driving partial sums to 1."
+  ],
+  "order": [
+    "0:00-0:15 Hook: Stack 1/2, 1/4, 1/8, and 1/16 blocks in a 1-unit tray and ask how close the growing train gets to 1.",
+    "0:15-0:45 Build S_4: Show each block claiming half the remaining slot, reaching 15/16 with a 1/16 gap.",
+    "0:45-1:20 Doubling shift: Stretch a copy of S_4 to 2S_4 (1+1/2+1/4+1/8), align above S_4, and fade matching middle blocks to leave S_4 = 1 - 1/16.",
+    "1:20-1:45 Scale to any n: Flash n=10 (1 - 1/1024) and n=20 (1 - 1/1,048,576), watching the lone leftover shrink past every threshold.",
+    "1:45-2:00 Close: With the missing tail shrinking to nothing, partial sums approach 1."
+  ],
+  "leave_out": [
+    "Manipulating infinite sums algebraically before establishing finite partial-sum behavior.",
+    "Sigma notation, general ratio formulas, and formal limit definitions."
+  ],
+  "central_visual": "Two aligned horizontal trains of proportional fraction blocks inside 1-unit trays\u2014S_n below and its doubled copy 2S_n above\u2014where overlapping middle blocks fade out to spotlight 1 minus the shrinking tail 1/2^n."
+}

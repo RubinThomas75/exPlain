@@ -1,0 +1,19 @@
+{
+  "id": "single-o2-continuous-zoom",
+  "title": "One O2 Molecule: Five-Scale Zoom into Blood",
+  "angle": "Follow one highlighted O2 molecule in one uninterrupted powers-of-ten zoom across five scales\u2014showing honestly that O2 never swims or gets pulled in; it crosses by random jostling and briefly dissolves in watery plasma before entering a red blood cell.",
+  "key_ideas": [
+    "Inhaled air funnels down branching airways into tiny alveoli wrapped in single-file capillaries.",
+    "Across a ~0.5 \u00b5m membrane, random jostling drives a net spill from crowded air into sparser blood\u2014no pump or suction.",
+    "O2 briefly dissolves in watery capillary plasma before slipping into a passing red blood cell during its ~0.75 s transit.",
+    "O2 latches onto 1 of 4 reversible iron seats on hemoglobin, brightening blood from darker red to crimson and keeping plasma O2 low so diffusion continues."
+  ],
+  "order": "1. Airways (0-20s): tag one inhaled O2 branching deeper. 2. Alveolus (20-40s): zoom into one capillary-wrapped air sac. 3. Wall (40-70s): random jostling spills O2 across the ~0.5 \u00b5m membrane. 4. Plasma (70-90s): dissolve briefly in liquid plasma into a red blood cell (~0.75 s transit). 5. Hemoglobin (90-120s): dock on 1 of 4 iron seats as the crimson cell flows out, recapping the five-step path.",
+  "leave_out": [
+    "Partial pressures (mmHg), Fick's law, and dissociation curves",
+    "Cooperative T/R binding states and Bohr/pH shifts",
+    "CO2 transport, bicarbonate chemistry, and surfactant",
+    "Diaphragm mechanics and named airway subdivisions"
+  ],
+  "central_visual": "One continuous powers-of-ten zoom with a shrinking scale bar following a glowing O2 dot: down airways into an alveolus, jittering across the ~0.5 \u00b5m wall into watery plasma, entering a red blood cell, and docking on 1 of 4 hemoglobin iron seats as the crimson cell flows out."
+}

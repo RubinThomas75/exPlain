@@ -1,0 +1,8 @@
+{
+  "cell": "bio-multi",
+  "project_id": "iter3-bio-m",
+  "arm": "Arm M v3 (4x parallel Shell-heredoc inherit + 1x composer-2.5-fast ZeroTool Judge)",
+  "gen_model": "inherit",
+  "judge_model": "composer-2.5-fast",
+  "sessions": 5
+}

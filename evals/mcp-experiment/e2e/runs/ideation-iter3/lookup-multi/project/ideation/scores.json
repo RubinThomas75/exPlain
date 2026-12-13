@@ -1,0 +1,60 @@
+{
+  "selected": "filesystem-as-state-machine",
+  "another_pass": false,
+  "rationale": "It makes the MCP state machine literal via the on-disk tree while cleanly sequencing lock, bounded render slots, and the review loop with the strongest visual metaphor for developers. Faithfulness checks pass on tools, paths, locks, and queue semantics.",
+  "scores": [
+    {
+      "plan_id": "filesystem-as-state-machine",
+      "note": "Disk-as-state-machine matches summary paths, 21 tools, lock boundary, slot flock, and review governance; risk is fitting intake gates in 25s without feeling rushed.",
+      "clarity": 5,
+      "motion": 4,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "four-checkpoint-prompt-journey",
+      "note": "Four checkpoints mirror the brief\u2019s four subsystems with verified stage/tool facts; risk is the checkpoint rail feeling abstract next to concrete filenames.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 4,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "three-concurrency-guardrails",
+      "note": "Guardrails align with summary on .lock, job_runner, EXPLAIN_RENDER_SLOTS flock, and notes.jsonl loop; risk is disaster framing compressing full gated intake order for a linear how-it-works ask.",
+      "clarity": 4,
+      "motion": 3,
+      "visual": 4,
+      "omissions": 5,
+      "order": 3,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 11,
+      "total": 11
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

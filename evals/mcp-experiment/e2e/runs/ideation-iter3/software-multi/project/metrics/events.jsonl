@@ -1,0 +1,7 @@
+{"event": "project_created", "t": 1797121638.7942686, "title": "How Binary Search Finds a Name in a Sorted List"}
+{"event": "brief_written", "t": 1797121638.8646863}
+{"event": "ideation_added", "t": 1797121734.4206595, "plan_id": "middle-split-beats-letter-guess"}
+{"event": "ideation_added", "t": 1797121741.6273026, "plan_id": "shrinking-window-loop-trace"}
+{"event": "research_added", "t": 1797121744.512337, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1797121762.2838748, "plan_id": "sorted-guarantee-discard"}
+{"event": "ideation_scored", "t": 1797121824.0946963, "selected": "shrinking-window-loop-trace"}

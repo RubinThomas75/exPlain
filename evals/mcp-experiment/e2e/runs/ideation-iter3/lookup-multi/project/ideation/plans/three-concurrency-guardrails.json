@@ -1,0 +1,17 @@
+{
+  "id": "three-concurrency-guardrails",
+  "title": "Three Concurrency Disasters and the Guardrails Inside exPlain",
+  "angle": "Explain exPlain's 21-tool MCP server (pipeline/mcp_server.py, stdio/--http) via three multi-agent concurrency disasters\u2014drifting scripts, Chrome stampedes, and buggy frames reaching export\u2014snapping each guardrail into place.",
+  "key_ideas": [
+    "Gated state machine & lock (pipeline/service.py): create_project -> write_brief/add_research/add_ideation_plan -> score_ideation (>=2 plans, 7 dims, faithfulness>=3) -> lock_storyboard (brief, summary, >=2 plans, selected plan, visual_style, >=2 scenes). Pre-lock scene/update/inspect/cut fail; post-lock ideation freezes, re-lock fails, update_storyboard patches existing IDs only; .lock (io_util.file_lock) syncs metadata while spawning/ffmpeg run outside.",
+    "Bounded render queue (pipeline/render.py, pipeline/job_runner.py): submit_scene (v001)/replace_scene (vNNN) spawn job_runner.py (jobs/<id>.json: running -> done | error, get_job_status); render_slot() enforces EXPLAIN_RENDER_SLOTS (default 2) via non-blocking flock on slot-{i} (0.25 s poll) for ensure_narration, Chrome export_video.py, ffmpeg.",
+    "Review loop (pipeline/review.py, pipeline/roles/*.md): read-only Reviewer calls inspect_scene (360p preview, 6x4 contact sheet, 4 PNGs) and appends {scene_id, version, problem, change, criterion} via add_review_note to reviews/notes.jsonl; Director orders replace_scene -> v002 (1-round default, no hard server verdict gate); assemble_cut checks all scenes done before ffmpeg concat."
+  ],
+  "order": "0-15s Hook: parallel agents collide three ways. 15-50s Disaster 1: script drift fixed by score_ideation, lock_storyboard, .lock. 50-85s Disaster 2: Chrome stampede fixed by job_runner.py, flock slot-{i}. 85-112s Disaster 3: visual bugs fixed by inspect_scene, reviews/notes.jsonl, v001->v002, assemble_cut. 112-120s Recap.",
+  "leave_out": [
+    "All 21 tool schemas and stdio/--http wire details",
+    "export_video.py, ensure_narration, ffmpeg internals",
+    "All 7 ideation rubrics beyond faithfulness>=3"
+  ],
+  "central_visual": "Three-lane factory diagram where red cascades\u2014mutating scripts, Chrome pileups, broken frames\u2014hit three barriers: lock_storyboard + .lock, two flock slot-{i} bays behind job_runner.py, and a Reviewer writing reviews/notes.jsonl to loop v001->v002 before assemble_cut."
+}

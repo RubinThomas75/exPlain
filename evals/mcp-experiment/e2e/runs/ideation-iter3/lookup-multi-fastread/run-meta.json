@@ -1,0 +1,9 @@
+{
+  "cell": "lookup-multi-fastread",
+  "project_id": "iter3-lookup-mfr",
+  "arm": "Arm M v3-FastRead (3x parallel composer-2.5-fast repo readers -> 4x parallel inherit grounded gen -> 1x composer-2.5-fast ZeroTool Judge)",
+  "lookup_model": "composer-2.5-fast",
+  "gen_model": "inherit",
+  "judge_model": "composer-2.5-fast",
+  "sessions": 8
+}

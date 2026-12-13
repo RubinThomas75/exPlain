@@ -1,0 +1,60 @@
+{
+  "selected": "folding-square-twin",
+  "another_pass": false,
+  "rationale": "The square partition makes half-of-what-remains and shrinking leftover=twin tile visceral while keeping partial sums below 1 and zooming to negligible gaps, best matching clarity, motion, and visual for this audience in two minutes.",
+  "scores": [
+    {
+      "plan_id": "double-shift-deficit",
+      "note": "Doubling trains expose S_n=1-1/2^n cleanly; risk is tray-alignment cognitive load in ~35s; S_4=15/16, n=10 and n=20 tails match summary.",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 5,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 13,
+      "total": 13
+    },
+    {
+      "plan_id": "folding-square-twin",
+      "note": "Alternating halving plus twin leftover states half-of-remainder and gap=latest term directly; risk viewers miss paired tiles without emphasis; 1/2\u202615/16, 1/1024, 1/1,048,576 verified.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "number-line-ceiling-bet",
+      "note": "Hop-and-ceiling frame shows sums pass every sub-1 bar; risk gap-leaps feel less like area-halving than square; hop positions and 9/10, 99/100, 999/1000 checks match summary.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 13,
+      "total": 13
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

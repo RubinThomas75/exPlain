@@ -1,0 +1,18 @@
+{
+  "id": "filesystem-as-state-machine",
+  "title": "The Project Folder Tree Is the State Machine",
+  "angle": "Keep one live project folder on screen for 120s: no DB or queue broker\u201421 MCP tools (pipeline/mcp_server.py, stdio/--http) and .lock turn plain files into stage gates, render slots, and revisions.",
+  "key_ideas": [
+    "Stage gates under .lock: create_project -> write_brief (brief.json) -> add_research (research/{summary.md,angles/*.md}) -> >=2 add_ideation_plan (ideation/plans/*.json) -> score_ideation (faithfulness>=3, ideation/scores.json).",
+    "Storyboard padlock: lock_storyboard writes storyboard.json, storyboard.lock.json, assets/plan.json, freezes ideation/, blocks re-lock, limits update_storyboard to existing scene IDs, and unlocks scene/update/inspect/cut.",
+    "Bounded render queue: detached job_runner.py updates jobs/<job>.json & meta.json (running -> done | error; get_job_status); render_slot() polls non-blocking fcntl.flock (0.25s) on slot-0/slot-1 in ~/.cache/explain/slots (EXPLAIN_RENDER_SLOTS, default 2) for ensure_narration, Chrome export_video.py, and ffmpeg.",
+    "Review & export: read-only Reviewer calls inspect_scene and logs {scene_id, version, problem, change, criterion} to reviews/notes.jsonl (add_review_note); Scene-Builder runs replace_scene (v001 -> v002); Director runs assemble_cut checking meta.status=='done' (review pass is role-governed in pipeline/roles/*.md, not a server gate) to emit cuts/<cut_id>/{video.mp4,manifest.json}."
+  ],
+  "order": "0-18s Empty folder (project.json, .lock), 21 MCP tools. 18-44s brief.json, research/summary.md, ideation/scores.json land; early scene/cut calls fail. 44-64s storyboard.lock.json padlocks ideation/, unlocking scenes/. 64-92s slot-0/slot-1 flock tokens pace job_runner.py into scenes/<id>/v001/{plan.json,scene.html,meta.json}. 92-112s reviews/notes.jsonl triggers v002/ (role-governed). 112-120s assemble_cut checks meta.status=='done' -> cuts/<cut_id>/video.mp4.",
+  "leave_out": [
+    "HTML/CSS animation, narration synthesis, and ffmpeg flags",
+    "All 21 tool schemas, metrics/, and transport framing",
+    "Prompt authoring inside pipeline/roles/*.md"
+  ],
+  "central_visual": "Live folder tree on the left (project.json to cuts/<cut_id>/, .lock, jobs/, reviews/notes.jsonl) beside a strip of MCP calls, the ideation/ padlock, slot-0/slot-1 flock tokens, and running -> done badges."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "one-scene-trace",
+  "title": "Trace One Prompt Through Gates, Two Slots, and Overlapped Review",
+  "angle": "Live Gantt swimlane trace of an example 3-scene project showing serial gates fanning into bounded parallelism",
+  "key_ideas": [
+    "Serial pre-lock track: one .lock-guarded folder (21 MCP tools, atomic JSON) advances through write_brief, add_research(summary), >=2 plans, and score_ideation (clarity+motion+visual; faithfulness >= 3 gate).",
+    "The storyboard.lock.json wall: director-only lock_storyboard validates scenes, color_bind, and domain checks, fanning into parallel scene lanes (example: A, B, C) with scene IDs frozen.",
+    "Bounded slots: submit_scene writes immutable v001 folders and spawns detached job_runner workers competing for EXPLAIN_RENDER_SLOTS (default 2) flock files (slot-0, slot-1)\u2014A and B run while C retries every 0.25s.",
+    "Overlapped review: as A v001 finishes\u2014while B and C still render\u2014inspect_scene (5 heuristics + optional Gemini) and reviews/notes.jsonl trigger replace_scene for A v002 alone.",
+    "Convergence: once A v002, B v001, and C v001 finish, assemble_cut concatenates video.mp4 and runs final_pass boundary/pacing checks."
+  ],
+  "order": "Follow one horizontal timeline: serial pre-lock gates, storyboard.lock.json fan-out into 3 example lanes, 2-slot handoff, overlapped review of A while B/C render, isolated A v002 re-render, and final_pass merge.",
+  "leave_out": [
+    "Enumerating all 21 MCP tools or stdio vs HTTP framing\u2014stalls the trace.",
+    "Chrome capture, ffmpeg CRF flags, and Kokoro TTS internals\u2014abstracted inside each render slot.",
+    "SHA-256 asset caching and get_metrics formulas\u2014outside the execution trace."
+  ],
+  "central_visual": "A continuous 120-second Gantt swimlane. One serial bar clicks through four disk gates to a vertical storyboard.lock.json wall, then splits into three example lanes (A, B, C) squeezed through two flock slots (slot-0, slot-1). As A v001 exits slot-0, C slides into slot-0 below while A rises into review (inspect_scene -> reviews/notes.jsonl -> replace_scene -> A v002), leaving B and C untouched until assemble_cut merges all three."
+}

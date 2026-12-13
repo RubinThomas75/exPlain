@@ -1,0 +1,23 @@
+{
+  "id": "number-line-ceiling-bet",
+  "title": "Beating Every Ceiling Below 1",
+  "angle": "Frame the sum as an adversarial squeeze on a 0-to-1 number line: a leaping marker proves it can never cross 1, then defeats any skeptic claiming the total stops short by overtaking every lower ceiling flag.",
+  "key_ideas": [
+    "Jumping half the remaining distance from 0 toward 1 creates hops of 1/2, 1/4, 1/8, and 1/16, landing at 1/2, 3/4, 7/8, and 15/16.",
+    "Halving the gap every hop guarantees the marker never crosses the finish line at 1.",
+    "Every lower ceiling fails: hop 4 reaches 15/16 (> 9/10), hop 7 reaches 127/128 (> 99/100), and hop 10 reaches 1023/1024 (> 999/1000).",
+    "Bounded above by 1 and eventually surpassing every smaller number, partial sums are squeezed onto 1."
+  ],
+  "order": [
+    "0:00-0:15 Hook: Place a marker at 0 on a 0-to-1 track and ask whether infinite positive hops must escape to infinity.",
+    "0:15-0:45 First four hops: Animate leaps of 1/2, 1/4, 1/8, and 1/16; track partial sums (1/2, 3/4, 7/8, 15/16) and the halving gap bridge to establish the wall at 1.",
+    "0:45-1:20 Skeptic's bet: Drop red ceiling flags at 9/10, 99/100, and 999/1000; magnify near 1 as hops 4, 7, and 10 clear every flag.",
+    "1:20-1:45 Generalize: Because repeated halving shrinks 1/2^n below any cushion, no ceiling under 1 survives.",
+    "1:45-2:00 Payoff: Zoom out on the squeeze\u2014nothing above 1 is reachable, nothing below 1 holds, so partial sums approach 1."
+  ],
+  "leave_out": [
+    "Sigma notation, formal epsilon-N definitions, and general geometric series formulas.",
+    "Zeno's philosophical motion paradoxes or 2D area tilings."
+  ],
+  "central_visual": "A horizontal 0-to-1 number line with a leaping marker and shrinking gap bridge; dropping red ceiling flags triggers a magnifying lens near 1 showing partial sums overtake every lower fence."
+}
