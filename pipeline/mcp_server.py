@@ -36,6 +36,17 @@ INSTRUCTIONS = (
 )
 
 SERVICE = Service()
+_BIO_SERVICE = None
+
+
+def _bio_service():
+    global _BIO_SERVICE
+    if _BIO_SERVICE is None:
+        from engines.biology.service import BiologyService
+        _BIO_SERVICE = BiologyService(root=SERVICE.root, repo=SERVICE.repo)
+    else:
+        _BIO_SERVICE.root = SERVICE.root
+    return _BIO_SERVICE
 
 
 def _schema(properties, required):
@@ -114,6 +125,22 @@ TOOLS = [
      {"project_id": _str(), "agent_turns": {"type": "integer"}, "tokens": {"type": "integer"}, "model_calls": {"type": "integer"},
       "input_tokens": {"type": "integer"}, "output_tokens": {"type": "integer"}, "cached_tokens": {"type": "integer"},
       "sessions": {"type": "integer"}, "note": _str()}),
+    ("bio_search_anatomy", "Search structures, aliases, and joint landmarks in the 3D biology body atlas (e.g., achilles tendon, biceps, elbow, gastrocnemius).",
+     [],
+     {"query": _str(), "layer": _str(), "side": _str(), "limit": {"type": "integer"}, "atlas": _str()}),
+    ("bio_create_scene", "Create a declarative 3D biology body scene. Pass continue_from to smoothly inherit the ending camera pose of a prior scene.",
+     ["project_id", "scene_id", "spec"],
+     {"project_id": _str(), "scene_id": _str(), "spec": _obj(), "continue_from": _str()}),
+    ("bio_steer_scene", "Steer an existing 3D biology scene with targeted edits (view='lateral', keep_in_view_add=['elbow'], transition_scale=1.8, etc.).",
+     ["project_id", "scene_id", "changes"],
+     {"project_id": _str(), "scene_id": _str(), "changes": {"anyOf": [_obj(), _arr()]}, "base_version": {"type": "integer"}}),
+    ("bio_preview_keyframes", "Render fast (<1s) keyframe PNGs, contact sheet, and 3D-to-2D framing checks for a 3D biology scene before full video encoding.",
+     ["project_id", "scene_id"],
+     {"project_id": _str(), "scene_id": _str(), "version": {"type": "integer"}, "timestamps": _arr(), "width": {"type": "integer"}, "height": {"type": "integer"}}),
+    ("bio_render_scene", "Render a 3D biology scene to MP4 via parallel OpenGL-to-FFmpeg streaming and record end_camera for follow-up continuity.",
+     ["project_id", "scene_id"],
+     {"project_id": _str(), "scene_id": _str(), "version": {"type": "integer"}, "fps": {"type": "integer"}, "width": {"type": "integer"},
+      "height": {"type": "integer"}, "audio": {"type": "boolean"}, "workers": {"type": "integer"}}),
 ]
 
 
@@ -133,7 +160,8 @@ def call_tool(name, arguments):
     known = {item[0] for item in TOOLS}
     if name not in known:
         raise PipelineError(f"Unknown tool {name}.")
-    method = getattr(SERVICE, name)
+    target = _bio_service() if name.startswith("bio_") else SERVICE
+    method = getattr(target, name)
     return method(**arguments)
 
 
