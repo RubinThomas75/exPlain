@@ -1,0 +1,19 @@
+{
+  "id": "one-slice-short-fraction-trace",
+  "title": "Always One Slice Short: The Fraction Trace to 1",
+  "angle": "Pure fraction arithmetic with no geometry: use common-denominator addition the viewer already trusts to track each running total beside its exact leftover to 1, showing why the missing fraction vanishes to 0.",
+  "key_ideas": [
+    "Common-denominator totals stay one numerator shy of 1: 1/2, 2/4+1/4=3/4, 6/8+1/8=7/8, 14/16+1/16=15/16\u2014after n terms, (2^n - 1)/2^n = 1 - 1/2^n, always strictly less than 1.",
+    "Doubling top and bottom splits the leftover in half: 1/2^n becomes 2/2^(n+1), sending one 1/2^(n+1) into the sum and leaving the other as the new gap\u2014each term is half of what remains.",
+    "The gap 1/2^n beats every positive margin without crossing 1: at n=10 it is 1/1,024; at n=20 it is 1/1,048,576, passing any rival like 1 - 1/1,000,000 while (2^n - 1)/2^n < 1 caps every finite sum.",
+    "Finite steps never hit 1 (you cannot finish infinitely many additions), so 'equals 1' means 1 is the unique exact target the partial sums approach as the leftover shrinks to 0."
+  ],
+  "order": "0-15s Hook: pose 1/2 + 1/4 + 1/8 + 1/16 + ... and ask why adding forever gives exactly 1. 15-45s Trace: compute 1/2, 3/4, 7/8, 15/16 by common denominators beside each leftover (1/2, 1/4, 1/8, 1/16). 45-80s Gap-Split Rule: double 7/8 + 1/8 = 8/8 to 14/16 + 2/16 = 16/16, split 2/16 into 1/16 + 1/16, merge one into 15/16, and generalize to 1 - 1/2^n. 80-105s Pin Target = 1: jump to n=10 (1,023/1,024) and n=20 (1,048,575/1,048,576) to rule out anything < 1 or > 1. 105-120s Boundary & Takeaway: distinguish finite sums (< 1) from the infinite limit (= 1).",
+  "leave_out": [
+    "Geometric cutting diagrams (squares, pies, rectangles) or number-line hops",
+    "Formal series notation (sigma sums, limit/epsilon-delta proofs, a/(1-r))",
+    "The 2S - S = 1 algebraic trick (assumes convergence before showing it)",
+    "Detours into divergent series, other ratios, 0.999..., or Zeno's paradox"
+  ],
+  "central_visual": "One persistent Fraction Ledger centered on a single identity: [Total] + [Leftover] = [Whole] (e.g., 7/8 + 1/8 = 8/8 = 1), with step counter n and a compact left column of prior sums. Each step doubles top and bottom in place (14/16 + 2/16 = 16/16), splits 2/16 into 1/16 + 1/16, slides one 1/16 into 15/16, and keeps the other as the new leftover; at n=10 and n=20 the denominator grows as the Leftover fades toward 0 beside fixed '= 1'."
+}

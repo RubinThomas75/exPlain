@@ -1,0 +1,19 @@
+{
+  "id": "fraction-arithmetic-one-piece-short",
+  "title": "Always One Piece Short: A Fraction-Arithmetic Trace to 1",
+  "angle": "Skip geometric cutting and build purely from common-denominator fraction arithmetic: track running totals beside the leftover to 1, split each leftover in half via equivalent fractions, and show why the vanishing gap forces the sum to 1.",
+  "key_ideas": [
+    "Common-denominator totals stay one slice short of a whole: 1/2, 3/4, 7/8, 15/16, giving 1 - 1/2^n after n terms.",
+    "Doubling top and bottom turns leftover 1/2^n into 2/2^(n+1), splitting cleanly into the next term added plus the new leftover 1/2^(n+1).",
+    "Every finite sum stays strictly below 1 (1/2^n short), yet 1/2^n drops below any positive margin (1/1024 at n=10 passes 999/1000; 1/1,048,576 at n=20).",
+    "Finite step-by-step addition never reaches a final term; the infinite sum equals 1 because 1 is the unique exact target the sums close in on without overshooting."
+  ],
+  "order": "0:00-0:15 Pose 1/2 + 1/4 + 1/8 + ... as pure fraction arithmetic: does it pass 1 or stall short? 0:15-0:45 Compute the first four totals via common denominators (1/2; 2/4+1/4=3/4; 6/8+1/8=7/8; 14/16+1/16=15/16) beside the missing piece (1/2, 1/4, 1/8, 1/16). 0:45-1:15 Reveal the engine: rewrite each leftover with x2/x2 (1/4 -> 2/8 = 1/8 + 1/8; 1/8 -> 2/16 = 1/16 + 1/16) to generalize 1 - 1/2^n. 1:15-1:45 Jump to n=10 (1023/1024, gap 1/1024) and n=20 (1,048,575/1,048,576) to rule out any target below 1 (like 999/1000) while staying under 1. 1:45-2:00 Separate finite partial sums (< 1) from the exact infinite sum (= 1), closing on the shrinking-leftover takeaway.",
+  "leave_out": [
+    "Geometric cutting (squares, pies, area models, or number-line hops)",
+    "Sigma notation, formal epsilon-N proofs, and a/(1-r) formulas",
+    "Self-referential S = 1/2 + (1/2)S tricks that assume convergence first",
+    "Divergent-series detours (like the harmonic series) or bonus examples"
+  ],
+  "central_visual": "A two-column symbolic Fraction Ledger locked to 'Total + Leftover = 1': the left column upgrades denominators in place (3/4 -> 6/8, + 1/8 -> 7/8) while the right forks each leftover via x2/x2 (1/4 -> 2/8 -> 1/8 added + 1/8 left), then jumps to n=10 and n=20 as the gap vanishes toward 0."
+}

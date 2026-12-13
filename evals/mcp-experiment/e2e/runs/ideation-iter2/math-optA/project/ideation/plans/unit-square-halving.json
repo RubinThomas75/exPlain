@@ -1,0 +1,19 @@
+{
+  "id": "unit-square-halving",
+  "title": "Filling the Unit Square: Halving the Leftover to Zero",
+  "angle": "A single 1x1 unit square turns an infinite fraction sum into a concrete 2D tiling: alternating cuts bisect the remaining blank rectangle, visually proving why the total never exceeds 1 and why no positive leftover can survive.",
+  "key_ideas": [
+    "Anchor 1 as a fixed 1x1 square so adding fractions means tiling non-overlapping pieces inside a bounded area.",
+    "Halving invariant: each tile cuts the blank region in half, matching the leftover beside it (1/2 leaves 1/2; +1/4 leaves 1/4; +1/8 leaves 1/8; +1/16 leaves 1/16), so every finite partial sum stays strictly below 1.",
+    "No positive shortfall survives: challenge any tiny gap\u2014say 1/1000\u2014and step 10 reaches 1023/1024 with 1/1024 blank, proving the sum cannot settle below 1.",
+    "Finite steps vs. exact limit: flag where screen pixels and ink stop, contrasting real drawing with pure geometry\u2014every finite sum is strictly < 1, while the infinite sum equals 1 because the leftover shrinks to 0."
+  ],
+  "order": "0\u201320s: Pose the puzzle and frame an empty 1x1 square. 20\u201355s: Shade 1/2, 1/4, 1/8, 1/16 via alternating vertical/horizontal cuts of the blank region, pairing the running sum (1/2, 3/4, 7/8, 15/16) with the equal blank leftover to show it never exceeds 1. 55\u201390s: Zoom into the blank corner to step 10 (1023/1024 filled, 1/1024 blank) to defeat a 1/1000 gap objection, flagging where pixel resolution bottoms out while ideal halving continues. 90\u2013120s: Zoom back to the full square, separate finite partial sums (< 1) from the exact limit (= 1), and close on the takeaway.",
+  "leave_out": [
+    "Sigma notation, epsilon-delta proofs, and formal series definitions",
+    "Geometric series formula a/(1-r) or algebraic S - S/2 manipulation",
+    "Divergent-case detours (like the harmonic series) or Zeno's paradox",
+    "Competing visual metaphors (number lines, pies, or binary decimals)"
+  ],
+  "central_visual": "One persistent 1x1 unit square paired with a live partial-sum readout and leftover badge. Alternating vertical and horizontal cuts shade 1/2, 1/4, 1/8, 1/16... in stepped tones beside the equal-sized blank corner; a camera zoom dives into step 10 to beat a 1/1000 gap, notes the pixel limit, then pulls back to the whole area-1 square."
+}

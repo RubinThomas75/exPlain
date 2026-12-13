@@ -1,0 +1,19 @@
+{
+  "id": "unit-square-halving-tile",
+  "title": "Filling the Unit Square: Why 1/2 + 1/4 + 1/8 + ... Equals 1",
+  "angle": "Concrete 2D spatial model using one 1x1 unit square where every term fills exactly half of the remaining blank area, visibly proving both why finite sums never exceed 1 and why the leftover vanishes.",
+  "key_ideas": [
+    "Treat the number 1 as a blank 1x1 unit square (area = 1), turning an infinite sum of fractions into a fixed space to tile without overlap.",
+    "Alternating vertical and horizontal cuts place 1/2, 1/4, 1/8, 1/16, ... so each new tile matches the exact blank rectangle left behind, making the running sum 1 - 1/2^n (e.g., 1/2 + 1/4 + 1/8 = 7/8 filled, 1/8 blank).",
+    "Because every tile sits strictly inside the untouched remainder, no finite sum ever reaches or exceeds 1\u2014even after 10 cuts, 1023/1024 is colored and 1/1024 stays blank.",
+    "What '=' means for an endless sum: screen pixels stop subdividing long before the math does, yet zooming in shows any target gap below 1 (1/1000, 1/1,000,000, or smaller) gets beaten in finitely many cuts, so the partial sums close in on 1 with zero leftover."
+  ],
+  "order": "0-20s: Frame the puzzle (infinitely many positive fractions summing to 1) and introduce the blank 1x1 square. 20-55s: Slice and shade 1/2, 1/4, 1/8, and 1/16, highlighting that each tile takes half of what remained and equals the blank gap (1/2 -> 3/4 -> 7/8 -> 15/16). 55-85s: Jump to step 10 (1023/1024 filled, 1/1024 blank) to lock in the invariant: finite sums stay strictly below 1, with filled + blank = 1. 85-110s: Zoom into the shrinking blank corner, note where physical pixels run out while mathematical halving continues, and show any proposed gap short of 1 gets surpassed. 110-120s: Pull back to the full unit square to clinch the takeaway\u2014each term halves the remainder, so the leftover shrinks to nothing and the sum equals 1.",
+  "leave_out": [
+    "Formal sigma or epsilon-N limit notation and the geometric series formula a/(1-r)",
+    "Algebraic trick S = 1/2 + S/2, which assumes the infinite sum exists beforehand",
+    "Divergent series detours (e.g., harmonic series) or Zeno's paradox philosophy",
+    "Other ratios (1/3 + 1/9 + ...) or switching away from the 1x1 square mid-video"
+  ],
+  "central_visual": "One persistent 1x1 unit square anchored center-screen for all 120 seconds, paired with a live filled-vs-blank fraction readout (e.g., 7/8 + 1/8 = 1). Alternating vertical and horizontal cuts shade 1/2, 1/4, 1/8, 1/16... while keeping the remaining rectangle crisp white; the final act zooms smoothly into that shrinking white corner\u2014explicitly marking where pixel slicing ends and mathematical halving continues\u2014before pulling back to the completed square."
+}

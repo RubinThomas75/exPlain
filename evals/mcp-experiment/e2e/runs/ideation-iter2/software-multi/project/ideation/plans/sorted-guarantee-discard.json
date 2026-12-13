@@ -1,0 +1,20 @@
+{
+  "id": "sorted-guarantee-discard",
+  "title": "Why Sorting Makes Halving Safe",
+  "angle": "Run the middle-name discard rule on an unsorted 15-name list first and watch it silently throw away the target, then snap those exact names into A-Z order so sorted order registers as the logical guarantee that makes discarding half safe on every loop step.",
+  "key_ideas": [
+    "Without order, halving breaks: comparing against the middle name of an unsorted list proves nothing about either side, so discarding half can silently delete the target.",
+    "A-Z order turns one check into a proof: if the target comes after mid, every name up through mid is impossible; if earlier, mid and everything after it is ruled out.",
+    "One loop with low and high bounds excludes mid each step (low = mid + 1 or high = mid - 1) so the window always shrinks, stopping cleanly when low > high to prove a name is absent.",
+    "Halving scales fast (at most 4 checks for 15 names, 20 for 1,000,000), but sorting just for a one-off lookup costs more than a straight scan; binary search pays off on sorted or repeatedly searched lists."
+  ],
+  "order": "0:00-0:25 Broken-prerequisite hook: search 15 unsorted names for Maya; middle slot Hana triggers discarding slots 0-7, visibly dimming Maya at slot 2. 0:25-0:45 Snap the same 15 tiles into A-Z order (Ada-Zara) to reveal why comparing mid now safely rules out half. 0:45-1:25 Trace the loop finding Maya in 4 checks (15->7->3->1), highlighting low = mid + 1 and high = mid - 1 so mid is excluded. 1:25-1:45 Search for missing Kai until low crosses high (low > high), stopping cleanly. 1:45-2:00 Close in the same strip view: 1,000,000 sorted names take at most 20 checks, noting the upfront sort cost for a one-off lookup.",
+  "leave_out": [
+    "Big-O notation (O(log n)) and logarithm derivations",
+    "Recursive implementation and call stacks",
+    "Integer-overflow midpoint tricks",
+    "Duplicate-element variants (first/last match) and sorting algorithms",
+    "Bonus data structures like hash tables or trees"
+  ],
+  "central_visual": "A single 15-slot horizontal name strip (indices 0-14) with sliding low and high bracket clamps, a centered mid probe, and grayed-out discarded tiles. First the tiles are shuffled so Maya is visibly grayed out in the wrong half; then the same tiles snap into A-Z order as the clamps trace a hit (Maya), a miss (Kai, clamps crossing at low > high), and a compact halving readout scaling to 1,000,000 names."
+}

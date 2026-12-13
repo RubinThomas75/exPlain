@@ -9,7 +9,7 @@ Use the brief and research to propose how to explain the idea to the intended au
 
 If you were asked for one plan as part of a team, write one. If you are given a distinct pedagogical lens or framing direction, commit to it so the team's plans genuinely compete in how they build understanding rather than converging on the same picture. If you are working alone, write two or three genuinely different plans. They should differ in how they build understanding, not only in wording.
 
-The goal is understanding, not coverage. Start from what the audience knows, and make clear what they will understand by the end. Prune aggressively for a 2-minute lay explanation: pick the 3–5 ideas that carry the takeaway, and use `leave_out` to deliberately cut specialist numbers, secondary caveats, and textbook data dumps that would overload the viewer.
+The goal is understanding, not coverage. Start from what the audience knows, and make clear what they will understand by the end. Prune aggressively for a 2-minute lay explanation: pick the 3–5 ideas that carry the takeaway, and use `leave_out` to deliberately cut specialist numbers, secondary caveats, and textbook data dumps that would overload the viewer. Commit to one single coherent arc across the 120 seconds — do not tack on a bonus second concept, divergent-case detour, or extra proof in the final 30 seconds, and double-check any concrete example counts or numbers you include.
 
 ## On screen
 

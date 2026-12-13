@@ -1,0 +1,19 @@
+{
+  "id": "rival-ceilings-on-unit-interval",
+  "title": "Why 1/2 + 1/4 + 1/8 + ... Must Equal 1",
+  "angle": "Confront the skeptic's two-sided doubt head-on: infinitely many positive pieces feel like they should overflow past 1, yet every finite sum stays below 1. A 1D rival-ceiling challenge on [0, 1] eliminates every alternative\u2014nothing above 1 is ever reached, and every ceiling below 1 is crossed in finitely many steps\u2014forcing 1 as the exact limit.",
+  "key_ideas": [
+    "The skeptic's dilemma: adding infinitely many positive fractions creates two opposing doubts\u2014either the total spills past 1, or staying below 1 at every step means it stops shy of 1.",
+    "Why it never overflows: each new term is half of the remaining gap to 1, leaving an equal half unused (sums 1/2, 3/4, 7/8, ..., 1 - 1/2^n), so 1 is an unbreakable upper wall.",
+    "Why no ceiling below 1 survives: any rival target below 1 leaves a fixed positive gap, and halving beats any positive gap in finitely many steps\u20147 steps reach 127/128 > 99/100 (gap 1/128 < 1/100) and 10 steps reach 1023/1024 > 999/1000 (gap 1/1024 < 1/1000).",
+    "Finite sums vs. exact limit: no finite step\u2014and no equal-time-tick process\u2014ever lands on 1, yet because every number below 1 is passed and 1 is never crossed, 1 is the unique limit and the exact value of the infinite sum."
+  ],
+  "order": "0:00-0:18 Pose the skeptic's two doubts on the [0, 1] line (overflow vs. falling short). 0:18-0:45 Step through 1/2, 3/4, 7/8, 15/16 via 'half of what remains' to prove the sum never crosses 1. 0:45-1:25 Run the rival-ceiling challenge on the same line: plant a flag at 99/100 and cross it at step 7 (127/128), zoom near 1 to plant 999/1000 and cross it at step 10 (1023/1024), then generalize to any flag left of 1. 1:25-2:00 Clarify finite partial sums vs. the infinite limit (flagging why equal-time-tick intuition stalls) and zoom out to [0, 1] as 1 stands as the only possible exact value.",
+  "leave_out": [
+    "Sigma notation, epsilon-N definitions, and the a/(1-r) geometric-series formula",
+    "Algebraic 2S - S = 1 manipulation (sidesteps why the sum exists and feels like a trick)",
+    "Divergent-series detours (such as the harmonic series) or second visual worlds like 2D tiled squares",
+    "Claiming an infinite step-by-step physical clock finishes all steps"
+  ],
+  "central_visual": "A single horizontal [0, 1] number-line bar anchored by a solid wall at 1. Colored segments fill half of the remaining gap at each step, showing live partial-sum labels (1/2, 3/4, 7/8...) above and shrinking leftover-gap brackets below. Movable red rival-ceiling flags drop left of 1 with smooth magnification near 1 so the ribbon visibly passes 99/100 at step 7 and 999/1000 at step 10 while the wall at 1 holds."
+}

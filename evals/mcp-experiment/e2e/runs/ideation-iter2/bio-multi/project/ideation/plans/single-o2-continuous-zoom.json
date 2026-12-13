@@ -1,0 +1,19 @@
+{
+  "id": "single-o2-continuous-zoom",
+  "title": "One Oxygen Molecule's Zoom Into a Red Blood Cell",
+  "angle": "Track one highlighted O2 molecule in a continuous macro-to-molecular zoom from inhaled air to hemoglobin, revealing the surrounding crowd at the alveolar wall to break the guided-hero illusion and show passive random diffusion.",
+  "key_ideas": [
+    "Inhaled air carries O2 down branching airways into tiny, moist-lined air sacs (alveoli) wrapped tightly in capillaries.",
+    "O2 dissolves in the moist lining and jiggles randomly across an intact, ultra-thin wall\u2014no pumps or holes, just air-side crowding driving net drift into blood.",
+    "Watery plasma holds very little dissolved O2, so passing red blood cells soak it up and keep room open for more O2 to cross.",
+    "Inside a red blood cell, O2 binds reversibly to one of four iron seats on hemoglobin\u2014secure for transport, loose enough to release later."
+  ],
+  "order": "0-20s: Highlight one O2 in an inhaled breath and zoom continuously down branching airways into an alveolus. 20-45s: At the moist lining, the tracked O2 dissolves into water and jiggles against the intact, ultra-thin wall pressed flush to a capillary. 45-75s: Reveal the dense O2 crowd to break the guided-hero illusion\u2014molecules bounce randomly every way, some rebounding, while air-side crowding drives net crossing into plasma. 75-100s: In plasma, show low water solubility as our O2 slips into a passing red blood cell, clearing space for more diffusion. 100-120s: Inside the cell, our O2 snaps reversibly onto one of hemoglobin's four iron seats as the cell sweeps onward\u2014marking where this loading-only story ends.",
+  "leave_out": [
+    "Alveolar histology (pneumocyte types, basement membrane, surfactant)",
+    "Equations and units (Fick's law, Henry's law, mmHg partial pressures)",
+    "Hemoglobin allostery (cooperativity, dissociation curves, Bohr effect)",
+    "CO2 transport, full circulation loop, and cellular respiration"
+  ],
+  "central_visual": "One unbroken scale-zoom tracking a glowing O2 molecule from chest-scale airways to protein scale: translucent bronchi, a capillary-wrapped alveolus, the intact moist wall with a crowd-reveal of chaotic jiggling, a narrow plasma gap, and hemoglobin's four reversible iron seats inside a passing red blood cell."
+}

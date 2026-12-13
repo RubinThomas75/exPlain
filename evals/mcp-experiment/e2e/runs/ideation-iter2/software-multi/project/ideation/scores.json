@@ -1,0 +1,60 @@
+{
+  "selected": "sorted-guarantee-discard",
+  "another_pass": false,
+  "rationale": "Showing halving silently fail on an unsorted strip before snapping tiles into A-Z order delivers the sharpest visual-motion proof of the brief's core takeaway while staying jargon-free and cleanly paced for two minutes.",
+  "scores": [
+    {
+      "plan_id": "middle-split-beats-letter-guess",
+      "note": "Clever skewed-roster hook showing why strict 50/50 halving beats letter-guessing, but M-heavy labels reduce at-a-glance readability and delay the core mechanism; all numbers (15->7->3->1, 15<=4, 16<=5, 1,000,000<=20) and loop rules match the summary.",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 4,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 12,
+      "total": 12
+    },
+    {
+      "plan_id": "shrinking-window-loop-trace",
+      "note": "Strong loop-literate design pairing a 0-14 array with a 4-line while-loop trace, though the code-plus-strip layout feels slightly textbook and introducing floor(log2(N))+1 adds notation friction; all numbers (7|1|7, 15<=4, 16<=5, 1,000,000<=20) and mid+/-1 termination claims are verified.",
+      "clarity": 5,
+      "motion": 4,
+      "visual": 4,
+      "omissions": 4,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 13,
+      "total": 13
+    },
+    {
+      "plan_id": "sorted-guarantee-discard",
+      "note": "Best visual-narrative arc turning sorted order into a kinetic proof with crossing clamps on miss and a practical one-off sorting caveat, with only tight pacing risk across five beats and ensuring mid+/-1 stays explicit; all facts (unsorted drop, mid+/-1, low>high, 15<=4, 1,000,000<=20, sort cost) check out.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 15,
+      "total": 15
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

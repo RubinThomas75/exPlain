@@ -1,0 +1,60 @@
+{
+  "selected": "rival-ceilings-boundary-test",
+  "another_pass": false,
+  "rationale": "Rival-ceilings-boundary-test wins because knocking down concrete ceilings below 1 while holding a hard wall at 1 turns the shrinking leftover into an intuitive, kinetic proof of why the exact limit must be 1 rather than merely getting close.",
+  "scores": [
+    {
+      "plan_id": "unit-square-bisection",
+      "note": "Iconic 1x1 area bisection makes halving the leftover immediately visual, though zooming to a tiny corner risks showing proximity without explicitly ruling out ceilings below 1; all figures (1/2 to 15/16, 1023/1024, 1/1,048,576) and the pixel-limit caveat check out.",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 5,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 13,
+      "total": 13
+    },
+    {
+      "plan_id": "rival-ceilings-boundary-test",
+      "note": "Framing around the twin doubts of overflow vs stalling makes the least-upper-bound limit concrete through animated right-edge zooms, with only minor care needed to keep 1D scale jumps legible; all rival knockdowns (15/16 > 9/10 at step 4, 127/128 > 99/100 at step 7, 1023/1024 > 999/1000 at step 10) and the non-clock-tick caveat check out.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "fraction-arithmetic-one-piece-short",
+      "note": "The common-denominator ledger cleanly exposes the 1/2^n = 2/2^(n+1) halving algebra for fraction-literate viewers, but omitting spatial visuals risks a static chalkboard feel over two minutes; all partial sums and bounds (15/16, 1023/1024 > 999/1000, 1,048,575/1,048,576) check out.",
+      "clarity": 4,
+      "motion": 2,
+      "visual": 2,
+      "omissions": 4,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 8,
+      "total": 8
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

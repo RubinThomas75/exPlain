@@ -1,0 +1,20 @@
+{
+  "id": "fraction-ledger-missing-one",
+  "title": "One Slice Short: Fraction Arithmetic to 1",
+  "angle": "Build solely from trusted fraction arithmetic\u2014no geometric cutting\u2014by tracing common-denominator running totals alongside what is missing from 1, showing why doubling the denominator splits each leftover in half forever and forces the missing piece to vanish toward 0.",
+  "key_ideas": [
+    "Adding terms with common denominators produces 1/2, 3/4, 7/8, 15/16: every running total is one unit fraction short of 1, matching 1 - 1/2^n.",
+    "Doubling the denominator rewrites any leftover as two equal halves of the next size (1/4 = 2/8 = 1/8 + 1/8; generally 1/2^n = 2/2^(n+1) = 1/2^(n+1) + 1/2^(n+1)), so each new term claims exactly half of what remains and preserves the one-slice-short pattern forever.",
+    "Every finite partial sum stays strictly below 1 (1 - 1/2^n < 1 for every finite n); no final addition step ever lands on 1.",
+    "Adding up to 1 means the missing fraction 1/2^n drops below any positive target (1/1024 < 1/1000 by step 10; 1/1,048,576 < 1/1,000,000 by step 20) while never passing 1, making 1 the only exact value the sum can equal."
+  ],
+  "order": "0:00-0:15 Hook: pose 1/2 + 1/4 + 1/8 + ... and open the Fraction Ledger to test what happens with plain fraction addition. 0:15-0:40 Compute steps 1-4 via common denominators (1/2, 2/4+1/4=3/4, 6/8+1/8=7/8, 14/16+1/16=15/16) and highlight the paired Missing column (1/2, 1/4, 1/8, 1/16). 0:40-1:10 Explain why the pattern never breaks: rewrite the leftover at the next denominator (1/4 -> 2/8 = 1/8 + 1/8, then 1/2^n -> 2/2^(n+1)), sliding one half into the running total and leaving its twin as the new gap so step n always equals (2^n - 1)/2^n = 1 - 1/2^n. 1:10-1:40 Distinguish finite sums from the infinite sum: pause to note no finite row hits 1, then jump the ledger to n=10 (1023/1024, missing 1/1024) and n=20 (1,048,575/1,048,576, missing 1/1,048,576) to show any candidate below 1 is overtaken once 1/2^n falls beneath its gap to 1. 1:40-2:00 Close on the invariant: each term takes half of what remains, the missing fraction shrinks to 0, and the running totals lock onto exact 1.",
+  "leave_out": [
+    "Geometric shapes, cut squares, pie charts, or number-line hops",
+    "Zeno's paradox or physical walking/time analogies",
+    "Sigma notation, formal lim notation, or epsilon-N proofs",
+    "Algebraic shortcut S = 1/2 + S/2 or general geometric series formula a/(1-r)",
+    "Other ratios (e.g. 1/3) or divergent-series detours"
+  ],
+  "central_visual": "A single clean three-column Fraction Ledger held throughout all 120s: Left shows the running sum (1/2 + 1/4 + ...), Center shows the common-denominator total (3/4, 7/8, 15/16, ..., (2^n-1)/2^n), and Right shows the paired gap from 1 (1 - 1/4, 1 - 1/8, ..., 1 - 1/2^n). On each step, the gap fraction animates a denominator-doubling split (e.g., 1/4 -> 2/8 -> 1/8 + 1/8), sliding one half left to increment the numerator (6/8 + 1/8 = 7/8) while the twin half stays on the right; at the end, the ledger fast-forwards to n=10 and n=20 and tests challenger numbers below 1 directly against the shrinking Right column until only 1 survives."
+}

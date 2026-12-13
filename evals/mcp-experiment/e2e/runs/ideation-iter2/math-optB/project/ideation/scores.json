@@ -1,0 +1,60 @@
+{
+  "selected": "rival-ceilings-on-unit-interval",
+  "another_pass": false,
+  "rationale": "Strongest explanatory arc and motion-as-proof: the skeptic's two doubts and tipping rival ceilings prove both why the sum never exceeds 1 and why it cannot stop short at any smaller number.",
+  "scores": [
+    {
+      "plan_id": "one-slice-short-fraction-trace",
+      "note": "Clever common-denominator doubling verifies 1/2, 3/4, 7/8, 15/16, 1/1024, and <10^-6 accurately, but banning all geometry makes 120s of ledger arithmetic visually dry and weakens magnitude intuition.",
+      "clarity": 4,
+      "motion": 3,
+      "visual": 3,
+      "omissions": 4,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 10,
+      "total": 10
+    },
+    {
+      "plan_id": "rival-ceilings-on-unit-interval",
+      "note": "Resolves both halves of the proof\u2014halving prevents overshoot and tipping rival ceilings <1 rules out stopping short\u2014with accurate 1/2, 3/4, 7/8 and clock-caveat framing, though zoom staging near 1 needs care.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "unit-square-halving-tile",
+      "note": "Iconic 1x1 halving square with verified 1/2..1/16, 7/8+1/8=1, and smart pixel-limit caveat, but omits an explicit why-not-stop-short-of-1 argument and risks corner crowding after 4-5 cuts.",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 5,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 4,
+      "sceneability": 4,
+      "deciding": 13,
+      "total": 13
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "shrinking-window-loop-trace",
+  "title": "Shrinking the Window: Binary Search as a 4-Line Loop",
+  "angle": "Anchor the entire 120s explanation in one 15-name sorted array (indices 0-14) whose sliding low/mid/high bracket runs in lockstep with a 4-line while low <= high loop, tracing both a hit and a miss as discarded slots dim in place.",
+  "key_ideas": [
+    "Sorted order plus direct index access lets one middle comparison eliminate mid and an entire half at once (15 splits symmetrically as 7|1|7).",
+    "Two moving bounds (low, high) shrink the active window in place via low = mid + 1 or high = mid - 1, never copying or deleting items and always excluding mid to prevent stalling.",
+    "When a target is absent, low and high cross (low > high), cleanly terminating while low <= high without extra special cases.",
+    "Halving the window each step caps checks at floor(log2(N)) + 1: at most 4 checks for 15 names (5 for 16), and at most 20 checks for 1,000,000 names."
+  ],
+  "order": "0-15s: Introduce the 15-name sorted list (0:Ada through 14:Omar), live low/high bracket, and 4-line while low <= high loop; contrast scanning 15 names with jumping to the middle. 15-30s: Jump directly to names[7] (Hana) to show the 7|1|7 split; briefly flash an unsorted swap to prove sorted order is mandatory for discarding a half. 30-70s: Trace target 'Kai' (index 10) line-by-line: mid=7(Hana)->low=8, mid=11(Leo)->high=10, mid=9(Jia)->low=10, mid=10(Kai)->match; watch active slots shrink 15->7->3->1 while discarded names dim in place. 70-98s: Reset the same list and trace missing 'Cora': mid=7(Hana)->high=6, mid=3(Dan)->high=2, mid=1(Ben)->low=2, mid=2(Cara)->low=3; low>high crosses and exits the loop cleanly in 4 checks, proving why mid+/-1 matters. 98-120s: Keep the bracket onstage as a halving tally shows 15->4 checks (16->5) and scales the counter to 1,000,000->20 checks, closing on the core takeaway.",
+  "leave_out": [
+    "Big-O notation and formal asymptotic proofs",
+    "Recursive implementation and call stacks",
+    "Integer overflow trick low + (high - low) // 2",
+    "Duplicate-handling variants (lower/upper bound) or linked-list alternatives",
+    "Sorting algorithms and preprocessing cost"
+  ],
+  "central_visual": "A horizontal 15-slot indexed array (0:Ada to 14:Omar) framed by an animated bracket between low and high pointers with a center mid cursor, paired below with a highlighted 4-line while low <= high loop; each iteration dims ruled-out slots in place without shifting or removing array elements."
+}
