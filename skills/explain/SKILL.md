@@ -1,6 +1,6 @@
 ---
 name: explain
-description: Create evidence-grounded explanations as prose, documents with diagrams, interactive walkthroughs, or narrated videos. Use for technical writing, documentation, coding tasks, and visual explanations of a system, a mathematical idea, or a biological mechanism.
+description: Create evidence-grounded explanations as prose, documents with diagrams, interactive walkthroughs, or narrated videos. Use for technical writing, documentation, coding tasks, and visual explanations of a system, a product flow, a mathematical idea, or a biological mechanism.
 ---
 
 # exPlain
@@ -15,10 +15,11 @@ Sketch the explanation before producing the output. Give each section or scene o
 - For code changes, reviews, and repository walkthroughs, read [Coding](references/coding.md).
 - For diagrams, animations embedded in documents, or interactive walkthroughs, read [Diagrams](references/diagrams.md).
 - For a narrated video, read [Video](references/video.md), including the motion and design sections, then the domain pipeline. The domain list lives in [components/registry.json](../../components/registry.json). When several agents share one video, use the [scene pipeline](../../pipeline/README.md) and, before locking a storyboard, the [ideation skill](../ideate/SKILL.md). Call `list_components` instead of pasting a component list into a prompt.
-  - Software, code, and product mechanisms: [Software](references/domains/software.md).
+  - Software architecture, code, algorithms, and protocols: [Software](references/domains/software.md).
+  - Product workflows, user-facing flows, and lived scenarios (engineering detail is fine when it serves the product story): [Product](references/domains/product.md).
   - Mathematics: [Math](references/domains/math.md).
   - Biology: [Biology](references/domains/biology.md).
-  Pick the domain whose pictures the viewer has to follow. All three domains share the core in the [component API](references/components.md) and the [3Blue1Brown style](references/style.md): a locked camera, Computer Modern, the manim palette, and `plotFunction` for every graph. Read both before writing a scene, and run `python3 -m explain.video_domains` on the storyboard before drawing. To add a domain such as physics or chemistry, add a pipeline note, a component module, and a registry entry. Reuse the shared core instead of copying it.
+  Pick the domain whose pictures the viewer has to follow. Make the `software` vs. `product` distinction from the explanation's focus: `software` explains how code or system architecture works under the hood; `product` explains how a product works for a user across surfaces and time. All four domains share the core in the [component API](references/components.md): a locked camera, deterministic pure-function-of-time motion, `smooth` easing, and `plotFunction` for every graph. Software, math, and biology default to the [3Blue1Brown style](references/style.md) (Computer Modern and the `manim` palette on black); `product` defaults to the clean light-canvas `product` palette and sans-serif product-flow style in [Product](references/domains/product.md). Read the relevant guides before writing a scene, and run `python3 -m explain.video_domains` on the storyboard before drawing. To add a domain such as physics or chemistry, add a pipeline note, a component module, and a registry entry. Reuse the shared core instead of copying it.
 
 For a narrated video, install Kokoro and let the exporter speak. From the repository root run `pip install -r requirements.txt` and `python3 renderers/video/tts.py --download`, then run the exporter with no narration flags. Kokoro (voice `af_heart`) is the default. A storyboard `voice` or `tts` field, or `--voice` and `--backend`, can choose another Kokoro voice or force `kokoro` or `system`. Follow [Video](references/video.md).
 

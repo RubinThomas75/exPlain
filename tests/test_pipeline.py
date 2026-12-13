@@ -372,6 +372,38 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("<!--EXPLAIN_COMPONENTS shared software-->", html)
         self.assertIn("<!--EXPLAIN_TIMELINE-->", html)
 
+    def test_product_domain_catalog_lock_and_prompt(self):
+        catalog = self.service.list_components(domain="product")
+        ids = {item["id"] for item in catalog["components"]}
+        self.assertIn("surfaceCard", ids)
+        self.assertIn("timelineBar", ids)
+        self.assertIn("codePanel", ids)
+        self.assertIn("caption", ids)
+        self.assertNotIn("dnaHelix", ids)
+
+        project = self._prepare("product-flow")
+        storyboard = _software_storyboard()
+        storyboard["domain"] = "product"
+        storyboard["palette"] = "product"
+        storyboard["visual_style"]["palette"] = "product"
+        storyboard["visual_style"]["typeface"] = "sans-serif"
+        storyboard["visual_style"]["color_bind"] = {"assistant": "#1261e6"}
+        for scene in storyboard["scenes"]:
+            scene["components"] = ["surfaceCard", "messageFlow"]
+            scene["beats"][0]["components"] = ["surfaceCard", "messageFlow"]
+        locked = self.service.lock_storyboard(project, storyboard)
+        self.assertEqual(locked["scenes"], ["arrive", "leave"])
+        seek = "ExplainProduct.drawSurfaceCard(world, ExplainProduct.surfaceCard({x: 80, y: 80, title: 'Assistant'}));"
+        job = self.service.submit_scene(project, "arrive", seek_js=seek)
+        status = self.service.get_job_status(project, job["job_id"], wait_s=30)
+        self.assertEqual(status["status"], "done", status.get("error"))
+        scene_html = (self.service.root / project / "scenes" / "arrive" / "v001" / "scene.html").read_text(encoding="utf-8")
+        self.assertIn("<!--EXPLAIN_COMPONENTS shared software product-->", scene_html)
+        prompt = scene_prompt("How does the assistant book repairs?", "arrive", "arrive", 1, "Show booking.", "Books Friday.")
+        self.assertNotIn("#f4f7fa", prompt)
+        product_prompt = scene_prompt("How does the assistant book repairs?", "product", "arrive", 1, "Show booking.", "Books Friday.")
+        self.assertIn("#f4f7fa", product_prompt)
+
     def test_exporter_accepts_an_asset_directory_flag(self):
         completed = subprocess.run(
             [sys.executable, str(ROOT / "renderers/video/export_video.py"), "--help"],

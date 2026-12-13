@@ -72,6 +72,13 @@ def scene_prompt(question, domain, scene_id, version, purpose, narration):
     note = ""
     if domain == "math":
         note = "Are equations transformed in place, or swapped?"
+    elif domain == "product":
+        note = (
+            "This is a product-domain video: the target style is a light neutral canvas (#f4f7fa), "
+            "white surface cards, clean sans-serif hierarchy, one product-blue accent (#1261e6), "
+            "monospace pills for engineering/tool calls, persistent spatial anchors, and clear "
+            "user-facing state changes that read even with the sound off."
+        )
     return (
         text.replace("{QUESTION}", question or "")
         .replace("{DOMAIN_NOTE}", note)

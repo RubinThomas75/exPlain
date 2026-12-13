@@ -12,7 +12,7 @@ Start with [the exPlain skill](skills/explain/SKILL.md). It routes to focused gu
 
 The exporter measures the narration, hands the resulting timeline to an authored HTML scene, and renders it at 30 frames per second. It checks that rewinding reproduces the first frame before encoding the MP4.
 
-A narrated video picks a domain. Software, math, and biology share one core — camera, timeline, labels, highlight, noise, and palettes — and each adds a module for its own pictures. The scene names those modules with one `<!--EXPLAIN_COMPONENTS-->` marker. The exporter inlines them so the HTML it renders is still self-contained. [components/registry.json](components/registry.json) is the list of domains; a new one is a module, a pipeline note, and a registry entry.
+A narrated video picks a domain. Software, product, math, and biology share one core — camera, timeline, labels, highlight, noise, and palettes — and each adds a module for its own pictures (product can also use software components when engineering detail supports the product flow). The scene names those modules with one `<!--EXPLAIN_COMPONENTS-->` marker. The exporter inlines them so the HTML it renders is still self-contained. [components/registry.json](components/registry.json) is the list of domains; a new one is a module, a pipeline note, and a registry entry.
 
 Check a math or biology storyboard before drawing:
 
@@ -47,7 +47,7 @@ python3 renderers/video/export_video.py examples/how-explain-works/storyboard.js
 
 The preview has its own play and seek controls beneath the image. The MP4 contains the synthesized narration. The [v1 components](v1_componenets/README.md) remain a reference for the original graph scene.
 
-[The derivative of x squared](examples/derivative-x2/storyboard.json) is the math example. [The sodium-potassium pump](examples/sodium-potassium-pump/storyboard.json) is the biology example. Pass either scene the same way:
+[Smart home assistant](examples/smart-home-assistant/storyboard.json) is the product example. [The derivative of x squared](examples/derivative-x2/storyboard.json) is the math example. [The sodium-potassium pump](examples/sodium-potassium-pump/storyboard.json) is the biology example. Pass any scene the same way:
 
 ```sh
 python3 renderers/video/export_video.py examples/derivative-x2/storyboard.json out/derivative.mp4 \

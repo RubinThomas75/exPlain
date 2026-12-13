@@ -6,6 +6,7 @@ Shared drawing code for exPlain videos, split by domain.
 | --- | --- | --- |
 | `shared/core.mjs` | `Explain` | Time, easing, springs, camera, labels, highlight, scale bar, captions, palettes. Used by every domain. |
 | `software/software.mjs` | `ExplainSoftware` | Documents, fan-out, request arrows, routes, browser, video, and code panels, nodes |
+| `product/product.mjs` | `ExplainProduct` | Elevated surface cards and zones, app/tool pills, flying message flows, scenario timelines with time skips, metric bars, event logs, dockable phone mockups |
 | `math/math.mjs` | `ExplainMath` | Axes, curves, vectors, equations, braces, readouts |
 | `biology/biology.mjs` | `ExplainBiology` | Cells, membranes, proteins, binding, Brownian motion, DNA, cycles |
 

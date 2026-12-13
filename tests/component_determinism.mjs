@@ -3,6 +3,7 @@ import * as Explain from "../components/shared/core.mjs";
 import * as MathParts from "../components/math/math.mjs";
 import * as Biology from "../components/biology/biology.mjs";
 import * as Software from "../components/software/software.mjs";
+import * as Product from "../components/product/product.mjs";
 
 function same(label, build) {
   assert.deepEqual(build(), build(), label);
@@ -164,5 +165,24 @@ assert.equal(Software.nodeGeometry({ x: 1, y: 2, symbol: "code", label: "run" })
 const line = MathParts.numberLine({ x: 0, y: 10, length: 100, min: 0, max: 1, step: 0.5, value: 0.25 });
 assert.equal(line.n2p(0.25), 25);
 assert.deepEqual(MathParts.stepHighlight(["curve", "point"], ["point"], 0.3), { curve: 0.3, point: 1 });
+
+same("productCard", () => Product.surfaceCard({ x: 40, y: 80, width: 220, height: 180, title: "Agent", active: 0.7 }));
+const pill = Product.appPill({ x: 10, y: 20, label: "heating.set(21 °C)", mono: true, active: 1 });
+assert.equal(pill.mono, true);
+assert.equal(pill.active, 1);
+const flow = Product.messageFlow({ from: { x: 0, y: 0 }, to: { x: 200, y: 40 }, progress: 0.5, label: "hi" });
+same("productFlow", () => Product.messageFlow({ from: { x: 0, y: 0 }, to: { x: 200, y: 40 }, progress: 0.5, label: "hi" }));
+assert.ok(flow.pill.x > 0 && flow.pill.x < 200);
+assert.ok(flow.pill.opacity > 0.9);
+const tbar = Product.timelineBar({ x: 100, y: 50, width: 500, progress: 0.4, skip: { from: 0.5, to: 0.7, label: "+3 days" } });
+assert.equal(tbar.playheadX, 300);
+assert.equal(tbar.skip.x1, 350);
+assert.equal(tbar.skip.x2, 450);
+const mbar = Product.metricBar({ x: 0, y: 0, width: 200, label: "Warmth", value: 0.5, max: 1, labelWidth: 80 });
+assert.equal(mbar.fillWidth, 60);
+const elog = Product.eventLog({ x: 0, y: 0, items: [{ time: "07:42", text: "Cold" }, { time: "07:43", text: "Heat" }], maxItems: 1 });
+assert.equal(elog.items.length, 1);
+const phone = Product.phoneMockup({ x: 100, y: 100, width: 200, height: 400, messages: [{ from: "user", text: "Help!" }] });
+assert.deepEqual(phone.box, { cx: 200, cy: 300, w: 200, h: 400 });
 
 console.log("component determinism ok");

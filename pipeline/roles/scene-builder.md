@@ -33,4 +33,4 @@ const node = ExplainSoftware.nodeGeometry({x: 640, y: 360, symbol: "process", la
 ExplainSoftware.drawNode(world, node, {stroke: color, fill: "#000000", ink: "#FFFFFF", opacity: shown});
 ```
 
-Modules follow the domain (`shared software`, `shared math`, `shared biology`) unless you pass `modules`.
+Modules follow the domain (`shared software`, `shared software product`, `shared math`, `shared biology`) unless you pass `modules`.

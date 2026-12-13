@@ -1,0 +1,37 @@
+{
+  "title": "How a personal home assistant works",
+  "domain": "product",
+  "palette": "product",
+  "seed": 7,
+  "color_bind": {
+    "assistant": "#1261e6",
+    "warmth": "#f05a28",
+    "outcome": "#1f9d68"
+  },
+  "beats": [
+    {
+      "clock": "Mon 07:32",
+      "takeaway": "One home on one clock. The assistant sees the world only through apps.",
+      "narration": "Everything happens on one clock. The assistant sits outside the home and interacts with people and devices only through everyday apps.",
+      "components": ["surfaceCard", "appPill", "timelineBar", "metricBar", "eventLog", "caption"]
+    },
+    {
+      "clock": "Mon 07:42",
+      "takeaway": "The resident complains in chat. The assistant reads the message through Chat.",
+      "narration": "When the house cools down and the resident complains in chat, the message travels through the chat app into the assistant.",
+      "components": ["surfaceCard", "appPill", "messageFlow", "timelineBar", "metricBar", "eventLog", "caption"]
+    },
+    {
+      "clock": "Mon 08:05",
+      "takeaway": "The assistant calls heating.set(21 °C). The house warms up and comfort recovers.",
+      "narration": "The assistant sets the thermostat to twenty-one degrees through the smart home app. As the temperature rises, the resident warms up.",
+      "components": ["surfaceCard", "appPill", "messageFlow", "timelineBar", "metricBar", "eventLog", "caption"]
+    },
+    {
+      "clock": "Thu 18:45",
+      "takeaway": "Quiet days skip ahead, then the assistant emails the repair provider and books Friday.",
+      "narration": "When nothing is scheduled, the clock skips ahead three days. The assistant emails the boiler company, claims Friday at nine, and logs the booking.",
+      "components": ["surfaceCard", "appPill", "messageFlow", "timelineBar", "metricBar", "eventLog", "caption"]
+    }
+  ]
+}

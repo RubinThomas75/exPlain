@@ -355,8 +355,8 @@ class Service:
         storyboard = dict(storyboard)
         storyboard["selected_plan"] = selected
         domain = storyboard.get("domain")
-        if domain not in ("software", "math", "biology"):
-            raise PipelineError("domain must be software, math, or biology.")
+        if domain not in ("software", "product", "math", "biology"):
+            raise PipelineError("domain must be software, product, math, or biology.")
         look = storyboard.get("visual_style")
         if not isinstance(look, dict):
             raise PipelineError("visual_style must lock camera, palette, typeface, and color_bind.")
@@ -389,7 +389,8 @@ class Service:
             raise PipelineError("seed must be an integer.")
         storyboard.setdefault("voice", "af_heart")
         storyboard.setdefault("tts", "auto")
-        storyboard.setdefault("palette", look.get("palette", "manim"))
+        default_palette = "product" if domain == "product" else "manim"
+        storyboard.setdefault("palette", look.get("palette", default_palette))
         return storyboard
 
     def _clean_scene(self, scene, known, seen):

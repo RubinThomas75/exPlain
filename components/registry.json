@@ -1,5 +1,5 @@
 {
-  "palettes": ["manim", "biologySchematic", "software", "paper", "dusk"],
+  "palettes": ["manim", "biologySchematic", "software", "product", "paper", "dusk"],
   "modules": {
     "shared": {
       "path": "components/shared/core.mjs",
@@ -69,12 +69,29 @@
         "codePanel": "codePanel",
         "node": "nodeGeometry"
       }
+    },
+    "product": {
+      "path": "components/product/product.mjs",
+      "global": "ExplainProduct",
+      "components": {
+        "surfaceCard": "surfaceCard",
+        "appPill": "appPill",
+        "messageFlow": "messageFlow",
+        "timelineBar": "timelineBar",
+        "metricBar": "metricBar",
+        "eventLog": "eventLog",
+        "phoneMockup": "phoneMockup"
+      }
     }
   },
   "domains": {
     "software": {
       "pipeline": "skills/explain/references/domains/software.md",
       "modules": ["shared", "software"]
+    },
+    "product": {
+      "pipeline": "skills/explain/references/domains/product.md",
+      "modules": ["shared", "software", "product"]
     },
     "math": {
       "pipeline": "skills/explain/references/domains/math.md",

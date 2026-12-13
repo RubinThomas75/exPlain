@@ -1,0 +1,99 @@
+{
+  "module": "product",
+  "components": [
+    {
+      "id": "surfaceCard",
+      "name": "Surface card",
+      "description": "Clean elevated product card or soft grouped zone container with optional active blue focus ring, badge, KPI readout, and status lines.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Left."},
+        {"name": "y", "type": "px", "description": "Top."},
+        {"name": "width", "type": "px", "description": "Card width."},
+        {"name": "height", "type": "px", "description": "Card height."},
+        {"name": "title", "type": "string", "description": "Card title."},
+        {"name": "subtitle", "type": "string", "description": "Short role subtitle."},
+        {"name": "active", "type": "0..1", "description": "Product-blue focus ring strength."},
+        {"name": "kind", "type": "string", "description": "\"card\" (elevated white) or \"zone\" (soft grouped container)."}
+      ],
+      "example": "const card = ExplainProduct.surfaceCard({x: 60, y: 210, width: 200, height: 180, title: 'Agent', subtitle: 'the assistant', active: 1, lines: ['reads the chat']}); ExplainProduct.drawSurfaceCard(world, card);"
+    },
+    {
+      "id": "appPill",
+      "name": "App pill",
+      "description": "Rounded channel/surface pill (Chat, Email, Calendar) or monospace engineering tool-call chip.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Left."},
+        {"name": "y", "type": "px", "description": "Top."},
+        {"name": "label", "type": "string", "description": "App name or tool call."},
+        {"name": "active", "type": "0..1", "description": "Highlight strength in product blue."},
+        {"name": "mono", "type": "boolean", "description": "Use monospace styling for an engineering/tool call."}
+      ],
+      "example": "const pill = ExplainProduct.appPill({x: 290, y: 200, width: 120, height: 38, label: 'Chat', active: 1}); ExplainProduct.drawAppPill(world, pill);"
+    },
+    {
+      "id": "messageFlow",
+      "name": "Message flow",
+      "description": "Smooth cubic connector with a traveling message or tool-call pill gliding at progress (0..1).",
+      "params": [
+        {"name": "from", "type": "{x, y}", "description": "Start anchor."},
+        {"name": "to", "type": "{x, y}", "description": "End anchor."},
+        {"name": "progress", "type": "0..1", "description": "Pill position along the curve."},
+        {"name": "label", "type": "string", "description": "Short message or tool-call text inside the pill."},
+        {"name": "mono", "type": "boolean", "description": "Use monospace styling for a tool call."}
+      ],
+      "example": "const flow = ExplainProduct.messageFlow({from: {x: 410, y: 220}, to: {x: 520, y: 220}, progress: Explain.play(t, beat.start, 1.1), label: 'heating.set(21 °C)', mono: true}); ExplainProduct.drawMessageFlow(world, flow, {active: 1});"
+    },
+    {
+      "id": "timelineBar",
+      "name": "Timeline bar",
+      "description": "Persistent horizontal scenario timeline with live playhead, milestones, optional hatched time-skip gap, and below-axis activity ticks.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Left."},
+        {"name": "y", "type": "px", "description": "Center y."},
+        {"name": "width", "type": "px", "description": "Track width."},
+        {"name": "progress", "type": "0..1", "description": "Playhead position."},
+        {"name": "skip", "type": "{from, to, label}", "description": "Optional hatched compressed time gap."}
+      ],
+      "example": "const bar = ExplainProduct.timelineBar({x: 340, y: 60, width: 860, progress: 0.4, skip: {from: 0.45, to: 0.6, label: '+3 days'}}); ExplainProduct.drawTimelineBar(world, bar);"
+    },
+    {
+      "id": "metricBar",
+      "name": "Metric bar",
+      "description": "Horizontal state meter with a muted label and smooth semantic fill (warmth, mood, utility, progress).",
+      "params": [
+        {"name": "x", "type": "px", "description": "Left."},
+        {"name": "y", "type": "px", "description": "Top."},
+        {"name": "label", "type": "string", "description": "Short metric label."},
+        {"name": "value", "type": "number", "description": "Current value."},
+        {"name": "max", "type": "number", "description": "Maximum value."},
+        {"name": "tone", "type": "string", "description": "\"accent\", \"warm\", \"good\", \"bad\", or \"neutral\"."}
+      ],
+      "example": "const meter = ExplainProduct.metricBar({x: 520, y: 260, width: 200, label: 'Warmth', value: 0.78, tone: 'warm'}); ExplainProduct.drawMetricBar(world, meter);"
+    },
+    {
+      "id": "eventLog",
+      "name": "Event log",
+      "description": "Stacked live event feed rows with timestamp, optional semantic chip (+comfort, agent can't see), and summary.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Left."},
+        {"name": "y", "type": "px", "description": "Top."},
+        {"name": "width", "type": "px", "description": "Column width."},
+        {"name": "items", "type": "object[]", "description": "Rows with {time, text, tag, tone, highlight, opacity}."}
+      ],
+      "example": "const log = ExplainProduct.eventLog({x: 980, y: 340, width: 210, items: [{time: '07:43', text: 'heating.set(21 °C)', tag: '+comfort', tone: 'good', highlight: true}]}); ExplainProduct.drawEventLog(world, log);"
+    },
+    {
+      "id": "phoneMockup",
+      "name": "Phone mockup",
+      "description": "Minimalist phone bezel with chat bubbles for a relatable human hook that can shrink and dock into a corner anchor via Explain.cornerStow.",
+      "params": [
+        {"name": "x", "type": "px", "description": "Left."},
+        {"name": "y", "type": "px", "description": "Top."},
+        {"name": "width", "type": "px", "description": "Phone width."},
+        {"name": "height", "type": "px", "description": "Phone height."},
+        {"name": "messages", "type": "object[]", "description": "Chat bubbles with {text, from, opacity}."}
+      ],
+      "example": "const phone = ExplainProduct.phoneMockup({x: 525, y: 120, width: 230, height: 420, messages: [{from: 'user', text: 'Help! Manage our season.'}]}); ExplainProduct.drawPhoneMockup(world, phone);"
+    }
+  ]
+}
