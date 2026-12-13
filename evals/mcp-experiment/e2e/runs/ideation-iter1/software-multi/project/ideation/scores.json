@@ -1,0 +1,60 @@
+{
+  "selected": "shrinking-window-loop-trace",
+  "another_pass": false,
+  "rationale": "shrinking-window-loop-trace best serves clarity, motion, and visual coherence for an audience that can follow a loop: it stays inside one uncluttered visual world, directly pairs a live 4-line while low <= high loop with a physically compressing search bracket, and gives 75 unhurried seconds to trace both a match and a clean low > high exit (including why mid +/- 1 prevents stalling). It passes the faithfulness gate, though scripting must correct its closing '4 checks vs. 16' slip to the verified worst case of 5 checks for 16 names (or use 15 names). broken-without-sort is a close runner-up with a strong causal hook and cleaner 12-card spacing, but delays the working search for 45s and omits a direct loop mapping; halving-race-book-to-index is the most faithful on numbers and analogy limits but overstuffs 120s with dual-track races and visual mode switches.",
+  "scores": [
+    {
+      "plan_id": "broken-without-sort",
+      "note": "Explanatory choice: counterexample-first hook that sweeps a tracked target into the discard pile on 12 shuffled cards before snapping A-Z, proving why sorted order is the guarantee and noting upfront sort cost plus ~20 checks for 1M names. Main risk: spending 45s before tracing a valid search delays core loop comprehension for a loop-literate audience, and the late 1M-name scale beat is not integrated into the 12-card visual world.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 4,
+      "sceneability": 5,
+      "deciding": 13,
+      "total": 13
+    },
+    {
+      "plan_id": "halving-race-book-to-index",
+      "note": "Explanatory choice: anchors in a physical directory, explicitly flags where the book analogy breaks (strict midpoint indexing on skewed lists and random-access slots), and contrasts linear vs. binary scaling with exact worst-case counts (5, 10, 20). Main risk: severely overcrowded for 120s\u2014squeezing both hit and missing-name loop traces into 32s while splitting attention across dual tracks, counters, a book-flattening morph, and a 16-to-1M zoom.",
+      "clarity": 3,
+      "motion": 4,
+      "visual": 3,
+      "omissions": 3,
+      "order": 3,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 10,
+      "total": 10
+    },
+    {
+      "plan_id": "shrinking-window-loop-trace",
+      "note": "Explanatory choice: unifies a 16-card alphabetical strip with a live 4-line while low <= high loop so each comparison visibly compresses the bracket past mid (mid +/- 1) until a match or crossed low > high bounds, after a brief scramble shows the sorted prerequisite. Main risk: faithfulness slip claiming '4 checks vs. 16' instead of the verified worst-case 5 checks for 16 items (must be fixed to 5 checks or 15 items in scripting), plus keeping 16 name cards legible in one horizontal strip.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 3,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "single-o2-zoom-trace",
+  "title": "Follow One Oxygen Molecule: From Breath to Blood",
+  "angle": "Continuous zoom tracing one highlighted O2 from inhaled air into an alveolus, across the moist intact wall into plasma, into a red blood cell, and onto hemoglobin\u2014paired with its crowd to flag where a lone-traveler story ends and statistical diffusion begins.",
+  "key_ideas": [
+    "Inhaled air branches into millions of tiny, moist alveoli hugged closely by microscopic capillaries.",
+    "O2 dissolves in the alveolus's microscopic water film and crosses two ultra-thin, intact walls passively\u2014no pores or pumps.",
+    "One tracked molecule has no map: O2 jiggles randomly both ways, and net flow into blood is pure statistics from crowded air to sparse plasma.",
+    "Inside a red blood cell, O2 binds reversibly to one of hemoglobin's four iron seats\u2014releasing easily later while keeping free plasma O2 low."
+  ],
+  "order": "0:00\u20130:20 Zoom with one gold O2 down branching airways into an alveolus. 0:20\u20130:45 Dissolve in the moist film and jitter across the intact thin walls. 0:45\u20131:10 Reveal the crowd to flag the single-hero limit: two-way random hops yield net flow from crowded air to sparse plasma. 1:10\u20131:45 Enter a red blood cell and dock reversibly on one of hemoglobin's four iron seats, keeping plasma sparse. 1:45\u20132:00 Zoom-out recap as the loaded cell sweeps away.",
+  "leave_out": [
+    "Partial-pressure mmHg math, Fick's law, and Henry's law",
+    "Dissociation curves, cooperative binding, and the Bohr effect",
+    "Pneumocyte cell types, surfactant chemistry, and membrane layers",
+    "CO2 bicarbonate transport, carbonic anhydrase, and spirometry"
+  ],
+  "central_visual": "An unbroken zoom tracks a gold O2 dot from airways to a capillary cross-section. At the alveolus edge, it dissolves in a thin water film and switches from smooth flow to erratic jiggling straight through two unbroken, ultra-thin walls. Dim neighbor O2 dots fade in\u2014dense in air, sparse in plasma\u2014with occasional backward hops showing crowding statistics, not steering, drive net entry. Inside a passing red blood cell, the gold dot snaps gently into one of four glowing iron seats on hemoglobin, pulses loose-and-back to show reversibility, and clears plasma space so more air-side O2 keeps drifting across."
+}

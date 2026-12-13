@@ -1,0 +1,163 @@
+{
+  "title": "Finding Owen on a sorted list",
+  "domain": "software",
+  "palette": "manim",
+  "seed": 1,
+  "voice": "af_heart",
+  "tts": "auto",
+  "visual_style": {
+    "camera": "locked",
+    "palette": "manim",
+    "typeface": "Computer Modern",
+    "color_bind": {
+      "target": "#FFFF00",
+      "middle": "#58C4DD",
+      "discarded": "#FC6255",
+      "remain": "#5CD0B3",
+      "found": "#83C167"
+    }
+  },
+  "scenes": [
+    {
+      "id": "unsorted-miss",
+      "purpose": "Show that throwing away one side of the middle can discard the target when the names are not sorted.",
+      "approach": "custom",
+      "components": [
+        "callout",
+        "highlight",
+        "caption"
+      ],
+      "duration_s": 38.0,
+      "entry_state": "Seven name cards are in one row and are not alphabetical. Owen is the first card, and Owen is the target.",
+      "exit_state": "Owen has left the range with the discarded side. The names still in range cannot contain Owen. The list was not sorted, so the throw away was not legal.",
+      "narration": "We are looking for Owen. He is already on this row, in the first slot. The names around him are not in alphabetical order. The move is to read the middle name. That name is Keiko. Keiko comes before Owen, so the rule throws away Keiko and every name on her left. Owen is on her left, so Owen is already outside the range. Later comparisons only see the names that remain, and none of them is Owen, so the search ends without him. Throwing a whole side away is legal only when the list is sorted.",
+      "beats": [
+        {
+          "id": "owen-present",
+          "narration": "We are looking for Owen. He is already on this row, in the first slot. The names around him are not in alphabetical order.",
+          "takeaway": "Owen is on the row, and the row is not sorted.",
+          "components": [
+            "highlight",
+            "caption"
+          ]
+        },
+        {
+          "id": "keiko-middle",
+          "narration": "The move is to read the middle name. That name is Keiko. Keiko comes before Owen, so the rule throws away Keiko and every name on her left.",
+          "takeaway": "The middle name is before Owen, so the rule discards her left side.",
+          "components": [
+            "callout",
+            "highlight"
+          ]
+        },
+        {
+          "id": "owen-gone",
+          "narration": "Owen is on her left, so Owen is already outside the range. Later comparisons only see the names that remain, and none of them is Owen, so the search ends without him. Throwing a whole side away is legal only when the list is sorted.",
+          "takeaway": "The discard removed the target because the list was not sorted.",
+          "components": [
+            "caption",
+            "highlight"
+          ]
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "sorted-half",
+      "purpose": "On an alphabetical list, comparing Noor makes every earlier name impossible, and five names remain.",
+      "approach": "custom",
+      "components": [
+        "callout",
+        "highlight",
+        "caption"
+      ],
+      "duration_s": 44.0,
+      "entry_state": "The list was not sorted, so the throw away was not legal. Now eleven names stand in alphabetical order, and the target is Owen again.",
+      "exit_state": "Noor was the middle name. Imani through Noor have left the range. Five names remain: Owen, Pilar, Rafi, Soren, and Talia.",
+      "narration": "Put the same search on a sorted list. These eleven names are alphabetical, and Owen is the target again. Because the row is sorted, every name to the left of the middle comes before the middle. The middle of all eleven is Noor. Noor comes before Owen, so Owen cannot sit at Noor or anywhere earlier. Imani, Jonah, Keiko, Leila, Mateo, and Noor all leave. Six names go. Five remain. The next read is not the middle of the original row. The range is now Owen, Pilar, Rafi, Soren, and Talia.",
+      "beats": [
+        {
+          "id": "alphabetical",
+          "narration": "Put the same search on a sorted list. These eleven names are alphabetical, and Owen is the target again. Because the row is sorted, every name to the left of the middle comes before the middle.",
+          "takeaway": "Alphabetical order is what makes a whole side impossible.",
+          "components": [
+            "caption",
+            "highlight"
+          ]
+        },
+        {
+          "id": "noor-cut",
+          "narration": "The middle of all eleven is Noor. Noor comes before Owen, so Owen cannot sit at Noor or anywhere earlier. Imani, Jonah, Keiko, Leila, Mateo, and Noor all leave. Six names go. Five remain.",
+          "takeaway": "Noor's comparison throws away the six names that cannot be Owen.",
+          "components": [
+            "callout",
+            "highlight"
+          ]
+        },
+        {
+          "id": "five-left",
+          "narration": "The next read is not the middle of the original row. The range is now Owen, Pilar, Rafi, Soren, and Talia.",
+          "takeaway": "Five names remain, and the next middle is the middle of those five.",
+          "components": [
+            "caption",
+            "highlight"
+          ]
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "half-again",
+      "purpose": "Repeat the discard on what remains until Owen is the middle card, and state the real remaining counts.",
+      "approach": "custom",
+      "components": [
+        "callout",
+        "highlight",
+        "valueTracker"
+      ],
+      "duration_s": 42.0,
+      "entry_state": "Five names remain in the range: Owen, Pilar, Rafi, Soren, and Talia. The next middle is the middle of those five.",
+      "exit_state": "Owen is the middle card and the match. Each step threw away the half that could not contain Owen. The counts were eleven, then five, then two.",
+      "narration": "Five names are still possible. Their middle is Rafi. Rafi comes after Owen, so Rafi and every later name are impossible. Soren and Talia leave with Rafi. Three names go. Owen and Pilar remain. Two names are left, and the middle of those two is Owen. The card we read is Owen, so the search stops. The other names were never read one by one. Each step threw away the half of what remained that could not contain Owen. The counts were eleven, then five, then two. On a sorted list, compare the middle name, and throw away the half that cannot contain the target.",
+      "beats": [
+        {
+          "id": "rafi-cut",
+          "narration": "Five names are still possible. Their middle is Rafi. Rafi comes after Owen, so Rafi and every later name are impossible. Soren and Talia leave with Rafi. Three names go. Owen and Pilar remain.",
+          "takeaway": "Rafi's comparison leaves only Owen and Pilar.",
+          "components": [
+            "callout",
+            "highlight",
+            "valueTracker"
+          ]
+        },
+        {
+          "id": "owen-middle",
+          "narration": "Two names are left, and the middle of those two is Owen. The card we read is Owen, so the search stops. The other names were never read one by one.",
+          "takeaway": "Owen is found because he is the middle of what remains.",
+          "components": [
+            "highlight",
+            "valueTracker"
+          ]
+        },
+        {
+          "id": "counts",
+          "narration": "Each step threw away the half of what remained that could not contain Owen. The counts were eleven, then five, then two. On a sorted list, compare the middle name, and throw away the half that cannot contain the target.",
+          "takeaway": "On a sorted list, compare the middle name and throw away the half that cannot contain the target.",
+          "components": [
+            "caption",
+            "valueTracker"
+          ]
+        }
+      ],
+      "assets": []
+    }
+  ],
+  "selected_plan": "order-makes-it-legal",
+  "color_bind": {
+    "target": "#FFFF00",
+    "middle": "#58C4DD",
+    "discarded": "#FC6255",
+    "remain": "#5CD0B3",
+    "found": "#83C167"
+  }
+}

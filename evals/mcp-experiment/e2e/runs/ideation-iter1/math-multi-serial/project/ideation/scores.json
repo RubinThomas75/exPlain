@@ -1,0 +1,60 @@
+{
+  "selected": "target-elimination-track",
+  "another_pass": false,
+  "rationale": "Among three faithful plans, target-elimination-track best serves clarity, motion, and visual for a fractions-only audience in 120 seconds. A single uncluttered 0-to-1 track maps fraction totals directly to 1D position, every animation causally demonstrates either the ceiling at 1 (bisecting the remaining gap) or why no value below 1 can be the limit (zooming in and leaping past planted flags at 0.999 and 0.999999), and it avoids both the extra base-2/0.999... overhead of binary-odometer-shortfall-ledger and the length-vs-area mismatch of a 1D bracket on a zoomed 2D corner in unit-square-halving-pack.",
+  "scores": [
+    {
+      "plan_id": "binary-odometer-shortfall-ledger",
+      "note": "Choice: frames each fraction as flipping a base-2 place value alongside a shortfall ledger, 0.999...=1 parallel, and harmonic-series contrast. Main risk: teaching binary fractional place values and 0.999...=1 adds heavy cognitive and visual clutter across a crowded multi-panel layout for an audience that only knows fractions.",
+      "clarity": 3,
+      "motion": 3,
+      "visual": 3,
+      "omissions": 3,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 9,
+      "total": 9
+    },
+    {
+      "plan_id": "target-elimination-track",
+      "note": "Choice: uses a clean 0-to-1 track with gap-bisecting strides and a planted-flag challenge to rule out every candidate below 1 while proving partial sums never cross 1. Main risk: omitting the harmonic-series caveat means narration must emphasize that halving the remaining gap (not merely shrinking terms) prevents overshoot, and the stride metaphor must land the static-limit vs. Zeno-ticks caveat cleanly.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 4,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "unit-square-halving-pack",
+      "note": "Choice: packs a unit square by alternating vertical and horizontal bisections so each new tile visibly matches its congruent blank remnant. Main risk: representing a rival total x < 1 with a 1D red bracket on a zoomed 2D corner conflates linear width with remaining area (1 - x), and clustering three caveats into 20 seconds crowds the ending.",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 4,
+      "omissions": 4,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 12,
+      "total": 12
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

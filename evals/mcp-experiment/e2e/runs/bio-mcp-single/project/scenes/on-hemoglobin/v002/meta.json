@@ -1,0 +1,16 @@
+{
+  "scene_id": "on-hemoglobin",
+  "version": 2,
+  "job_id": "job-cd23edab3c97",
+  "status": "done",
+  "render_seconds": 117.963,
+  "cpu_seconds": 59.045,
+  "tts_wall_seconds": 0.001,
+  "tts_cpu_seconds": 0.001,
+  "duration_s": 35.433,
+  "narration": {
+    "cached": 4,
+    "synthesized": 0,
+    "engine": "cache"
+  }
+}

@@ -1,0 +1,7 @@
+{"event": "project_created", "t": 1797121838.008233, "title": "Why 1/2 + 1/4 + 1/8 + ... = 1"}
+{"event": "brief_written", "t": 1797121838.0826192}
+{"event": "research_added", "t": 1797122074.758612, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1797122112.259862, "plan_id": "folding-square-twin"}
+{"event": "ideation_added", "t": 1797122112.3274298, "plan_id": "number-line-ceiling-bet"}
+{"event": "ideation_added", "t": 1797122112.393445, "plan_id": "double-shift-deficit"}
+{"event": "ideation_scored", "t": 1797122177.2822344, "selected": "folding-square-twin"}

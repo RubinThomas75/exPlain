@@ -1,0 +1,60 @@
+{
+  "selected": "leftover-bar",
+  "another_pass": false,
+  "rationale": "leftover-bar wins on clarity, motion, and visual: 15, against 13 for walk-then-curve and 10 for finite-cancel. All three pass the faithfulness gate. The bar makes the takeaway the thing that moves. Each new piece is half the yellow that is left, that yellow shrinks, and the running total approaches the tick at 1. The walk is faithful and clear, and it spends the two minutes on a second picture, a continuous curve, that this audience does not need. The cancellation is a correct finite identity, and the shift-and-subtract step is a harder path to the same leftover for someone who has not studied series.",
+  "scores": [
+    {
+      "plan_id": "leftover-bar",
+      "note": "The unshaded tip is the leftover, and each new term cuts that tip in half. The risk is drawing so many labeled slices that the end of the bar becomes a fringe; show a few exact fractions, then one sliver smaller than a named gap.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "finite-cancel",
+      "note": "Cancelling a finite sum yields 1 minus the last term, which is the right identity. The risk is that half-of-the-sum equals the shifted list is a new habit for this audience, and the morph does not show half of a visible remainder as directly as the takeaway asks.",
+      "clarity": 3,
+      "motion": 4,
+      "visual": 3,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 10,
+      "total": 10
+    },
+    {
+      "plan_id": "walk-then-curve",
+      "note": "The walk shows half of the distance still ahead, and the curve shows those same gaps closing on 1. The risk is two pictures in two minutes, and the curve between integers being read as extra partial sums unless the tracer holds on the integers. The plan already flags that the lengths do not settle the time.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 13,
+      "total": 13
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

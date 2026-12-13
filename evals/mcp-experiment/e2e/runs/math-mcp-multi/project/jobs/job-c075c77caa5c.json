@@ -1,0 +1,29 @@
+{
+  "id": "job-c075c77caa5c",
+  "kind": "render",
+  "status": "done",
+  "project_id": "e2e-math-multi",
+  "project_dir": "/tmp/explain-e2e/e2e-math-multi",
+  "scene_id": "white-rule",
+  "version": 1,
+  "version_dir": "/tmp/explain-e2e/e2e-math-multi/scenes/white-rule/v001",
+  "created": 1796890108.7773285,
+  "started": 1796890108.807653,
+  "finished": 1796890189.1036286,
+  "result": {
+    "render_seconds": 80.253,
+    "cpu_seconds": 41.623,
+    "tts_wall_seconds": 7.026,
+    "tts_cpu_seconds": 24.717,
+    "duration_s": 33.233,
+    "narration": {
+      "cached": 0,
+      "synthesized": 2,
+      "engine": "kokoro"
+    },
+    "started": 1796890108.8081393,
+    "finished": 1796890189.1035824,
+    "video": "/tmp/explain-e2e/e2e-math-multi/scenes/white-rule/v001/video.mp4"
+  },
+  "error": null
+}

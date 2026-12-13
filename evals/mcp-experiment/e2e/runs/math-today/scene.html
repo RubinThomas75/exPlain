@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half of what remains</title>
+<style>
+  :root { color-scheme: dark; background: #000; color: #fff; font-family: Georgia, "Times New Roman", serif }
+  * { box-sizing: border-box }
+  body { margin: 0 }
+  svg { display: block; width: 100%; height: auto; background: #000 }
+  .control { max-width: 1280px; margin: auto; display: grid; padding: 16px 28px 22px;
+    grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; background: #0c0c0c }
+  .control button { font: 600 15px system-ui, sans-serif; background: #58C4DD; color: #041014; border: 0; border-radius: 5px; padding: 7px 12px }
+  .control input { width: 100%; accent-color: #58C4DD }
+  #transcript { margin: 0; grid-column: 1 / -1; color: #ddd; font: 16px system-ui, sans-serif }
+</style>
+<!--EXPLAIN_COMPONENTS shared math-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="A square filled by halving the empty part, so one half plus one quarter plus one eighth approaches one">
+  <rect id="bg" width="1280" height="720" fill="#000"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+const theme = Explain.palette(timeline.palette || "manim");
+const colors = timeline.color_bind;
+
+const SQUARE = { x: 150, y: 108, size: 400 };
+const LINE = { x: 150, y: 556, length: 400 };
+const AXES_SPEC = {
+  origin: { x: 128, y: 568 },
+  xRange: [0, 10.5],
+  yRange: [-0.06, 1.22],
+  xLength: 900,
+  yLength: 400,
+  xStep: 1,
+  yStep: 1,
+  minorEvery: 0,
+};
+
+const PIECE_TEXT = {
+  1: "1/2", 2: "1/4", 3: "1/8", 4: "1/16", 5: "1/32",
+  6: "1/64", 7: "1/128", 8: "1/256", 9: "1/512", 10: "1/1024",
+};
+const SUM_TEXT = {
+  1: "1/2", 2: "3/4", 3: "7/8", 4: "15/16", 5: "31/32",
+  6: "63/64", 7: "127/128", 8: "255/256", 9: "511/512", 10: "1023/1024",
+};
+
+function partialSum(x) {
+  return 1 - Math.pow(2, -x);
+}
+
+function leftoverAmount(x) {
+  return Math.pow(2, -x);
+}
+
+function oneLine() {
+  return 1;
+}
+
+function at(local, dur, frac, run) {
+  const start = dur * frac;
+  const runTime = Math.min(run, Math.max(0.3, dur - start - 0.08));
+  return Explain.play(local, start, runTime, Explain.smooth);
+}
+
+function cascade(local, dur, startN, fracs, run) {
+  let n = startN;
+  for (let i = 0; i < fracs.length; i++) {
+    if (local + 1e-9 >= dur * fracs[i]) n = startN + i + at(local, dur, fracs[i], run);
+  }
+  return n;
+}
+
+function stageN(id, local, dur) {
+  if (id === "hook") return 0;
+  if (id === "half") return at(local, dur, 0.04, 1.7);
+  if (id === "quarter") return 1 + at(local, dur, 0.05, 1.85);
+  if (id === "again") return cascade(local, dur, 2, [0.05, 0.18, 0.33], 1.5);
+  if (id === "formula") return 5;
+  if (id === "graph") return 5;
+  if (id === "gap") return 5 + 5 * at(local, dur, 0.30, 1.7);
+  if (id === "recap") return 5 + 5 * at(local, dur, 0.18, 5.4);
+  return 0;
+}
+
+function subdivision(nFloat) {
+  const n = Math.max(0, nFloat);
+  const done = Math.min(16, Math.floor(n + 1e-8));
+  const u = Math.min(1, Math.max(0, n - done));
+  let rx = 0;
+  let ry = 0;
+  let rw = 1;
+  let rh = 1;
+  const painted = [];
+  function cut(i, frac) {
+    if (i % 2 === 0) {
+      const w = rw * 0.5 * frac;
+      const piece = { x: rx, y: ry, w, h: rh, k: i + 1 };
+      if (frac >= 1) {
+        painted.push(piece);
+        rx += rw * 0.5;
+        rw *= 0.5;
+      }
+      return piece;
+    }
+    const h = rh * 0.5 * frac;
+    const piece = { x: rx, y: ry, w: rw, h, k: i + 1 };
+    if (frac >= 1) {
+      painted.push(piece);
+      ry += rh * 0.5;
+      rh *= 0.5;
+    }
+    return piece;
+  }
+  for (let i = 0; i < done; i++) cut(i, 1);
+  let growing = null;
+  if (u > 0.004) growing = cut(done, u);
+  const leftover = growing
+    ? (done % 2 === 0
+      ? { x: rx + growing.w, y: ry, w: Math.max(0, rw - growing.w), h: rh }
+      : { x: rx, y: ry + growing.h, w: rw, h: Math.max(0, rh - growing.h) })
+    : { x: rx, y: ry, w: rw, h: rh };
+  return { painted, growing, leftover };
+}
+
+function toScreen(rect) {
+  return {
+    x: SQUARE.x + rect.x * SQUARE.size,
+    y: SQUARE.y + rect.y * SQUARE.size,
+    w: rect.w * SQUARE.size,
+    h: rect.h * SQUARE.size,
+    k: rect.k,
+  };
+}
+
+function fillRect(parent, box, fill, opacity) {
+  if (!box || opacity < 0.01 || box.w < 0.35 || box.h < 0.35) return;
+  Explain.svg(parent, "rect", {
+    x: box.x,
+    y: box.y,
+    width: box.w,
+    height: box.h,
+    fill,
+    stroke: "#000000",
+    "stroke-width": 3,
+    opacity,
+  });
+}
+
+function strokeRect(parent, box, color, width, opacity) {
+  if (!box || opacity < 0.01 || box.w < 0.6 || box.h < 0.6) return;
+  Explain.svg(parent, "rect", {
+    x: box.x, y: box.y, width: box.w, height: box.h,
+    fill: "none", stroke: color, "stroke-width": width, opacity,
+  });
+}
+
+function centerLabel(parent, box, text, color, opacity, size) {
+  if (!text || opacity < 0.02 || box.w < size * 1.6 || box.h < size + 6) return;
+  Explain.drawText(parent, {
+    x: box.x + box.w / 2,
+    y: box.y + box.h / 2 + size * 0.32,
+    text,
+    size,
+    color,
+    anchor: "middle",
+    opacity,
+    halo: 5,
+    font: Explain.TYPE.math,
+  });
+}
+
+function squareFrame(parent, reveal, opacity) {
+  const perim = SQUARE.size * 4;
+  const dash = Explain.strokeReveal(perim, reveal);
+  const d = `M ${SQUARE.x} ${SQUARE.y} h ${SQUARE.size} v ${SQUARE.size} h ${-SQUARE.size} Z`;
+  Explain.drawPath(parent, d, {
+    color: theme.secondary,
+    width: 1.8,
+    opacity,
+    dash: dash.dasharray,
+    offset: dash.dashoffset,
+  });
+}
+
+function squareBox() {
+  return {
+    cx: SQUARE.x + SQUARE.size / 2,
+    cy: SQUARE.y + SQUARE.size / 2,
+    w: SQUARE.size,
+    h: SQUARE.size,
+  };
+}
+
+function stowTransform(amount) {
+  const box = squareBox();
+  const parked = Explain.cornerStow(10, 0, box, {
+    runTime: 1, scale: 0.3, corner: "topRight", margin: 34,
+  });
+  return Explain.cornerStowTransform({
+    cx: Explain.lerp(box.cx, parked.cx, amount),
+    cy: Explain.lerp(box.cy, parked.cy, amount),
+    scale: Explain.lerp(1, parked.scale, amount),
+  }, box);
+}
+
+function stowAmount(t) {
+  const graph = timeline.beats.find((beat) => beat.id === "graph");
+  const recap = timeline.beats.find((beat) => beat.id === "recap");
+  const away = Explain.play(t, graph.start + 0.04, 1.15, Explain.smooth);
+  const back = Explain.play(t, recap.start + 0.06, 1.15, Explain.smooth);
+  return away * (1 - back);
+}
+
+function drawWritten(parent, tex, x, baseline, t, start, options) {
+  const layout = ExplainMath.layoutTex(tex, options);
+  const count = Math.max(1, layout.glyphs.length);
+  const glyphs = layout.glyphs.map((glyph, i) => {
+    const written = Explain.writeGlyph(t, i, count, start, 1.15);
+    const own = glyph.opacity == null ? 1 : glyph.opacity;
+    return { ...glyph, opacity: own * written.fill };
+  });
+  ExplainMath.drawEquation(parent, { ...layout, glyphs }, { x, baseline });
+  return layout;
+}
+
+function drawSumLine(parent, partial, opacity) {
+  if (opacity < 0.02) return null;
+  const spec = ExplainMath.numberLine({
+    x: LINE.x, y: LINE.y, length: LINE.length, min: 0, max: 1, step: 0.5, value: partial,
+  });
+  Explain.drawLine(parent, { ...spec.axis, color: theme.light, width: 2, opacity });
+  for (const tick of spec.ticks) {
+    const text = tick.label === "0.5" ? "1/2" : tick.label;
+    Explain.drawLine(parent, {
+      x1: tick.x, y1: tick.y - 7, x2: tick.x, y2: tick.y + 7,
+      color: theme.light, width: 2, opacity,
+    });
+    Explain.drawText(parent, {
+      x: tick.x, y: tick.y + 28, text, size: 22, color: theme.text,
+      anchor: "middle", opacity, halo: 4, font: Explain.TYPE.math,
+    });
+  }
+  const left = spec.n2p(0);
+  const atSum = spec.n2p(partial);
+  const right = spec.n2p(1);
+  if (atSum - left > 1) {
+    Explain.drawLine(parent, {
+      x1: left, y1: spec.axis.y1, x2: atSum, y2: spec.axis.y1,
+      color: colors.sum, width: 7, opacity,
+    });
+  }
+  if (right - atSum > 1) {
+    Explain.drawLine(parent, {
+      x1: atSum, y1: spec.axis.y1, x2: right, y2: spec.axis.y1,
+      color: colors.leftover, width: 7, opacity,
+    });
+  }
+  Explain.drawCircle(parent, {
+    x: atSum, y: spec.axis.y1, r: 8, fill: colors.sum, stroke: "#000", width: 2, opacity,
+  });
+  return spec;
+}
+
+function paintSquare(parent, n, ink, showLabels) {
+  const parts = subdivision(n);
+  const newestK = parts.growing ? parts.growing.k : (parts.painted.length ? parts.painted[parts.painted.length - 1].k : 0);
+  for (const piece of parts.painted) {
+    const box = toScreen(piece);
+    const newest = piece.k === newestK;
+    const fill = piece.k === 1 ? colors.sum : (newest ? colors.piece : colors.sum);
+    const opacity = (piece.k === 1 || !newest) ? ink.sum : ink.piece;
+    fillRect(parent, box, fill, opacity);
+    if (showLabels) {
+      centerLabel(parent, box, PIECE_TEXT[piece.k], "#FFFFFF", opacity, box.w > 150 ? 32 : 20);
+    }
+  }
+  if (parts.growing) {
+    const box = toScreen(parts.growing);
+    const fill = parts.growing.k === 1 ? colors.sum : colors.piece;
+    fillRect(parent, box, fill, ink.piece);
+    if (showLabels) centerLabel(parent, box, PIECE_TEXT[parts.growing.k], "#FFFFFF", ink.piece, 28);
+  }
+  const left = toScreen(parts.leftover);
+  if (n > 0.02) {
+    strokeRect(parent, left, colors.leftover, 2.6, ink.leftover);
+    const settled = !parts.growing;
+    const labelN = Math.round(n);
+    if (showLabels && settled && left.w > 90 && left.h > 48 && PIECE_TEXT[labelN]) {
+      centerLabel(parent, left, PIECE_TEXT[labelN], colors.leftover, ink.leftover, 28);
+    }
+  }
+  return { leftover: left, newestK };
+}
+
+function leftoverCallout(parent, box, opacity) {
+  if (!box || opacity < 0.05 || box.w < 2) return;
+  const anchor = { x: box.x + box.w, y: box.y + Math.min(box.h / 2, box.h) };
+  const geo = Explain.calloutGeometry({ text: "left over", anchor, place: "right", gap: 12, maxWords: 3 });
+  Explain.drawCallout(parent, geo, {
+    color: colors.leftover, leader: colors.leftover, size: 20, opacity, halo: 4, font: Explain.TYPE.label,
+  });
+}
+
+function phrase(parent, beat, local, dur) {
+  const map = {
+    half: { slot: "caption", text: "Half painted, half empty" },
+    quarter: { slot: "title", text: "Half of what remains" },
+    gap: { slot: "caption", text: "Smaller than one thousandth" },
+  };
+  const item = map[beat.id];
+  if (!item) return;
+  const place = Explain.composition(beat.composition || "pictureOnly");
+  const slot = place[item.slot];
+  if (!slot) return;
+  const spec = Explain.caption({ text: item.text, x: slot.x, y: slot.y, size: slot.size });
+  const opacity = Explain.smooth(Explain.progress(local, dur * 0.08, dur * 0.08 + 0.55));
+  Explain.drawText(parent, {
+    x: spec.x, y: spec.y, text: spec.text, size: spec.size,
+    anchor: slot.anchor, color: theme.text, opacity, halo: 5, font: Explain.TYPE.display,
+  });
+}
+
+function fractionStack(parent, n, local, dur) {
+  const rows = [
+    { k: 3, tex: "\\frac{1}{8}" },
+    { k: 4, tex: "\\frac{1}{16}" },
+    { k: 5, tex: "\\frac{1}{32}" },
+  ];
+  rows.forEach((row, index) => {
+    const opacity = Explain.smooth(Explain.clamp((n - (row.k - 0.25)) / 0.3, 0, 1));
+    if (opacity < 0.02) return;
+    const layout = ExplainMath.layoutTex(row.tex, { size: 34, color: colors.piece });
+    ExplainMath.drawEquation(parent, layout, { x: 900, baseline: 200 + index * 78, opacity });
+  });
+  const sumOpacity = Explain.smooth(Explain.clamp((n - 4.72) / 0.28, 0, 1));
+  if (sumOpacity > 0.02) {
+    const layout = ExplainMath.layoutTex("\\frac{31}{32}", { size: 40, color: colors.sum });
+    ExplainMath.drawEquation(parent, layout, { x: 900, baseline: 470, opacity: sumOpacity });
+  }
+  void local;
+  void dur;
+}
+
+function formulaSide(parent, beat, t, start, local, dur) {
+  const steps = beat.latex_steps;
+  const options = { size: 48, color: theme.text, colorMap: { n: colors.leftover } };
+  const morphAt = start + dur * 0.34;
+  let layout;
+  if (t < morphAt) {
+    layout = drawWritten(parent, steps[0], 690, 230, t, start + dur * 0.08, {
+      size: 54, color: colors.leftover, colorMap: { n: colors.leftover },
+    });
+    Explain.drawText(parent, {
+      x: 690, y: 168, text: "leftover", size: 20, color: colors.leftover,
+      opacity: Explain.smooth(Explain.progress(local, dur * 0.1, dur * 0.1 + 0.4)),
+      halo: 4, font: Explain.TYPE.label,
+    });
+  } else {
+    layout = ExplainMath.texMorph(steps[0], steps[1], t, morphAt, 1.15, options);
+    ExplainMath.drawEquation(parent, layout, { x: 690, baseline: 250 });
+    const brace = ExplainMath.bracePath(690, 690 + Math.max(layout.width, 40), 292, 18);
+    const braceOpacity = Explain.smooth(Explain.progress(t, morphAt + 1.05, morphAt + 1.5));
+    Explain.drawPath(parent, brace, { color: colors.sum, width: 2.2, opacity: braceOpacity });
+    Explain.drawText(parent, {
+      x: 690 + layout.width / 2, y: 332, text: "partial sum", size: 18,
+      anchor: "middle", color: colors.sum, opacity: braceOpacity, halo: 4, font: Explain.TYPE.label,
+    });
+  }
+  const sums = beat.sums || [];
+  sums.forEach((tex, index) => {
+    const alpha = Explain.laggedStart(t, index, start + dur * 0.6, 0.7, 0.28);
+    if (alpha < 0.02) return;
+    const laid = ExplainMath.layoutTex(tex, { size: 32, color: colors.sum });
+    ExplainMath.drawEquation(parent, laid, { x: 980, baseline: 200 + index * 70, opacity: alpha });
+  });
+  void layout;
+}
+
+function drawGraphs(parent, t, beat, local, dur) {
+  const axes = ExplainMath.axesGeometry(AXES_SPEC);
+  const id = beat.id;
+  const axesAlpha = id === "graph"
+    ? Explain.axesReveal(t, beat.start + 0.12, 1.15)
+    : 1;
+  Explain.drawAxes(parent, axes, {
+    opacity: axesAlpha,
+    reveal: axesAlpha,
+    axis: theme.secondary,
+    grid: theme.faint,
+    gridMinor: theme.faint,
+    label: theme.secondary,
+  });
+  const xEnd = axes.c2p(AXES_SPEC.xRange[1], 0);
+  Explain.drawText(parent, {
+    x: xEnd.x + 16, y: xEnd.y + 6, text: "n", size: 24, color: theme.secondary,
+    opacity: axesAlpha, halo: 4, font: Explain.TYPE.mathItalic, italic: true,
+  });
+
+  const lineReveal = id === "graph" ? Explain.plotReveal(t, beat.start + 0.2, 1.6) : 1;
+  const linePlot = Explain.plotFunction(axes, oneLine, {
+    domain: AXES_SPEC.xRange, reveal: lineReveal, color: colors.one, width: 1.6,
+  });
+  Explain.drawPlot(parent, linePlot, { opacity: lineReveal > 0 ? 1 : 0 });
+
+  const blueStart = beat.id === "graph" ? beat.start + Math.min(dur * 0.08, 1.1) : 0;
+  const blueReveal = id === "graph" ? Explain.plotReveal(t, blueStart, 2.3) : 1;
+  const blue = Explain.plotFunction(axes, partialSum, {
+    domain: AXES_SPEC.xRange, reveal: blueReveal, color: colors.sum,
+  });
+  Explain.drawPlot(parent, blue);
+  if (id === "graph" && blueReveal > 0.02 && blueReveal < 0.995) {
+    Explain.drawTracer(parent, blue, { color: colors.sum, opacity: 1 });
+  }
+
+  const climb = id === "graph" ? at(local, dur, 0.26, 3.2) : (id === "gap" ? 1 : 1);
+  const nTravel = id === "gap"
+    ? Explain.lerp(8, 10, at(local, dur, 0.28, 1.7))
+    : Explain.lerp(1, 8, climb);
+  const showDot = id === "gap" || (id === "graph" && local >= dur * 0.24);
+  if (showDot) {
+    const dotOpacity = id === "graph" ? Explain.smooth(Explain.progress(local, dur * 0.24, dur * 0.24 + 0.3)) : 1;
+    const sumPoint = axes.c2p(nTravel, partialSum(nTravel));
+    const leftPoint = axes.c2p(nTravel, leftoverAmount(nTravel));
+    Explain.drawLine(parent, {
+      x1: sumPoint.x, y1: sumPoint.y, x2: leftPoint.x, y2: leftPoint.y,
+      color: theme.dim, width: 1.4, opacity: dotOpacity * 0.8, dash: "5 7",
+    });
+    Explain.drawCircle(parent, { x: sumPoint.x, y: sumPoint.y, r: 7, fill: colors.sum, stroke: "#000", width: 2, opacity: dotOpacity });
+    Explain.drawCircle(parent, { x: leftPoint.x, y: leftPoint.y, r: 6, fill: colors.leftover, stroke: "#000", width: 2, opacity: dotOpacity });
+    if (id === "gap") {
+      const anchor = { x: sumPoint.x, y: sumPoint.y };
+      const geo = Explain.calloutGeometry({ text: "still under 1", anchor, place: "left", gap: 8, maxWords: 3 });
+      const call = Explain.smooth(Explain.progress(local, dur * 0.42, dur * 0.42 + 0.45));
+      Explain.drawCallout(parent, geo, {
+        color: colors.one, leader: colors.one, size: 18, opacity: call * dotOpacity, halo: 4,
+      });
+    }
+  }
+
+  const yellowStart = id === "graph" ? beat.start + dur * 0.52 : 0;
+  const yellowReveal = id === "graph" ? Explain.plotReveal(t, yellowStart, 2.2) : 1;
+  const yellow = Explain.plotFunction(axes, leftoverAmount, {
+    domain: AXES_SPEC.xRange, reveal: yellowReveal, color: colors.leftover,
+  });
+  Explain.drawPlot(parent, yellow);
+  if (id === "graph" && yellowReveal > 0.02 && yellowReveal < 0.995) {
+    Explain.drawTracer(parent, yellow, { color: colors.leftover });
+  }
+
+  const dotsOn = id === "gap" || (id === "graph" && blueReveal > 0.92);
+  if (dotsOn) {
+    for (let n = 1; n <= 8; n++) {
+      const fade = id === "graph"
+        ? Explain.laggedStart(t, n - 1, blueStart + 2.2, 0.4, 0.06)
+        : 1;
+      const point = axes.c2p(n, partialSum(n));
+      Explain.drawCircle(parent, {
+        x: point.x, y: point.y, r: 3.6, fill: colors.sum, opacity: fade,
+      });
+    }
+  }
+
+  if (blueReveal > 0.7) {
+    const name = axes.c2p(6.2, 0.72);
+    const fade = id === "graph" ? Explain.smooth(Explain.progress(blueReveal, 0.72, 0.95)) : 1;
+    Explain.drawText(parent, {
+      x: name.x, y: name.y, text: "partial sum", size: 22, color: colors.sum,
+      opacity: fade, halo: 5, font: Explain.TYPE.label,
+    });
+  }
+  if (yellowReveal > 0.55) {
+    const name = axes.c2p(2.6, 0.46);
+    const fade = id === "graph" ? Explain.smooth(Explain.progress(yellowReveal, 0.55, 0.9)) : 1;
+    Explain.drawText(parent, {
+      x: name.x, y: name.y, text: "leftover", size: 22, color: colors.leftover,
+      opacity: fade, halo: 5, font: Explain.TYPE.label,
+    });
+  }
+  return axes;
+}
+
+function gapComparison(parent, t, beat, local, dur) {
+  const start = beat.start + dur * 0.36;
+  const opacity = Explain.smooth(Explain.progress(t, start, start + 0.45));
+  if (opacity < 0.02) return;
+  const left = ExplainMath.layoutTex("\\frac{1}{1024}", { size: 40, color: colors.leftover });
+  const mid = ExplainMath.layoutTex("<", { size: 40, color: theme.text });
+  const right = ExplainMath.layoutTex("\\frac{1}{1000}", { size: 40, color: theme.dim });
+  const x = 168;
+  const baseline = 86;
+  ExplainMath.drawEquation(parent, left, { x, baseline, opacity });
+  ExplainMath.drawEquation(parent, mid, { x: x + left.width + 14, baseline, opacity });
+  ExplainMath.drawEquation(parent, right, { x: x + left.width + mid.width + 28, baseline, opacity });
+  void local;
+}
+
+function recapEquation(parent, beat, t, start) {
+  const options = { size: 42, color: theme.text };
+  drawWritten(parent, beat.latex, 248, 50, t, start + 0.15, options);
+}
+
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const { t, beat, start, dur, local } = clock;
+  const id = beat.id;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", theme.bg);
+
+  const cam = Explain.lockedCamera();
+  world.setAttribute("transform", Explain.cameraTransform(cam));
+
+  const n = stageN(id, local, dur);
+  const linked = Explain.bindValue(n, {
+    partial: partialSum,
+    leftover: leftoverAmount,
+  });
+
+  const amount = stowAmount(t);
+  const squareLayer = Explain.svg(world, "g", {});
+  squareLayer.setAttribute("transform", stowTransform(amount));
+
+  const frameReveal = id === "hook" ? at(local, dur, 0.02, 1.7) : 1;
+
+  const pulse = id === "again" ? Explain.indicate(t, start + dur * 0.48, 1.05) : { mix: 0 };
+  const focusIds = pulse.mix > 0.08 ? ["piece", "leftover"] : ["sum", "piece", "leftover"];
+  const ink = ExplainMath.stepHighlight(["sum", "piece", "leftover"], focusIds, 0.42);
+  const showSquareLabels = amount < 0.45 && id !== "hook";
+  const painted = paintSquare(squareLayer, n, ink, showSquareLabels);
+  squareFrame(squareLayer, frameReveal, frameReveal);
+
+  const wantLine = id !== "hook" && id !== "graph" && id !== "gap";
+  const lineIntro = id === "half" ? Explain.smooth(Explain.progress(local, 0.4, 1.05)) : 1;
+  const lineOpacity = wantLine ? lineIntro * (1 - amount) : 0;
+  if (lineOpacity > 0.02) {
+    drawSumLine(screen, linked.partial, lineOpacity);
+  }
+
+  if (showSquareLabels && (id === "half" || id === "quarter" || id === "again") && n > 0.35) {
+    const callOpacity = ink.leftover * Explain.smooth(Explain.progress(local, dur * 0.2, dur * 0.2 + 0.4));
+    leftoverCallout(squareLayer, painted.leftover, callOpacity * (1 - amount));
+  }
+
+  if (id === "again") fractionStack(screen, n, local, dur);
+  if (id === "formula") formulaSide(screen, beat, t, start, local, dur);
+
+  const graphAlpha = amount;
+  if (graphAlpha > 0.02) {
+    const plotLayer = Explain.svg(world, "g", { opacity: graphAlpha });
+    drawGraphs(plotLayer, t, beat, local, dur);
+    if (id === "gap") gapComparison(screen, t, beat, local, dur);
+  }
+
+  if (id === "recap") recapEquation(screen, beat, t, start);
+
+  phrase(screen, beat, local, dur);
+
+  const slider = document.getElementById("seek");
+  if (slider) {
+    slider.max = timeline.duration || 0;
+    slider.value = t;
+    document.getElementById("time").textContent = `${t.toFixed(1)} s`;
+    document.getElementById("transcript").textContent = beat.narration;
+  }
+};
+
+let playback;
+function pause() {
+  cancelAnimationFrame(playback);
+  playback = undefined;
+  document.getElementById("play").textContent = "Play";
+}
+document.getElementById("play").addEventListener("click", () => {
+  if (playback !== undefined) return pause();
+  const slider = document.getElementById("seek");
+  const current = Number(slider.value);
+  const started = performance.now() - (current >= timeline.duration ? 0 : current * 1000);
+  document.getElementById("play").textContent = "Pause";
+  function tick(now) {
+    const elapsed = (now - started) / 1000;
+    window.__seek(elapsed);
+    if (elapsed < timeline.duration) playback = requestAnimationFrame(tick);
+    else pause();
+  }
+  playback = requestAnimationFrame(tick);
+});
+document.getElementById("seek").addEventListener("input", () => {
+  pause();
+  window.__seek(Number(document.getElementById("seek").value));
+});
+window.__seek(0);
+</script>
+</html>

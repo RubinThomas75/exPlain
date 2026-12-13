@@ -1,0 +1,60 @@
+{
+  "selected": "level-then-heme",
+  "another_pass": false,
+  "rationale": "level-then-heme gives a curious adult one oxygen level on one alveolus: a breath only blends into air already there, the difference across a thin wall moves oxygen until blood catches up, and hemoglobin holds what crossed. po2-path is faithful but splits the frame across marks, a number, and carbon dioxide. stir-not-refill shows the blood level rising before the crossing the question asks for.",
+  "scores": [
+    {
+      "plan_id": "po2-path",
+      "note": "Carries one partial-pressure number from room air through mixing and the wall onto heme, so the gradient is the idea. The risk is a crowded frame: molecule marks, the number, carbon dioxide, and two wall thicknesses compete with that path.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 13,
+      "total": 13
+    },
+    {
+      "plan_id": "level-then-heme",
+      "note": "Stays on one alveolus and one oxygen level: the breath blends into air already there, that level drives diffusion across a thin wall until blood catches up, and hemoglobin holds what crossed. The risk is thickness figures and the two published arterial-gap numbers pulling attention off the level.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 4,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "stir-not-refill",
+      "note": "Replaces the empty-sac leap on one picture: a small humidified breath stirs a full alveolus, the pressure gap closes along the capillary, and only then does oxygen cross and bind. The risk is that the blood level rises before the route is shown, and one marker fall can merge humidification with gas exchange.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 13,
+      "total": 13
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

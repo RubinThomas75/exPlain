@@ -1,0 +1,49 @@
+{
+  "title": "Finding Owen on a sorted list",
+  "domain": "software",
+  "palette": "manim",
+  "seed": 1,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "target": "#FFFF00",
+    "middle": "#58C4DD",
+    "discarded": "#FC6255",
+    "remain": "#5CD0B3",
+    "found": "#83C167"
+  },
+  "scene_id": "unsorted-miss",
+  "purpose": "Show that throwing away one side of the middle can discard the target when the names are not sorted.",
+  "entry_state": "Seven name cards are in one row and are not alphabetical. Owen is the first card, and Owen is the target.",
+  "exit_state": "Owen has left the range with the discarded side. The names still in range cannot contain Owen. The list was not sorted, so the throw away was not legal.",
+  "beats": [
+    {
+      "id": "owen-present",
+      "narration": "We are looking for Owen. He is already on this row, in the first slot. The names around him are not in alphabetical order.",
+      "takeaway": "Owen is on the row, and the row is not sorted.",
+      "components": [
+        "highlight",
+        "caption"
+      ]
+    },
+    {
+      "id": "keiko-middle",
+      "narration": "The move is to read the middle name. That name is Keiko. Keiko comes before Owen, so the rule throws away Keiko and every name on her left.",
+      "takeaway": "The middle name is before Owen, so the rule discards her left side.",
+      "components": [
+        "callout",
+        "highlight"
+      ]
+    },
+    {
+      "id": "owen-gone",
+      "narration": "Owen is on her left, so Owen is already outside the range. Later comparisons only see the names that remain, and none of them is Owen, so the search ends without him. Throwing a whole side away is legal only when the list is sorted.",
+      "takeaway": "The discard removed the target because the list was not sorted.",
+      "components": [
+        "caption",
+        "highlight"
+      ]
+    }
+  ],
+  "assets": []
+}

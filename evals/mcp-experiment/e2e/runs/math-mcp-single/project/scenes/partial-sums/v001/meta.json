@@ -1,0 +1,16 @@
+{
+  "scene_id": "partial-sums",
+  "version": 1,
+  "job_id": "job-5ae6eebea186",
+  "status": "done",
+  "render_seconds": 138.369,
+  "cpu_seconds": 79.92,
+  "tts_wall_seconds": 0.004,
+  "tts_cpu_seconds": 0.001,
+  "duration_s": 59.933,
+  "narration": {
+    "cached": 5,
+    "synthesized": 0,
+    "engine": "cache"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "cell": "bio",
+  "design": "lead-researcher",
+  "lead": {
+    "id": "bc-c30f9b39-7a2b-5fcc-b448-466749140ee3",
+    "name": "Bio research lead",
+    "done": true,
+    "assistant_messages": 26
+  },
+  "helpers": [
+    {
+      "slug": "barrier",
+      "id": "bc-692cc442-4123-5d1b-b11c-6bd59dadfebc",
+      "name": "Bio helper barrier",
+      "assistant_messages": 21,
+      "why": "The brief names a thin wall and does not say which layers oxygen crosses or how thick that barrier is.",
+      "question": "What layers does oxygen cross between the air in an alveolus and the blood in the capillary, and about how thin is that barrier in a healthy adult?"
+    },
+    {
+      "slug": "gradient",
+      "id": "bc-aa23e241-ac29-55e7-a4b8-62b53d6c93bf",
+      "name": "Bio helper gradient",
+      "assistant_messages": 22,
+      "why": "The brief does not say what moves oxygen across the wall or which partial pressures a simple account should use.",
+      "question": "What moves oxygen from alveolar air into capillary blood, and what approximate partial pressures should a simple account use?"
+    },
+    {
+      "slug": "hemoglobin",
+      "id": "bc-21b142a9-4112-5e5e-9e32-b347f2fd93c4",
+      "name": "Bio helper hemoglobin",
+      "assistant_messages": 21,
+      "why": "The brief says oxygen ends on hemoglobin and does not say how it enters the red cell or how much is bound rather than dissolved.",
+      "question": "After oxygen is in the blood, how does it get into a red blood cell and bind hemoglobin, and about how much of the oxygen in arterial blood is bound rather than dissolved?"
+    },
+    {
+      "slug": "alveolar-air",
+      "id": "bc-84ae7895-d0e6-56da-a896-7e556afbab15",
+      "name": "Bio helper alveolar air",
+      "assistant_messages": 18,
+      "why": "A picture of inhaled air sitting in the alveolus would be false if alveolar gas is not the air just inhaled.",
+      "question": "How is the gas inside an alveolus different from the air just inhaled, so a picture of inhaled air sitting in the alveolus stays honest?"
+    }
+  ],
+  "ideation": [
+    {
+      "id": "bc-2acd3f79-861a-5c2a-ad5e-179b5bbe8eb2",
+      "name": "Bio ideation plan one",
+      "plan": "po2-path",
+      "assistant_messages": 12,
+      "done": true
+    },
+    {
+      "id": "bc-33a3b49b-4fe3-57dc-b53a-b70426ee27e2",
+      "name": "Bio ideation plan two",
+      "plan": "level-then-heme",
+      "assistant_messages": 10,
+      "done": true
+    },
+    {
+      "id": "bc-57c5ea08-7247-5923-8cac-2c9673ef94ad",
+      "name": "Bio ideation plan three",
+      "plan": "stir-not-refill",
+      "assistant_messages": 10,
+      "done": true
+    }
+  ],
+  "judge": {
+    "id": "bc-c88be7f4-915f-5116-a468-cd754a20e25e",
+    "name": "Judge bio ideation plans",
+    "selected": "level-then-heme",
+    "assistant_messages": 32,
+    "done": true
+  }
+}

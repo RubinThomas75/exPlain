@@ -1,0 +1,114 @@
+{
+  "cut_id": "cut-2",
+  "scenes": [
+    {
+      "scene_id": "unsorted-miss",
+      "version": 2,
+      "video": "/tmp/explain-e2e/e2e-software-single/scenes/unsorted-miss/v002/video.mp4",
+      "duration_s": 32.5,
+      "planned_s": 40.0,
+      "entry_state": "Seven name cards are in one row and are not alphabetical. Owen is the first card, and Owen is the target.",
+      "exit_state": "Owen has left the range with the discarded side. The names still in range cannot contain Owen. The list was not sorted, so the throw away was not legal.",
+      "narration": "We are looking for Owen. He is already on this row, in the first slot. The names around him are not in alphabetical order. The move is to read the middle name. That name is Keiko. Keiko comes before Owen, so the rule throws away Keiko and every name on her left. Owen is on her left, so Owen is already outside the range. Later comparisons only see the names that remain, and none of them is Owen, so the search ends without him. Throwing a whole side away is legal only when the list is sorted."
+    },
+    {
+      "scene_id": "sorted-half",
+      "version": 2,
+      "video": "/tmp/explain-e2e/e2e-software-single/scenes/sorted-half/v002/video.mp4",
+      "duration_s": 33.333333,
+      "planned_s": 37.0,
+      "entry_state": "The list was not sorted, so the throw away was not legal. Now eleven names stand in alphabetical order, and the target is Owen again.",
+      "exit_state": "Noor was the middle name. Imani through Noor have left the range. Five names remain: Owen, Pilar, Rafi, Soren, and Talia.",
+      "narration": "Put the same search on a sorted list. These eleven names are alphabetical, and Owen is the target again. Because the row is sorted, every name to the left of the middle comes before the middle. The middle of all eleven is Noor. Noor comes before Owen, so Owen cannot sit at Noor or anywhere earlier. Imani, Jonah, Keiko, Leila, Mateo, and Noor all leave. Six names go. Five remain. The next read is not the middle of the original row. The range is now Owen, Pilar, Rafi, Soren, and Talia."
+    },
+    {
+      "scene_id": "half-again",
+      "version": 2,
+      "video": "/tmp/explain-e2e/e2e-software-single/scenes/half-again/v002/video.mp4",
+      "duration_s": 36.2,
+      "planned_s": 43.0,
+      "entry_state": "Five names remain in the range: Owen, Pilar, Rafi, Soren, and Talia. The next middle is the middle of those five.",
+      "exit_state": "Owen is the middle card and the match. Each step threw away the half that could not contain Owen. The counts were eleven, then five, then two.",
+      "narration": "Five names are still possible. Their middle is Rafi. Rafi comes after Owen, so Rafi and every later name are impossible. Soren and Talia leave with Rafi. Three names go. Owen and Pilar remain. Two names are left, and the middle of those two is Owen. The card we read is Owen, so the search stops. The other names were never read one by one. Each step threw away the half of what remained that could not contain Owen. The counts were eleven, then five, then two. On a sorted list, compare the middle name, and throw away the half that cannot contain the target."
+    }
+  ],
+  "video": "/tmp/explain-e2e/e2e-software-single/cuts/cut-2/video.mp4",
+  "final_pass": {
+    "duration_s": 102.1,
+    "narration": [
+      {
+        "scene_id": "unsorted-miss",
+        "narration": "We are looking for Owen. He is already on this row, in the first slot. The names around him are not in alphabetical order. The move is to read the middle name. That name is Keiko. Keiko comes before Owen, so the rule throws away Keiko and every name on her left. Owen is on her left, so Owen is already outside the range. Later comparisons only see the names that remain, and none of them is Owen, so the search ends without him. Throwing a whole side away is legal only when the list is sorted."
+      },
+      {
+        "scene_id": "sorted-half",
+        "narration": "Put the same search on a sorted list. These eleven names are alphabetical, and Owen is the target again. Because the row is sorted, every name to the left of the middle comes before the middle. The middle of all eleven is Noor. Noor comes before Owen, so Owen cannot sit at Noor or anywhere earlier. Imani, Jonah, Keiko, Leila, Mateo, and Noor all leave. Six names go. Five remain. The next read is not the middle of the original row. The range is now Owen, Pilar, Rafi, Soren, and Talia."
+      },
+      {
+        "scene_id": "half-again",
+        "narration": "Five names are still possible. Their middle is Rafi. Rafi comes after Owen, so Rafi and every later name are impossible. Soren and Talia leave with Rafi. Three names go. Owen and Pilar remain. Two names are left, and the middle of those two is Owen. The card we read is Owen, so the search stops. The other names were never read one by one. Each step threw away the half of what remained that could not contain Owen. The counts were eleven, then five, then two. On a sorted list, compare the middle name, and throw away the half that cannot contain the target."
+      }
+    ],
+    "boundaries": [
+      {
+        "from": "unsorted-miss",
+        "to": "sorted-half",
+        "exit_state": "Owen has left the range with the discarded side. The names still in range cannot contain Owen. The list was not sorted, so the throw away was not legal.",
+        "entry_state": "The list was not sorted, so the throw away was not legal. Now eleven names stand in alphabetical order, and the target is Owen again.",
+        "shared_words": [
+          "away",
+          "legal",
+          "list",
+          "names",
+          "owen",
+          "sorted",
+          "throw"
+        ],
+        "flag": "linked"
+      },
+      {
+        "from": "sorted-half",
+        "to": "half-again",
+        "exit_state": "Noor was the middle name. Imani through Noor have left the range. Five names remain: Owen, Pilar, Rafi, Soren, and Talia.",
+        "entry_state": "Five names remain in the range: Owen, Pilar, Rafi, Soren, and Talia. The next middle is the middle of those five.",
+        "shared_words": [
+          "five",
+          "middle",
+          "names",
+          "owen",
+          "pilar",
+          "rafi",
+          "range",
+          "remain",
+          "soren",
+          "talia"
+        ],
+        "flag": "linked"
+      }
+    ],
+    "pacing": [
+      {
+        "scene_id": "unsorted-miss",
+        "planned_s": 40.0,
+        "actual_s": 32.5,
+        "delta_s": -7.5,
+        "flag": "ok"
+      },
+      {
+        "scene_id": "sorted-half",
+        "planned_s": 37.0,
+        "actual_s": 33.333333,
+        "delta_s": -3.67,
+        "flag": "ok"
+      },
+      {
+        "scene_id": "half-again",
+        "planned_s": 43.0,
+        "actual_s": 36.2,
+        "delta_s": -6.8,
+        "flag": "ok"
+      }
+    ],
+    "note": "The director owns this cut. Check narration, pacing, and the boundary flags before calling it final."
+  }
+}

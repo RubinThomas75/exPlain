@@ -1,0 +1,29 @@
+{
+  "id": "job-dd52f49cb99f",
+  "kind": "render",
+  "status": "done",
+  "project_id": "e2e-software-single",
+  "project_dir": "/tmp/explain-e2e/e2e-software-single",
+  "scene_id": "unsorted-miss",
+  "version": 1,
+  "version_dir": "/tmp/explain-e2e/e2e-software-single/scenes/unsorted-miss/v001",
+  "created": 1796884687.5395875,
+  "started": 1796884687.5691395,
+  "finished": 1796884771.0429373,
+  "result": {
+    "render_seconds": 83.43,
+    "cpu_seconds": 36.702,
+    "tts_wall_seconds": 14.339,
+    "tts_cpu_seconds": 28.48,
+    "duration_s": 32.5,
+    "narration": {
+      "cached": 0,
+      "synthesized": 3,
+      "engine": "kokoro"
+    },
+    "started": 1796884687.5696323,
+    "finished": 1796884771.0429037,
+    "video": "/tmp/explain-e2e/e2e-software-single/scenes/unsorted-miss/v001/video.mp4"
+  },
+  "error": null
+}

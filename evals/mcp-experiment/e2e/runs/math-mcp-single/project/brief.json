@@ -1,0 +1,7 @@
+{
+  "question": "Explain why one half plus one quarter plus one eighth, and so on forever, adds up to one.",
+  "audience": "Someone comfortable with fractions who has not studied series.",
+  "target_length_s": 120.0,
+  "takeaway": "Each new term is half of what remains, so the leftover shrinks to nothing and the partial sums approach one.",
+  "research_source": "online"
+}

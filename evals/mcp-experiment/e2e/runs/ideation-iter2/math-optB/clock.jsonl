@@ -1,0 +1,7 @@
+{"kind": "start", "name": "prompt", "t": 1797119307.2867684}
+{"kind": "stage", "name": "brief", "t": 1797119307.4726055}
+{"kind": "orch", "name": "research-start", "t": 1797119307.5029817}
+{"kind": "stage", "name": "research", "t": 1797119417.9048429}
+{"kind": "stage", "name": "ideation", "t": 1797119431.2876608}
+{"kind": "orch", "name": "judge-start", "t": 1797119431.3430395}
+{"kind": "stage", "name": "pick", "t": 1797119527.9216924}

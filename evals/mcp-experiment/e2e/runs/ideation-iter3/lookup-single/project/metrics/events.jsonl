@@ -1,0 +1,7 @@
+{"event": "project_created", "t": 1797122211.243861, "title": "How exPlain Turns a Prompt into a Rendered Explainer Video"}
+{"event": "brief_written", "t": 1797122211.3175204}
+{"event": "research_added", "t": 1797122356.7359347, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1797122578.9712727, "plan_id": "filesystem-state-machine"}
+{"event": "ideation_added", "t": 1797122579.042524, "plan_id": "failure-mode-guards"}
+{"event": "ideation_added", "t": 1797122579.1117501, "plan_id": "one-scene-trace"}
+{"event": "ideation_scored", "t": 1797122608.7896168, "selected": "one-scene-trace"}

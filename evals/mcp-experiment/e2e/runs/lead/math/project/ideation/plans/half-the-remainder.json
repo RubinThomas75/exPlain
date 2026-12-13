@@ -1,0 +1,21 @@
+{
+  "id": "half-the-remainder",
+  "title": "Half of what is left",
+  "angle": "Leftover twin",
+  "key_ideas": [
+    "A bar of length 1 is cut by always taking half of whatever is still unshaded, giving the pieces 1/2, 1/4, 1/8, and so on.",
+    "Right after each cut, the piece just taken and the leftover are the same length, and the shaded length plus the leftover is the whole bar.",
+    "The next piece takes half of that leftover, so the missing length is 1/2, then 1/4, then 1/8, and after n pieces it is 1/2^n.",
+    "The running totals are 1/2, 3/4, 7/8, 15/16, and in general 1 - 1/2^n. After ten pieces the total is 1023/1024 and the leftover is 1/1024.",
+    "Every finite total is still less than 1. The leftover halves at every step, so it becomes smaller than any chosen positive length and does not level off at a fixed gap. The infinite sum is these running totals approaching 1, because the leftover approaches nothing."
+  ],
+  "order": "Open on the whole bar. Make the first cut and pause where shaded 1/2 and leftover 1/2 are twins that fill the bar. Repeat the cut on only the white, each time rewriting the shaded length as 1 minus the leftover. Once that pattern is visible, jump to the tenth cut so 1/1024 is still a real gap, then show further halving driving that gap below any length the viewer names. Close on the sum: the partial totals approach 1 because the leftover shrinks to nothing, while every finite total stays short of 1.",
+  "leave_out": [
+    "The closed form (1/2)/(1-1/2) = 1, and the geometric sum that starts at 1 and equals 2. This plan uses the leftover identity, and the series that starts at 1 is a different total.",
+    "The doubling check, where twice the total so far equals 1 plus that total with its last term removed. That is a second derivation, and this plan already shows the shaded length as 1 minus the leftover.",
+    "Zeno's trip, and whether a continuum can be divided into infinitely many parts. The lengths add to 1, which leaves that separate question untouched.",
+    "A physical cake. A real knife removes some width, so it only sketches the cuts. The picture also fails if a finite stage is drawn as already full, or if the finished sum is drawn with a gap that stays some fixed positive length.",
+    "The names series, convergence, and limit. The mechanism is the cuts, the running total, and the leftover."
+  ],
+  "central_visual": "One horizontal bar of length 1. Each step colors the left half of the remaining white. Just after the color lands, the new piece and the white leftover sit side by side at equal length, and a tag reads shaded = 1 \u2212 leftover. The next step colors only half of the white, so the leftover shrinks by half while the colored region grows by exactly that amount. The bar is never drawn full at a finite step, and the white end never freezes at a fixed width. Watching the white halve shows why the running total gets arbitrarily close to 1 and still stays short of 1 after every finite cut."
+}

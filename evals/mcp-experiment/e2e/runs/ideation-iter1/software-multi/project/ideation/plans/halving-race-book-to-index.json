@@ -1,0 +1,20 @@
+{
+  "id": "halving-race-book-to-index",
+  "title": "20 Checks vs. a Million: Directory Instinct to the Halving Loop",
+  "angle": "Pit one-by-one scanning against midpoint halving across scaling list sizes (16 -> 1,000 -> 1,000,000 names), anchored in a sorted physical directory while flagging where computer code breaks from human book-flipping: strict midpoint indexing and direct slot access.",
+  "key_ideas": [
+    "Sorted order makes elimination safe: in an alphabetical list, one comparison rules out an entire side; unsorted lists force checking one by one.",
+    "Where the book analogy stops: humans flip pages and guess by letter, which stumbles on lopsided name clusters. Computers need numbered slots with random access and jump straight to the exact middle index.",
+    "The halving loop and clean stop: track low and high bounds, check mid, and move a bound past mid to drop the impossible half; stop on a match or when low passes high to prove the name is missing.",
+    "The scaling race: doubling the list adds just one check\u2014worst-case checks diverge from 16 vs. 5 (16 names), to 1,000 vs. 10 (1,000), to 1,000,000 vs. 20 (1,000,000)."
+  ],
+  "order": "0:00-0:18 Hook with a sorted directory: open the middle and drop half. 0:18-0:40 Bridge to code: flatten pages into numbered slots; contrast human letter-guessing with strict midpoint random access. 0:40-1:12 Step the low/mid/high loop on 16 names\u2014a hit, then a missing name where low crosses high. 1:12-1:45 Run the race across 16 -> 1,000 -> 1,000,000 names (1,000,000 vs. <=20 checks). 1:45-2:00 Recap: sorted list, check the middle, throw away the impossible half.",
+  "leave_out": [
+    "Big-O and logarithm notation (O(log n), log2)",
+    "Midpoint integer-overflow math",
+    "Recursive implementations",
+    "Sorting algorithms and upfront sort cost",
+    "Duplicate-name bounds and interpolation search"
+  ],
+  "central_visual": "A split-screen race with live check counters. Top track: a pointer scans sorted names one slot at a time. Bottom track: an open directory flattens into numbered slots with low/high brackets and a mid marker, briefly contrasting a human guessing near 'S' on a skewed list against the computer's exact midpoint jump. Each tick checks mid, dims and collapses the ruled-out half, and shifts a bracket past mid\u2014ending on a match or crossed brackets over an empty gap for a missing name. Zooming out from 16 to 1,000 to 1,000,000 ticks, the top pointer barely crawls while the bottom active band halves to a single point in <=20 ticks."
+}

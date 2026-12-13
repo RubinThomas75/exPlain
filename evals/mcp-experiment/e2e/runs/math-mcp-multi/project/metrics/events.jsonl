@@ -1,0 +1,33 @@
+{"event": "project_created", "t": 1796888232.4756742, "title": "Halves sum to one"}
+{"event": "brief_written", "t": 1796888232.5414472}
+{"event": "research_added", "t": 1796888373.2611337, "kind": "angle", "angle": "core-definition"}
+{"event": "research_added", "t": 1796888391.9107127, "kind": "angle", "angle": "mechanism-in-steps"}
+{"event": "research_added", "t": 1796888411.3418837, "kind": "angle", "angle": "fact-check"}
+{"event": "research_added", "t": 1796888422.7287695, "kind": "angle", "angle": "misconceptions"}
+{"event": "research_added", "t": 1796888478.4155657, "kind": "angle", "angle": "visual-analogies"}
+{"event": "research_added", "t": 1796888738.7569923, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1796888888.0160332, "plan_id": "equal-white-half"}
+{"event": "ideation_added", "t": 1796888896.413355, "plan_id": "named-crumb-bar"}
+{"event": "ideation_added", "t": 1796888915.4339936, "plan_id": "unused-end"}
+{"event": "ideation_scored", "t": 1796889135.1715696, "selected": "equal-white-half"}
+{"event": "storyboard_locked", "t": 1796889511.745255, "scenes": 4}
+{"event": "scene_submitted", "t": 1796890108.7774105, "scene_id": "white-rule", "version": 1, "job_id": "job-c075c77caa5c"}
+{"event": "scene_submitted", "t": 1796890158.311147, "scene_id": "first-cut", "version": 1, "job_id": "job-50294a2f5c31"}
+{"event": "scene_submitted", "t": 1796890166.9334407, "scene_id": "named-crumb", "version": 1, "job_id": "job-3cd89370c27c"}
+{"event": "scene_rendered", "t": 1796890189.1042, "scene_id": "white-rule", "version": 1, "job_id": "job-c075c77caa5c", "render_seconds": 80.253, "tts_wall_seconds": 7.026, "duration_s": 33.233}
+{"event": "scene_rendered", "t": 1796890202.0875473, "scene_id": "first-cut", "version": 1, "job_id": "job-50294a2f5c31", "render_seconds": 43.704, "tts_wall_seconds": 4.626, "duration_s": 16.233}
+{"event": "scene_rendered", "t": 1796890271.6850953, "scene_id": "named-crumb", "version": 1, "job_id": "job-3cd89370c27c", "render_seconds": 82.388, "tts_wall_seconds": 9.452, "duration_s": 30.433}
+{"event": "scene_submitted", "t": 1796890301.5287566, "scene_id": "corner-halves", "version": 1, "job_id": "job-bf2a59fce935"}
+{"event": "scene_rendered", "t": 1796890378.3580513, "scene_id": "corner-halves", "version": 1, "job_id": "job-bf2a59fce935", "render_seconds": 76.755, "tts_wall_seconds": 6.467, "duration_s": 32.033}
+{"event": "cut_assembled", "t": 1796890401.548649, "cut_id": "cut-1", "duration_s": 112.006667}
+{"event": "scene_inspected", "t": 1796890571.4534214, "scene_id": "first-cut", "version": 1, "fixes": 1}
+{"event": "scene_inspected", "t": 1796890608.5685184, "scene_id": "corner-halves", "version": 1, "fixes": 0}
+{"event": "scene_inspected", "t": 1796890610.738188, "scene_id": "white-rule", "version": 1, "fixes": 0}
+{"event": "scene_inspected", "t": 1796890612.7008488, "scene_id": "named-crumb", "version": 1, "fixes": 0}
+{"event": "review_note", "t": 1796890762.219796, "scene_id": "corner-halves", "version": 1, "note_id": 1}
+{"event": "review_note", "t": 1796890762.2879317, "scene_id": "named-crumb", "version": 1, "note_id": 2}
+{"event": "scene_replaced", "t": 1796890905.7240746, "scene_id": "named-crumb", "version": 2, "job_id": "job-e8be3cf961de"}
+{"event": "scene_replaced", "t": 1796890941.2449307, "scene_id": "corner-halves", "version": 2, "job_id": "job-29dbf01f7835"}
+{"event": "scene_rendered", "t": 1796890979.3603745, "scene_id": "named-crumb", "version": 2, "job_id": "job-e8be3cf961de", "render_seconds": 73.562, "tts_wall_seconds": 0.001, "duration_s": 30.433}
+{"event": "scene_rendered", "t": 1796891017.2825632, "scene_id": "corner-halves", "version": 2, "job_id": "job-29dbf01f7835", "render_seconds": 75.964, "tts_wall_seconds": 0.001, "duration_s": 32.033}
+{"event": "cut_assembled", "t": 1796891042.4321177, "cut_id": "cut-2", "duration_s": 112.006667}

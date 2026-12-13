@@ -1,0 +1,19 @@
+{
+  "id": "unit-square-halving",
+  "title": "Halving the Leftover in a Unit Square",
+  "angle": "Represent 1 as a 1x1 square. Alternating vertical and horizontal cuts split the remaining blank space into a shaded tile and an identical blank twin, proving at a glance that each partial sum equals 1 minus the newest tile.",
+  "key_ideas": [
+    "A 1x1 unit square fixes the total area at 1, so non-overlapping shaded tiles can never exceed 1.",
+    "Alternating vertical and horizontal cuts halve the blank space into a tile (1/2, 1/4, 1/8, 1/16) and an identical blank twin.",
+    "Matching tile and twin makes each partial sum visibly 1 - 1/2^n: 1/2 -> 3/4 -> 7/8 -> 15/16.",
+    "No finite cut reaches 1, yet the blank corner shrinks below any positive speck (1/2^10 = 1/1024; 1/2^20 = 1/1,048,576 < 1/1,000,000), so the partial sums approach 1."
+  ],
+  "order": "0:00-0:20 Pose the puzzle and introduce the empty 1x1 square as 1. 0:20-0:55 Alternate vertical and horizontal cuts for 1/2, 1/4, 1/8, 1/16, linking partial sums (1/2, 3/4, 7/8, 15/16) to the equal blank twin. 0:55-1:35 Zoom into the bottom-right corner at step 10 (1/1024) and step 20 (1/1,048,576), emphasizing finite steps never hit 1 while the leftover shrinks past any speck. 1:35-2:00 Pull back: no gap survives, so the sum equals 1.",
+  "leave_out": [
+    "Sigma notation, epsilon-delta limits, and general formula a/(1-r)",
+    "Algebraic shortcut S = 1/2 + S/2 (assumes convergence before showing the gap vanish)",
+    "Other ratios (1/3 + 1/9 + ...) and divergent-series detours",
+    "Zeno's paradox and binary 0.111... detours"
+  ],
+  "central_visual": "One 1x1 square bisected by alternating vertical and horizontal cuts, synced to partial sums (1/2 -> 3/4 -> 7/8 -> 15/16) with a zoom into the vanishing blank corner."
+}

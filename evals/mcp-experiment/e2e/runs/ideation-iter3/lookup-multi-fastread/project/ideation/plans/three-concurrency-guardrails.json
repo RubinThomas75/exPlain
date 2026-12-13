@@ -1,0 +1,17 @@
+{
+  "id": "three-concurrency-guardrails",
+  "title": "Three Multi-Agent Failures exPlain Stops on Disk",
+  "angle": "Show exPlain's 21-tool MCP server as three disk-backed guardrails stopping parallel AI agents from breaking a video: script drift, Chrome stampedes, and buggy scenes reaching export.",
+  "key_ideas": [
+    "Drift -> Gated intake: create_project -> write_brief -> add_research -> >=2 add_ideation_plan -> score_ideation (faithfulness>=3) -> lock_storyboard (checks brief, summary, >=2 plans, selected plan, check_storyboard; writes storyboard.json, storyboard.lock.json, assets/plan.json). Pre-lock scene/update/inspect/cut fail; post-lock freezes ideation, blocks re-lock, limits update_storyboard to existing scene IDs, and syncs metadata via file_lock(path / '.lock').",
+    "Chrome stampede -> Bounded slots: submit_scene spawns detached job_runner.py tracking running -> done | error in jobs/<job>.json and meta.json (get_job_status). render_slot() caps concurrency at EXPLAIN_RENDER_SLOTS (default 2) via non-blocking fcntl.flock on slot-{0..count-1} (0.25s poll) around ensure_narration, Chrome export_video.py, and ffmpeg.",
+    "Unchecked bugs -> Review loop: read-only Reviewer calls inspect_scene (360p preview, contact sheet, frames) and logs {scene_id, version, problem, change, criterion} to reviews/notes.jsonl via add_review_note. Role governance (no server verdict gate) drives Scene-Builder replace_scene (v001 -> v002) before Director assemble_cut enforces meta.status=='done'."
+  ],
+  "order": "0-15s Hook: parallel agents collide on three failures. 15-50s Guardrail 1: MCP gates, faithfulness>=3, lock_storyboard freeze, .lock mutex. 50-85s Guardrail 2: detached job_runner.py on two flock slots (0.25s poll) for narration, Chrome, ffmpeg. 85-110s Guardrail 3: inspect_scene -> notes.jsonl -> replace_scene (v001 -> v002) -> assemble_cut done-check. 110-120s Payoff: concatenated final cut.",
+  "leave_out": [
+    "Full 21-tool catalog and stdio vs --http transport setup",
+    "Internal ffmpeg flags, ensure_narration TTS, and Chrome DOM code",
+    "Prompt prose in pipeline/roles/*.md beyond the three-role handoff"
+  ],
+  "central_visual": "A disk-backed state machine where three red failure alarms snap green as artifacts lock in: storyboard.lock.json + .lock, two fcntl.flock slot files pacing job_runner.py, and reviews/notes.jsonl routing v001 to v002 before assemble_cut."
+}

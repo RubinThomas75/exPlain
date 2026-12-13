@@ -1,0 +1,21 @@
+{
+  "id": "shrinking-window-loop",
+  "title": "Two Bookmarks and a Shrinking Window",
+  "angle": "Loop-first mechanics: build directly on the viewer's ability to trace a simple loop by showing how two moving boundary bookmarks shrink the live candidate range to a match\u2014or cleanly collapse to empty when a name is missing.",
+  "key_ideas": [
+    "Keep two boundary bookmarks, low and high, around all names that could still match; check the middle slot, mid = floor((low + high) / 2).",
+    "Because the list is sorted, one alphabetical comparison rules out either mid and everything after it (high = mid - 1) or mid and everything before it (low = mid + 1).",
+    "Throwing away half is logical, not physical: the list is never deleted or copied\u2014only low and high move\u2014and jumping straight to mid requires direct index access.",
+    "Excluding mid itself shrinks the window every iteration, so a missing name cleanly terminates when low crosses past high (zero candidates left).",
+    "Halving scales dramatically: doubling the list adds at most 1 extra loop pass, so 1,000,000 names take at most 20 checks instead of up to 1,000,000."
+  ],
+  "order": "1. Hook (0:00\u20130:15): Pose finding one name in a sorted list without checking every slot, contrasting a 1,000,000-step scan with 20 checks. 2. Live loop trace on a hit (0:15\u20130:55): Run a 4-line plain-English loop with low, high, and mid on 15 sorted names (0..14), showing each comparison dim half the strip and snap one bookmark to mid - 1 or mid + 1 (flagging that the data stays intact in place, and direct indexing makes jumping to mid instant). 3. Missing-name termination (0:55\u20131:25): Re-run the same loop for an absent name so the viewer watches the window shrink to 1 slot, then collapse as low > high. 4. Scale payoff & takeaway (1:25\u20132:00): Show doubling adds just 1 pass (15 -> 4, 1,000 -> 10, 1,000,000 -> 20) and restate the middle-compare-and-discard rule.",
+  "leave_out": [
+    "Big-O and formal logarithm notation (O(log n))",
+    "Recursive binary search implementations",
+    "Integer overflow workarounds like low + floor((high - low) / 2)",
+    "Duplicate-name boundary variants (first/last occurrence)",
+    "Sorting algorithms and their runtime analysis"
+  ],
+  "central_visual": "A horizontal row of 15 numbered name cards (0\u201314) with two bright sliding bracket pointers (low and high) and a highlighted mid card. On every loop pass, a comparison badge (<, =, >) flashes above mid, the eliminated half plus mid dims into pale ghost cards (visibly proving the array is untouched, never copied or deleted), and one bracket snaps inward to mid - 1 or mid + 1 while a check counter increments. On the missing-name pass, the brackets cross over each other with zero bright cards remaining, then the row zooms out into a 1,000,000-slot bar that halves 20 times to a single pixel."
+}

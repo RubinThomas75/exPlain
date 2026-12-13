@@ -1,0 +1,25 @@
+{
+  "id": "unused-end",
+  "title": "Half of the unused end",
+  "angle": "One bar, then a named crumb",
+  "key_ideas": [
+    "A bar of length 1 is the target, not a term. Before any piece is taken, the unused end is the whole bar.",
+    "Each cut splits only that unused end into two equal lengths. One length is kept and the other stays unused, so the piece just taken and the piece still missing are the same fraction.",
+    "The kept length runs 1/2, 3/4, 7/8, 15/16. After n cuts it is 1 \u2212 1/2^n, and the unused end is 1/2^n. The next piece is half of that unused end; adding it leaves the other half, so the same identity holds one step later.",
+    "Every kept piece was cut from inside the original bar, so the running total cannot pass 1. A positive unused end remains after every finite cut, so no running total equals 1.",
+    "The unused end is the exact gap 1/2^n, not a scrap the pen loses. Name any positive fraction first. The denominators 2, 4, 8, 16, and so on eventually pass its denominator. For 1/1000, ten cuts leave 1/1024, which is smaller, and every later unused end is smaller still. Seven cuts leave 1/128, under a hundredth, and that stage has not yet met a crumb as small as 1/1000.",
+    "The running total is exactly 1 minus that unused end, so the totals come within the named fraction of 1 and stay at least that close, always from below. That approach is what it means for the unending sum to be 1. The sum is exactly 1. A point placed anywhere short of 1 is passed once the unused end is shorter than the distance from that point to the end. The endpoint is the target, and the uncovered length is the unused end, which has been driven under the crumb.",
+    "The pieces shrink toward nothing while the running totals grow toward 1. Taking exactly half of what remains is what drives the unused end down. A bar that only looks fuller does not show which number the totals are approaching."
+  ],
+  "order": "Open on the empty bar of length 1. Make three cuts, each time matching the new kept piece to the unused end and reading the total as 1 minus that end. One further cut, to 15/16 with 1/16 still unused, shows that the rule is the cut. Carry that same halving step to every finite stage. Then place a crumb of 1/1000 just short of the end and continue until the unused end is 1/1024, past the crumb and still short of 1. Close on the general comparison: any smaller crumb is met the same way, the totals approach 1 from below, and that approach is the sum.",
+  "leave_out": [
+    "The closed form a/(1\u2212r), the general finite geometric sum, doubling-and-subtracting, and a formal induction. Each can certify the same finite identity. This film has one reason, the cut, and the one-step halving check that the identity continues.",
+    "The words series, limit, and converge. The meaning is said in fractions: within any positive fraction named in advance, and at least that close from then on.",
+    "The harmonic series, Grandi's series, other ratios, and the series that starts at 1 and approaches 2. The notes disagree on the harmonic blocks and on the cutoff wording. Here the first kept piece is 1/2, and the rule is that each new term is exactly half of what remains.",
+    "Zeno's race, the times at constant speed, and whether a length can be split into infinitely many parts. The bar answers what the lengths add up to.",
+    "A detour through 0.999\u2026. The fraction picture carries the correction that a total which stays under 1 at every finite step can still have sum 1.",
+    "The Eye of Horus drawing and its history. Six labeled pieces and a blank corner are a different figure, and the historical claim is separate from the sum.",
+    "A last mark on 1, and a tail drawn with length 0. No finite total lands on 1. After n cuts the tail is the unused end of length 1/2^n, which is positive."
+  ],
+  "central_visual": "One horizontal bar of length 1 stays in frame, with a tick at the right-hand end labeled 1. The unused end is a single open segment on the right. Each change is a cut through the middle of that open segment: the left half fills and joins the kept length, the right half stays open, and both halves receive the same fraction. The boundary between them is the running total. It steps from 1/2 to 3/4 to 7/8 to 15/16, moving only rightward and remaining short of the end. Two labels, just taken and still missing, update together. That match is why the total is the whole bar minus the last fraction added. A later beat places a crumb tick at 999/1000. The boundary is still left of that tick while the missing label reads 1/128. When the missing label becomes 1/1024, the boundary passes the crumb and remains left of 1. The open end is never erased and never replaced by a final piece of length 0. The cut shows the finite identity. Comparing the written leftover with the crumb is the step the ink does not perform: a gap thinner than the pen, or a bar that merely looks full, does not say which number the totals are approaching, and a figure that stops when the end is hard to see has not yet answered a crumb as small as 1/1000."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rival-ceilings-boundary-test",
+  "title": "Why Every Rival Below 1 Fails",
+  "angle": "Open with the skeptic's twin doubts\u2014infinitely many fractions should overflow 1, yet every finite sum stays under 1 so it should stall shy\u2014and run a 1D rival-ceiling test on [0, 1] that leaves 1 as the only surviving answer.",
+  "key_ideas": [
+    "Each new term takes half the remaining gap to 1 (leftovers 1/2, 1/4, 1/8, ...), keeping every finite partial sum strictly below 1 and ruling out overflow.",
+    "Every rival ceiling below 1 falls in finitely many steps: 4 steps hit 15/16 (> 9/10), 7 hit 127/128 (> 99/100), and 10 hit 1023/1024 (> 999/1000).",
+    "Repeated halving shrinks the leftover 1/2^n below any nonzero gap, so no number shy of 1 can trap the sum.",
+    "Equals 1 does not mean a final tick on a clock lands on 1; it means 1 is the exact limit every partial sum approaches without crossing."
+  ],
+  "order": "0-18s: Frame the skeptic's paradox on [0, 1]\u2014overflow past 1 or stall shy of 1? 18-45s: Add 1/2, 1/4, 1/8 while tracking the halving leftover (1/2, 1/4, 1/8) to show why finite sums never cross 1. 45-85s: Plant rival flags at 9/10, 99/100, and 999/1000, zooming near 1 as 4 steps (15/16), 7 steps (127/128), and 10 steps (1023/1024) vault past each. 85-105s: Show why any gap below 1 is beaten by halving in finitely many steps while 1 holds. 105-120s: Distinguish finite sums (< 1) from the exact limit (= 1), flag where equal-time-step analogies stop, and land the takeaway.",
+  "leave_out": [
+    "Sigma notation, epsilon-N definitions, and the formula a/(1-r)",
+    "Divergent-series detours like the harmonic series",
+    "Algebra trick S = 1/2 + (1/2)S that assumes the sum exists",
+    "Zeno's tortoise story or 2D area-folding visuals"
+  ],
+  "central_visual": "A single horizontal 1D track on [0, 1] with a solid boundary wall at 1 and live readouts for the partial sum and glowing leftover gap. Each fraction visibly halves that gap without touching the wall. When rival flags are planted at 9/10, 99/100, and 999/1000, the camera zooms into the right edge as finite jumps (15/16, 127/128, 1023/1024) knock down every rival flag while the wall at 1 stays untouched."
+}

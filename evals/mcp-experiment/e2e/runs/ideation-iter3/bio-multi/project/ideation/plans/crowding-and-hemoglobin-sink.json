@@ -1,0 +1,19 @@
+{
+  "id": "crowding-and-hemoglobin-sink",
+  "title": "Why Oxygen Crosses Into Blood Without a Pump",
+  "angle": "Teach oxygen uptake as cause-and-effect physics: crowding drives O2 from an alveolus across a ~0.5 \u00b5m wall into watery plasma, which would stall immediately if hemoglobin didn't act as a reversible molecular sink keeping plasma empty.",
+  "key_ideas": [
+    "Inhaled air packs tiny alveoli pressed against capillaries across a ~0.5 \u00b5m barrier.",
+    "No pump pulls O2; passive random drift moves molecules from crowded air into watery blood plasma.",
+    "O2 barely dissolves in water (~2% of blood O2), so plasma alone saturates fast and stalls crossing.",
+    "Inside red blood cells, iron-centered hemoglobin binds 4 O2 per molecule (~98% of blood O2), sweeping free O2 out of plasma to maintain the gradient while staying reversible for tissue delivery."
+  ],
+  "order": "0-20s: Follow inhaled air into an alveolus touching a capillary. 20-45s: Show passive crowding across the ~0.5 \u00b5m wall into plasma. 45-70s: Expose the stall\u2014watery plasma fills quickly and crossing stops. 70-105s: Introduce red blood cells and 4-seat hemoglobin (~98% vs ~2%) draining plasma to restore flow. 105-120s: Note reversible release in tissues and recap the full path.",
+  "leave_out": [
+    "Partial-pressure units (mmHg, PO2) and diffusion equations",
+    "CO2 transport and exhalation",
+    "Dissociation curves, cooperativity, and Bohr shifts",
+    "Diaphragm mechanics and bronchial tree anatomy"
+  ],
+  "central_visual": "A cutaway of one alveolus and a single-file capillary across a ~0.5 \u00b5m wall: first with plasma alone, where free O2 dots quickly back up and halt crossing; then with red blood cells whose 4-slot iron hemoglobin docks sweep up ~98% of O2, keeping plasma sparse and diffusion flowing."
+}

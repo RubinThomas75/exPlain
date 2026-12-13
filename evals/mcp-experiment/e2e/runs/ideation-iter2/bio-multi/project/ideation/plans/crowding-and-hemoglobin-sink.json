@@ -1,0 +1,20 @@
+{
+  "id": "crowding-and-hemoglobin-sink",
+  "title": "Crowding and the Hemoglobin Sink",
+  "angle": "Oxygen uptake is a crowding problem solved by a reversible molecular sink. Bouncing O2 drifts passively from crowded alveolar air across a thin moist wall into plasma\u2014no pores, pumps, or suction. Watery plasma barely dissolves O2 and stalls fast; hemoglobin binds up to 4 O2 each to keep plasma uncrowded and flow going.",
+  "key_ideas": [
+    "Passive diffusion: inhaled air fills tiny alveoli, where randomly bouncing O2 crosses a thin, moist, hole-free wall into plasma\u2014no pores, pumps, or suction.",
+    "Plasma bottleneck: O2 barely dissolves in watery plasma, so plasma alone hits equilibrium almost immediately and net entry stalls.",
+    "Hemoglobin sink: inside red blood cells, each hemoglobin binds up to 4 O2, clearing free plasma so the crowding gap stays open and O2 streams in.",
+    "Where the sink stops: binding is reversible, not a permanent drain\u2014hemoglobin holds O2 loosely enough to release it in oxygen-hungry tissues."
+  ],
+  "order": "0-20s: Follow a breath into one alveolus hugging a capillary\u2014crowded, jittering O2 above a thin, moist, hole-free wall. 20-45s: Show passive diffusion into plasma alone until low water solubility stalls net flow as bounce-back matches entry. 45-95s: Slide a translucent red blood cell past with 4-slot hemoglobin; binding O2 clears free plasma, restoring steady inflow. 95-120s: Loaded cell rolls away along the same capillary; flag reversibility (carrier, not permanent trap) and recap the path.",
+  "leave_out": [
+    "Partial pressure math, mmHg values, and Fick's law",
+    "Dissociation curves, cooperativity, and Bohr effect",
+    "Histology layers, pneumocytes, and surfactant chemistry",
+    "CO2 transport, bicarbonate, and circulation detours",
+    "Heme iron states and airway branching anatomy"
+  ],
+  "central_visual": "One continuous cross-section of a single alveolus touching a capillary for all 120s: crowded golden O2 dots jitter in air above a seamless thin moist wall and blue plasma below. Plasma alone quickly stalls with just a few dissolved dots bouncing back; then a translucent red blood cell glides past with 4-pocket hemoglobin icons that scoop up diffusing O2, keeping the plasma visibly clear so O2 streams steadily across."
+}

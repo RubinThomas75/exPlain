@@ -1,0 +1,7 @@
+{"event": "project_created", "t": 1797121261.9142027, "title": "Why 1/2 + 1/4 + 1/8 + ... = 1"}
+{"event": "brief_written", "t": 1797121261.9828598}
+{"event": "ideation_added", "t": 1797121363.42135, "plan_id": "unit-square-halving"}
+{"event": "ideation_added", "t": 1797121372.5480733, "plan_id": "rival-ceilings-knockdown"}
+{"event": "research_added", "t": 1797121375.721664, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1797121381.8695362, "plan_id": "doubling-tail-cancellation"}
+{"event": "ideation_scored", "t": 1797121449.4013662, "selected": "rival-ceilings-knockdown"}

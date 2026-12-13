@@ -1,0 +1,7 @@
+{
+  "question": "Explain how exPlain turns a plain prompt into a rendered explainer video under the hood, covering the MCP state machine, storyboard lock, render queue, and review loop. Audience: a curious software developer who has not read this repository. About two minutes. The viewer should walk away knowing the gated stage progression, how the storyboard lock and render slots enforce safe concurrency, and how the review loop revises scenes before final export.",
+  "audience": "A curious software developer who has not read this repository.",
+  "target_length_s": 120.0,
+  "takeaway": "exPlain moves a project through gated MCP stages on disk, locks the storyboard before parallel bounded-slot scene rendering, and runs a structured review-note loop until scenes pass.",
+  "research_source": "online"
+}

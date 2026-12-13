@@ -1,0 +1,7 @@
+{"event": "project_created", "t": 1797116680.4092674, "title": "Infinite geometric series 1/2 + 1/4 + 1/8 + ... = 1"}
+{"event": "brief_written", "t": 1797116680.477689}
+{"event": "research_added", "t": 1797116753.833774, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1797116848.0366063, "plan_id": "binary-odometer-shortfall-ledger"}
+{"event": "ideation_added", "t": 1797116879.049369, "plan_id": "target-elimination-track"}
+{"event": "ideation_added", "t": 1797116882.3452709, "plan_id": "unit-square-halving-pack"}
+{"event": "ideation_scored", "t": 1797117001.6636777, "selected": "target-elimination-track"}

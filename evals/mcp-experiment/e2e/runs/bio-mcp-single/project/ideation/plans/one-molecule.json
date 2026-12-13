@@ -1,0 +1,19 @@
+{
+  "id": "one-molecule",
+  "title": "Follow one oxygen",
+  "angle": "one path",
+  "key_ideas": [
+    "Inhaled air arrives in one alveolus",
+    "That oxygen crosses a thin continuous wall because the blood side has less of it",
+    "It enters the blood, goes into a red cell, and binds one of four heme sites",
+    "The same path, said once at the end"
+  ],
+  "order": "The viewer meets the route in the order a molecule meets it: air, sac, wall, blood, hemoglobin. The reason for the crossing is one sentence at the wall, not a separate comparison lesson. The recap walks the same route backward in words while the picture holds the finished path.",
+  "leave_out": [
+    "The airway tree above the alveolus, because the path the viewer must keep starts at inhaled air already in the lung.",
+    "Carbon dioxide chemistry, because it is a second gas on its own gradient and it does not pull oxygen across.",
+    "The dissociation curve and cooperativity, because four sites filling is the binding fact this length can show without a graph.",
+    "A counted before-and-after of many molecules, because this plan teaches the route by one traveler rather than by a census."
+  ],
+  "central_visual": "One blue oxygen marker travels from a small cloud of inhaled air into a single alveolus, then across a white bilayer into the red cell on the far side, and settles onto one of four gold sites. The marker's position is the lesson: each change of place is the next step of the path. Other markers wander and miss so this one does not look chosen or sucked. The wall never opens a hole."
+}

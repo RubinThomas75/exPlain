@@ -1,0 +1,327 @@
+{
+  "domain": "math",
+  "title": "The white half left behind",
+  "seed": 16,
+  "palette": "manim",
+  "concept": {
+    "claim": "Each new term is half of what remains, so after n cuts the shaded area is 1 - 1/2^n and the white leftover is 1/2^n. The running totals stay below 1, never pass 1, and come within any named positive fraction of 1, which is why one half plus one quarter plus one eighth, and so on, adds up to one."
+  },
+  "prereqs": [
+    {
+      "id": "unit-fractions",
+      "text": "Add fractions whose denominators are powers of two, and compare unit fractions by their denominators: 1/2 + 1/4 = 3/4, and 1/1024 is smaller than 1/1000.",
+      "treatment": "assumed"
+    },
+    {
+      "id": "halve-rectangle",
+      "text": "A cut through the middle, parallel to one side of a rectangle, splits its area into two equal parts.",
+      "treatment": "taught"
+    },
+    {
+      "id": "whole-is-target",
+      "text": "The square of area 1 is the whole being aimed at. It is not one of the terms being added.",
+      "treatment": "taught"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "forever-short",
+      "counter": "A positive white rectangle remains after every finite cut, so no finite total equals 1. The unending sum is still exactly 1, because the running totals come within any named positive fraction of 1 and stay at least that close."
+    },
+    {
+      "id": "below-is-enough",
+      "counter": "Running totals that merely stay below 1 could be heading for 3/4. The exact leftover 1/2^n is what pins the target at 1."
+    },
+    {
+      "id": "pieces-from-outside",
+      "counter": "The shaded pieces are cut from the original square of area 1. They do not add area from outside, so the running total cannot pass 1."
+    }
+  ],
+  "checks": {
+    "kind": "series",
+    "index": "k",
+    "term": "2**(-k)",
+    "partial_sums": [
+      "1/2",
+      "3/4",
+      "7/8",
+      "15/16",
+      "31/32",
+      "63/64",
+      "127/128",
+      "255/256",
+      "511/512",
+      "1023/1024"
+    ]
+  },
+  "visual_style": {
+    "camera": "locked",
+    "palette": "manim",
+    "typeface": "Computer Modern",
+    "color_bind": {
+      "target": "#FFFF00",
+      "shaded": "#58C4DD",
+      "leftover": "#FFFFFF",
+      "total": "#83C167",
+      "crumb": "#FC6255"
+    }
+  },
+  "color_bind": {
+    "target": "#FFFF00",
+    "shaded": "#58C4DD",
+    "leftover": "#FFFFFF",
+    "total": "#83C167",
+    "crumb": "#FC6255"
+  },
+  "scenes": [
+    {
+      "id": "first-cut",
+      "purpose": "Show that the square of area 1 is the target, and that one cut leaves a shaded half equal to the white leftover.",
+      "narration": "Here is one square of area one. That whole is the target, not a term. Before any cut, the leftover is the whole square. Cut parallel to one side. One half shades, and a white rectangle of area one half stays. The first term and the first leftover are equal.",
+      "duration_s": 23.0,
+      "entry_state": "Black frame with no square, no shaded region, and no leftover rectangle.",
+      "exit_state": "A square of area 1 is centered and outlined as the target. One cut parallel to a side leaves a shaded rectangle labeled 1/2 and a white leftover rectangle labeled 1/2. The shaded total reads 1/2. Both regions stay visible and fill the square.",
+      "approach": "custom",
+      "components": [
+        "equation",
+        "pinnedLabel",
+        "highlight",
+        "valueTracker"
+      ],
+      "beats": [
+        {
+          "id": "whole-square",
+          "narration": "Here is one square of area one. That whole is the target, not a term. Before any cut, the leftover is the whole square.",
+          "takeaway": "The square of area 1 is the target, and before any cut the leftover is that whole.",
+          "components": [
+            "equation",
+            "pinnedLabel",
+            "valueTracker"
+          ],
+          "latex_steps": [
+            "1"
+          ],
+          "cues": [
+            {
+              "id": "show-square",
+              "phrase": "one square"
+            }
+          ]
+        },
+        {
+          "id": "equal-halves",
+          "narration": "Cut parallel to one side. One half shades, and a white rectangle of area one half stays. The first term and the first leftover are equal.",
+          "takeaway": "The first shaded piece and the white leftover are both one half.",
+          "components": [
+            "equation",
+            "pinnedLabel",
+            "highlight",
+            "valueTracker"
+          ],
+          "latex_steps": [
+            "\\frac{1}{2}",
+            "\\frac{1}{2}+\\frac{1}{2}=1"
+          ],
+          "cues": [
+            {
+              "id": "first-cut",
+              "phrase": "One half shades"
+            }
+          ]
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "corner-halves",
+      "purpose": "Halve only the white corner three more times so the running totals 3/4, 7/8, and 15/16 sit beside equal leftovers.",
+      "narration": "Cut only that white rectangle through its middle, the other way. Shade one half and leave the other white. Both are one quarter, so the shaded total is three quarters and the leftover matches that piece. Cut the white corner through its middle twice more, alternating direction, so one corner rectangle remains. The totals read seven eighths, then fifteen sixteenths, what the pieces add to. The white reads one eighth, then one sixteenth, the same size as the newest piece, and shaded plus white still fills the square.",
+      "duration_s": 33.0,
+      "entry_state": "A square of area 1 is centered and outlined as the target. One cut parallel to a side leaves a shaded rectangle labeled 1/2 and a white leftover rectangle labeled 1/2. The shaded total reads 1/2. Both regions stay visible and fill the square.",
+      "exit_state": "The same square holds four shaded pieces labeled 1/2, 1/4, 1/8, and 1/16. The shaded total reads 15/16. The white leftover is one corner rectangle labeled 1/16. No further cut is drawn, and the shaded pieces plus the white corner fill the square.",
+      "approach": "custom",
+      "components": [
+        "equation",
+        "pinnedLabel",
+        "highlight",
+        "brace",
+        "valueTracker"
+      ],
+      "beats": [
+        {
+          "id": "quarter-cut",
+          "narration": "Cut only that white rectangle through its middle, the other way. Shade one half and leave the other white. Both are one quarter, so the shaded total is three quarters and the leftover matches that piece.",
+          "takeaway": "The second cut shades one quarter and leaves a white quarter, so the shaded total is three quarters.",
+          "components": [
+            "equation",
+            "pinnedLabel",
+            "highlight",
+            "valueTracker"
+          ],
+          "latex_steps": [
+            "\\frac{1}{4}",
+            "\\frac{1}{2}+\\frac{1}{4}=\\frac{3}{4}"
+          ],
+          "cues": [
+            {
+              "id": "second-cut",
+              "phrase": "one quarter"
+            }
+          ]
+        },
+        {
+          "id": "eighth-and-sixteenth",
+          "narration": "Cut the white corner through its middle twice more, alternating direction, so one corner rectangle remains. The totals read seven eighths, then fifteen sixteenths, what the pieces add to. The white reads one eighth, then one sixteenth, the same size as the newest piece, and shaded plus white still fills the square.",
+          "takeaway": "Two more cuts make shaded totals of seven eighths and fifteen sixteenths, each time leaving a white corner the same size as the newest piece.",
+          "components": [
+            "equation",
+            "pinnedLabel",
+            "highlight",
+            "brace",
+            "valueTracker"
+          ],
+          "latex_steps": [
+            "\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}=\\frac{7}{8}",
+            "\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}+\\frac{1}{16}=\\frac{15}{16}",
+            "\\frac{1}{16}"
+          ],
+          "cues": [
+            {
+              "id": "third-cut",
+              "phrase": "seven eighths"
+            },
+            {
+              "id": "fourth-cut",
+              "phrase": "fifteen sixteenths"
+            }
+          ]
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "white-rule",
+      "purpose": "State the halving rule past the four drawn cuts, then use the tiling and the exact leftover to pin the target at 1.",
+      "narration": "These frames show only the four cuts. Repeating this rule is what covers the next cut. If the white area is w, the next shaded piece and the new leftover are each half of w. After n cuts that leftover is one over two to the n, and the shaded area is one minus it. The pieces tile the square, so the total cannot pass one. White remains after every finite cut, so no finite total equals one. Staying under one could still mean three quarters. The exact leftover aims the totals at one.",
+      "duration_s": 35.0,
+      "entry_state": "The same square holds four shaded pieces labeled 1/2, 1/4, 1/8, and 1/16. The shaded total reads 15/16. The white leftover is one corner rectangle labeled 1/16. No further cut is drawn, and the shaded pieces plus the white corner fill the square.",
+      "exit_state": "The same square still shows four shaded pieces and a white corner rectangle labeled 1/16, with the shaded total at 15/16 and no further cut drawn. The written rule says that a white area w splits into a shaded half and a leftover half, so after n cuts the white corner is 1/2^n and the shaded area is 1 - 1/2^n. The exact leftover is what aims the totals at 1.",
+      "approach": "custom",
+      "components": [
+        "equation",
+        "pinnedLabel",
+        "stepHighlight"
+      ],
+      "beats": [
+        {
+          "id": "halving-rule",
+          "narration": "These frames show only the four cuts. Repeating this rule is what covers the next cut. If the white area is w, the next shaded piece and the new leftover are each half of w. After n cuts that leftover is one over two to the n, and the shaded area is one minus it.",
+          "takeaway": "If the white area is w, the next shaded piece and the new leftover are each half of w, so after n cuts the shaded area is 1 minus 1/2^n.",
+          "components": [
+            "equation",
+            "stepHighlight",
+            "pinnedLabel"
+          ],
+          "latex_steps": [
+            "\\frac{w}{2}",
+            "\\frac{1}{2^{n}}",
+            "1-\\frac{1}{2^{n}}"
+          ],
+          "cues": [
+            {
+              "id": "state-rule",
+              "phrase": "white area is w"
+            }
+          ]
+        },
+        {
+          "id": "pin-the-target",
+          "narration": "The pieces tile the square, so the total cannot pass one. White remains after every finite cut, so no finite total equals one. Staying under one could still mean three quarters. The exact leftover aims the totals at one.",
+          "takeaway": "The tiling keeps the total from passing 1, and the exact leftover aims it at 1 rather than at three quarters.",
+          "components": [
+            "equation",
+            "stepHighlight",
+            "pinnedLabel"
+          ],
+          "latex_steps": [
+            "1-\\frac{1}{2^{n}}<1",
+            "\\frac{1}{2^{n}}"
+          ],
+          "cues": [
+            {
+              "id": "tile-bound",
+              "phrase": "cannot pass one"
+            },
+            {
+              "id": "not-three-quarters",
+              "phrase": "three quarters"
+            }
+          ]
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "named-crumb",
+      "purpose": "Name 1/1000 before any further cut, set it beside the leftover 1/1024, and read the unending sum as that approach.",
+      "narration": "Name one thousandth before any further cut. Ten exact cuts leave one over one thousand twenty-four, smaller than that crumb, so one thousand twenty-three over one thousand twenty-four is within it and still short of one. Nine hundred ninety-nine thousandths is already passed. Later leftovers are smaller still. The totals come within any positive fraction you name and stay that close. That approach is the unending sum, exactly one, since each cut takes half of what remains.",
+      "duration_s": 29.0,
+      "entry_state": "The same square still shows four shaded pieces and a white corner rectangle labeled 1/16, with the shaded total at 15/16 and no further cut drawn. The written rule is visible: after n cuts the white corner is 1/2^n and the shaded area is 1 - 1/2^n. No crumb is named yet.",
+      "exit_state": "The same square still shows four shaded pieces and the white corner, short of full. Beside the written leftover, 1/1000 sits next to 1/1024, and the shaded area after ten cuts is 1023/1024. The unending sum is read as exactly 1.",
+      "approach": "custom",
+      "components": [
+        "equation",
+        "stepHighlight"
+      ],
+      "beats": [
+        {
+          "id": "crumb-1024",
+          "narration": "Name one thousandth before any further cut. Ten exact cuts leave one over one thousand twenty-four, smaller than that crumb, so one thousand twenty-three over one thousand twenty-four is within it and still short of one. Nine hundred ninety-nine thousandths is already passed.",
+          "takeaway": "Ten cuts leave 1/1024, which is smaller than 1/1000, so 1023/1024 is within that crumb of 1 and already past 999/1000.",
+          "components": [
+            "equation",
+            "stepHighlight"
+          ],
+          "latex_steps": [
+            "\\frac{1}{1000}",
+            "\\frac{1}{1024}",
+            "\\frac{1023}{1024}",
+            "\\frac{999}{1000}"
+          ],
+          "cues": [
+            {
+              "id": "name-crumb",
+              "phrase": "one thousandth"
+            },
+            {
+              "id": "ten-cuts",
+              "phrase": "Ten exact cuts"
+            }
+          ]
+        },
+        {
+          "id": "approach-to-one",
+          "narration": "Later leftovers are smaller still. The totals come within any positive fraction you name and stay that close. That approach is the unending sum, exactly one, since each cut takes half of what remains.",
+          "takeaway": "Coming within any named positive fraction of 1, and staying that close, is what the unending sum means, and that sum is 1.",
+          "components": [
+            "equation",
+            "stepHighlight"
+          ],
+          "latex_steps": [
+            "1"
+          ],
+          "cues": [
+            {
+              "id": "sum-is-one",
+              "phrase": "exactly one"
+            }
+          ]
+        }
+      ],
+      "assets": []
+    }
+  ],
+  "selected_plan": "equal-white-half",
+  "voice": "af_heart",
+  "tts": "auto"
+}

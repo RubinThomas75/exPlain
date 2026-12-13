@@ -1,0 +1,18 @@
+{
+  "id": "four-checkpoint-prompt-journey",
+  "title": "One Prompt, Four Checkpoints: Inside exPlain",
+  "angle": "Follow one prompt left-to-right across four disk-backed checkpoints inside exPlain's 21-tool MCP server (pipeline/mcp_server.py, stdio or --http).",
+  "key_ideas": [
+    "CP1 Intake (pipeline/service.py): create_project -> write_brief -> add_research -> add_ideation_plan (>=2) -> score_ideation (faithfulness>=3) gate progression.",
+    "CP2 Lock & .lock: lock_storyboard checks brief, summary, >=2 plans, selected plan, and check_storyboard; writes storyboard.json, storyboard.lock.json, assets/plan.json. Pre-lock scene/update/inspect/cut fail; post-lock freezes ideation, blocks re-lock, limits update_storyboard to existing scene IDs. Metadata writes sync via file_lock(path / '.lock').",
+    "CP3 Render Queue (pipeline/render.py, job_runner.py): submit_scene (v001)/replace_scene (vNNN) spawn detached job_runner.py (jobs/<job>.json, meta.json: running->done|error, get_job_status). render_slot() caps EXPLAIN_RENDER_SLOTS (default 2) via non-blocking fcntl.flock on slot-{0..count-1} (0.25s poll) around ensure_narration, Chrome export_video.py, and ffmpeg (360p preview, contact sheet, frames, concat).",
+    "CP4 Review & Cut (pipeline/review.py, roles/*.md): Read-only Reviewer runs inspect_scene and logs {scene_id, version, problem, change, criterion} to reviews/notes.jsonl (add_review_note); Scene-Builder runs replace_scene (v001->v002); Director runs assemble_cut. review.py has no hard verdict gate\u2014governance drives revisions while assemble_cut enforces meta.status=='done' for all scenes."
+  ],
+  "order": "0:00-0:10 Hook: prompt enters 21-tool server. 0:10-0:32 CP1 intake. 0:32-0:58 CP2 lock bulkhead & .lock. 0:58-1:30 CP3 detached workers & flock slots. 1:30-1:54 CP4 review -> assemble_cut. 1:54-2:00 Takeaway.",
+  "leave_out": [
+    "All 21 MCP tool schemas.",
+    "Low-level ffmpeg flags, Chrome internals, TTS tuning.",
+    "Full role prompt text in pipeline/roles/*.md."
+  ],
+  "central_visual": "A horizontal four-checkpoint track over a live project folder: a prompt token clears intake gates, crosses a steel lock_storyboard bulkhead with a .lock mutex bouncing invalid calls, queues into two flock slots, and cycles Reviewer -> Scene-Builder (v001->v002) into Director's assemble_cut exit."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rival-ceilings-boundary-test",
+  "title": "Eliminating Every Rival Answer on [0, 1]",
+  "angle": "Skeptic's boundary test on [0, 1]: confront both doubts\u2014that infinitely many pieces overflow 1, or that staying below 1 means stopping shy\u2014by planting rival ceilings until 1 is the only exact limit left.",
+  "key_ideas": [
+    "The skeptic's fork: infinitely many positive terms sound like they should pass 1, yet every partial sum (1/2, 3/4, 7/8, ...) stays strictly under 1, suggesting a cap just below 1.",
+    "Halving the gap blocks overflow: each term adds half of what remains to 1, leaving gap 1/2^n after n steps, so no finite partial sum can ever cross or touch 1.",
+    "Every rival ceiling below 1 falls: 7 steps hit 127/128 (> 99/100), 10 steps hit 1023/1024 (> 999/1000), and halving eventually shrinks 1/2^n below any positive gap left under 1.",
+    "1 is forced as the exact limit: no finite partial sum equals 1 (and this is not a clock-tick physical walk), yet every value < 1 is passed while 1 is uncrossed, so the sums approach 1 as the leftover vanishes."
+  ],
+  "order": "0-20s: Pose the skeptic's two doubts on a [0, 1] ruler (overflow vs stopping shy). 20-45s: Lay down 1/2, 1/4, 1/8 as half-the-gap jumps, establishing sum 1 - 1/2^n and leftover 1/2^n so the wall at 1 is never crossed (eliminating > 1). 45-85s: Zoom near 1 for the rival-ceiling challenge\u2014plant 99/100 and cross it at step 7 (127/128), plant 999/1000 and cross it at step 10 (1023/1024), then show halving beats any positive gap below 1 (eliminating < 1). 85-110s: Clarify finite partial sums (< 1) vs the exact limit (= 1) and flag why equal-time physical ticks are the wrong model. 110-120s: Zoom out to [0, 1] as the leftover fades to zero and state the takeaway.",
+  "leave_out": [
+    "Formal epsilon-N, sigma notation, or a/(1-r) formulas.",
+    "The S = 1/2 + S/2 algebra trick (assumes convergence first).",
+    "Divergent-series detours (like the harmonic series) or Zeno time puzzles.",
+    "2D area-square visuals\u2014stay strictly on the 1D [0, 1] ruler."
+  ],
+  "central_visual": "One 1D ruler on [0, 1] with a fixed red wall at 1, a growing bar at 1 - 1/2^n, a labeled leftover bracket of width 1/2^n, and a magnifying zoom near 1 where skeptic-planted ceiling flags (99/100, 999/1000, and an arbitrary flag c < 1) are crossed and tipped over by finite halving jumps while the wall at 1 never yields."
+}

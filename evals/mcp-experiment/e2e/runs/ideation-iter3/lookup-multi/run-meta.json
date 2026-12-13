@@ -1,0 +1,8 @@
+{
+  "cell": "lookup-multi",
+  "project_id": "iter3-lookup-m",
+  "arm": "Arm M v3 (3x parallel inherit repo readers -> 4x parallel inherit grounded gen -> 1x composer-2.5-fast ZeroTool Judge)",
+  "gen_model": "inherit",
+  "judge_model": "composer-2.5-fast",
+  "sessions": 8
+}

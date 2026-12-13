@@ -1,0 +1,141 @@
+{
+  "domain": "biology",
+  "palette": "manim",
+  "style": "schematic",
+  "seed": 10440,
+  "voice": "af_heart",
+  "title": "Into the red cell",
+  "concept": {
+    "claim": "Oxygen in inhaled air reaches an alveolus, diffuses across the thin respiratory membrane down its partial-pressure gradient into capillary blood, and most of it binds hemoglobin inside the red blood cell."
+  },
+  "license": {
+    "message": "Schematic and magnified, not to scale. One dot stands in for net drift. Hemoglobin's shape is not literal.",
+    "severity": "note"
+  },
+  "artistic_license": "The followed molecule's route is a smooth stand-in for net diffusion, not a measured trajectory. The respiratory membrane is one bilayer glyph, not a resolved type I cell, basement membrane, and endothelium. Four gold dots stand in for heme iron. The red cell is a biconcave outline with no cytoskeleton.",
+  "unknowns": [
+    "OpenStax 22.5 says about 1.5 percent of transported oxygen is dissolved; Pittman chapter 4 says about 2 percent dissolved and about 98 percent bound. The narration says about 98 percent and that only a small amount stays dissolved.",
+    "Barrier thickness is about 0.5 micrometers in OpenStax 22.1 and Pittman, and about 0.3 to 0.5 micrometers in StatPearls. Type I cells are separately described as about 25 nanometers thick. Speech says about half a micrometer for the stack."
+  ],
+  "principles": [
+    "no-pump",
+    "diffusion-down-gradient",
+    "no-agency",
+    "thin-barrier",
+    "binding-inside-the-cell"
+  ],
+  "objectives": [
+    "Follow oxygen from inhaled air in an alveolus, across the shared wall, into the blood, and onto hemoglobin.",
+    "See that the crossing is net diffusion from higher partial pressure to lower, with no pump.",
+    "See that almost all of that oxygen binds hemoglobin inside the red cell, and that a little remains dissolved."
+  ],
+  "scale": {
+    "cellMicrometers": 200,
+    "cellWorldUnits": 520,
+    "note": "200 micrometers is the OpenStax alveolus diameter. The frame shows a magnified patch of wall and one cell, so no scale bar is drawn."
+  },
+  "time_scale": {
+    "mode": "slowed",
+    "detail": "crossing drawn slowly"
+  },
+  "color_bind": {
+    "oxygen": "#58C4DD",
+    "hero": "#FFFF00",
+    "hemoglobin": "#83C167",
+    "iron": "#F0AC5F",
+    "rbc": "#FC6255",
+    "rbcDim": "#C55F73",
+    "membrane": "#FFFFFF",
+    "pressure": "#58C4DD"
+  },
+  "sources": [
+    {
+      "id": "openstax-22-1",
+      "claim": "An alveolus is about 200 micrometers across. Type I cells cover most of the surface and are about 25 nanometers thick. With the basement membrane and capillary endothelium they form a respiratory membrane about 0.5 micrometers thick that gases cross by simple diffusion."
+    },
+    {
+      "id": "openstax-22-4",
+      "claim": "Alveolar oxygen is about 104 mm Hg. Oxygen in arriving pulmonary capillary blood is about 40 mm Hg. Exchange is simple diffusion down that partial-pressure gradient and requires no energy. A little oxygen dissolves in plasma; most is picked up by red blood cells and binds hemoglobin. Carbon dioxide moves the other way."
+    },
+    {
+      "id": "openstax-22-5",
+      "claim": "About 1.5 percent of transported oxygen is dissolved. The rest binds hemoglobin inside the red blood cell. Each hemoglobin has four iron-containing heme groups and can carry four O2. The binding reaction is reversible. Oxyhemoglobin is bright red."
+    },
+    {
+      "id": "pittman-ch4",
+      "claim": "The blood-gas barrier is about 0.5 micrometers thick. About 98 percent of blood oxygen is bound to hemoglobin and about 2 percent is dissolved. Incoming mixed-venous PO2 is about 40 mm Hg, alveolar PO2 about 104, arterial about 100. At rest, capillary PO2 matches alveolar PO2 about one-third of the way along the capillary."
+    },
+    {
+      "id": "statpearls-po2",
+      "claim": "The alveolar-capillary membrane is about 0.3 to 0.5 micrometers thick. At rest a red blood cell spends about 0.75 seconds in the pulmonary capillary, and capillary oxygen partial pressure matches alveolar oxygen in the first third of that length."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "pump",
+      "counter": "Dots keep moving both ways. On the line that says nothing pumps them, a red arrow draws on and then unsweeps until it is gone. The wall never grows a channel or a pump."
+    },
+    {
+      "id": "thick-wall",
+      "counter": "The only wall on screen is one thin bilayer, labeled about half a micrometer. Oxygen crosses that hairline. No thick slab is the surface they cross."
+    },
+    {
+      "id": "dissolved-only",
+      "counter": "Two dots stay in the plasma under the label dissolved, while the followed oxygen binds a site inside the cell and the green 98 percent mark appears."
+    },
+    {
+      "id": "cell-inhales",
+      "counter": "The red cell is a biconcave disc with no nucleus and no mouth. Hemoglobin is an ellipse inside the disc, and the oxygen settles on one of its four sites."
+    }
+  ],
+  "beats": [
+    {
+      "id": "arrive",
+      "composition": "pictureOnly",
+      "takeaway": "Inhaled air ends in an alveolus, as a crowd of oxygen molecules.",
+      "narration": "Take a breath. That air ends in tiny sacs in the lung. One sac is an alveolus. The oxygen inside it is a crowd of molecules, bouncing. They are not lined up, and they are not aimed at your blood.",
+      "source_ids": ["openstax-22-1", "openstax-22-4"],
+      "components": ["camera", "membraneBilayer", "brownianField", "callout"]
+    },
+    {
+      "id": "push",
+      "composition": "topCenter",
+      "takeaway": "Net drift follows the partial-pressure gap, about 104 toward about 40, with no pump.",
+      "narration": "What moves them is a difference in push. Call that push partial pressure. In the air sac, oxygen is about one hundred four millimeters of mercury. In blood that has just arrived, it is about forty. Molecules wander both ways. More of them start on the air side, so the net drift is into the blood. Nothing pumps them, and no energy is spent dragging them across.",
+      "source_ids": ["openstax-22-4", "pittman-ch4"],
+      "components": ["camera", "brownianField", "membraneBilayer", "callout", "highlight"]
+    },
+    {
+      "id": "wall",
+      "composition": "leftColumn",
+      "takeaway": "Air and blood share one thin wall, about half a micrometer, drawn magnified.",
+      "narration": "Between the two numbers is one shared wall. The air-sac lining and the capillary lining are pressed together: a thin cell, a basement membrane, and the capillary's own thin cell. Textbooks put that stack at about half a micrometer. The drift does not have far to go. This drawing is magnified. It is not to scale.",
+      "source_ids": ["openstax-22-1", "pittman-ch4", "statpearls-po2"],
+      "components": ["camera", "membraneBilayer", "brownianField", "callout", "licenseNote", "timeScale", "highlight"]
+    },
+    {
+      "id": "enter",
+      "composition": "rightRail",
+      "takeaway": "Most oxygen continues into the red cell. A little stays dissolved. The cell has no nucleus.",
+      "narration": "On the far side is blood. A little oxygen dissolves in the liquid. Most of it keeps going, into a red blood cell, the pale disc in the capillary. A human red cell has no nucleus.",
+      "source_ids": ["openstax-22-4", "openstax-22-5"],
+      "components": ["camera", "bindingEvent", "brownianField", "membraneBilayer", "callout"]
+    },
+    {
+      "id": "bind",
+      "composition": "bottomCenter",
+      "takeaway": "Inside the cell, oxygen binds one iron site on hemoglobin, which can hold four. About 98 percent of the oxygen is carried this way.",
+      "narration": "Inside the cell, the oxygen meets hemoglobin. Each hemoglobin holds four iron sites, and the oxygen binds one. The bond lets go again later. This picture is only a schematic of that bind. About ninety-eight percent of the oxygen leaving the lung is carried this way. Only a small amount stays dissolved.",
+      "source_ids": ["openstax-22-5", "pittman-ch4"],
+      "components": ["camera", "proteinBlob", "bindingEvent", "valueTracker", "brownianField", "callout"]
+    },
+    {
+      "id": "path",
+      "composition": "pictureOnly",
+      "takeaway": "The path is inhaled air, the alveolus, across the thin wall, into the blood, and onto hemoglobin.",
+      "narration": "So the path is short. Inhaled air, into the alveolus. Across that thin wall, into the blood. And onto hemoglobin, inside the red cell.",
+      "source_ids": ["openstax-22-1", "openstax-22-4", "openstax-22-5"],
+      "components": ["camera", "caption", "highlight", "membraneBilayer", "proteinBlob", "licenseNote"]
+    }
+  ]
+}

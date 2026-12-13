@@ -1,0 +1,19 @@
+{
+  "id": "filesystem-state-machine",
+  "title": "The Project Folder Is the State Machine",
+  "angle": "Disk-as-state-machine walkthrough showing how files and flock locks govern every stage and worker",
+  "key_ideas": [
+    "One project directory serves 21 MCP tools (stdio or HTTP), serialized by .lock (fcntl.flock) and atomic .tmp JSON swaps\u2014no database or broker.",
+    "Gated pre-lock stages require brief.json, research/summary.md, >=2 plans, and score_ideation (clarity+motion+visual decide; faithfulness >= 3 gate) before lock_storyboard passes.",
+    "lock_storyboard writes storyboard.json and storyboard.lock.json as a one-way latch: upstream ideation writes fail, update_storyboard patches existing scenes only, and builders can now submit_scene.",
+    "submit_scene/replace_scene create immutable v001/v002 folders and spawn detached job_runner processes competing for EXPLAIN_RENDER_SLOTS (default 2) flock files (slot-0, slot-1) before TTS + Chrome/ffmpeg.",
+    "inspect_scene (preview, 5 heuristics, optional Gemini) feeds reviews/notes.jsonl; replace_scene re-renders only revised scenes before assemble_cut checks boundaries and pacing."
+  ],
+  "order": "Start with the empty folder and 21-tool MCP boundary, fill pre-lock files until storyboard.lock.json latches shut, fan into immutable scene versions plus the 2-slot flock gate, loop one scene into v002 via reviews/notes.jsonl, and merge into cuts/<id>/video.mp4.",
+  "leave_out": [
+    "All 21 tool schemas and CLI wrapper flags\u2014clutters a 2-minute arc.",
+    "Chrome/ffmpeg internals inside export_video.py and Kokoro TTS synthesis\u2014only the slot-bounded render boundary matters.",
+    "Math/biology domain fields and SHA-256 asset caching\u2014orthogonal to gating, concurrency, and review."
+  ],
+  "central_visual": "Split frame: a live project folder tree on the left, a concurrency lane on the right. Files appear via atomic .tmp swaps under a pulsing .lock badge. When storyboard.lock.json lands, a lock bar freezes ideation files and opens parallel scene folders. Detached job_runner tokens queue at two flock turnstiles (slot-0, slot-1); the first done v001 routes to inspect_scene and reviews/notes.jsonl, spawning v002 beside untouched green siblings before assemble_cut writes video.mp4."
+}

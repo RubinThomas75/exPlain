@@ -1,0 +1,60 @@
+{
+  "selected": "order-makes-it-legal",
+  "another_pass": false,
+  "rationale": "clarity, motion, and visual decide. order-makes-it-legal scores 5, 5, and 5. The illegal sweep shows why the list has to be sorted, and the later sweeps on the alphabetical row show each step throwing away the half that cannot contain Owen. shrink-the-range is as strong in motion and visual, and its counts are honest, but clarity is 4 because the sorted requirement is only a premise. book-then-index stays at 4 on the three deciding scores: the page drop is meaningful, then the row has to teach the same drop again, and the sorted requirement is told rather than shown. Faithfulness for the selected plan is 4, above the gate. The storyboard has to say that the failed search ends with Owen already outside the range, not that the loop halts on the first bad discard, and it has to show one row at a time.",
+  "scores": [
+    {
+      "plan_id": "shrink-the-range",
+      "note": "One bracket shrinking on a single alphabetical row makes the discard and the real counts easy to see. The main risk is that the viewer is told the list must be sorted, and never watches the rule throw the target away.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 4,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "order-makes-it-legal",
+      "note": "The explanatory choice is to show the discard rule fail, then show the same rule forced by alphabetical order. The main risk is compressing the failed search into the moment Owen leaves, and switching rosters. One row at a time, and a sentence that the search ends with him already gone, keeps the mechanism honest.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 4,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "book-then-index",
+      "note": "A dictionary drop is a real way in, and the plan flags that a book is not an array index. The main risk is spending the opening on an analogy the name row then repeats, so the proof that order is required and the exact remaining counts get less of the two minutes.",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 4,
+      "omissions": 4,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 12,
+      "total": 12
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

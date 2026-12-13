@@ -1,0 +1,18 @@
+{
+  "id": "four-checkpoint-prompt-journey",
+  "title": "One Prompt, Four Checkpoints: Inside exPlain's MCP Pipeline",
+  "angle": "Trace one prompt left-to-right through exPlain's 21-tool MCP server (pipeline/mcp_server.py, stdio or --http) across four checkpoints: gated intake, storyboard lock, bounded render slots, and the review loop.",
+  "key_ideas": [
+    "Gated intake (pipeline/service.py): create_project -> write_brief, add_research, add_ideation_plan -> score_ideation (>=2 plans, 7 dims, faithfulness>=3).",
+    "Freeze barrier: lock_storyboard requires brief, summary, >=2 plans, selected plan, visual_style, >=2 scenes. Pre-lock scene/update/inspect/cut fail; post-lock ideation freezes, re-locking fails, and update_storyboard patches existing scene IDs only. Metadata syncs via .lock (io_util.file_lock) while render spawns and ffmpeg concat run outside .lock.",
+    "Bounded queue (pipeline/render.py, pipeline/job_runner.py): submit_scene (v001) spawns job_runner.py (jobs/<id>.json: running->done|error, polled via get_job_status). render_slot() enforces EXPLAIN_RENDER_SLOTS=2 via non-blocking flock on slot-0/slot-1 (0.25s poll) for ensure_narration, Chrome export_video.py, and ffmpeg (360p preview, 6x4 contact sheet, 4 PNGs).",
+    "Review & cut (pipeline/review.py, pipeline/roles/*.md): Reviewer calls inspect_scene and appends {scene_id, version, problem, change, criterion} to reviews/notes.jsonl via add_review_note (no edits). Director runs replace_scene (v001->v002): a governance-enforced 1-round default, not a hard server boolean gate. assemble_cut verifies every scene is done before ffmpeg concat."
+  ],
+  "order": "0-15s: Prompt enters the 21-tool server. 15-35s: Intake -> score_ideation. 35-60s: lock_storyboard barrier and .lock scope. 60-90s: submit_scene fan-out across two flock slots. 90-112s: reviews/notes.jsonl -> v002 governance loop. 112-120s: assemble_cut concatenates the MP4.",
+  "leave_out": [
+    "Chrome and ffmpeg CLI flags",
+    "Full role prompt prose in pipeline/roles/*.md",
+    "Rubric details beyond 7 dims and faithfulness>=3"
+  ],
+  "central_visual": "Four-checkpoint rail tracking one prompt across: (1) intake gates, (2) lock_storyboard bulkhead separating .lock metadata from async builds, (3) slot-0/slot-1 flock lanes updating jobs/<id>.json, and (4) reviews/notes.jsonl -> v002 into assemble_cut."
+}

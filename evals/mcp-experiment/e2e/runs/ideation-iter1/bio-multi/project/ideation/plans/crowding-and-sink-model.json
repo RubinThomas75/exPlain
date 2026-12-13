@@ -1,0 +1,20 @@
+{
+  "id": "crowding-and-sink-model",
+  "title": "Crowding and the Hemoglobin Sink",
+  "angle": "Use one coherent cross-section centered on passive crowding: randomly jostling oxygen spreads from a packed alveolus into sparser capillary blood, while hemoglobin inside red blood cells acts as a molecular 'sink' keeping plasma uncrowded so diffusion keeps flowing\u2014explicitly flagging no suction and reversible release.",
+  "key_ideas": [
+    "Inhaled air reaches tiny thin-walled air sacs (alveoli) pressed against single-file capillaries across a seamless moist barrier\u2014no holes, pores, or pumps.",
+    "Crowding drives passive diffusion: oxygen molecules jitter randomly, so more drift from the packed alveolus into sparser blood plasma than bounce back.",
+    "Without a sink, plasma fills fast and crossing stalls; passing red blood cells contain hemoglobin molecules that each loosely bind up to four oxygen molecules.",
+    "Hemoglobin keeps free oxygen sparse in plasma so diffusion stays steep, but the 'sink' analogy stops at permanence: binding is reversible for later tissue release."
+  ],
+  "order": "0:00-0:20 Zoom from a breath into one alveolus/capillary wall (seamless, no pores). 0:20-0:45 Random jitter drives passive drift from crowded air to sparse plasma. 0:45-1:05 Plasma-only beat shows rapid backup and stall, then a red blood cell enters. 1:05-1:45 Hemoglobin fills up to 4 O2 slots, clearing plasma to sustain flow, with a brief tissue release flash. 1:45-2:00 Recap.",
+  "leave_out": [
+    "Partial pressure numbers (mmHg), Henry's Law, and Fick's Law equations",
+    "Dissociation curves, cooperative binding, Bohr effect, and 2,3-BPG",
+    "Membrane histology (pneumocyte types, surfactant, basement membranes)",
+    "CO2 bicarbonate transport, diaphragm mechanics, and heart circulation",
+    "Heme iron oxidation states (Fe2+/Fe3+) and red cell synthesis"
+  ],
+  "central_visual": "One locked cutaway of an alveolus pressed against a single-file capillary across a seamless moist wall (no pores/valves). Glowing O2 dots bounce randomly\u2014dense in air, sparse in blood\u2014so net crossing visibly emerges from crowding, not suction. A brief 'plasma-only' beat lets dots pile up until crowding equalizes and inflow stalls; then a red blood cell glides in with 4-slot hemoglobin rings that gently catch O2, keeping plasma visibly sparse so diffusion resumes, followed by a quick tissue flash showing reversible release."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "walk-then-curve",
+  "title": "Halfway to the door, then the curve",
+  "angle": "a walk that covers half the remaining distance, then the partial-sum function",
+  "key_ideas": [
+    "Each stage of a walk covers half of the distance still ahead.",
+    "Distance covered is the partial sum, and distance still ahead is the leftover.",
+    "Those distances are one half, three quarters, seven eighths, and so on, with gaps one half, one quarter, one eighth.",
+    "The same numbers are the values of the real function 1 minus one half to the x, at the positive integers.",
+    "The curve flattens toward the horizontal line y = 1, and only the integer points are the actual sums.",
+    "The sum is 1 because the gap ahead shrinks to nothing, not because a step lands on the door. The lengths do not say how long the walk takes."
+  ],
+  "order": "Make the halving familiar as motion, name covered distance and leftover, then show the same leftovers as the vertical gap from a plotted function to the line y = 1. The walk gives the meaning. The graph shows the approach is steady and never overshoots.",
+  "leave_out": [
+    "Whether the walk finishes in finite time. Stage times are not these lengths, and the video stops at the lengths.",
+    "A square dissection.",
+    "The formula for a general ratio."
+  ],
+  "central_visual": "A walker moves along a line from 0 toward a door at 1. Each stage covers half of the open gap, and a yellow segment of what remains shrinks with the walker. The line then makes room for axes. The real function 1 minus (1/2) to the x is plotted in green, a white horizontal line sits at y = 1, and a tracer stops on the positive integers so the readout shows one half, three quarters, seven eighths, and fifteen sixteenths. Between integers the curve is only a guide. The flattening onto the line is the partial sums approaching 1, and the yellow gap on the walk is the same quantity as the vertical gap under the line."
+}

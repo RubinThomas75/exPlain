@@ -1,0 +1,19 @@
+{
+  "id": "doubling-tail-cancellation",
+  "title": "Doubling the Chain to Isolate the Vanishing Leftover",
+  "angle": "Keep the sum finite first: build S_n = 1/2 + 1/4 + ... + 1/2^n as proportional blocks, double every block into 2S_n, and slide S_n underneath. Middle fractions cancel 1-to-1, isolating S_n = 1 - 1/2^n so viewers see why the leftover equals the last piece and vanishes.",
+  "key_ideas": [
+    "Start with finite partial sums S_n so every algebra step stays concrete and honest.",
+    "Doubling shifts each block up one size: 2S_n turns 1/2 into 1 and every piece into its neighbor.",
+    "Sliding S_n under 2S_n cancels interior blocks 1-to-1 (2S_n = 1 + S_n - 1/2^n), isolating S_n = 1 - 1/2^n.",
+    "Each new term halves that leftover (1/16, 1/1,024 at n=10, < 1/1,000,000 at n=20), driving S_n to 1."
+  ],
+  "order": "0-20s: Pose the 0-to-1 puzzle and stop at finite S_4. 20-50s: Double every block into 2S_4 (1 through 1/8). 50-85s: Slide S_4 under 2S_4 so 1/2, 1/4, 1/8 cancel in pairs, yielding S_4 = 1 - 1/16 and generalizing to S_n = 1 - 1/2^n. 85-120s: Shrink the 1/2^n leftover across n=4, 10, 20 to confirm partial sums approach 1.",
+  "leave_out": [
+    "Infinite-sum shorthand (2S = 1 + S) before deriving finite partial sums",
+    "General a/(1-r) geometric-series formula, sigma notation, and epsilon-N limit proofs",
+    "Divergent-series detours or Zeno's paradox tangents",
+    "Competing visuals like unit-square tilings or binary decimals"
+  ],
+  "central_visual": "Two aligned proportional-block tracks: 2S_n on top (starting with a 1-block) and S_n sliding underneath. Matching middle blocks (1/2 through 1/2^{n-1}) pair and cancel vertically, isolating 1 minus the overhanging 1/2^n tail sliver, which then shrinks across n=4, 10, 20 beside a 0-to-1 gauge."
+}

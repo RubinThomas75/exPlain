@@ -1,0 +1,19 @@
+{
+  "id": "three-myths-oxygen-path",
+  "title": "Three Wrong Pictures of How Oxygen Enters Your Blood",
+  "angle": "Adversarial misconception flip: pose and dismantle three intuitive cartoons\u2014an emptying balloon, pores or pumps pushing air bubbles, and soda fizz in plasma\u2014so each correction reveals the real path to hemoglobin.",
+  "key_ideas": [
+    "Not an empty balloon: lungs stay partly inflated, so each breath mixes fresh oxygen into air already inside microscopic sacs called alveoli.",
+    "No pores, bubbles, or pumps: single O2 molecules diffuse passively across an intact, ultra-thin wall from crowded air into less-crowded blood.",
+    "Not soda fizz: oxygen barely dissolves in watery plasma, so liquid alone quickly tops out and stalls diffusion.",
+    "Reversible hemoglobin capture: inside red blood cells, hemoglobin binds up to four O2 each, keeping free dissolved O2 low so inflow continues\u2014yet releasing in tissues (not permanent glue)."
+  ],
+  "order": "0:00-0:15 Hook: set one alveolus-to-capillary cutaway and three common myths. 0:15-0:40 Flip 1 (Balloon -> Mixing): wipe a deflating-balloon overlay to show inhaled air mixing into air already inside an alveolus. 0:40-1:15 Flip 2 (Pores/pumps -> Diffusion): erase trapdoor-pump and bubble overlays to expose an intact, ultra-thin wall crossed passively from crowded air to blood. 1:15-1:48 Flip 3 (Fizz -> Hemoglobin): show plasma fizz stalling from low water solubility, then enter a red blood cell where hemoglobin grabs up to four O2\u2014keeping free plasma O2 low so diffusion runs, yet staying reversible. 1:48-2:00 Payoff: replay the myth-free path\u2014alveolus, thin wall, hemoglobin.",
+  "leave_out": [
+    "Fick's and Henry's laws, partial-pressure numbers (mmHg)",
+    "Dissociation curves, Bohr effect, cooperative binding",
+    "Histology (pneumocytes, surfactant, membrane layers)",
+    "CO2 transport, bicarbonate, downstream circulation"
+  ],
+  "central_visual": "One continuous cutaway across all 120s: one alveolus pressed flush against one capillary carrying red blood cells. Each myth stamps over this frame as a dashed cartoon overlay (deflating balloon, trapdoor pumps blowing bubbles, plasma fizz) and wipes away to expose the real physics\u2014zooming from sac mixing to the intact thin wall to four-seat hemoglobin inside a red blood cell."
+}

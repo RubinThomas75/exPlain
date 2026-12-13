@@ -1,0 +1,19 @@
+{
+  "id": "middle-split-beats-letter-guess",
+  "title": "Why Blind Middle-Splitting Beats Smart Letter-Guessing",
+  "angle": "Frame binary search as an adversarial strategy game on a skewed sorted roster mostly packed with M-names. First watch human letter-guessing stumble when alphabet position misleads, then reveal why blindly splitting the active count 50/50 every loop step guarantees half the list vanishes no matter how lopsided the names are.",
+  "key_ideas": [
+    "Sorted order plus direct index access are the rules of the game: alphabetical sorting lets one comparison rule out an entire side, and numbered array slots let you inspect any position in one step.",
+    "Smart letter-guessing fails on skewed rosters: jumping near the middle because M sits mid-alphabet backfires when most of the roster starts with M, forcing slow local crawling.",
+    "The blind 50/50 halving loop tracks [low, high], checks mid = (low + high) // 2, and excludes mid itself (low = mid + 1 or high = mid - 1), shrinking 15 names to 7, 3, then 1 (at most 4 checks).",
+    "Worst-case guarantee and clean stop: cutting by remaining count beats any skew (15 names <= 4 checks, 16 <= 5, 1,000,000 <= 20), and when low > high the window is empty so the loop stops cleanly."
+  ],
+  "order": "0:00-0:20 The Adversary's Board: introduce a face-down 15-slot sorted roster (indices 0-14) skewed heavily with M-names, aiming to find 'Maya' in minimal flips while noting sorted order and direct slot jumps are mandatory. 0:20-0:40 Smart Guessing Stumbles: a letter-guesser jumps near slot 7 for 'M', hits 'Marcus', and crawls awkwardly through the M-cluster because alphabet share does not match slot count. 0:40-1:15 The Blind 50/50 Loop: reset the same board with fenceposts low=0, high=14; flip mid=7 ('Marcus' < 'Maya' -> low=8, dimming 0-7), mid=11 ('Mina' > 'Maya' -> high=10, dimming 11-14), and mid=9 ('Maya' found in 3 flips, worst-case 4), stressing mid+/-1 exclusion. 1:15-1:40 Clean Miss: search the same board for absent 'Max' (4 flips: 7, 11, 9, 8) until low=9 crosses high=8 (low > high), halting the loop immediately. 1:40-2:00 Why Blindness Wins at Scale: zoom out to the halving bar showing 15 <= 4, 16 <= 5, and 1,000,000 <= 20 checks regardless of skew, landing on the core takeaway.",
+  "leave_out": [
+    "Big-O notation (O(log n)) and formal logarithm proofs",
+    "Recursive code, integer-overflow midpoint math, and duplicate-boundary variants",
+    "Interpolation search formulas or linked-list memory deep dives (flag direct slot access briefly only)",
+    "How the list got sorted in the first place"
+  ],
+  "central_visual": "One persistent 15-slot horizontal card strip (indices 0-14, alphabetically sorted and crowded with M-names) styled as a game board. Sliding low and high fenceposts bracket the live window, a center marker flips mid = (low + high) // 2, and each turn dims out the ruled-out half including mid\u2014reused for the guesser's stumble, the 'Maya' hit, the 'Max' low > high miss, and the closing halving-bar scale-up."
+}

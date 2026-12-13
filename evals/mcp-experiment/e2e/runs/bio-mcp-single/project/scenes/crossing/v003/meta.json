@@ -1,0 +1,16 @@
+{
+  "scene_id": "crossing",
+  "version": 3,
+  "job_id": "job-77a5988231a1",
+  "status": "done",
+  "render_seconds": 137.077,
+  "cpu_seconds": 61.079,
+  "tts_wall_seconds": 7.263,
+  "tts_cpu_seconds": 13.853,
+  "duration_s": 39.133,
+  "narration": {
+    "cached": 3,
+    "synthesized": 1,
+    "engine": "kokoro"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "scene_id": "air-side",
+  "version": 3,
+  "job_id": "job-54245edc872c",
+  "status": "done",
+  "render_seconds": 127.177,
+  "cpu_seconds": 54.08,
+  "tts_wall_seconds": 9.007,
+  "tts_cpu_seconds": 18.806,
+  "duration_s": 36.433,
+  "narration": {
+    "cached": 2,
+    "synthesized": 1,
+    "engine": "kokoro"
+  }
+}

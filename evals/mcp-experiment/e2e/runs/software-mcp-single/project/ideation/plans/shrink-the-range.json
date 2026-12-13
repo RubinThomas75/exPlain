@@ -1,0 +1,18 @@
+{
+  "id": "shrink-the-range",
+  "title": "The names still in play",
+  "angle": "one worked search",
+  "key_ideas": [
+    "The row is alphabetical, so a comparison is information about every name on one side.",
+    "Each look reads only the middle name of the range still in play.",
+    "That comparison throws away the side that cannot hold the target, and the middle name just checked.",
+    "The next middle is the middle of what remains, until the middle name is the target."
+  ],
+  "order": "Name Owen and show the eleven names already in alphabetical order. Compare Noor, the middle of the whole row, and let the too-early names leave. Compare Rafi, the middle of what is left, and let the too-late names leave. Compare Owen and stop. The last beat counts the looks: three, on a row of eleven, with the ranges 11, then 5, then 2.",
+  "leave_out": [
+    "A separate unsorted counterexample. This plan states the sorted precondition and uses it on every discard, but it does not spend a scene showing the rule fail.",
+    "A dictionary or number-guessing analogy. The row is the array, so a second object would split the picture.",
+    "Big-O notation, trees, hash tables, duplicate names, and the missing-name exit. The audience needs the discard they can see, not the surrounding catalog."
+  ],
+  "central_visual": "Eleven name cards in one horizontal row, alphabetical left to right. A bracket covers the indices still possible. Only the middle card of that bracket is read. After the comparison the impossible cards fade back and the bracket snaps inward to the new range. The next highlighted card appears at the middle of the new bracket, not at the center of the original row. Watching the live set go from all eleven, to the five from Owen through Talia, to Owen and Pilar, to Owen is what throwing away the half that cannot contain the target means."
+}

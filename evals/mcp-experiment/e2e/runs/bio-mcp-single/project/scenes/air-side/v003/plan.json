@@ -1,0 +1,80 @@
+{
+  "title": "How oxygen reaches a red blood cell",
+  "domain": "biology",
+  "palette": "manim",
+  "seed": 7,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "oxygen": "#58C4DD",
+    "blood": "#FC6255",
+    "hemoglobin": "#F0AC5F",
+    "wall": "#FFFFFF",
+    "air": "#DDDDDD",
+    "note": "#BBBBBB"
+  },
+  "scene_id": "air-side",
+  "purpose": "Inhaled oxygen crowds one alveolus on the air side of a thin unbroken wall, while blood on the other side has much less.",
+  "entry_state": "A blank frame opens onto one alveolus and an unbroken thin wall, with the blood side still empty.",
+  "exit_state": "The alveolus is crowded with oxygen markers, the blood side has only a few, and the thin wall is unbroken.",
+  "beats": [
+    {
+      "id": "arrive",
+      "narration": "Take a breath. The oxygen in that air is heading for a tiny sac in the lung, called an alveolus.",
+      "takeaway": "Inhaled oxygen is heading into an alveolus.",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "callout",
+        "caption",
+        "licenseNote",
+        "timeScale"
+      ],
+      "source_ids": [
+        "openstax-ap-22-1",
+        "openstax-ap-22-4"
+      ],
+      "composition": "topCenter",
+      "phrase": "Inhaled air"
+    },
+    {
+      "id": "crowded",
+      "narration": "Here is one sac, drawn far larger than life. Oxygen from the breath collects on this side of a thin wall. The wall is not a hole.",
+      "takeaway": "Oxygen crowds the air side of a continuous thin wall.",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "callout",
+        "caption",
+        "licenseNote",
+        "timeScale"
+      ],
+      "source_ids": [
+        "openstax-ap-22-1"
+      ],
+      "composition": "bottomCenter",
+      "phrase": "The wall is not a hole"
+    },
+    {
+      "id": "sparse",
+      "narration": "Across that wall is blood. It arrives with much less oxygen. In real lungs the difference is a pressure: about one hundred on the air side, about forty in the blood that just arrived. These dots stand in for that crowd. They are not the measurement. The crowded side is the air you inhaled. The sparse side has not picked oxygen up yet.",
+      "takeaway": "Arriving blood is the sparse side of that difference.",
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "callout",
+        "caption",
+        "licenseNote",
+        "timeScale"
+      ],
+      "source_ids": [
+        "openstax-ap-22-4"
+      ],
+      "composition": "topCenter",
+      "phrase": "About 100 versus about 40"
+    }
+  ],
+  "assets": []
+}

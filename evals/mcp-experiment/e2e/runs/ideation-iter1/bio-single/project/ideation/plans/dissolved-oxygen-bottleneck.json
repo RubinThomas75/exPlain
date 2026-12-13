@@ -1,0 +1,20 @@
+{
+  "id": "dissolved-oxygen-bottleneck",
+  "title": "Why Water Alone Can't Carry Your Breath",
+  "angle": "Uses a counterfactual paradox to expose the hidden causal link between diffusion and hemoglobin: oxygen barely dissolves in watery blood plasma, and hemoglobin never touches the air\u2014so why does blood carry ~65 times more oxygen than plasma alone?",
+  "key_ideas": [
+    "Air-to-water hurdle: inhaled air fills alveoli (~100 mmHg PO2), where O2 must dissolve into a wet lining and passively diffuse across a ~0.3\u20130.5 um wall into blood plasma arriving at ~40 mmHg PO2.",
+    "The plasma-only failure: because O2 dissolves poorly in water, plasma alone would hit 100 mmHg equilibrium almost immediately\u2014shutting down net diffusion with only ~1.5% of the oxygen blood actually carries.",
+    "Hemoglobin as an intracellular sink: inside red blood cells, ~270 million hemoglobin proteins (4 iron heme sites each) bind dissolved O2 out of free solution; because only dissolved PO2 sets equilibrium with alveolar air, plasma PO2 stays low long enough for ~98.5% of blood's O2 to cross (raising saturation from ~75% to ~98% in ~0.25 s).",
+    "Where the 'sponge' intuition breaks: hemoglobin does not reach across the wall or 'suck' O2 from air\u2014O2 must dissolve and wander in first\u2014and binding is reversible and cooperative (easier after the first O2 binds, then letting go in low-PO2 tissues), not a permanent trap."
+  ],
+  "order": "1) State the paradox: blood is mostly water and O2 barely dissolves in water, yet each breath loads blood fast (0:00\u20130:20). 2) Zoom to the alveolus-plasma interface (~0.3\u20130.5 um wall, 100 vs. 40 mmHg) and run the 'plasma-only' counterfactual showing net diffusion stall almost instantly (0:20\u20130:50). 3) Drop in a red blood cell packed with hemoglobin: show free dissolved O2 getting sequestered onto iron sites, keeping dissolved PO2 low so ~65x more O2 enters before equilibrium at 100 mmHg (0:50\u20131:35). 4) Break the sponge/magnet myth by noting hemoglobin never touches air and releases O2 reversibly when PO2 drops in body tissues (1:35\u20132:00).",
+  "leave_out": [
+    "Henry's law and Fick's law equations",
+    "Alveolar count, tennis-court surface area metaphors, and bronchial tree anatomy",
+    "Detailed histology of the three blood-gas membrane layers and surfactant mechanics",
+    "Full Hill equation, P50 values, and pH/CO2/temperature shifts on the dissociation curve",
+    "CO2 exchange, ventilation-perfusion mismatch, and respiratory diseases"
+  ],
+  "central_visual": "A side-by-side microscopic cross-section sharing one ~100 mmHg alveolar air chamber over a ~0.3\u20130.5 um wall: left shows 'Plasma Only,' right shows 'Plasma + Red Blood Cell.' A pressure gauge on each side measures ONLY free dissolved O2 dots, while a counter tallies total O2 entered. On the left, just a few dots push the gauge to 100 mmHg and net flow stops. On the right, free dots slip into the cell and lock onto 4-slot hemoglobin rings\u2014holding the dissolved gauge below 100 mmHg while the total-O2 counter climbs dramatically until saturation nears ~98%, visually separating dissolved pressure from total stored oxygen."
+}

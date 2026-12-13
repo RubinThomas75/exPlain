@@ -1,0 +1,16 @@
+{
+  "scene_id": "corner-halves",
+  "version": 1,
+  "job_id": "job-bf2a59fce935",
+  "status": "done",
+  "render_seconds": 76.755,
+  "cpu_seconds": 41.638,
+  "tts_wall_seconds": 6.467,
+  "tts_cpu_seconds": 23.045,
+  "duration_s": 32.033,
+  "narration": {
+    "cached": 0,
+    "synthesized": 2,
+    "engine": "kokoro"
+  }
+}

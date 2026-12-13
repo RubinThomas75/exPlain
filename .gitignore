@@ -2,3 +2,6 @@ __pycache__/
 .DS_Store
 /out/
 /projects/
+evals/mcp-experiment/e2e/runs/**/*.mp4
+evals/mcp-experiment/e2e/runs/**/*.wav
+evals/mcp-experiment/e2e/runs/**/frames/

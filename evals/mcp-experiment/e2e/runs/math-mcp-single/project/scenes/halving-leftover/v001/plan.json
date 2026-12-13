@@ -1,0 +1,77 @@
+{
+  "title": "Half, plus half of what remains",
+  "domain": "math",
+  "palette": "manim",
+  "seed": 4,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "filled": "#1C758A",
+    "term": "#58C4DD",
+    "leftover": "#FFFF00",
+    "sum": "#83C167",
+    "one": "#FFFFFF"
+  },
+  "scene_id": "halving-leftover",
+  "purpose": "Show the rule that each new term halves the leftover, through one sixteenth and one thirty-second.",
+  "entry_state": "The bar is filled to seven eighths in blue, with a yellow leftover of one eighth.",
+  "exit_state": "The bar is filled to thirty-one thirty-seconds, with a yellow leftover of one thirty-second under a brace.",
+  "beats": [
+    {
+      "id": "the-rule",
+      "takeaway": "Each new term is half of the leftover, so taking it cuts the leftover in half.",
+      "narration": "Each new piece is half of whatever is still empty. Take that half, and an equal piece stays behind, so the leftover itself is cut in half.",
+      "latex": "\\frac{1}{8}",
+      "cues": [
+        {
+          "phrase": "Take that half",
+          "id": "mark-midpoint"
+        }
+      ],
+      "components": [
+        "numberLine",
+        "brace",
+        "equation",
+        "pinnedLabel"
+      ]
+    },
+    {
+      "id": "sixteenth-thirty-second",
+      "takeaway": "Half of one eighth is one sixteenth, and half of that is one thirty-second. The leftover equals the newest piece.",
+      "narration": "Half of one eighth is one sixteenth. Half of that is one thirty-second. The yellow tip equals the piece just added, and it is half the tip from the step before.",
+      "latex_steps": [
+        "\\frac{1}{16}",
+        "\\frac{1}{32}"
+      ],
+      "cues": [
+        {
+          "phrase": "one sixteenth",
+          "id": "fill-sixteenth"
+        },
+        {
+          "phrase": "one thirty-second",
+          "id": "fill-thirty-second"
+        }
+      ],
+      "components": [
+        "numberLine",
+        "brace",
+        "equation",
+        "texMorph",
+        "pinnedLabel"
+      ]
+    },
+    {
+      "id": "any-gap",
+      "takeaway": "The leftover does not settle at a fixed size. Another halving makes it smaller than any gap you name.",
+      "narration": "The tip does not settle at a fixed size. Every step cuts it in half again. Name any gap, however small, and a later leftover is smaller than that gap.",
+      "components": [
+        "numberLine",
+        "brace",
+        "pinnedLabel",
+        "equation"
+      ]
+    }
+  ],
+  "assets": []
+}

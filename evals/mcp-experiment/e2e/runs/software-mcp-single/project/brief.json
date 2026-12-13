@@ -1,0 +1,7 @@
+{
+  "question": "Explain how binary search finds a name in a sorted list.",
+  "audience": "Someone who can follow a loop and has not studied algorithms.",
+  "target_length_s": 120.0,
+  "takeaway": "On a sorted list, compare the middle name and throw away the half that cannot contain the target.",
+  "research_source": "online"
+}

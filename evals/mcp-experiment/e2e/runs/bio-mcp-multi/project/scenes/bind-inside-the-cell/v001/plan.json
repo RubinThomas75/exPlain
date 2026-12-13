@@ -1,0 +1,69 @@
+{
+  "title": "Sac, plasma, then the cell",
+  "domain": "biology",
+  "palette": "manim",
+  "seed": 22,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "oxygen": "#58C4DD",
+    "nitrogen": "#888888",
+    "wall": "#83C167",
+    "plasma": "#C7E9F1",
+    "red_cell": "#FC6255",
+    "hemoglobin": "#9A72AC",
+    "heme": "#F0AC5F"
+  },
+  "scene_id": "bind-inside-the-cell",
+  "purpose": "Show that the wall is not the red cell's membrane, that only a small share of oxygen stays dissolved in plasma, and that hemoglobin inside the cell binds the rest without pulling it across the wall.",
+  "entry_state": "The same cutaway. Oxygen has a net drift into the plasma while the red blood cell slides along the capillary. The red blood cell is already carrying some oxygen. The wet wall is unchanged: two continuous sheets with no pores. Camera locked.",
+  "exit_state": "The red blood cell is leaving the capillary more fully loaded: most hemoglobin sites hold oxygen. A few oxygen dots stay free in the plasma. The sac is still rich in oxygen. Nitrogen dots remain in the alveolar air. The wet wall is still between the air and the blood. Camera locked.",
+  "beats": [
+    {
+      "id": "plasma-then-cell",
+      "narration": "The blood side is two rooms. This thin wall is not the red cell's membrane. Oxygen enters the plasma first. Only about one and a half to two percent of the oxygen in blood stays dissolved. Most diffuses onward into a red blood cell that arrived already holding some.",
+      "takeaway": "The thin wall is not the red cell's membrane. Oxygen enters plasma first, and only about 1.5 to 2 percent stays dissolved.",
+      "duration_s": 20,
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "highlight",
+        "caption",
+        "callout",
+        "licenseNote",
+        "timeScale"
+      ],
+      "source_ids": [
+        "openstax-22-4",
+        "openstax-22-5",
+        "pittman-ch4",
+        "nhlbi-respiratory"
+      ]
+    },
+    {
+      "id": "onto-hemoglobin",
+      "narration": "Inside, hemoglobin binds that oxygen. Each hemoglobin can hold up to four molecules, and as the cell leaves, most of those sites are filled. Binding does not pull oxygen across the wall. Taking it out of the liquid keeps the dissolved pressure from rising, so more oxygen keeps drifting in. A few molecules stay free in the plasma, and the sac does not empty.",
+      "takeaway": "Hemoglobin inside the cell binds oxygen, up to four molecules, with most sites filled on the way out. Binding does not pull oxygen across the wall.",
+      "duration_s": 25,
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "proteinBlob",
+        "bindingEvent",
+        "brownianField",
+        "highlight",
+        "caption",
+        "callout",
+        "licenseNote",
+        "timeScale"
+      ],
+      "source_ids": [
+        "openstax-22-5",
+        "pittman-ch4",
+        "statpearls-po2"
+      ]
+    }
+  ],
+  "assets": []
+}

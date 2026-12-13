@@ -1,0 +1,7 @@
+{"event": "project_created", "t": 1797119307.3642137, "title": "Infinite geometric series 1/2 + 1/4 + 1/8 + ... = 1"}
+{"event": "brief_written", "t": 1797119307.4431958}
+{"event": "ideation_added", "t": 1797119371.6025064, "plan_id": "rival-ceilings-on-unit-interval"}
+{"event": "ideation_added", "t": 1797119377.6749687, "plan_id": "unit-square-halving-tile"}
+{"event": "research_added", "t": 1797119417.8722262, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1797119418.4804084, "plan_id": "one-slice-short-fraction-trace"}
+{"event": "ideation_scored", "t": 1797119516.6980095, "selected": "rival-ceilings-on-unit-interval"}

@@ -1,0 +1,20 @@
+{
+  "id": "unit-square-halving-pack",
+  "title": "Packing the Unit Square: Halving the Leftover to 1",
+  "angle": "Treat 1 as a fixed unit square and pack 1/2, 1/4, 1/8, ... by bisecting the leftover area at each step. Seeing each tile match the untouched remnant shows why the sum stays bounded at 1 and why the gap vanishes, while flagging where physical/pixel slicing stops.",
+  "key_ideas": [
+    "Fix 1 as a unit square so every fraction fills area inside its border\u2014finite partial sums stay below 1.",
+    "Each cut halves the leftover (1/2 to 1/32), giving S_n = 1 - 1/2^n: the blank remnant always equals the last tile.",
+    "No x < 1 can be the total: the gap drops below 1/1,000 (n=10), 10^-6 (n=20), and 10^-9 (n=30), overtaking any margin (1 - x) in finitely many cuts so the limit is exactly 1.",
+    "Analogy limits: paper/pixels stop dividing where math doesn't; an infinite sum is a limit, not equal-time ticks; shrinking terms alone need not converge (harmonic series)."
+  ],
+  "order": "0:00-0:15 Hook: Ask how infinitely many pieces fit inside 1; show a blank unit square. 0:15-0:50 Pack & match: Slice alternately vertically and horizontally for 1/2 to 1/32, pairing sums (1/2, 3/4, 7/8, 15/16, 31/32) with the matching remnant. 0:50-1:25 Zoom & rule out x < 1: Jump to n=10 (<1/1,000), n=20 (<10^-6), n=30 (<10^-9); watch halving pass a rival gap (1 - x) so the limit is exactly 1. 1:25-1:45 Caveats: Pixel limit vs. math, limit vs. ticks, shrinking terms alone aren't enough. 1:45-2:00 Takeaway: Pull back to the square\u2014halving the leftover leaves nothing.",
+  "leave_out": [
+    "Sigma notation and general formula a/(1-r)",
+    "Formal epsilon-N proofs and convergence tests",
+    "Algebraic trick 2S = 1 + S (assumes convergence first)",
+    "Harmonic-series divergence proof (one-line caveat only)",
+    "Zeno's paradox timing debates (limit of areas, not clock ticks)"
+  ],
+  "central_visual": "A blank unit square (area 1) sits beside a running-sum and gap readout. Each step bisects the empty region\u2014alternating vertical and horizontal\u2014shading one half (1/2 through 1/32) and pulsing the new tile with its congruent blank remnant so 'gap = last tile' is unmistakable. Speeding to n=10, 20, 30, the camera zooms into the corner; a red bracket for a rival total x < 1 is overtaken in a few cuts, proving the limit is 1. Pixel edges appear and dissolve into vector cuts where physical slicing ends, before zooming out to the whole square."
+}

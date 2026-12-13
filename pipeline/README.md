@@ -2,13 +2,13 @@
 
 Shared production for one exPlain video. The project directory holds the brief, research, ideation, locked storyboard, versioned scenes, reviews, cuts, and metrics. `renderers/video/export_video.py` is still the renderer: 30 fps, Kokoro by default (`af_heart`), rewind check, then FFmpeg.
 
-Agents call an MCP server. One agent can call every tool itself. A coordinator can hand the same tools to research workers, ideation workers, one builder per scene, and a reviewer.
+Agents call an MCP server. One agent can call every tool itself. A coordinator can hand research to one lead, who may start helpers, and can hand ideation to workers, one builder per scene, and a reviewer.
 
 ## Tools
 
 `create_project`, `write_brief`, `add_research`, `add_ideation_plan`, `score_ideation`, `lock_storyboard`, `update_storyboard`, `list_components`, `register_asset`, `submit_scene`, `replace_scene`, `get_job_status`, `preview_scene`, `inspect_scene`, `add_review_note`, `list_review_notes`, `assemble_cut`, `get_cut`, `get_metrics`, `get_project`, `record_usage`.
 
-Roles: [director](roles/director.md), [scene builder](roles/scene-builder.md), [reviewer](roles/reviewer.md), [coordinator](roles/coordinator.md). Ideation workers read [skills/ideate/SKILL.md](../skills/ideate/SKILL.md). The judge and the reviewer read [pipeline/roles/ideation-rubric.md](roles/ideation-rubric.md) when scoring plans. Workers do not.
+Roles: [director](roles/director.md), [scene builder](roles/scene-builder.md), [reviewer](roles/reviewer.md), [coordinator](roles/coordinator.md). The research lead reads [skills/research/SKILL.md](../skills/research/SKILL.md) and writes the summary. Ideation workers read [skills/ideate/SKILL.md](../skills/ideate/SKILL.md). The judge and the reviewer read [pipeline/roles/ideation-rubric.md](roles/ideation-rubric.md) when scoring plans. Drafters do not.
 
 ## Clients
 

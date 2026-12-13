@@ -1,0 +1,60 @@
+{
+  "selected": "crowding-and-hemoglobin-sink",
+  "another_pass": false,
+  "rationale": "It scores highest on the deciding clarity and visual axes while keeping faithful physics and the clearest cause for hemoglobin after plasma stalls. The timed cutaway from alveolus to capillary delivers the required path with strong sceneability.",
+  "scores": [
+    {
+      "plan_id": "crowding-and-hemoglobin-sink",
+      "note": "Frames uptake as passive diffusion plus a hemoglobin sink that prevents plasma stall, which matches the research; main risk is 'crowding' oversimplifying the gradient; all cited numbers and mechanisms check against summary.md.",
+      "clarity": 5,
+      "motion": 4,
+      "visual": 5,
+      "omissions": 3,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "single-o2-continuous-zoom",
+      "note": "One-molecule continuous zoom makes the five-stop path visceral without implying pumping; main risk is scale jumps losing adults who need the big map; ~0.5 \u00b5m wall, ~0.75 s transit, and 4-seat hemoglobin binding align with summary.md.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 3,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "three-myths-oxygen-path",
+      "note": "Myth-busting hooks a lay audience then lands the 5-stop path; main risk is myth segments delaying the linear lung-to-heme story; passive ~0.5 \u00b5m crossing, 4 O2 hemoglobin, and ~98% vs ~2% match summary.md.",
+      "clarity": 5,
+      "motion": 4,
+      "visual": 4,
+      "omissions": 3,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 13,
+      "total": 13
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

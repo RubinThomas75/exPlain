@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>exPlain scene</title>
+<style>
+  html, body { margin: 0; background: #000; color: #fff; }
+  svg { display: block; width: 1280px; height: 720px; background: #000; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .control button { font: 600 14px "Latin Modern Roman", "Times New Roman", serif; background: #fff; color: #000; border: 0; border-radius: 4px; padding: 7px 12px; }
+  .control input { width: 100%; }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px "Latin Modern Roman", "Times New Roman", serif; }
+</style>
+<!--EXPLAIN_COMPONENTS shared biology-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="Scene">
+  <rect id="bg" width="1280" height="720" fill="#000000"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+function assetURL(id, seconds) {
+  const asset = (timeline.assets || []).find((item) => item.id === id);
+  if (!asset) return "";
+  if (asset.kind === "clip") {
+    const index = Math.min(asset.count - 1, Math.max(0, Math.floor((seconds || 0) * (asset.fps || 30))));
+    return asset.prefix + String(index + 1).padStart(6, "0") + ".png";
+  }
+  return asset.href || "";
+}
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const t = seconds;
+  const index = clock.index;
+  const beat = clock.beat;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", "#000000");
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+  const color = timeline.color_bind;
+  const seed = timeline.seed ?? 22;
+  const fps = timeline.fps || 30;
+  const beats = timeline.beats;
+  const beat0 = beats[0];
+  const beat1 = beats[1] || beat0;
+  const spanOf = (item, fallback) => (item.frames ? item.frames / fps : (item.duration_s || fallback));
+  const start0 = beat0.start || 0;
+  const dur0 = spanOf(beat0, 18);
+  const start1 = beat1.start != null && beat1 !== beat0 ? beat1.start : start0 + dur0;
+  const dur1 = beat1 !== beat0 ? spanOf(beat1, 24) : 24;
+  const duration = timeline.duration || (start1 + dur1);
+  const inSecond = t >= start1 - 1e-9;
+  const span = inSecond ? dur1 : dur0;
+  const origin = beat.start != null ? beat.start : (inSecond ? start1 : start0);
+  const u = Explain.clamp((t - origin) / Math.max(span, 0.001));
+
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+
+  let focusIds = [];
+  if (!inSecond) {
+    if (u < 0.10) focusIds = [];
+    else if (u < 0.34) focusIds = ["nitrogen", "oxygen", "crossing"];
+    else if (u < 0.50) focusIds = ["plasma", "flow", "cell"];
+    else if (u < 0.66) focusIds = ["plasma", "cell", "carried", "flow"];
+    else focusIds = ["wall", "lining"];
+  } else if (u < 0.20) focusIds = ["oxygen", "crossing", "carried"];
+  else if (u < 0.46) focusIds = ["crossing", "oxygen", "lining", "wall"];
+  else if (u < 0.64) focusIds = ["wall", "lining", "crossing"];
+  else if (u < 0.80) focusIds = ["nitrogen", "oxygen"];
+  else if (u < 0.93) focusIds = ["lining", "plasma", "crossing"];
+  else focusIds = [];
+
+  const fade = (id) => Explain.focusOpacity(id, focusIds, 0.55);
+  const ink = Explain.MANIM_COLORS;
+  const x0 = 168;
+  const x1 = 1112;
+  const mid = 640;
+  const memLen = x1 - x0;
+  const lineTop = 214;
+  const lineBot = 246;
+  const sheetY1 = 278;
+  const sheetY2 = 392;
+  const thick = 44;
+  const plasmaTop = 430;
+  const plasmaBot = 624;
+  const cellY = 522;
+  const liningY = (lineTop + lineBot) / 2;
+  const gapTop = sheetY1 + thick / 2 + 12;
+  const gapBot = sheetY2 - thick / 2 - 12;
+
+  const wallOpacity = Math.max(fade("wall"), 0.78);
+  const liningOpacity = 0.34 + 0.4 * fade("lining");
+
+  Explain.svg(world, "rect", {
+    x: x0, y: plasmaTop, width: memLen, height: plasmaBot - plasmaTop, rx: 18,
+    fill: color.plasma, opacity: Explain.num(0.42 + 0.18 * fade("plasma")),
+  });
+  Explain.svg(world, "rect", {
+    x: x0, y: gapTop, width: memLen, height: Math.max(8, gapBot - gapTop),
+    fill: ink.GREY_D, opacity: Explain.num(0.9 * wallOpacity),
+  });
+  Explain.svg(world, "rect", {
+    x: x0, y: lineTop, width: memLen, height: lineBot - lineTop,
+    fill: color.plasma, opacity: Explain.num(liningOpacity),
+  });
+
+  const sheet = (y) => ExplainBiology.membraneBilayer({
+    x: mid, y, length: memLen, thickness: thick, lipids: 30, gaps: [],
+  });
+  ExplainBiology.drawMembrane(world, sheet(sheetY1), {
+    head: color.wall, tail: ink.GREEN_E, opacity: wallOpacity,
+  });
+  ExplainBiology.drawMembrane(world, sheet(sheetY2), {
+    head: color.wall, tail: ink.GREEN_E, opacity: wallOpacity,
+  });
+
+  const edge = ink.GREY_B;
+  const edgeOpacity = 0.7 + 0.3 * fade("plasma");
+  Explain.drawLine(world, { x1: x0, y1: plasmaTop, x2: x0, y2: plasmaBot, color: edge, width: 2, opacity: edgeOpacity });
+  Explain.drawLine(world, { x1: x1, y1: plasmaTop, x2: x1, y2: plasmaBot, color: edge, width: 2, opacity: edgeOpacity });
+  Explain.drawLine(world, { x1: x0, y1: plasmaBot, x2: x1, y2: plasmaBot, color: edge, width: 2, opacity: edgeOpacity });
+
+  const flowOpacity = 0.55 + 0.45 * fade("flow");
+  const flowY = plasmaTop + 22;
+  Explain.drawLine(world, { x1: 214, y1: flowY, x2: 348, y2: flowY, color: ink.BLUE_E, width: 2.6, opacity: flowOpacity });
+  Explain.drawPath(world, `M 348 ${flowY} L 334 ${flowY - 8} L 334 ${flowY + 8} Z`, {
+    fill: ink.BLUE_E, color: ink.BLUE_E, width: 1, opacity: flowOpacity,
+  });
+
+  const along = Explain.clamp(t / Math.max(duration, 0.001));
+  const cellX = Explain.lerp(292, 848, along);
+  const cellRx = 84;
+  const cellRy = 42;
+  const waist = cellRy * 0.52;
+  const rbc = [
+    `M ${Explain.num(cellX - cellRx)} ${Explain.num(cellY)}`,
+    `C ${Explain.num(cellX - cellRx * 0.55)} ${Explain.num(cellY - cellRy)} ${Explain.num(cellX - cellRx * 0.25)} ${Explain.num(cellY - waist)} ${Explain.num(cellX)} ${Explain.num(cellY - waist)}`,
+    `C ${Explain.num(cellX + cellRx * 0.25)} ${Explain.num(cellY - waist)} ${Explain.num(cellX + cellRx * 0.55)} ${Explain.num(cellY - cellRy)} ${Explain.num(cellX + cellRx)} ${Explain.num(cellY)}`,
+    `C ${Explain.num(cellX + cellRx * 0.55)} ${Explain.num(cellY + cellRy)} ${Explain.num(cellX + cellRx * 0.25)} ${Explain.num(cellY + waist)} ${Explain.num(cellX)} ${Explain.num(cellY + waist)}`,
+    `C ${Explain.num(cellX - cellRx * 0.25)} ${Explain.num(cellY + waist)} ${Explain.num(cellX - cellRx * 0.55)} ${Explain.num(cellY + cellRy)} ${Explain.num(cellX - cellRx)} ${Explain.num(cellY)}`,
+    "Z",
+  ].join(" ");
+  Explain.drawPath(world, rbc, {
+    fill: color.red_cell, color: ink.RED_E, width: 2.5, opacity: fade("cell"),
+  });
+
+  function callout(text, anchor, place, opacity, tone) {
+    if (!(opacity > 0.04)) return;
+    const geometry = Explain.calloutGeometry({ text, anchor, place, maxWords: 3, gap: 12 });
+    Explain.drawCallout(screen, geometry, {
+      color: tone || ink.WHITE,
+      leader: tone || ink.GREY_A,
+      size: 18,
+      opacity,
+      font: Explain.TYPE.label,
+      halo: 3,
+    });
+  }
+
+  function gridHomes(cols, rows, x, y, w, h, xShift, yShift) {
+    const homes = [];
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        homes.push({
+          x: x + xShift + ((col + 0.5) * w) / cols,
+          y: y + yShift + ((row + 0.5) * h) / rows,
+        });
+      }
+    }
+    return homes;
+  }
+  const nHomes = gridHomes(8, 3, 196, 78, 860, 118, 0, 0);
+  const oHomes = gridHomes(4, 2, 196, 78, 860, 118, 0, 18);
+  const nDots = ExplainBiology.brownianField({
+    homes: nHomes, seed, t, radius: 4.2, timeScale: 0.5, tag: "n2",
+  });
+  const oDots = ExplainBiology.brownianField({
+    homes: oHomes, seed, t, radius: 4.4, timeScale: 0.48, tag: "o2",
+  });
+  const nOpacity = fade("nitrogen");
+  for (let i = 0; i < nDots.length; i++) {
+    Explain.drawCircle(world, {
+      x: nDots[i].x, y: nDots[i].y, r: 5, fill: color.nitrogen, opacity: nOpacity,
+    });
+  }
+  const oOpacity = fade("oxygen");
+  for (let i = 0; i < oDots.length; i++) {
+    Explain.drawCircle(world, {
+      x: oDots[i].x, y: oDots[i].y, r: 6.4,
+      fill: color.oxygen, stroke: ink.BLUE_E, width: 1.2, opacity: oOpacity,
+    });
+  }
+
+  const arrivedHomes = [{ x: 500, y: 586 }, { x: 790, y: 598 }];
+  const arrived = ExplainBiology.brownianField({
+    homes: arrivedHomes, seed, t, radius: 6, timeScale: 0.4, tag: "arrived",
+  });
+  const carriedOpacity = fade("carried");
+  for (let i = 0; i < arrived.length; i++) {
+    Explain.drawCircle(world, {
+      x: arrived[i].x, y: arrived[i].y, r: 5.2,
+      fill: color.oxygen, stroke: ink.BLUE_E, width: 1.3, opacity: carriedOpacity,
+    });
+  }
+
+  const carriedHome = [{ x: -24, y: -2 }, { x: 4, y: 8 }, { x: 28, y: -6 }];
+  const carriedJiggle = ExplainBiology.brownianField({
+    homes: carriedHome, seed, t, radius: 2.4, timeScale: 0.45, tag: "rbc",
+  });
+  for (let i = 0; i < carriedJiggle.length; i++) {
+    Explain.drawCircle(world, {
+      x: cellX + carriedJiggle[i].x,
+      y: cellY + carriedJiggle[i].y,
+      r: 4.6,
+      fill: color.oxygen,
+      stroke: ink.WHITE,
+      width: 1.1,
+      opacity: carriedOpacity,
+    });
+  }
+
+  function atFrac(frac) {
+    return start1 + frac * dur1;
+  }
+  function pathY(keys) {
+    if (t <= keys[0].at) return keys[0].y;
+    for (let i = 0; i < keys.length - 1; i++) {
+      if (t <= keys[i + 1].at) {
+        const s = Explain.smooth(Explain.progress(t, keys[i].at, keys[i + 1].at));
+        return Explain.lerp(keys[i].y, keys[i + 1].y, s);
+      }
+    }
+    return keys[keys.length - 1].y;
+  }
+
+  const movers = [
+    {
+      id: "cross-a", x: 330, wander: 0,
+      keys: [
+        { f: 0, y: 132 }, { f: 0.08, y: 132 }, { f: 0.18, y: liningY },
+        { f: 0.27, y: liningY }, { f: 0.46, y: 574 }, { f: 1, y: 574 },
+      ],
+    },
+    {
+      id: "cross-b", x: 530, wander: 4,
+      keys: [
+        { f: 0, y: 156 }, { f: 0.14, y: 156 }, { f: 0.28, y: liningY },
+        { f: 0.36, y: liningY }, { f: 0.56, y: 590 }, { f: 1, y: 590 },
+      ],
+    },
+    {
+      id: "back", x: 730, wander: 4,
+      keys: [
+        { f: 0, y: 168 }, { f: 0.18, y: 168 }, { f: 0.32, y: liningY },
+        { f: 0.40, y: sheetY1 }, { f: 0.60, y: 160 }, { f: 1, y: 160 },
+      ],
+    },
+    {
+      id: "cross-c", x: 960, wander: 3,
+      keys: [
+        { f: 0, y: 144 }, { f: 0.58, y: 144 }, { f: 0.72, y: liningY },
+        { f: 0.86, y: liningY }, { f: 1, y: 578 },
+      ],
+    },
+  ];
+
+  const crossOpacity = fade("crossing");
+  let lead = null;
+  for (let i = 0; i < movers.length; i++) {
+    const mover = movers[i];
+    const keys = mover.keys.map((item) => ({ at: atFrac(item.f), y: item.y }));
+    const wobble = ExplainBiology.brownianPoint(seed, mover.id, t, { x: mover.x, y: 0 }, mover.wander, 0.55);
+    const yWobble = ExplainBiology.brownianPoint(seed, `${mover.id}:y`, t, { x: 0, y: 0 }, 2.2, 0.55);
+    const y = pathY(keys) + yWobble.y;
+    const x = wobble.x;
+    const inFilm = y > lineTop && y < lineBot;
+    if (inFilm) {
+      Explain.drawCircle(world, {
+        x, y, r: 12, fill: color.plasma, opacity: 0.55 * fade("lining"),
+      });
+    }
+    Explain.drawCircle(world, {
+      x, y, r: 6.4, fill: color.oxygen, stroke: ink.BLUE_E, width: 1.2, opacity: crossOpacity,
+    });
+    if (mover.id === "cross-a") lead = { x, y };
+  }
+
+  const braceOpacity = (!inSecond && u > 0.64) ? Explain.laggedStart(t, 2, start0 + dur0 * 0.66, 0.55, 0.4) : (inSecond ? 1 - Explain.play(t, start1, 0.45) : 0);
+  if (braceOpacity > 0.04) {
+    const bx = 1164;
+    const yA = lineTop;
+    const yB = sheetY2 + thick / 2 + 10;
+    Explain.drawLine(world, { x1: bx, y1: yA, x2: bx, y2: yB, color: color.wall, width: 2.2, opacity: braceOpacity });
+    Explain.drawLine(world, { x1: bx - 9, y1: yA, x2: bx + 9, y2: yA, color: color.wall, width: 2.2, opacity: braceOpacity });
+    Explain.drawLine(world, { x1: bx - 9, y1: yB, x2: bx + 9, y2: yB, color: color.wall, width: 2.2, opacity: braceOpacity });
+    callout("whole wall", { x: bx, y: (yA + yB) / 2 }, "left", braceOpacity, color.wall);
+  }
+
+  function nearest(homes, x, y) {
+    let best = homes[0];
+    let bestD = Infinity;
+    for (let i = 0; i < homes.length; i++) {
+      const dx = homes[i].x - x;
+      const dy = homes[i].y - y;
+      const d = dx * dx + dy * dy;
+      if (d < bestD) {
+        bestD = d;
+        best = homes[i];
+      }
+    }
+    return best;
+  }
+
+  const airLabel = !inSecond ? Explain.hold(t, start0 + dur0 * 0.08, start0 + dur0 * 0.36, 0.3) : 0;
+  const nAnchor = nearest(nDots, 250, 110);
+  const oAnchor = nearest(oDots, 520, 150);
+  const oStay = nearest(oDots, 760, 150);
+  callout("alveolar air", { x: 640, y: 92 }, "above", airLabel, ink.WHITE);
+  callout("nitrogen", nAnchor, "left", airLabel * 0.95, color.nitrogen);
+  callout("oxygen", oAnchor, "above", airLabel, color.oxygen);
+
+  const flowLabel = !inSecond ? Explain.hold(t, start0 + dur0 * 0.30, start0 + dur0 * 0.56, 0.28) : 0;
+  callout("blood flow", { x: 348, y: flowY }, "above", flowLabel, ink.BLUE_E);
+  callout("capillary", { x: 1020, y: 500 }, "right", flowLabel, ink.BLUE_E);
+
+  const arrivedLabel = !inSecond ? Explain.hold(t, start0 + dur0 * 0.48, start0 + dur0 * 0.68, 0.25) : 0;
+  callout("just arrived", { x: 300, y: 492 }, "below", arrivedLabel, color.red_cell);
+  callout("not empty", arrived[0], "below", arrivedLabel, color.oxygen);
+
+  const wallStart = start0 + dur0 * 0.66;
+  const wallFadeOut = inSecond ? 1 - Explain.play(t, start1, 0.4) : 1;
+  const liningLabel = (!inSecond ? Explain.laggedStart(t, 0, wallStart, 0.55, 0.42) : 0) * wallFadeOut
+    + (inSecond ? Explain.hold(t, start1 + dur1 * 0.78, start1 + dur1 * 0.98, 0.28) : 0);
+  callout("wet lining", { x: 250, y: liningY }, "left", liningLabel, color.plasma);
+  callout("two sheets", { x: 250, y: (sheetY1 + sheetY2) / 2 }, "left", (!inSecond ? Explain.laggedStart(t, 1, wallStart, 0.55, 0.42) : 0) * wallFadeOut, color.wall);
+  callout("no openings", { x: 250, y: sheetY2 }, "left", (!inSecond ? Explain.laggedStart(t, 3, wallStart, 0.55, 0.42) : 0) * wallFadeOut, ink.WHITE);
+
+  const pressureLabel = inSecond ? Explain.hold(t, start1 + dur1 * 0.02, start1 + dur1 * 0.24, 0.28) : 0;
+  callout("higher pressure", oAnchor, "above", pressureLabel, color.oxygen);
+  callout("lower in blood", arrived[0], "above", pressureLabel, color.oxygen);
+
+  const driftLabel = inSecond && lead ? Explain.hold(t, start1 + dur1 * 0.18, start1 + dur1 * 0.46, 0.25) : 0;
+  if (lead) callout("net drift", lead, "right", driftLabel, color.oxygen);
+
+  const pumpLabel = inSecond ? Explain.hold(t, start1 + dur1 * 0.46, start1 + dur1 * 0.66, 0.28) : 0;
+  callout("no pump", { x: 360, y: (sheetY1 + sheetY2) / 2 }, "left", pumpLabel, color.wall);
+  callout("no energy", { x: 980, y: sheetY2 }, "right", pumpLabel, ink.GREY_A);
+
+  const stayLabel = inSecond ? Explain.hold(t, start1 + dur1 * 0.64, start1 + dur1 * 0.82, 0.28) : 0;
+  callout("stays in sac", nAnchor, "left", stayLabel, color.nitrogen);
+  callout("most remains", oStay, "above", stayLabel, color.oxygen);
+
+  const enterLabel = inSecond ? Explain.hold(t, start1 + dur1 * 0.84, start1 + dur1 * 0.99, 0.25) : 0;
+  callout("into plasma", { x: 960, y: 560 }, "right", enterLabel, color.oxygen);
+
+  const comp = Explain.composition(inSecond ? "pictureOnly" : "bottomCenter");
+  const captionOpacity = inSecond ? 1 - Explain.play(t, start1, 0.45) : Explain.play(t, start0 + dur0 * 0.6, 0.7);
+  if (comp.caption && captionOpacity > 0.04) {
+    Explain.drawText(screen, {
+      x: comp.caption.x,
+      y: comp.caption.y,
+      text: "About half a micrometer",
+      size: comp.caption.size,
+      anchor: comp.caption.anchor,
+      color: ink.WHITE,
+      font: Explain.TYPE.display,
+      opacity: captionOpacity,
+      halo: 3,
+    });
+  }
+
+  Explain.drawTimeScale(screen, Explain.timeScaleCaption({
+    mode: "slowed", detail: "drift across the wall",
+  }), { x: 44, y: 28, color: ink.GREY_A, halo: 0 });
+
+  Explain.drawLicense(screen, Explain.licenseNote({
+    message: "Schematic. The wall is drawn thicker than life so both sheets can be seen. Dots stand for oxygen's pressure, not a count of molecules. The close-up is magnified and not to scale.",
+    severity: "artistic-license",
+  }), { x: 36, y: 706, color: ink.GREY_B, halo: 0 });
+};
+const preview = document.getElementById("seek");
+const label = document.getElementById("time");
+const transcript = document.getElementById("transcript");
+function show(seconds) {
+  window.__seek(seconds);
+  const clock = Explain.beatClock(timeline, seconds);
+  if (label) label.textContent = seconds.toFixed(2);
+  if (transcript) transcript.textContent = clock.beat ? clock.beat.narration : "";
+  if (preview && document.activeElement !== preview) preview.value = seconds;
+}
+document.getElementById("play").addEventListener("click", () => {
+  const start = performance.now() - Number(preview.value) * 1000;
+  const step = (now) => {
+    const seconds = Math.min(timeline.duration, (now - start) / 1000);
+    show(seconds);
+    if (seconds < timeline.duration) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+preview.addEventListener("input", () => show(Number(preview.value)));
+window.addEventListener("load", () => { preview.max = timeline.duration; show(0); });
+</script>
+</html>

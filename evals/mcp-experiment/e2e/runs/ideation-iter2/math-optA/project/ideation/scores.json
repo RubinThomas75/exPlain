@@ -1,0 +1,60 @@
+{
+  "selected": "unit-square-halving",
+  "another_pass": false,
+  "rationale": "Selected unit-square-halving (deciding 14/15, faithfulness 5/5) by deterministic aggregation of independent parallel peer cross-scores: Strong 2D unit-square bisection with an explicit finite-vs-limit distinction and pixel-limit caveat; no factual slips (all fractions including step 10's 1023/1024 and 1/1024 < 1/1000 check out), with the main risk being deep-zoom stroke/label legibility at steps 5-10 and leaving the general 1/2^n decay implicit.",
+  "scores": [
+    {
+      "plan_id": "unit-square-halving",
+      "note": "Strong 2D unit-square bisection with an explicit finite-vs-limit distinction and pixel-limit caveat; no factual slips (all fractions including step 10's 1023/1024 and 1/1024 < 1/1000 check out), with the main risk being deep-zoom stroke/label legibility at steps 5-10 and leaving the general 1/2^n decay implicit.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "rival-ceilings-boundary-test",
+      "note": "Strong skeptic-driven 1D boundary test on [0, 1] that cleanly rules out both overflow and shortfall with all numbers verified accurate (127/128 > 99/100 at n=7, 1023/1024 > 999/1000 at n=10; no factual slips), though packing three zoomed ceiling tests plus symbolic notation (1/2^n, c < 1) into 40s risks mild algebraic and label crowding for a fractions-only audience.",
+      "clarity": 4,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 13,
+      "total": 13
+    },
+    {
+      "plan_id": "fraction-ledger-missing-one",
+      "note": "Strong purely arithmetic choice using denominator-doubling splits in a 3-column ledger to expose the invariant without geometry, though a text-dense table with 2^n and 7-digit fractions risks visual dryness and central_visual slips by listing running totals (1 - 1/4, ..., 1 - 1/2^n) as the Right 'gap from 1' column instead of the missing fractions (1/4, ..., 1/2^n).",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 3,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 4,
+      "sceneability": 4,
+      "deciding": 11,
+      "total": 11
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

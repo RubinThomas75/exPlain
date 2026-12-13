@@ -1,0 +1,21 @@
+{
+  "id": "named-crumb-bar",
+  "title": "A bar, a half, and a named crumb",
+  "angle": "exact leftover on one bar",
+  "key_ideas": [
+    "A bar of length 1 is the target, not a term. Before any cut, the white leftover is the whole bar.",
+    "Each cut splits only the white leftover into two equal lengths. One half fills in as the next term; the other half stays white. The piece just taken and the piece still missing are the same length, so the filled total is the bar minus that white piece: 1/2, then 3/4, then 7/8, then 15/16. After n cuts the total is 1 - 1/2^n and the white piece is 1/2^n. Every one of those totals is short of 1.",
+    "The next term is half of the white piece still there, so the white piece itself is halved every time. Each new length is cut from inside the original bar, so the filled total rises and stays below the right-hand end.",
+    "Name a crumb such as 1/1000. Ten of the same cuts leave a white piece of 1/1024, shorter than that crumb, so the filled length 1023/1024 has already passed 999/1000 and is still short of the end. Any smaller named crumb loses the same way, because the denominators 2, 4, 8, and so on pass the denominator of the fraction just named. No number strictly below 1 survives, and no finite total lands on 1.",
+    "The unending sum is that approach: the running totals come within any named positive distance of 1 and stay at least that close. The distance is an ordinary fraction, cut in half at every step, so the finished value is 1 itself. Ten terms give 1023/1024; the unending sum is the approach, and it is exact."
+  ],
+  "order": "Open on the empty bar as the whole of 1. Make the first four cuts slowly, checking each total by adding the fractions and matching the new filled piece to the white piece it leaves. Then name a crumb and answer it with the tenth leftover, written as 1/1024 beside a mark of length 1/1000. Close on what the unending sum means: every such crumb is eventually beaten, while a positive white piece remains after every finite cut.",
+  "leave_out": [
+    "The formula a/(1-r) and the general finite geometric sum. They can be made to return 1 here, but they use an index and a limit this audience has not had. The leftover on the bar is the check.",
+    "Doubling a finite sum, and induction. Both certify that the total after n terms is 1 - 1/2^n. The cut already shows why the missing piece equals the last term, and induction says nothing about the unending sum.",
+    "A second series, such as the harmonic series or a sum that starts at 1 and approaches 2. This picture's cause is the fixed half of the remainder, so it does not claim that shrinking pieces are enough. A contrasting series would need its own picture, and the notes do not agree on the size of the harmonic blocks.",
+    "Zeno's race, the times at constant speed, and whether a length can be split into infinitely many parts. The bar answers only what these lengths add up to.",
+    "The square dissection, a tank, a decimal such as 0.999..., and the words series, limit, and converge. One bar is the lengths being added. The same always-short feeling is answered by the named crumb. The notes disagree on whether that meaning must be taught as a definition; this plan states it in fractions."
+  ],
+  "central_visual": "One horizontal bar of length 1. The right end is the target. Each motion is a cut through the middle of the white remainder only: the left half of that remainder fills, the right half stays white, and both new pieces carry the same fraction. The filled length is the running total and the white length is the gap, so the viewer watches the total become the bar minus the gap, and watches the next cut take half of whatever white is left. After 1/2, 3/4, 7/8, and 15/16, a crumb of length 1/1000 is marked in from the target. The tenth stage is then shown with the white piece labeled 1/1024, shorter than that crumb, and the filled length labeled 1023/1024. Later cuts are not drawn as a blur against the end: a white end thinner than the pen does not show which number the totals are approaching, and a finite drawing does not contain the unseen next cut. The labeled gap, together with the rule that the next white piece is again half, is the comparison. The picture stops being this sum if a cut takes anything other than exactly half of the white remainder."
+}

@@ -1,0 +1,23 @@
+{
+  "cell": "bio-today",
+  "sessions": 1,
+  "session_ids": ["bc-262a538c-a45c-5e62-b42c-52cef94a8b48"],
+  "agent_turns": 241,
+  "model_calls": 241,
+  "turn_definition": "assistant messages in the Task transcript",
+  "model_call_definition": "the transcript has no separate provider call id, so model_calls is the same assistant-message count",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cached_tokens": null,
+  "token_reason": "The Task transcript fields and the dashboard events file contain no token counts.",
+  "tool_results_in_transcript": 161,
+  "mcp_pipeline_calls": 0,
+  "picked_plan": "one-crossing",
+  "export_attempts": 2,
+  "render_seconds": [304.678, 287.549],
+  "cpu_seconds": [133.275, 133.178],
+  "tts_wall_seconds": [17.736, 0.002],
+  "tts_cpu_seconds": [67.689, 0.002],
+  "duration_s": 98.3,
+  "scene_html_sha256": "3f71d12dbc575f02eba8ab8bec0266bad2862cd231586e6c7d9e2d7c7b21330d"
+}

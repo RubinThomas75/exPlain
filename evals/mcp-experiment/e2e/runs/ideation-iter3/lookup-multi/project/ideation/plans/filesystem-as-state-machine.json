@@ -1,0 +1,18 @@
+{
+  "id": "filesystem-as-state-machine",
+  "title": "The Project Directory as the State Machine",
+  "angle": "Center all 120s on the on-disk project tree as a living database guarded by 21 MCP tools (`pipeline/mcp_server.py`, stdio/`--http`), with no DB or broker.",
+  "key_ideas": [
+    "Gated stages (`pipeline/service.py`): `create_project` seeds `.lock`/`project.json`; `write_brief`, `add_research`, `add_ideation_plan`, `score_ideation` (>=2 plans, 7 dims, `faithfulness>=3`) write `brief.json`, `research/{summary.md,angles/}`, `ideation/{plans/,scores.json}`; scene/update/inspect/cut fail pre-lock.",
+    "Lock boundary: `lock_storyboard` (brief, summary, >=2 plans, selected plan, `visual_style`, >=2 scenes) writes `storyboard.lock.json`, freezing `ideation/`, banning re-lock, unlocking `scenes/`, limiting `update_storyboard` to existing IDs.",
+    "Bounded queue (`pipeline/render.py`, `pipeline/job_runner.py`): `.lock` (`io_util.file_lock`) guards metadata; `job_runner.py` (`jobs/<id>.json`: `running->done|error`, `get_job_status`) and `ffmpeg` concat run outside `.lock`; `render_slot()` enforces `EXPLAIN_RENDER_SLOTS` (default 2) via non-blocking `flock` on `slot-{i}` (0.25 s poll) for `ensure_narration`, Chrome `export_video.py`, `ffmpeg` (360p preview, 6x4 contact sheet, 4 PNGs).",
+    "Review & export (`pipeline/review.py`, `pipeline/roles/*.md`): Reviewer uses `inspect_scene` + `add_review_note` (no edits) appending `{scene_id, version, problem, change, criterion}` to `reviews/notes.jsonl`; Director runs `replace_scene` -> `scenes/<id>/v002/` (governance-enforced 1-round default, not a hard server verdict gate); `assemble_cut` checks all scenes `done` before `ffmpeg` concat into `cuts/`."
+  ],
+  "order": "0-15s: Empty tree + 21 MCP tools. 15-40s: Brief, research, ideation scores appear; scene tools fail. 40-65s: `storyboard.lock.json` padlocks `ideation/`, unlocks `scenes/`. 65-90s: `submit_scene` throttles on `slot-0`/`slot-1` `flock` -> `v001/`. 90-110s: `reviews/notes.jsonl` -> `v002/` (governance vs server gate). 110-120s: `assemble_cut` -> MP4 in `cuts/`.",
+  "leave_out": [
+    "Narration and Chrome `export_video.py` internals",
+    "`usage.json`, `assets/`, `metrics/`, `storyboard.json` schemas",
+    "MCP transport plumbing and full `pipeline/roles/*.md` prompts"
+  ],
+  "central_visual": "Persistent project tree across 120s: files illuminate by stage, `storyboard.lock.json` padlocks `ideation/` and opens `scenes/`, `slot-0`/`slot-1` `flock` tokens pace `v001/`, `reviews/notes.jsonl` forks `v002/`, and `done` checks feed `cuts/`."
+}

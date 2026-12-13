@@ -1,0 +1,60 @@
+{
+  "selected": "crowded-side",
+  "another_pass": false,
+  "rationale": "Clarity, motion, and visual pick crowded-side (5/5/5) over one-molecule (5/4/5) and wrong-hole (3/4/4). All three pass the faithfulness gate. crowded-side makes the partial-pressure difference visible as a count, so the crossing is a cause the viewer sees, and the four sites then show why that oxygen does not stay loose in the plasma. one-molecule states the path clearly, but the traveler's motion shows a sequence of places more than the reason for the net flow, and a single guided marker risks looking chosen. wrong-hole is faithful only while the hole is obviously the picture being retired, and two minutes of corrections leaves the path as the leftover rather than the idea the viewer could say back. The main risk on the selected plan is drawing the net crossing as a march or a pull; markers have to wander both ways, and hemoglobin binds only after oxygen is already on the blood side.",
+  "scores": [
+    {
+      "plan_id": "one-molecule",
+      "note": "The explanatory choice is to teach the route by one traveler. The main risk is that a marker steered along the path looks like it has a destination, which hides the gradient that actually causes the net flow.",
+      "clarity": 5,
+      "motion": 4,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 4,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "crowded-side",
+      "note": "The explanatory choice is a census: many markers on the air side, few on the blood side, then four sites taking the arrivals. The main risk is animating that net flow as suction, or letting hemoglobin look like it pulls oxygen through the wall.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "wrong-hole",
+      "note": "The explanatory choice is to retire the straw and the hole before stating the path. The main risk is that the viewer remembers the false picture, so the takeaway becomes what the mechanism is not.",
+      "clarity": 3,
+      "motion": 4,
+      "visual": 4,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 4,
+      "sceneability": 5,
+      "deciding": 11,
+      "total": 11
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

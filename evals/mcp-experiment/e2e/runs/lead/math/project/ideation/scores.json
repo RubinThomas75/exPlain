@@ -1,0 +1,60 @@
+{
+  "selected": "piece-equals-leftover",
+  "another_pass": false,
+  "rationale": "piece-equals-leftover best serves clarity, motion, and visual. A hold shows the new piece matching the leftover, the next cut halves only that leftover, and one running pair (1/2 with 1/2, then 3/4 with 1/4, then 7/8 with 1/8) keeps the cumulative shaded length distinct from the newest piece until the gap passes a chosen mark. The partial sums are then seen approaching 1 while every finite total stays short. half-the-remainder uses the same mechanism, but the equal slivers and the tag shaded = 1 \u2212 leftover share one glance, so after the first cut the newest slice can be misread as the whole shaded length. twin-leftover is faithful too; its 1/1024 gap is a later caption rather than that held pair.",
+  "scores": [
+    {
+      "plan_id": "half-the-remainder",
+      "note": "One bar is cut by coloring half of what is still white, and the shaded length is rewritten as one minus the leftover until that gap is smaller than any named length. The main risk is the single glance that puts the new piece equal to the leftover beside the tag shaded = 1 \u2212 leftover: after the first cut those are different lengths, so the eye can take the newest slice for the whole shaded region.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 14,
+      "total": 14
+    },
+    {
+      "plan_id": "twin-leftover",
+      "note": "Each cut leaves a piece the same length as the white end, and the caption reads the shaded length as the bar minus that end, including 1023/1024 with 1/1024 still white. The main risk is that this tenth-cut gap arrives as a later caption, so the step from a few matching pairs to smaller than any named length is a little fast.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "piece-equals-leftover",
+      "note": "After each cut the picture holds so the new piece matches the gap, then halves only that gap, while one pair updates from 1/2 with 1/2 to 3/4 with 1/4 to 7/8 with 1/8 until the gap passes a chosen mark, including the 1/1024 left after ten cuts. The main risk is drawing that mark at true scale on the full bar, where a tiny gap looks like a finished bar, which this plan already treats as a false picture.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

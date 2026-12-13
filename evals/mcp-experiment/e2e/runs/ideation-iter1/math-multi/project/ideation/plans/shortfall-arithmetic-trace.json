@@ -1,0 +1,19 @@
+{
+  "id": "shortfall-arithmetic-trace",
+  "title": "One Shy of the Denominator: Proving 1/2 + 1/4 + 1/8 + ... = 1",
+  "angle": "Skip geometric cutting and build from trusted fraction arithmetic: watch running totals stay 1 shy of their denominators (1 - 1/2^n), prove each term halves the shortfall, separate finite sums from the limit 1, and confirm with an earned doubling check.",
+  "key_ideas": [
+    "Common-denominator totals (1/2, 3/4, 7/8, 15/16) always sit 1 below their denominator, giving 1 - 1/2^n after n terms.",
+    "Rewriting the shortfall with the next denominator (1/4 = 2/8 = 1/8 + 1/8) shows each term takes half of what remains, halving the leftover every step.",
+    "Every finite sum is strictly under 1 (1 - 1/2^n < 1); the infinite sum is 1 because 1/2^n beats any positive gap you name, not because a 'last term' hits zero.",
+    "Only after convergence to a finite S is earned, doubling gives 2S = 1 + S, confirming S = 1 (noting blind doubling breaks on divergent sums like 1 + 2 + 4 + ...)."
+  ],
+  "order": "0-15s Hook: can infinitely many positive fractions equal exactly 1 without overshooting or falling short? 15-45s Pattern: sum 1/2, 3/4, 7/8, 15/16 and rewrite as 1 - 1/2^n. 45-75s Mechanism: split shortfalls (1/4 -> 2/8 -> 1/8 + 1/8) to prove halving. 75-100s Finite vs limit: pit 1/2^n against shrinking gaps (1/1000, 1/1,000,000) and flag why a 'final zero term' analogy breaks. 100-120s Earned check: align 2S = 1 + S to confirm S = 1 with the convergence caveat, then close on the takeaway.",
+  "leave_out": [
+    "Sigma notation and the general geometric series formula a/(1-r)",
+    "Formal epsilon-N proofs and Cauchy convergence criteria",
+    "Geometric area-cutting visuals (squares, pies, number-line frogs)",
+    "Zeno's paradox, divergent series detours, and ratio tests"
+  ],
+  "central_visual": "An animated two-column fraction ledger with no geometric shapes. On the left, terms fold into the running total (1/2 -> 3/4 -> 7/8 -> 15/16), highlighting the numerator staying 1 below the denominator and splitting into 1 - 1/2^n. On the right, each shortfall doubles top and bottom (1/4 -> 2/8) and splits into two 1/8 tiles: one slides left to absorb the next term while the other stays as the halved leftover. Fast-forwarding n races 1/2^n past shrinking target gaps, then a shifted vertical alignment shows 2S = 1 + S."
+}

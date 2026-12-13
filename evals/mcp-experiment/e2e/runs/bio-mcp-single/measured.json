@@ -1,0 +1,33 @@
+{
+  "cell": "bio-mcp-single",
+  "sessions": 1,
+  "session_ids": [
+    "bc-4e82be11-2434-5ad4-8941-ea7632f3a1f5"
+  ],
+  "agent_turns": 248,
+  "model_calls": 248,
+  "turn_definition": "assistant messages in the Task transcript",
+  "model_call_definition": "the transcript has no separate provider call id, so model_calls is the same assistant-message count",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cached_tokens": null,
+  "token_reason": "The Task transcript fields contain no measured token counts. record_usage was not called. Dashboard events for this session were empty.",
+  "tool_results_in_transcript": 157,
+  "mcp_pipeline_calls_logged": 46,
+  "mcp_pipeline_calls_service": 47,
+  "picked_plan": "crowded-side",
+  "plan_ids": [
+    "one-molecule",
+    "crowded-side",
+    "wrong-hole"
+  ],
+  "scene_renders_ok": 6,
+  "scene_render_failures": 3,
+  "render_time_s": 707.258,
+  "cpu_time_s": 329.828,
+  "tts_wall_s": 16.274,
+  "tts_cpu_s": 32.663,
+  "cut1_duration_s": 98.832,
+  "cut2_duration_s": 111.065,
+  "note": "The three scenes share one seek script per version. The storyboard beats differ. The HTML does not match the earlier reused biology scene or bio-today."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "book-then-index",
+  "title": "Drop the pages, then trust the index",
+  "angle": "familiar dictionary drop, then the exact loop",
+  "key_ideas": [
+    "People already find a word by opening near the middle and dropping the pages that cannot contain it.",
+    "That habit works because the dictionary was alphabetized. An unordered stack of pages would not let you drop a side.",
+    "The algorithm's middle is an exact index in the range still possible, not a thumb guess.",
+    "The pages still in hand are the loop range. They shrink the same way: middle name, drop the impossible half, repeat."
+  ],
+  "order": "Open with one dictionary drop while looking for Owen: the middle word is too early, so the left pages fall away. Say that this only works if the book was sorted, and that a real book does not hit an exact index. Then put the book away and show the eleven-name row. The same drop happens at the computed middles, Noor, then Rafi, then Owen. Close by naming the pages still in hand as the range the loop has not thrown away.",
+  "leave_out": [
+    "A shuffled-row demonstration. Order is required because an unsorted dictionary would not support the drop. That is said at the moment of the analogy, not shown as a second trace.",
+    "Gries's insertion-boundary loop. Only the dictionary sentence is used. The index updates on screen are the Wikipedia loop.",
+    "Big-O, trees, duplicates, and the overflow reason for the floor formula. The exact index is shown. The overflow story is not."
+  ],
+  "central_visual": "A simple open book: two page stacks and one visible middle name. When that name is before Owen, the entire left stack drops off the bottom of the frame as one piece. The book then leaves, and a numbered row of the eleven names takes its place. The same drop is now a block of cards leaving, and the next middle card is the exact middle of the cards still on the table. The change from a rough page stack to a computed index is what keeps the familiar action from overclaiming, and the repeated drop is the half that cannot contain the target."
+}

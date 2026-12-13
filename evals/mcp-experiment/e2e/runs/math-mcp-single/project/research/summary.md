@@ -1,0 +1,15 @@
+# summary
+
+Sources: https://en.wikipedia.org/wiki/Geometric_series; https://www.matpic.com/essays/the-sum-that-fits-in-one-square/; https://caseyaedwards.github.io/math_training/diagrams/geometric-series-square/index.html; https://elitemathprogram.com/ancient-greeks-infinite-series-archimedes/; SymPy summation of (1/2)**k from k=1 to n
+
+This video explains one series: 1/2 + 1/4 + 1/8 + 1/16 + … . The k-th term, starting at k = 1, is (1/2)^k. The common ratio is 1/2. Because the absolute value of that ratio is less than 1, the infinite geometric series converges, and its sum is (1/2)/(1 − 1/2) = 1. Sources: the geometric-series article on Wikipedia, the finite-sum formula in Young’s Precalculus as cited there, and the |r| < 1 convergence statement in Varberg, Purcell, and Rigdon as cited there.
+
+The partial sum of the first n terms is exactly s_n = 1 − (1/2)^n. SymPy’s summation of (1/2)**k from 1 to n returns 1/2, 3/4, 7/8, 15/16, 31/32, 63/64, and 127/128. The amount still missing is (1/2)^n, which is also the last term added. That match holds because each new term is half of the leftover, so taking the term leaves an equal leftover behind. After ten terms the missing piece is 1/1024.
+
+The mechanism the picture should carry: begin with a whole of length 1; take half of what remains; the new leftover equals the piece just taken and is half the previous leftover; that leftover becomes smaller than any named positive length; the running total, being one minus the leftover, approaches 1. No finite total equals 1. “The sum is 1” is the name of that limit. A picture that only shows the pieces sitting inside a unit bar or unit square proves they never exceed 1. The shrinking remainder is what proves they approach 1 rather than a smaller number (Matpic, “The sum that fits in one square”).
+
+Say plainly the things people mix up. Infinitely many positive pieces need not have an infinite total, and “the terms get small” is not the reason this one is finite. You never land on 1, and the sum is still 1. The leftover is always positive at a finite step and is not a fixed gap. The base-2 expansion 0.111…₂ is this series and equals 1. Do not credit Archimedes with the halving square: Euclid IX.35 is a finite geometric sum, and Archimedes’ parabola uses the ratio 1/4. A halfway walk is about these lengths, not about equal times.
+
+The clearest picture for this audience is a unit bar filled from the left, with the unshaded tip equal to the newest piece. A unit square of strips is the same argument in two dimensions. A walk to a door is the same arithmetic and must not be asked to settle duration. The real function 1 − (1/2)^x passes through every partial sum at positive integers; between integers it is only a guide curve. If a graph appears, that is the function to plot. Do not draw the Wikipedia square of ratio 1/4, which sums to 1/3.
+
+Leave out the general symbol a/(1 − r), a second diagram for a divergent series, Oresme’s stacked copy of this row, and any claim that a partial sum arrives at 1.

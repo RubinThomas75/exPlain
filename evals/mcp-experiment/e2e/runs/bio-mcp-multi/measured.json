@@ -1,0 +1,33 @@
+{
+  "cell": "bio-mcp-multi",
+  "sessions": 15,
+  "agent_turns": 1024,
+  "model_calls": 1024,
+  "turn_definition": "sum of assistant messages across the 15 Task transcripts",
+  "model_call_definition": "same count; transcripts have no separate provider call id",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cached_tokens": null,
+  "token_reason": "None of the 15 Task transcripts has a token field.",
+  "tool_results_in_transcript": 651,
+  "mcp_pipeline_calls_logged": 28,
+  "mcp_pipeline_calls_service": 30,
+  "picked_plan": "sac-plasma-cell",
+  "plan_ids": [
+    "air-plasma-heme",
+    "three-places-one-sac",
+    "sac-plasma-cell"
+  ],
+  "scene_renders_ok": 3,
+  "scene_render_failures": 0,
+  "render_time_s": 367.39,
+  "cpu_time_s": 173.153,
+  "tts_wall_s": 22.862,
+  "tts_cpu_s": 79.151,
+  "cut1_duration_s": 105.091,
+  "cut2_duration_s": 105.091,
+  "revision": "The reviewer filed no note. Cut 2 reassembles version 1 of each scene. No scene was rendered again. The pipeline review_to_revised_cut_s is null because no review-note event exists. The clock from the review mark to the revised-cut mark is 31.229 seconds, which is that reassemble.",
+  "review_watch": "The reviewer sampled frames and 0.25-second runs. It did not play the mp4 continuously.",
+  "unique_scene_html": 3,
+  "handoff_note": "Wall time includes gaps between session notifications. Research, ideation, and the three builders ran in parallel within their phases."
+}

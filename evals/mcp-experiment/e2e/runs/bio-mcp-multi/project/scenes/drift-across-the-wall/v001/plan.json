@@ -1,0 +1,67 @@
+{
+  "title": "Sac, plasma, then the cell",
+  "domain": "biology",
+  "palette": "manim",
+  "seed": 22,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "oxygen": "#58C4DD",
+    "nitrogen": "#888888",
+    "wall": "#83C167",
+    "plasma": "#C7E9F1",
+    "red_cell": "#FC6255",
+    "hemoglobin": "#9A72AC",
+    "heme": "#F0AC5F"
+  },
+  "scene_id": "drift-across-the-wall",
+  "purpose": "Hold one cutaway and show oxygen drifting across a thin wet wall into plasma because its own pressure is higher in the alveolar air, while nitrogen and a large share of the oxygen stay in the sac and the wall does not pump.",
+  "entry_state": "The same alveolus cutaway is held: alveolar air with nitrogen dots and oxygen dots, a continuous wet wall, plasma in a capillary, and one red blood cell in that capillary already carrying some oxygen. Camera locked. No oxygen has crossed the wall yet. The cell is in frame and not yet the focus.",
+  "exit_state": "Oxygen has a net drift into the plasma while the red blood cell slides along the capillary. Nitrogen dots remain in the alveolar air. The sac is still rich in oxygen. The red blood cell is already carrying some oxygen. The wet wall is unchanged: two continuous sheets with no pores. Camera locked.",
+  "beats": [
+    {
+      "id": "the-wet-wall",
+      "narration": "Stay with this one cut. Air fills the sac. On the far side, blood flows along a capillary. It has just arrived, low in oxygen, not empty. Between them sits a wet wall about half a micrometer thick: two thin continuous sheets, with no openings.",
+      "takeaway": "One cutaway holds alveolar air, a wet wall about half a micrometer thick, and blood that arrived low in oxygen, not empty.",
+      "duration_s": 18,
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "callout",
+        "caption",
+        "licenseNote",
+        "timeScale"
+      ],
+      "source_ids": [
+        "openstax-22-1",
+        "nhlbi-respiratory",
+        "statpearls-po2",
+        "weibel-2016",
+        "libretexts-zone"
+      ]
+    },
+    {
+      "id": "net-drift",
+      "narration": "Oxygen's own pressure is higher in the alveolar air than in that blood, so more oxygen drifts across than back. The wall does not pump it, and the crossing spends no energy. Nitrogen, most of the air, stays in the sac, and a large share of the oxygen stays too. What crosses dissolves in the wet lining, then enters the plasma.",
+      "takeaway": "Oxygen drifts across because its own pressure is higher in the sac. The wall does not pump it. Nitrogen stays, and what crosses enters the plasma.",
+      "duration_s": 24,
+      "components": [
+        "camera",
+        "membraneBilayer",
+        "brownianField",
+        "highlight",
+        "callout",
+        "caption",
+        "timeScale",
+        "licenseNote"
+      ],
+      "source_ids": [
+        "openstax-22-4",
+        "pittman-ch4",
+        "weibel-2016"
+      ]
+    }
+  ],
+  "assets": []
+}

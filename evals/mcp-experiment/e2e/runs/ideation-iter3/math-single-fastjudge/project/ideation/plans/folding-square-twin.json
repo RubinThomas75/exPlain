@@ -1,0 +1,23 @@
+{
+  "id": "folding-square-twin",
+  "title": "The Twin Leftover Inside a Unit Square",
+  "angle": "Reveal the sum through one visual invariant: halving the remaining space of a 1-by-1 square always leaves an uncolored twin equal to the tile just added, proving the leftover shrinks to nothing while partial sums approach 1.",
+  "key_ideas": [
+    "Each new fraction (1/2, 1/4, 1/8, 1/16) fills half of the remaining blank area inside a unit square.",
+    "Twin invariant: after every cut, the blank leftover equals the newest tile (1/2 leaves 1/2; 1/4 leaves 1/4; 1/8 leaves 1/8).",
+    "Taking half of the remaining room traps every partial sum (1/2, 3/4, 7/8, 15/16) strictly below 1.",
+    "Zooming into the shrinking corner beats any gap below 1: step 10 leaves 1/1024; step 20 leaves 1/1,048,576."
+  ],
+  "order": [
+    "0:00-0:15 Hook: Ask how infinitely many positive fractions avoid growing forever; frame a blank unit square representing total area 1.",
+    "0:15-0:45 First four cuts: Tile 1/2, 1/4, 1/8, and 1/16 via alternating vertical and horizontal halving, spotlighting each tile's identical blank twin.",
+    "0:45-1:10 Lock the invariant: Pair partial sums (1/2, 3/4, 7/8, 15/16) with leftovers (1/2, 1/4, 1/8, 1/16) to explain why sums never overshoot 1.",
+    "1:10-1:45 Disprove 'just short of 1': Zoom into the corner past step 10 (1/1024 < 1/1000) and step 20 (1/1,048,576), beating every positive gap.",
+    "1:45-2:00 Pull back to the filled unit square: As the leftover vanishes, the partial sums approach 1."
+  ],
+  "leave_out": [
+    "Sigma notation, a/(1-r) geometric series formulas, and formal epsilon-N proofs.",
+    "Algebraic doubling tricks or comparisons with divergent series."
+  ],
+  "central_visual": "A unit square partitioned by alternating vertical and horizontal halving cuts so every colored tile sits beside an identical blank twin, paired with a live partial-sum/leftover readout and a smooth corner zoom."
+}

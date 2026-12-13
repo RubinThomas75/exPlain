@@ -1,0 +1,29 @@
+{
+  "id": "job-bf2a59fce935",
+  "kind": "render",
+  "status": "done",
+  "project_id": "e2e-math-multi",
+  "project_dir": "/tmp/explain-e2e/e2e-math-multi",
+  "scene_id": "corner-halves",
+  "version": 1,
+  "version_dir": "/tmp/explain-e2e/e2e-math-multi/scenes/corner-halves/v001",
+  "created": 1796890301.528681,
+  "started": 1796890301.5586424,
+  "finished": 1796890378.3575375,
+  "result": {
+    "render_seconds": 76.755,
+    "cpu_seconds": 41.638,
+    "tts_wall_seconds": 6.467,
+    "tts_cpu_seconds": 23.045,
+    "duration_s": 32.033,
+    "narration": {
+      "cached": 0,
+      "synthesized": 2,
+      "engine": "kokoro"
+    },
+    "started": 1796890301.5591316,
+    "finished": 1796890378.3575032,
+    "video": "/tmp/explain-e2e/e2e-math-multi/scenes/corner-halves/v001/video.mp4"
+  },
+  "error": null
+}

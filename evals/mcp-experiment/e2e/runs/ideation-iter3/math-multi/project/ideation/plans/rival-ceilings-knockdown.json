@@ -1,0 +1,19 @@
+{
+  "id": "rival-ceilings-knockdown",
+  "title": "Why the Sum Can't Stop Short of 1",
+  "angle": "Test a skeptic's challenge: if finite steps never touch 1, maybe the sum stalls at 0.9, 0.99, or 0.999? March partial sums across a 0-to-1 track to knock down every rival ceiling while the halving leftover keeps 1 as an upper wall.",
+  "key_ideas": [
+    "Each term adds half the remaining gap, leaving 1/2^n and keeping S_n = 1 - 1/2^n under 1.",
+    "Never hitting 1 in finite steps does not mean the sum stalls short.",
+    "Partial sums smash rival ceilings: S_4 = 15/16 = 0.9375 > 0.9, S_7 = 127/128 \u2248 0.9922 > 0.99, S_10 = 1023/1024 \u2248 0.99902 > 0.999.",
+    "Halving shrinks 1/2^n below any positive gap, ruling out every lower ceiling so partial sums approach 1."
+  ],
+  "order": "0:00\u20130:20 Pose the skeptic's ceiling challenge (0.9, 0.99, 0.999). 0:20\u20130:45 Jump 1/2, 3/4, 7/8, 15/16 along a 0-to-1 track, linking each step to the halving leftover 1/2^n under 1. 0:45\u20131:25 Smash gates: S_4 = 15/16 beats 0.9; zoom near 1 as S_7 = 127/128 beats 0.99 and S_10 = 1023/1024 beats 0.999. 1:25\u20131:50 Generalize: halving beats any positive gap below 1. 1:50\u20132:00 Close: unable to cross 1 or stall below it, the sum approaches 1.",
+  "leave_out": [
+    "Formal epsilon-N proofs, sigma notation, and geometric-series formulas",
+    "Algebraic 2S - S tricks hiding the shrinking leftover",
+    "Zeno's paradox, clock-tick detours, and harmonic-series comparisons",
+    "0.999... = 1 debates and binary expansions"
+  ],
+  "central_visual": "A 0-to-1 track where a progress bar jumps through 1/2, 3/4, 7/8, and 15/16 while a leftover bracket (1/2^n) halves beside the 1 wall. Red ceiling gates drop at 0.9, 0.99, and 0.999; zooming near 1, 15/16, 127/128, and 1023/1024 shatter each gate without crossing 1."
+}

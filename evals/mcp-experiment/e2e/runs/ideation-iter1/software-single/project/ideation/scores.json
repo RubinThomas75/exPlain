@@ -1,0 +1,60 @@
+{
+  "selected": "shrinking-window-loop",
+  "another_pass": false,
+  "rationale": "All three plans are faithful to the research, so clarity, motion, and visual decide the pick. shrinking-window-loop best matches the loop-literate beginner audience in 120 seconds: its single horizontal card strip keeps the frame uncluttered, every animated state change (comparison badge, ghosting the ruled-out half in place, snapping low/high to mid +/- 1, brackets crossing on a miss) directly reveals causality and termination, and it lands the exact takeaway without splitting focus across 30 stacked cards or spending half the runtime on a skewed-distribution detour.",
+  "scores": [
+    {
+      "plan_id": "shrinking-window-loop",
+      "note": "Explanatory choice: directly leverages the audience's loop fluency with two moving bookmarks (low/high) tracing a hit, a clean missing-name termination, and 1M-scale halving on one unified card strip. Main risk: variable names (low, high, floor) could feel slightly code-heavy if paced too slowly, and why sorting is required is stated rather than visually broken.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "broken-promise-of-order",
+      "note": "Explanatory choice: failure-first split-screen proves why sorted order licenses discarding half by dropping a shutter over a hidden target on an unsorted list. Main risk: 30 simultaneous name cards across two stacked rows plus a mid-video switch to a race bar risks visual crowding, and cutting all loop-boundary mechanics leaves termination on missing names hand-waved.",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 3,
+      "omissions": 3,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 11,
+      "total": 11
+    },
+    {
+      "plan_id": "anti-human-midpoint-bet",
+      "note": "Explanatory choice: flips the phonebook letter-guessing intuition on a skewed S-heavy roster to motivate strict 50/50 midpoint slicing. Main risk: spending ~40% of a 2-minute beginner explanation critiquing letter-guessing delays the core mechanism, and abstract vertical bars hide the actual alphabetical name comparisons driving each cut.",
+      "clarity": 3,
+      "motion": 4,
+      "visual": 4,
+      "omissions": 3,
+      "order": 3,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 11,
+      "total": 11
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

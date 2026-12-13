@@ -1,0 +1,14 @@
+{"kind": "start", "name": "prompt", "t": 1796881133.6627996}
+{"kind": "orch", "name": "prompt", "t": 1796881133.6848307}
+{"kind": "stage", "name": "brief", "t": 1796881282.7419393}
+{"kind": "stage", "name": "research", "t": 1796881317.6122282}
+{"kind": "stage", "name": "ideation", "t": 1796881336.003519}
+{"kind": "stage", "name": "pick", "t": 1796881367.617119}
+{"kind": "stage", "name": "visual-plan", "t": 1796881557.8094544}
+{"kind": "stage", "name": "storyboard", "t": 1796881674.3588333}
+{"kind": "stage", "name": "build", "t": 1796882167.7852695}
+{"kind": "stage", "name": "first-cut", "t": 1796882179.8979988}
+{"kind": "stage", "name": "review", "t": 1796882268.9709017}
+{"kind": "stage", "name": "revised-cut", "t": 1796882544.9511342}
+{"kind": "orch", "name": "revised-cut", "t": 1796882586.005475}
+{"kind": "end", "name": "final", "t": 1796882586.027813}

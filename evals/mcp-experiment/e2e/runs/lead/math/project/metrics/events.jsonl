@@ -1,0 +1,8 @@
+{"event": "project_created", "t": 1796968607.0800626, "title": "Halves add to one"}
+{"event": "brief_written", "t": 1796968607.1486247}
+{"event": "research_added", "t": 1796968782.212062, "kind": "summary", "angle": "summary"}
+{"event": "research_added", "t": 1796968803.828826, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1796968878.340331, "plan_id": "half-the-remainder"}
+{"event": "ideation_added", "t": 1796968884.4164748, "plan_id": "piece-equals-leftover"}
+{"event": "ideation_added", "t": 1796968890.2081857, "plan_id": "twin-leftover"}
+{"event": "ideation_scored", "t": 1796969173.4293516, "selected": "piece-equals-leftover"}

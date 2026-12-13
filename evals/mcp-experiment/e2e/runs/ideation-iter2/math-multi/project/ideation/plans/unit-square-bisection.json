@@ -1,0 +1,18 @@
+{
+  "id": "unit-square-bisection",
+  "title": "Filling the Unit Square: Halving the Leftover Forever",
+  "angle": "One 1x1 unit square turns the sum into a tiling: each step bisects the remaining blank area, showing in one invariant why the total never exceeds 1 and why no gap below 1 survives.",
+  "key_ideas": [
+    "Hard ceiling of 1: every tile fits strictly inside the remaining blank space of the 1x1 border, so no finite sum ever exceeds 1.",
+    "Matching-leftover invariant: 1/2, 3/4, 7/8, 15/16 leave blank areas of 1/2, 1/4, 1/8, 1/16\u2014each new term is half of what remains.",
+    "No gap below 1 survives: halving beats 1/1000 at step 10 (1023/1024, gap 1/1024) and beats 1/1,000,000 at step 20 (gap 1/1,048,576).",
+    "Finite sums (< 1) vs. exact limit (= 1): physical or pixel slicing eventually stops, so '= 1' means the leftover shrinks to nothing as partial sums approach 1."
+  ],
+  "order": "0-15s Hook: Pose 1/2 + 1/4 + 1/8 + ... and frame a blank 1x1 square (area 1). 15-45s First four cuts: Alternate vertical and horizontal bisections of the upper-right blank region\u20141/2, 1/4, 1/8, 1/16\u2014tracking shaded totals (1/2, 3/4, 7/8, 15/16) beside matching leftovers to prove the sum stays inside 1. 45-80s Speedup & zoom: Advance to step 10 (1023/1024, gap 1/1024), then zoom into the corner to crush a 1/1,000,000 gap at step 20 (1/1,048,576). 80-105s Honest limit: Flag where pixel slicing hits its floor; contrast every finite sum (always < 1) with the infinite process whose gap vanishes, making 1 the exact total. 105-120s Pullback: Zoom back to the tiled 1x1 square resolving to 1.",
+  "leave_out": [
+    "Sigma notation, epsilon-N definitions, and the geometric series formula a/(1-r).",
+    "Algebraic doubling (2S - S = 1) or binary 0.111...2, which split the visual model.",
+    "Divergent detours (harmonic series), other ratios (1/3 + 1/9 + ...), or Zeno's paradox."
+  ],
+  "central_visual": "One persistent 1x1 square (area 1) beside a live Shaded vs. Leftover counter. Alternating vertical/horizontal cuts bisect only the upper-right blank rectangle, keeping the leftover equal to the last tile. After step 10 the camera zooms into that shrinking corner, flagging where pixel slicing stops while ideal math halving continues, before pulling back to the filled unit square."
+}

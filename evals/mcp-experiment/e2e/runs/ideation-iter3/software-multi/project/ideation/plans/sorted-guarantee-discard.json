@@ -1,0 +1,19 @@
+{
+  "id": "sorted-guarantee-discard",
+  "title": "Why Sorted Order Unlocks Safe Half-Discarding",
+  "angle": "Fail first on an unsorted 15-name list\u2014discarding a half from the middle wipes out Maya on the wrong side. Snap the cards into A\u2013Z order so one middle check safely eliminates an entire half (plus mid), shrinking 15 -> 7 -> 3 -> 1 in at most 4 passes and 1,000,000 names in at most 20.",
+  "key_ideas": [
+    "Unsorted lists break half-discarding: the middle name tells you nothing about either side, risking deleting the target.",
+    "A\u2013Z order turns one middle comparison into a guarantee that mid and the wrong half cannot hold the target.",
+    "A while low <= high loop shifts low = mid + 1 or high = mid - 1, cleanly excluding mid and stopping if absent.",
+    "Halving scales fast: 15 names take at most 4 checks (15 -> 7 -> 3 -> 1); 1,000,000 take at most 20 (2^20 = 1,048,576)."
+  ],
+  "order": "0:00\u20130:20 Hook on a scrambled 15-name strip (A\u2013O) seeking Maya: check middle (Hannah), toss left, expose Maya crossed out inside. 0:20\u20130:40 Snap into A\u2013Z order (0\u201314) to reveal the guarantee. 0:40\u20131:25 Trace Maya (12) beside a 6-line while low <= high loop: mid=7 Hannah -> low=8 (7 left); mid=11 Liam -> low=12 (3 left); mid=13 Nora -> high=12 (1 left); mid=12 Maya found on check 4. 1:25\u20131:50 Zoom to 1,000,000 names: at most 20 checks (2^20 = 1,048,576). 1:50\u20132:00 Recap: sort first, compare middle, discard half.",
+  "leave_out": [
+    "Sorting algorithms or sorting cost",
+    "Big-O notation and logarithms",
+    "Recursion and call stacks",
+    "Duplicate keys and overflow-safe mid tricks"
+  ],
+  "central_visual": "A 15-card A\u2013O name strip (0\u201314) with low, mid, and high brackets synced to a 6-line loop. Unsorted cards visibly cross out Maya in the discard pile; A\u2013Z cards dim each discarded half plus mid (15 -> 7 -> 3 -> 1), then compress into a 1,000,000-slot bar halving in 20 ticks."
+}

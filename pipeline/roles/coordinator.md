@@ -2,12 +2,12 @@
 
 You dispatch the same tools a single agent would call alone. You do not lock the storyboard and you do not accept the cut. The director does. You do keep the project id, the phase order, and the parallelism honest.
 
-A single agent runs this procedure from top to bottom, one phase at a time. A team runs the marked phases in parallel. Workers share one project directory and one MCP server (stdio for one process, HTTP when several processes call in).
+A single agent runs this procedure from top to bottom, one phase at a time. A team runs ideation and scene building in parallel, as those steps say. Research is one lead. Workers share one project directory and one MCP server (stdio for one process, HTTP when several processes call in).
 
 ## Procedure
 
 0. **Brief.** Director calls `create_project` and `write_brief`. Research source is `transcript` or `online`.
-1. **Research, parallel.** One worker per angle: core definition, mechanism in steps, misconceptions, visual analogies, fact check. Each calls `add_research`. The director merges them with `add_research` and `kind` `summary`.
+1. **Research.** One lead reads `skills/research/SKILL.md` and owns the summary. The lead decides what it needs to find out. It starts helper sessions in parallel only for questions that need a lookup, one narrow question each. Helpers return facts, sources, and caveats, not a report. The lead writes the summary with `add_research` and `kind` `summary`. Do not assign a research roster, and do not start a merge session. If the host cannot start sessions, the lead does the lookup itself, as the skill says.
 2. **Ideation, parallel, then pick.** Two or three workers each read `skills/ideate/SKILL.md` and submit one plan with `add_ideation_plan`. `skills/ideate/best-practices.md` is optional. Do not give them `pipeline/roles/ideation-rubric.md`. A person working alone writes two or three plans instead of one. A judge who did not write the plans reads the rubric and calls `score_ideation`. If they select `none`, run another ideation pass. Lessons for later concepts are written by the director or reviewer after judging, not by the drafters.
 3. **Visual plan.** Director calls `list_components` and assigns each key idea a component, custom code, or a generated asset. The assignment is on the scene, not in a side chat. `lock_storyboard` writes `assets/plan.json`.
 4. **Lock.** Director only. One checkpoint. If the domain check fails, the director fixes the storyboard and locks again. Nobody builds before this returns.
@@ -18,7 +18,7 @@ A single agent runs this procedure from top to bottom, one phase at a time. A te
 
 ## Handoff
 
-Give a worker the project id, the role file to read, the scene id or the angle, and the MCP address. Do not paste the component catalog into the prompt. Tell them to call `list_components`.
+Give a worker the project id, the skill or role file to read, and the MCP address. A scene builder also gets its scene id. A research helper gets the one question the lead asked, not a topic you assigned. Do not paste the component catalog into the prompt. Tell a builder to call `list_components`.
 
 Do not start a second revision round unless the director asks. Do not let two builders `replace_scene` the same id at once.
 

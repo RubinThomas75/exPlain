@@ -283,7 +283,7 @@ class Service:
             if not (path / "brief.json").is_file():
                 raise PipelineError("Write the brief before locking.")
             if not (path / "research" / "summary.md").is_file():
-                raise PipelineError("Merge research into research/summary.md with add_research kind=summary.")
+                raise PipelineError("Write research/summary.md with add_research kind=summary before locking.")
             plans = self._plans(path)
             if len(plans) < 2:
                 raise PipelineError("Add at least two ideation plans before locking.")
@@ -647,7 +647,7 @@ class Service:
             raise PipelineError(f"Scene {scene_id} has no version {version}.")
         return read_json(meta_path)
 
-    def preview_scene(self, project_id, scene_id, version=None):
+    def _prepare_preview(self, project_id, scene_id, version=None):
         path = self._dir(project_id)
         meta = self._version_meta(path, scene_id, version)
         if meta.get("status") != "done":
@@ -660,8 +660,6 @@ class Service:
             write_preview(video, preview)
         if not sheet.is_file():
             write_contact_sheet(video, sheet)
-        with file_lock(path / ".lock"):
-            self._count(path, "preview_scene", True)
         return {
             "ready": True,
             "scene_id": scene_id,
@@ -672,8 +670,16 @@ class Service:
             "duration_s": meta.get("duration_s"),
         }
 
+    def preview_scene(self, project_id, scene_id, version=None):
+        preview = self._prepare_preview(project_id, scene_id, version)
+        if preview.get("ready"):
+            path = self._dir(project_id)
+            with file_lock(path / ".lock"):
+                self._count(path, "preview_scene", True)
+        return preview
+
     def inspect_scene(self, project_id, scene_id, version=None, full_res=False, question=None):
-        preview = self.preview_scene(project_id, scene_id, version)
+        preview = self._prepare_preview(project_id, scene_id, version)
         if not preview.get("ready"):
             return preview
         path = self._dir(project_id)
@@ -894,17 +900,33 @@ class Service:
             "cuts": sorted(item.name for item in (path / "cuts").glob("*") if item.is_dir()) if (path / "cuts").is_dir() else [],
         }
 
-    def record_usage(self, project_id, agent_turns=None, tokens=None, model_calls=None, note=None):
+    def record_usage(
+        self, project_id, agent_turns=None, tokens=None, model_calls=None, note=None,
+        input_tokens=None, output_tokens=None, cached_tokens=None, sessions=None,
+    ):
         path = self._dir(project_id)
         usage = {}
-        for key, value in (("agent_turns", agent_turns), ("tokens", tokens), ("model_calls", model_calls)):
+        fields = (
+            ("agent_turns", agent_turns),
+            ("tokens", tokens),
+            ("model_calls", model_calls),
+            ("input_tokens", input_tokens),
+            ("output_tokens", output_tokens),
+            ("cached_tokens", cached_tokens),
+            ("sessions", sessions),
+        )
+        for key, value in fields:
             if value is None:
                 usage[key] = None
+            elif isinstance(value, bool):
+                raise PipelineError(f"{key} must be an integer when it is set.")
             else:
                 try:
                     usage[key] = int(value)
                 except (TypeError, ValueError) as error:
                     raise PipelineError(f"{key} must be an integer when it is set.") from error
+        if note is not None and not isinstance(note, str):
+            raise PipelineError("note must be a string when it is set.")
         usage["note"] = note
         with file_lock(path / ".lock"):
             write_json(path / "usage.json", usage)
@@ -945,6 +967,10 @@ class Service:
                 "agent_turns": None,
                 "tokens": None,
                 "model_calls": None,
+                "input_tokens": None,
+                "output_tokens": None,
+                "cached_tokens": None,
+                "sessions": None,
                 "note": "not measurable: record_usage was not called",
             }
         end = events[-1]["t"] if events else None
@@ -961,6 +987,8 @@ class Service:
             "review_to_revised_cut_s": span(review_after_cut["t"] if review_after_cut else None, revised["t"] if revised else None),
             "render_time_s": round(sum((job.get("result") or {}).get("render_seconds", 0) for job in renders), 3),
             "cpu_time_s": round(sum((job.get("result") or {}).get("cpu_seconds", 0) for job in renders), 3),
+            "tts_wall_s": round(sum((job.get("result") or {}).get("tts_wall_seconds", 0) for job in renders), 3),
+            "tts_cpu_s": round(sum((job.get("result") or {}).get("tts_cpu_seconds", 0) for job in renders), 3),
             "scene_renders": len(renders),
             "scene_render_failures": len(failed),
             "tool_calls": sum(int(value) for value in calls.values()),
@@ -970,7 +998,10 @@ class Service:
                 "wall_clock_s": "First project event to the latest project event.",
                 "time_to_first_watchable_cut_s": "First project event to the first assembled cut of every scene.",
                 "review_to_revised_cut_s": "First review note written after that cut, until the next assembled cut.",
-                "render_time_s": "Sum of exporter wall times for successful scene renders. Unchanged scenes are not included twice.",
-                "tokens": "Null unless the caller passed record_usage. This process cannot see model tokens.",
+                "render_time_s": "Sum of exporter wall times for successful scene renders, including TTS. Unchanged scenes are not included twice.",
+                "tts_wall_s": "Part of render_time_s spent in narration synthesis and its ffmpeg normalize, summed over successful renders.",
+                "tts_cpu_s": "CPU of this process plus its children during that narration step. Kokoro runs in-process, so it is not in cpu_time_s.",
+                "cpu_time_s": "Child-process CPU for the whole successful render, including ffmpeg and Chrome. It does not include in-process Kokoro.",
+                "tokens": "Null unless record_usage was given integers the caller actually observed. This process cannot see model tokens.",
             },
         }

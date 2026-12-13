@@ -1,0 +1,19 @@
+{
+  "id": "crowded-side",
+  "title": "The crowded side",
+  "angle": "a difference that causes a net flow",
+  "key_ideas": [
+    "Inhaled oxygen collects in an alveolus, on one side of a thin wall",
+    "Arriving blood on the other side has much less oxygen",
+    "Molecules wander both ways, and more of them end up crossing toward the blood",
+    "Binding to four sites on hemoglobin is why most of that oxygen does not stay loose in the liquid"
+  ],
+  "order": "Start from a comparison the viewer can see before any vocabulary: many markers on the air side, few on the blood side, a continuous wall between them. Only after the net crossing is visible do the names arrive, alveolus and blood. Hemoglobin comes last, as the reason the blood side can take on oxygen without becoming a second crowded room of dissolved gas. The path is the sequence of that comparison, not a tour guide following one hero molecule.",
+  "leave_out": [
+    "Carbon dioxide, so the frame has one gradient instead of two arrows that look like a trade.",
+    "Cooperativity and the saturation curve, because the claim is that hemoglobin binds up to four, not how affinity changes with the partial pressure.",
+    "The bronchi and the 70 square meter surface area, because they explain anatomy and capacity, not why a molecule crosses this wall.",
+    "A single protagonist molecule, because a census is what makes the partial-pressure difference visible."
+  ],
+  "central_visual": "A locked frame split by a white bilayer. The air side fills with blue oxygen markers until it is crowded. The blood side stays sparse, with one red cell waiting. Markers jitter in place and a few cross each way; the count on the blood side rises only because more leave the crowded side than return. Then four gold sites on a hemoglobin inside the red cell take the arrivals, so the loose markers in the plasma stay few. The changing count is the idea: net diffusion, then binding."
+}

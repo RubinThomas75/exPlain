@@ -1,0 +1,18 @@
+{
+  "id": "unit-square-halving",
+  "title": "Halving the Unit Square: Watching the Leftover Vanish",
+  "angle": "Concrete spatial area model using one fixed 1x1 square cut in alternating halves so each term fills half of what remains, visually proving both the ceiling of 1 and the vanishing leftover.",
+  "key_ideas": [
+    "Hard ceiling of 1: represent 1 as a fixed unit square; because each piece is cut strictly from the unshaded interior, the shaded total can never exceed 1.",
+    "Twin-half invariant: each cut splits the unshaded rectangle into two equal halves, shading one and leaving the other\u2014so after n terms, shaded area is always 1 minus 1/2^n.",
+    "Finite sums < 1, yet no gap survives: every finite step leaves a nonzero white corner (1/2^n), so no finite sum hits 1; yet for any tiny margin below 1, enough halvings cross past it, ruling out any smaller total.",
+    "Where the picture stops: pixels and scissors eventually hit a resolution limit; the infinite sum isn't a completed last cut, it is the exact target (1) the partial sums approach as the leftover shrinks to zero."
+  ],
+  "order": "1. Hook (0:00-0:15): Pose the infinite-fractions puzzle and introduce the empty 1x1 square. 2. Build (0:15-0:55): Shade 1/2, 1/4, 1/8, 1/16, 1/32 with alternating cuts, pairing running totals (1/2, 3/4, 7/8...) with the equal white leftover. 3. Zoom proof (0:55-1:30): Stress finite sums stay < 1, then zoom into the white corner to cross any chosen tiny margin below 1. 4. Limit & close (1:30-2:00): Mark where drawing stops vs. exact limit = 1, then zoom out to the whole square.",
+  "leave_out": [
+    "Sigma notation, closed-form formula a/(1-r), and algebraic S - (1/2)S tricks.",
+    "Formal epsilon-delta convergence definitions, general ratios r != 1/2, and divergence tests.",
+    "Zeno's paradox detours, binary 0.111..._2 notation, and competing metaphors like pies or number lines."
+  ],
+  "central_visual": "One 1x1 unit square framed to represent 1. A cut line alternates vertical and horizontal inside only the white leftover, shading one half (1/2, 1/4, 1/8...) in stepped tones and leaving an identical labeled white twin while a readout syncs shaded + white = 1. Midway, the camera zooms into the white corner as halvings cross a tiny target margin, hits a deliberate pixel-scale boundary cue, then zooms back out\u2014visually proving the ceiling, the 1 - leftover rule, and the exact limit 1."
+}

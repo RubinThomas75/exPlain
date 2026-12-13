@@ -1,0 +1,41 @@
+{
+  "project_id": "e2e-lead-bio",
+  "wall_clock_s": 615.046,
+  "time_to_first_watchable_cut_s": null,
+  "review_to_revised_cut_s": null,
+  "render_time_s": 0,
+  "cpu_time_s": 0,
+  "tts_wall_s": 0,
+  "tts_cpu_s": 0,
+  "scene_renders": 0,
+  "scene_render_failures": 0,
+  "tool_calls": 12,
+  "tool_calls_by_name": {
+    "create_project": 1,
+    "write_brief": 1,
+    "add_research": 5,
+    "add_ideation_plan": 3,
+    "score_ideation": 1,
+    "record_usage": 1
+  },
+  "usage": {
+    "agent_turns": 172,
+    "tokens": null,
+    "model_calls": 172,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_tokens": null,
+    "sessions": 9,
+    "note": "agent_turns is the count of assistant messages across the 9 Task transcripts. Those transcripts have no token fields."
+  },
+  "definitions": {
+    "wall_clock_s": "First project event to the latest project event.",
+    "time_to_first_watchable_cut_s": "First project event to the first assembled cut of every scene.",
+    "review_to_revised_cut_s": "First review note written after that cut, until the next assembled cut.",
+    "render_time_s": "Sum of exporter wall times for successful scene renders, including TTS. Unchanged scenes are not included twice.",
+    "tts_wall_s": "Part of render_time_s spent in narration synthesis and its ffmpeg normalize, summed over successful renders.",
+    "tts_cpu_s": "CPU of this process plus its children during that narration step. Kokoro runs in-process, so it is not in cpu_time_s.",
+    "cpu_time_s": "Child-process CPU for the whole successful render, including ffmpeg and Chrome. It does not include in-process Kokoro.",
+    "tokens": "Null unless record_usage was given integers the caller actually observed. This process cannot see model tokens."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "scene_id": "bind-inside-the-cell",
+  "version": 1,
+  "job_id": "job-bc887dae3ef5",
+  "status": "done",
+  "render_seconds": 144.249,
+  "cpu_seconds": 68.984,
+  "tts_wall_seconds": 9.706,
+  "tts_cpu_seconds": 32.291,
+  "duration_s": 40.433,
+  "narration": {
+    "cached": 0,
+    "synthesized": 2,
+    "engine": "kokoro"
+  }
+}

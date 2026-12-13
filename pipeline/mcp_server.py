@@ -24,7 +24,10 @@ from pipeline.service import Service
 PROTOCOL = "2024-11-05"
 INSTRUCTIONS = (
     "exPlain scene pipeline. Read pipeline/roles for the director, scene builder, "
-    "reviewer, and coordinator. Ideation workers read skills/ideate/SKILL.md. "
+    "reviewer, and coordinator. The research lead reads skills/research/SKILL.md, "
+    "writes the summary itself, and starts helper sessions only for questions that "
+    "need a lookup. There is no fixed research roster and no separate merge session. "
+    "Ideation workers read skills/ideate/SKILL.md. "
     "skills/ideate/best-practices.md is optional and is not a template. They do "
     "not read pipeline/roles/ideation-rubric.md. The judge and the reviewer read "
     "that rubric when scoring plans. Call list_components for the catalog. Do not "
@@ -62,7 +65,7 @@ TOOLS = [
      ["project_id", "question", "audience", "target_length_s", "takeaway", "research_source"],
      {"project_id": _str(), "question": _str(), "audience": _str(), "target_length_s": _num(), "takeaway": _str(),
       "research_source": {"type": "string", "enum": ["transcript", "online"]}}),
-    ("add_research", "Append one research angle, or kind=summary for the merged sourced summary.",
+    ("add_research", "Store one research note, or kind=summary for the summary the lead writes for ideation.",
      ["project_id", "angle", "body"],
      {"project_id": _str(), "angle": _str(), "body": _str(), "kind": {"type": "string", "enum": ["angle", "summary"]}, "sources": _arr()}),
     ("add_ideation_plan", "Store one competing explanation plan. Read skills/ideate/SKILL.md first.",
@@ -106,9 +109,11 @@ TOOLS = [
      ["project_id"], {"project_id": _str()}),
     ("get_project", "Phase checklist and the version of each scene.",
      ["project_id"], {"project_id": _str()}),
-    ("record_usage", "Store agent turns, tokens, or model calls when the caller can measure them. Omit a field to leave it unknown.",
+    ("record_usage", "Store usage integers the caller actually measured. Omit a field to leave it unknown. Do not estimate.",
      ["project_id"],
-     {"project_id": _str(), "agent_turns": {"type": "integer"}, "tokens": {"type": "integer"}, "model_calls": {"type": "integer"}, "note": _str()}),
+     {"project_id": _str(), "agent_turns": {"type": "integer"}, "tokens": {"type": "integer"}, "model_calls": {"type": "integer"},
+      "input_tokens": {"type": "integer"}, "output_tokens": {"type": "integer"}, "cached_tokens": {"type": "integer"},
+      "sessions": {"type": "integer"}, "note": _str()}),
 ]
 
 

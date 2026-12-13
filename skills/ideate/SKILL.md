@@ -7,9 +7,9 @@ description: Propose distinct ways to explain an exPlain video brief through cle
 
 Use the brief and research to propose how to explain the idea to the intended audience. Explore freely. An example, a derivation, an analogy, a comparison, or another approach may fit. Do not force a plan into a category.
 
-If you were asked for one plan as part of a team, write one. If you are working alone, write two or three genuinely different plans. They should differ in how they build understanding, not only in wording.
+If you were asked for one plan as part of a team, write one. If you are given a distinct pedagogical lens or framing direction, commit to it so the team's plans genuinely compete in how they build understanding rather than converging on the same picture. If you are working alone, write two or three genuinely different plans. They should differ in how they build understanding, not only in wording.
 
-The goal is understanding, not coverage. Start from what the audience knows, and make clear what they will understand by the end.
+The goal is understanding, not coverage. Start from what the audience knows, and make clear what they will understand by the end. Prune aggressively for a 2-minute lay explanation: pick the 3–5 ideas that carry the takeaway, and use `leave_out` to deliberately cut specialist numbers, secondary caveats, and textbook data dumps that would overload the viewer. Commit to one single coherent arc across the 120 seconds — do not tack on a bonus second concept, divergent-case detour, or extra proof in the final 30 seconds, and double-check any concrete example counts or numbers you include.
 
 ## On screen
 
@@ -21,7 +21,7 @@ Stay faithful to the research. Flag important uncertainty, and flag where an ana
 
 ## What you submit
 
-Keep each plan short enough to compare. Do not write a full narration, storyboard, or implementation. Call `add_ideation_plan` with:
+Keep each plan a concise comparable sketch (~1.5–2.5 KB of JSON; roughly 150–300 words total across fields). Do not write a full narration, storyboard, textbook dump, or implementation. Call `add_ideation_plan` with:
 
 - `id`: a lowercase slug
 - `title`

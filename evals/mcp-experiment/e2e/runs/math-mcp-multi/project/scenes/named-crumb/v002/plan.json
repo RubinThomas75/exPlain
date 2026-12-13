@@ -1,0 +1,65 @@
+{
+  "title": "The white half left behind",
+  "domain": "math",
+  "palette": "manim",
+  "seed": 16,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "target": "#FFFF00",
+    "shaded": "#58C4DD",
+    "leftover": "#FFFFFF",
+    "total": "#83C167",
+    "crumb": "#FC6255"
+  },
+  "scene_id": "named-crumb",
+  "purpose": "Name 1/1000 before any further cut, set it beside the leftover 1/1024, and read the unending sum as that approach.",
+  "entry_state": "The same square still shows four shaded pieces and a white corner rectangle labeled 1/16, with the shaded total at 15/16 and no further cut drawn. The written rule is visible: after n cuts the white corner is 1/2^n and the shaded area is 1 - 1/2^n. No crumb is named yet.",
+  "exit_state": "The same square still shows four shaded pieces and the white corner, short of full. Beside the written leftover, 1/1000 sits next to 1/1024, and the shaded area after ten cuts is 1023/1024. The unending sum is read as exactly 1.",
+  "beats": [
+    {
+      "id": "crumb-1024",
+      "narration": "Name one thousandth before any further cut. Ten exact cuts leave one over one thousand twenty-four, smaller than that crumb, so one thousand twenty-three over one thousand twenty-four is within it and still short of one. Nine hundred ninety-nine thousandths is already passed.",
+      "takeaway": "Ten cuts leave 1/1024, which is smaller than 1/1000, so 1023/1024 is within that crumb of 1 and already past 999/1000.",
+      "components": [
+        "equation",
+        "stepHighlight"
+      ],
+      "latex_steps": [
+        "\\frac{1}{1000}",
+        "\\frac{1}{1024}",
+        "\\frac{1023}{1024}",
+        "\\frac{999}{1000}"
+      ],
+      "cues": [
+        {
+          "id": "name-crumb",
+          "phrase": "one thousandth"
+        },
+        {
+          "id": "ten-cuts",
+          "phrase": "Ten exact cuts"
+        }
+      ]
+    },
+    {
+      "id": "approach-to-one",
+      "narration": "Later leftovers are smaller still. The totals come within any positive fraction you name and stay that close. That approach is the unending sum, exactly one, since each cut takes half of what remains.",
+      "takeaway": "Coming within any named positive fraction of 1, and staying that close, is what the unending sum means, and that sum is 1.",
+      "components": [
+        "equation",
+        "stepHighlight"
+      ],
+      "latex_steps": [
+        "1"
+      ],
+      "cues": [
+        {
+          "id": "sum-is-one",
+          "phrase": "exactly one"
+        }
+      ]
+    }
+  ],
+  "assets": []
+}

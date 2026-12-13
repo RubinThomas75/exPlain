@@ -1,0 +1,34 @@
+{"event": "project_created", "t": 1796884216.0775626, "title": "Finding a name by binary search"}
+{"event": "brief_written", "t": 1796884217.8590207}
+{"event": "research_added", "t": 1796884284.2743225, "kind": "angle", "angle": "Core definition"}
+{"event": "research_added", "t": 1796884284.3422275, "kind": "angle", "angle": "Mechanism in steps"}
+{"event": "research_added", "t": 1796884284.4097922, "kind": "angle", "angle": "Misconceptions"}
+{"event": "research_added", "t": 1796884284.4752543, "kind": "angle", "angle": "Visual analogies"}
+{"event": "research_added", "t": 1796884284.541645, "kind": "angle", "angle": "Fact check"}
+{"event": "research_added", "t": 1796884284.6079714, "kind": "summary", "angle": "Merged summary"}
+{"event": "ideation_added", "t": 1796884314.8651428, "plan_id": "shrink-the-range"}
+{"event": "ideation_added", "t": 1796884314.9322329, "plan_id": "order-makes-it-legal"}
+{"event": "ideation_added", "t": 1796884314.999221, "plan_id": "book-then-index"}
+{"event": "ideation_scored", "t": 1796884360.005041, "selected": "order-makes-it-legal"}
+{"event": "storyboard_locked", "t": 1796884525.2431743, "scenes": 3}
+{"event": "storyboard_updated", "t": 1796884538.974806}
+{"event": "scene_submitted", "t": 1796884687.5396676, "scene_id": "unsorted-miss", "version": 1, "job_id": "job-dd52f49cb99f"}
+{"event": "scene_submitted", "t": 1796884687.6049848, "scene_id": "sorted-half", "version": 1, "job_id": "job-84010633d5a6"}
+{"event": "scene_submitted", "t": 1796884687.7303104, "scene_id": "half-again", "version": 1, "job_id": "job-89b34f1c3d76"}
+{"event": "scene_rendered", "t": 1796884771.0434225, "scene_id": "unsorted-miss", "version": 1, "job_id": "job-dd52f49cb99f", "render_seconds": 83.43, "tts_wall_seconds": 14.339, "duration_s": 32.5}
+{"event": "scene_rendered", "t": 1796884780.6116743, "scene_id": "sorted-half", "version": 1, "job_id": "job-84010633d5a6", "render_seconds": 92.885, "tts_wall_seconds": 14.904, "duration_s": 33.333}
+{"event": "scene_rendered", "t": 1796884855.6590433, "scene_id": "half-again", "version": 1, "job_id": "job-89b34f1c3d76", "render_seconds": 84.452, "tts_wall_seconds": 11.344, "duration_s": 36.2}
+{"event": "cut_assembled", "t": 1796884869.3800428, "cut_id": "cut-1", "duration_s": 102.1}
+{"event": "scene_inspected", "t": 1796884878.952384, "scene_id": "unsorted-miss", "version": 1, "fixes": 0}
+{"event": "scene_inspected", "t": 1796884884.0616405, "scene_id": "sorted-half", "version": 1, "fixes": 0}
+{"event": "scene_inspected", "t": 1796884886.6429117, "scene_id": "half-again", "version": 1, "fixes": 0}
+{"event": "review_note", "t": 1796884978.104722, "scene_id": "unsorted-miss", "version": 1, "note_id": 1}
+{"event": "review_note", "t": 1796884978.173739, "scene_id": "sorted-half", "version": 1, "note_id": 2}
+{"event": "review_note", "t": 1796884978.240045, "scene_id": "half-again", "version": 1, "note_id": 3}
+{"event": "scene_replaced", "t": 1796884978.354377, "scene_id": "unsorted-miss", "version": 2, "job_id": "job-f4c169d3bc5e"}
+{"event": "scene_replaced", "t": 1796884978.427503, "scene_id": "sorted-half", "version": 2, "job_id": "job-7d1a1f6454cc"}
+{"event": "scene_replaced", "t": 1796884978.49634, "scene_id": "half-again", "version": 2, "job_id": "job-2db71195ce07"}
+{"event": "scene_rendered", "t": 1796885048.4846427, "scene_id": "unsorted-miss", "version": 2, "job_id": "job-f4c169d3bc5e", "render_seconds": 70.055, "tts_wall_seconds": 0.001, "duration_s": 32.5}
+{"event": "scene_rendered", "t": 1796885053.9897556, "scene_id": "sorted-half", "version": 2, "job_id": "job-7d1a1f6454cc", "render_seconds": 75.486, "tts_wall_seconds": 0.001, "duration_s": 33.333}
+{"event": "scene_rendered", "t": 1796885123.6472504, "scene_id": "half-again", "version": 2, "job_id": "job-2db71195ce07", "render_seconds": 75.004, "tts_wall_seconds": 0.001, "duration_s": 36.2}
+{"event": "cut_assembled", "t": 1796885146.2542837, "cut_id": "cut-2", "duration_s": 102.1}

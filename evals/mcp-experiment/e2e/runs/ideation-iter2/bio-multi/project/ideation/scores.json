@@ -1,0 +1,60 @@
+{
+  "selected": "crowding-and-hemoglobin-sink",
+  "another_pass": false,
+  "rationale": "It makes every step causally inevitable\u2014using motion on one clean cutaway to visually prove passive diffusion, low-solubility plasma stalling, and hemoglobin's reversible 4-O2 sink\u2014with the highest clarity, motion, visual legibility, and 120-second feasibility.",
+  "scores": [
+    {
+      "plan_id": "crowding-and-hemoglobin-sink",
+      "note": "Strongest causal visual mechanism (plasma stall vs. RBC clearing), minor risk of under-grounding macro lung-to-alveolus scale on a single cutaway, and factually solid on passive diffusion across a hole-free moist barrier, low O2 solubility, and reversible 4-O2 binding keeping free plasma O2 low.",
+      "clarity": 5,
+      "motion": 5,
+      "visual": 5,
+      "omissions": 5,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 5,
+      "deciding": 15,
+      "total": 15
+    },
+    {
+      "plan_id": "three-myths-oxygen-path",
+      "note": "Entertaining adversarial framing, but animating three wrong cartoons risks visual clutter and backfire retention in 120s while spending a third of runtime on alveolar mixing; all physiological claims (residual air, intact thin wall without pores/pumps/bubbles, low solubility, reversible 4-O2 binding) check out.",
+      "clarity": 3,
+      "motion": 3,
+      "visual": 3,
+      "omissions": 4,
+      "order": 4,
+      "faithfulness": 5,
+      "sceneability": 4,
+      "deciding": 9,
+      "total": 9
+    },
+    {
+      "plan_id": "single-o2-continuous-zoom",
+      "note": "Engaging end-to-end spatial journey that smartly breaks the single-hero illusion with a crowd reveal, but risks awkward scale-cheating across ~8 orders of magnitude and gives less visual proof of plasma saturation; factually accurate on dissolving, passive crowding drift, low plasma capacity, and 4 reversible iron seats.",
+      "clarity": 4,
+      "motion": 4,
+      "visual": 4,
+      "omissions": 5,
+      "order": 5,
+      "faithfulness": 5,
+      "sceneability": 3,
+      "deciding": 12,
+      "total": 12
+    }
+  ],
+  "rubric": [
+    "clarity",
+    "motion",
+    "visual",
+    "omissions",
+    "order",
+    "faithfulness",
+    "sceneability"
+  ],
+  "deciding": [
+    "clarity",
+    "motion",
+    "visual"
+  ]
+}

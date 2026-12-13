@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>exPlain scene</title>
+<style>
+  html, body { margin: 0; background: #000; color: #fff; }
+  svg { display: block; width: 1280px; height: 720px; background: #000; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+  .control { max-width: 1280px; display: grid; padding: 12px 28px 18px; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .control button { font: 600 14px "Latin Modern Roman", "Times New Roman", serif; background: #fff; color: #000; border: 0; border-radius: 4px; padding: 7px 12px; }
+  .control input { width: 100%; }
+  #transcript { margin: 0; grid-column: 1 / -1; font: 15px "Latin Modern Roman", "Times New Roman", serif; }
+</style>
+<!--EXPLAIN_COMPONENTS shared biology-->
+<svg viewBox="0 0 1280 720" role="img" aria-label="Scene">
+  <rect id="bg" width="1280" height="720" fill="#000000"></rect>
+  <g id="world"></g>
+  <g id="screen"></g>
+</svg>
+<section class="control" aria-label="Preview controls">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Seek">
+  <output id="time"></output>
+  <p id="transcript"></p>
+</section>
+<!--EXPLAIN_TIMELINE-->
+<script>
+const timeline = JSON.parse(document.getElementById("explain-timeline").textContent);
+const world = document.getElementById("world");
+const screen = document.getElementById("screen");
+function assetURL(id, seconds) {
+  const asset = (timeline.assets || []).find((item) => item.id === id);
+  if (!asset) return "";
+  if (asset.kind === "clip") {
+    const index = Math.min(asset.count - 1, Math.max(0, Math.floor((seconds || 0) * (asset.fps || 30))));
+    return asset.prefix + String(index + 1).padStart(6, "0") + ".png";
+  }
+  return asset.href || "";
+}
+window.__seek = function (seconds) {
+  const clock = Explain.beatClock(timeline, seconds);
+  const t = seconds;
+  const index = clock.index;
+  const beat = clock.beat;
+  Explain.clear(world);
+  Explain.clear(screen);
+  document.getElementById("bg").setAttribute("fill", "#000000");
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+  const sceneId = timeline.scene_id;
+  const C = timeline.color_bind;
+  const seed = timeline.seed;
+  world.setAttribute("transform", Explain.cameraTransform(Explain.lockedCamera()));
+
+  function beatOf(id) {
+    return (timeline.beats || []).find((item) => item.id === id) || null;
+  }
+  function beatEnd(item) {
+    const fps = timeline.fps || 30;
+    return item.start + (item.frames || fps) / fps;
+  }
+
+  const SAC = { cx: 360, cy: 400, rx: 245, ry: 180 };
+  const CELL = { cx: 1000, cy: 405, rx: 150, ry: 102 };
+  const HEME = { cx: 1000, cy: 405, rx: 56, ry: 40 };
+  const AIR = [[280, 250], [210, 305], [350, 305], [210, 360], [350, 360], [210, 415], [350, 415], [280, 470], [420, 470], [350, 525]];
+  const LEAVE = [[420, 305], [490, 360], [420, 360], [490, 415], [420, 415], [490, 470]];
+  const DEST = [[800, 555], [1185, 515], [1185, 330], [785, 255], [1135, 590], [755, 585]];
+  const BLOOD = [[760, 470], [760, 320], [1160, 250]];
+  const SITES = [[968, 386], [1032, 386], [968, 426], [1032, 426]];
+
+  let radius = 0;
+  if (sceneId === "air-side") {
+    const crowded = beatOf("crowded");
+    const sparse = beatOf("sparse");
+    if (crowded) radius = 5 * Explain.play(t, crowded.start + 0.35, 0.55);
+    if (sparse) radius *= 1 - Explain.play(t, beatEnd(sparse) - 1.15, 0.55);
+  } else if (sceneId === "crossing") {
+    radius = 5 * Explain.play(t, 0.28, 0.5);
+    const cellBeat = beatOf("cell");
+    if (cellBeat) radius *= 1 - Explain.play(t, cellBeat.start + 0.4, 0.5);
+  } else {
+    radius = 5 * Explain.play(t, 0.4, 0.5);
+  }
+
+  let sacOpacity = 1;
+  if (sceneId === "air-side") sacOpacity = Explain.play(t, 0.15, 0.7);
+
+  let cellOpacity = 0;
+  if (sceneId === "crossing") {
+    const cellBeat = beatOf("cell");
+    cellOpacity = cellBeat ? Explain.play(t, cellBeat.start + 0.2, 0.75) : 0;
+  } else if (sceneId === "on-hemoglobin") {
+    cellOpacity = 1;
+  }
+
+  let hemeOpacity = 0;
+  const sitesBeat = beatOf("sites");
+  if (sceneId === "on-hemoglobin" && sitesBeat) hemeOpacity = Explain.play(t, sitesBeat.start + 0.15, 0.7);
+
+  function crossWindow(i) {
+    if (sceneId !== "crossing") return null;
+    const both = beatOf("both");
+    const net = beatOf("net");
+    const cellBeat = beatOf("cell");
+    if (!both || !net || !cellBeat) return null;
+    const open = both.start + 0.25;
+    const shut = Math.min(cellBeat.start - 0.2, net.start + Math.max(0.8, (beatEnd(net) - net.start) * 0.72));
+    const travel = Math.max(0.55, Math.min(1.25, (shut - open) * 0.55));
+    const room = Math.max(0.04, shut - open - travel);
+    const start = open + (i / 5) * room;
+    return { start, end: Math.min(start + travel, shut) };
+  }
+  function returnWindow(i) {
+    if (sceneId !== "crossing") return null;
+    const both = beatOf("both");
+    const net = beatOf("net");
+    const cellBeat = beatOf("cell");
+    if (!both || !net || !cellBeat) return null;
+    const shut = Math.min(cellBeat.start - 0.2, net.start + Math.max(0.9, (beatEnd(net) - net.start) * 0.8));
+    const start = Math.min(both.start + 0.7 + i * 0.38, shut - 0.5);
+    return { start, end: shut };
+  }
+  function travelU(win, done) {
+    if (done) return 1;
+    if (!win) return 0;
+    return Explain.smooth(Explain.progress(t, win.start, win.end));
+  }
+  function lean(home, win, u) {
+    if (!(win && u < 0.001 && t < win.start)) return { x: home.x, y: home.y };
+    const z = (t - (win.start - 0.46)) / 0.24;
+    const bump = Math.exp(-z * z * 3.1) * 0.5;
+    return {
+      x: Explain.lerp(home.x, 640, bump),
+      y: home.y,
+    };
+  }
+  function at(id, home, dest, win, done) {
+    const u = travelU(win, done);
+    const base = lean(home, win, u);
+    const point = ExplainBiology.brownianPoint(seed, id, t, {
+      x: Explain.lerp(base.x, dest.x, u),
+      y: Explain.lerp(base.y, dest.y, u),
+    }, radius);
+    return { x: point.x, y: point.y, u };
+  }
+
+  const done = sceneId === "on-hemoglobin";
+  const crowdedBeat = beatOf("crowded");
+  const sparseBeat = beatOf("sparse");
+  const markers = [];
+
+  AIR.forEach((pair, i) => {
+    const home = { x: pair[0], y: pair[1] };
+    const shown = crowdedBeat ? Explain.laggedStart(t, i, crowdedBeat.start + 0.15, 0.45, 0.1) : 1;
+    const point = ExplainBiology.brownianPoint(seed, "stay-" + i, t, home, radius);
+    markers.push({ x: point.x, y: point.y, opacity: shown * sacOpacity, loose: false, bound: 0 });
+  });
+
+  LEAVE.forEach((pair, i) => {
+    const home = { x: pair[0], y: pair[1] };
+    const dest = { x: DEST[i][0], y: DEST[i][1] };
+    const shown = crowdedBeat ? Explain.laggedStart(t, AIR.length + i, crowdedBeat.start + 0.15, 0.45, 0.1) : 1;
+    let point;
+    let bound = 0;
+    if (done && i < 4) {
+      const first = sitesBeat ? sitesBeat.start + Math.min(2.5, Math.max(1.4, (beatEnd(sitesBeat) - sitesBeat.start) * 0.42)) : 2;
+      const bindAt = first + i * 0.38;
+      const pose = ExplainBiology.bindingPose({
+        seed,
+        id: "cross-" + i,
+        t,
+        home: dest,
+        site: { x: SITES[i][0], y: SITES[i][1] },
+        wanderRadius: radius,
+        missAt: [bindAt - 1.55, bindAt - 0.78],
+        bindAt,
+      });
+      point = { x: pose.x, y: pose.y, u: 1 };
+      bound = pose.bound;
+    } else {
+      point = at("cross-" + i, home, dest, crossWindow(i), done);
+    }
+    const loose = point.u >= 0.98 && bound < 0.5;
+    markers.push({ x: point.x, y: point.y, opacity: shown * sacOpacity, loose, bound });
+  });
+
+  BLOOD.forEach((pair, i) => {
+    const home = { x: pair[0], y: pair[1] };
+    const shown = sparseBeat ? Explain.laggedStart(t, i, sparseBeat.start + 0.2, 0.4, 0.15) : 1;
+    if (i === 0) {
+      const point = ExplainBiology.brownianPoint(seed, "blood-0", t, home, radius);
+      markers.push({ x: point.x, y: point.y, opacity: shown, loose: true, bound: 0 });
+      return;
+    }
+    const back = { x: LEAVE[i - 1][0], y: LEAVE[i - 1][1] };
+    const point = at("back-" + i, home, back, returnWindow(i - 1), done);
+    markers.push({ x: point.x, y: point.y, opacity: shown, loose: point.u < 0.98, bound: 0 });
+  });
+
+  Explain.svg(world, "ellipse", {
+    cx: SAC.cx, cy: SAC.cy, rx: SAC.rx, ry: SAC.ry,
+    fill: "none", stroke: C.air, "stroke-width": Explain.STROKE.curve, opacity: sacOpacity,
+  });
+
+  if (cellOpacity > 0.001) {
+    const d = [
+      "M", CELL.cx - CELL.rx, CELL.cy,
+      "C", CELL.cx - CELL.rx, CELL.cy - CELL.ry, CELL.cx - CELL.rx * 0.22, CELL.cy - CELL.ry * 0.42, CELL.cx, CELL.cy - 16,
+      "C", CELL.cx + CELL.rx * 0.22, CELL.cy - CELL.ry * 0.42, CELL.cx + CELL.rx, CELL.cy - CELL.ry, CELL.cx + CELL.rx, CELL.cy,
+      "C", CELL.cx + CELL.rx, CELL.cy + CELL.ry, CELL.cx + CELL.rx * 0.22, CELL.cy + CELL.ry * 0.42, CELL.cx, CELL.cy + 16,
+      "C", CELL.cx - CELL.rx * 0.22, CELL.cy + CELL.ry * 0.42, CELL.cx - CELL.rx, CELL.cy + CELL.ry, CELL.cx - CELL.rx, CELL.cy,
+      "Z",
+    ].join(" ");
+    Explain.drawPath(world, d, { fill: C.blood, color: C.blood, width: 2.5, opacity: cellOpacity * 0.22 });
+    Explain.drawPath(world, d, { fill: "none", color: C.blood, width: 2.5, opacity: cellOpacity });
+  }
+
+  const wallGroup = Explain.svg(world, "g", { transform: "rotate(90 640 400)", opacity: sacOpacity });
+  const membrane = ExplainBiology.membraneBilayer({
+    x: 640, y: 400, length: 420, thickness: 22, lipids: 16, seed, t: 0,
+  });
+  ExplainBiology.drawMembrane(wallGroup, membrane, { head: C.wall, tail: C.note, opacity: 1 });
+
+  if (hemeOpacity > 0.001) {
+    const blob = ExplainBiology.proteinBlob({ x: HEME.cx, y: HEME.cy, rx: HEME.rx, ry: HEME.ry, seed, t: 0 });
+    Explain.drawPath(world, blob.d, { fill: C.hemoglobin, color: C.hemoglobin, width: 2.5, opacity: hemeOpacity * 0.92 });
+    SITES.forEach((site) => {
+      Explain.drawCircle(world, {
+        x: site[0], y: site[1], r: 12, fill: "none", stroke: C.hemoglobin, width: 2, opacity: hemeOpacity,
+      });
+    });
+  }
+
+  markers.forEach((marker) => {
+    if (marker.opacity <= 0.02) return;
+    if (Math.abs(marker.x - 640) < 26 && marker.bound < 0.5) return;
+    Explain.drawCircle(world, {
+      x: marker.x, y: marker.y, r: marker.bound > 0.5 ? 8 : 7,
+      fill: C.oxygen, opacity: marker.opacity,
+    });
+  });
+
+  const layout = Explain.composition(beat.composition || "pictureOnly");
+  const slot = layout.title || layout.caption;
+  if (slot && beat.phrase) {
+    Explain.drawText(screen, {
+      x: slot.x, y: slot.y, text: beat.phrase, size: slot.size, anchor: slot.anchor,
+      color: C.wall, font: Explain.TYPE.display, weight: 500,
+      opacity: Explain.play(t, beat.start + 0.12, 0.4), halo: 5,
+    });
+  }
+
+  function label(text, anchor, place, opacity, color) {
+    if (opacity <= 0.02) return;
+    const callout = Explain.calloutGeometry({ text, anchor, place, gap: 14 });
+    Explain.drawCallout(screen, callout, {
+      color, size: 18, opacity, font: Explain.TYPE.label, halo: 4, leader: color,
+    });
+  }
+  label("alveolus", { x: SAC.cx, y: SAC.cy - SAC.ry + 8 }, "above", sacOpacity, C.air);
+  const bloodShown = sparseBeat ? Explain.play(t, sparseBeat.start + 0.35, 0.45) : (sceneId === "air-side" ? 0 : 1);
+  if (beat.id !== "cell") label("blood", { x: 820, y: 340 }, "above", bloodShown, C.blood);
+  label("oxygen", { x: 214, y: 400 }, "left", crowdedBeat ? Explain.play(t, crowdedBeat.start + 0.5, 0.4) : sacOpacity, C.oxygen);
+  if (cellOpacity > 0.45 && beat.id !== "sites") {
+    label("red cell", { x: CELL.cx, y: CELL.cy + CELL.ry }, "below", cellOpacity, C.blood);
+  }
+  if (hemeOpacity > 0.4 && beat.id !== "recap") {
+    label("hemoglobin", { x: HEME.cx, y: CELL.cy - CELL.ry + 8 }, "above", hemeOpacity, C.hemoglobin);
+  }
+
+  if (sceneId === "crossing" || sceneId === "on-hemoglobin") {
+    const loose = markers.reduce((sum, marker) => sum + (marker.loose && marker.opacity > 0.8 ? 1 : 0), 0);
+    const suffix = sceneId === "on-hemoglobin" ? " loose" : " in blood";
+    const linked = Explain.bindValue(loose, { figure: (value) => String(value) + suffix });
+    Explain.drawText(screen, {
+      x: 1040, y: 648, text: linked.figure, size: 22, anchor: "middle",
+      color: C.oxygen, font: Explain.TYPE.display, weight: 500, halo: 4,
+    });
+  }
+
+  const timeNote = Explain.timeScaleCaption({ mode: "slowed", detail: "not real time" });
+  Explain.drawText(screen, {
+    x: 1236, y: 32, text: timeNote.text, size: 15, anchor: "end",
+    color: C.note, font: Explain.TYPE.label, weight: 600, halo: 3,
+  });
+  Explain.drawLicense(screen, Explain.licenseNote({
+    message: "Magnified schematic, not to scale. Dots stand in for a huge number. Time is slowed.",
+  }), { x: 40, y: 706, color: C.note, halo: 3 });
+};
+const preview = document.getElementById("seek");
+const label = document.getElementById("time");
+const transcript = document.getElementById("transcript");
+function show(seconds) {
+  window.__seek(seconds);
+  const clock = Explain.beatClock(timeline, seconds);
+  if (label) label.textContent = seconds.toFixed(2);
+  if (transcript) transcript.textContent = clock.beat ? clock.beat.narration : "";
+  if (preview && document.activeElement !== preview) preview.value = seconds;
+}
+document.getElementById("play").addEventListener("click", () => {
+  const start = performance.now() - Number(preview.value) * 1000;
+  const step = (now) => {
+    const seconds = Math.min(timeline.duration, (now - start) / 1000);
+    show(seconds);
+    if (seconds < timeline.duration) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+preview.addEventListener("input", () => show(Number(preview.value)));
+window.addEventListener("load", () => { preview.max = timeline.duration; show(0); });
+</script>
+</html>

@@ -1,0 +1,29 @@
+{
+  "id": "job-89b34f1c3d76",
+  "kind": "render",
+  "status": "done",
+  "project_id": "e2e-software-single",
+  "project_dir": "/tmp/explain-e2e/e2e-software-single",
+  "scene_id": "half-again",
+  "version": 1,
+  "version_dir": "/tmp/explain-e2e/e2e-software-single/scenes/half-again/v001",
+  "created": 1796884687.7302456,
+  "started": 1796884687.8065965,
+  "finished": 1796884855.6585503,
+  "result": {
+    "render_seconds": 84.452,
+    "cpu_seconds": 38.991,
+    "tts_wall_seconds": 11.344,
+    "tts_cpu_seconds": 31.579,
+    "duration_s": 36.2,
+    "narration": {
+      "cached": 0,
+      "synthesized": 3,
+      "engine": "kokoro"
+    },
+    "started": 1796884771.163849,
+    "finished": 1796884855.6585176,
+    "video": "/tmp/explain-e2e/e2e-software-single/scenes/half-again/v001/video.mp4"
+  },
+  "error": null
+}

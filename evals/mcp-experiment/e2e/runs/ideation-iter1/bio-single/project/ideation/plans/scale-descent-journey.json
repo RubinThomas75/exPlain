@@ -1,0 +1,20 @@
+{
+  "id": "scale-descent-journey",
+  "title": "From One Breath to One Iron Atom",
+  "angle": "Builds spatial intuition through a continuous macro-to-molecular zoom from a single human breath down to one iron binding site\u2014grounding every abstract physiology step in physical scale, then deliberately breaking the 'guided molecule' illusion at the wall.",
+  "key_ideas": [
+    "Breath to alveolus: inhaled air travels down branching airways into ~300\u2013480 million microscopic air sacs (~70\u2013100 m^2 total), mixing with warm residual air so alveolar PO2 sits near ~100 mmHg rather than raw outside air's ~159 mmHg.",
+    "The ultra-thin border: the wet alveolar-capillary wall is only ~0.3\u20130.5 um thick (under 1/100th a human hair), placing alveolar air practically against passing blood.",
+    "Crowd statistics, not a guided trip: O2 dissolves into the wall's fluid film and jiggles randomly in both directions; because alveolar PO2 (~100 mmHg) outnumbers arriving venous blood (~40 mmHg, still ~75% saturated rather than empty), net flow crosses passively into blood in ~0.25 s.",
+    "Docking inside the red blood cell: an ~8 um red blood cell squeezes through a ~6 um capillary right beside the wall; O2 crosses its membrane and binds reversibly to one of 4 iron heme sites on ~270 million hemoglobin proteins (~98.5% of blood O2; saturation rises to ~97\u201398%)."
+  ],
+  "order": "1) Start at human scale with a single inhale and zoom down airways into one alveolus, noting mixing with residual air (~159->100 mmHg) (0:00\u20130:25). 2) Zoom to a human-hair comparison and slice down to the ~0.3\u20130.5 um wet wall (0:25\u20130:50). 3) Widen view at the wall to break the 'purposeful hero molecule' myth: show hundreds of O2 molecules jiggling both ways with net drift down the 100-to-40 mmHg gradient into plasma (0:50\u20131:20). 4) Follow our molecule across the membrane of a deforming red blood cell onto one of hemoglobin's 4 iron sites, clarifying the reversible hold and 75%->98% top-up (1:20\u20132:00).",
+  "leave_out": [
+    "Fick's law, Henry's law, and the alveolar gas equation",
+    "Named conducting airway divisions (trachea, bronchi, bronchioles) and Type I/II alveolar cells",
+    "Cooperative binding shape-change details, S-shaped dissociation curve, and Bohr effect",
+    "Carbon dioxide exchange, acid-base balance, and arterial-alveolar shunt gradients",
+    "Exercise transit-time calculations and pulmonary disease pathologies"
+  ],
+  "central_visual": "A continuous powers-of-ten zoom tracking one highlighted O2 molecule from a breathing silhouette -> branching lungs -> alveolus -> a hair-width ruler shrinking 100x to reveal the ~0.3\u20130.5 um wall -> a single-file red blood cell deforming through a ~6 um capillary -> a 4-site hemoglobin protein. The pivotal visual beat happens at the wall: the spotlight dims and hundreds of neighboring O2 molecules flicker into view bouncing randomly in both directions\u2014shattering the 'guided journey' illusion by showing our molecule crosses purely by blind crowd odds down a density drop, before locking loosely onto hemoglobin's iron core."
+}

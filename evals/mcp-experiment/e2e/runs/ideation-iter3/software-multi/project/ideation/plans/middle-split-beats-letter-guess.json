@@ -1,0 +1,18 @@
+{
+  "id": "middle-split-beats-letter-guess",
+  "title": "Beating a Sneaky Hider: Why Middle-Splitting Beats Letter-Guessing",
+  "angle": "Frame binary search as a 2-player game against a sneaky hider on a skewed sorted roster (12 of 15 names start with 'M'). Smart letter-guessing gets trapped trimming 1\u20132 names per turn; blind middle-splitting ignores letter odds, compares the middle index, and guarantees halving what remains every turn.",
+  "key_ideas": [
+    "Skewed sorted rosters let an adversary trap letter-based guesses in the bigger leftover side, removing only 1\u20132 names per turn.",
+    "Blind middle-splitting wins: track low/high bounds, compare the middle name alphabetically, and discard the impossible half (15 -> 7 -> 3 -> 1, max 4 checks).",
+    "Sorted order is essential: shuffling the list means one comparison says nothing about either side, destroying the guarantee.",
+    "Halving scales fast: the same loop searches 1,000,000 sorted names in at most 20 checks."
+  ],
+  "order": "0\u201320s: Set up the 2-player game on a skewed 15-name sorted roster (12 'M' names). 20\u201345s: Show letter-guessing getting trapped in uneven splits. 45\u201385s: Trace the middle-splitter loop (low/high bounds), cutting 15 -> 7 -> 3 -> 1 (max 4 checks). 85\u2013100s: Shuffle the roster to show unsorted data breaks halving. 100\u2013120s: Scale to 1,000,000 names (max 20 checks) and land the takeaway.",
+  "leave_out": [
+    "Big-O notation and logarithms",
+    "Recursion and midpoint-overflow edge cases",
+    "Sorting algorithms, duplicates, and hash tables"
+  ],
+  "central_visual": "A 15-card sorted roster (12 'M' names) with a live count badge. Lopsided letter guesses dim 1\u20132 cards while the hider hides in the big pile. Then low/high brackets lock on: each middle check sweeps half the board away (15 -> 7 -> 3 -> 1), a brief shuffle breaks the sweep, and a 1,000,000-name bar halves to 1 in 20 steps."
+}

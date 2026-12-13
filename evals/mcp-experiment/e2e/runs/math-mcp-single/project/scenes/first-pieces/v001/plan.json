@@ -1,0 +1,88 @@
+{
+  "title": "Half, plus half of what remains",
+  "domain": "math",
+  "palette": "manim",
+  "seed": 4,
+  "voice": "af_heart",
+  "tts": "auto",
+  "color_bind": {
+    "filled": "#1C758A",
+    "term": "#58C4DD",
+    "leftover": "#FFFF00",
+    "sum": "#83C167",
+    "one": "#FFFFFF"
+  },
+  "scene_id": "first-pieces",
+  "purpose": "Show the first three terms on a unit bar: each one is half of what remains, and the bar is filled to seven eighths.",
+  "entry_state": "An empty unit bar of length one, with ticks at zero and one, and no shaded piece.",
+  "exit_state": "The bar is filled to seven eighths in blue, with a yellow leftover of one eighth.",
+  "beats": [
+    {
+      "id": "hook",
+      "takeaway": "The question is why one half, plus one quarter, plus one eighth, and so on, adds to one.",
+      "narration": "Why does one half, plus one quarter, plus one eighth, and so on forever, add up to one?",
+      "components": [
+        "numberLine",
+        "camera"
+      ]
+    },
+    {
+      "id": "whole-bar",
+      "takeaway": "The whole bar has length one, and it starts empty.",
+      "narration": "Here is a bar of length one. This is the whole we want to fill, and none of it is shaded yet.",
+      "components": [
+        "numberLine",
+        "pinnedLabel",
+        "camera"
+      ]
+    },
+    {
+      "id": "first-half",
+      "takeaway": "The first term takes half the bar and leaves an equal half.",
+      "narration": "Shade half of it. The shaded piece is one half, and the empty leftover is one half too. They are the same length.",
+      "latex": "\\frac{1}{2}",
+      "cues": [
+        {
+          "phrase": "Shade half of it",
+          "id": "grow-half"
+        },
+        {
+          "phrase": "same length",
+          "id": "match-leftover"
+        }
+      ],
+      "components": [
+        "numberLine",
+        "equation",
+        "pinnedLabel"
+      ]
+    },
+    {
+      "id": "quarter-eighth",
+      "takeaway": "The next two terms are each half of what remains, and the filled length is seven eighths.",
+      "narration": "Take half of what is left. That new piece is one quarter, and the leftover shrinks to match it. Half of the leftover is one eighth. The bar is now filled to seven eighths, with one eighth still empty.",
+      "latex_steps": [
+        "\\frac{1}{2}+\\frac{1}{4}",
+        "\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}",
+        "\\frac{7}{8}"
+      ],
+      "cues": [
+        {
+          "phrase": "Take half of what is left",
+          "id": "grow-quarter"
+        },
+        {
+          "phrase": "one eighth",
+          "id": "grow-eighth"
+        }
+      ],
+      "components": [
+        "numberLine",
+        "equation",
+        "texMorph",
+        "pinnedLabel"
+      ]
+    }
+  ],
+  "assets": []
+}

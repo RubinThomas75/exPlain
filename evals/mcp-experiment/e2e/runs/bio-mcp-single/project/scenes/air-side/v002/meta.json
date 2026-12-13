@@ -1,0 +1,16 @@
+{
+  "scene_id": "air-side",
+  "version": 2,
+  "job_id": "job-d3e68c029dbb",
+  "status": "done",
+  "render_seconds": 100.799,
+  "cpu_seconds": 45.89,
+  "tts_wall_seconds": 0.001,
+  "tts_cpu_seconds": 0.001,
+  "duration_s": 31.133,
+  "narration": {
+    "cached": 3,
+    "synthesized": 0,
+    "engine": "cache"
+  }
+}

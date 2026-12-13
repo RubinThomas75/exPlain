@@ -1,0 +1,168 @@
+{
+  "title": "Half of what remains",
+  "domain": "math",
+  "palette": "manim",
+  "voice": "af_heart",
+  "seed": 12,
+  "concept": {
+    "claim": "The sum of 1/2 + 1/4 + 1/8 + ... is 1, because the partial sum after n terms is 1 - 1/2^n and the leftover 1/2^n shrinks to 0.",
+    "derivation": "Doubling the finite sum gives 2*s_n = 1 + s_n - 1/2^n, so s_n = 1 - 1/2^n. The same identity is s_n = (2^n - 1)/2^n. The infinite sum is the limit of s_n, which is 1. Equivalently, each term paints half of the still-empty area, so the empty area after n pieces is exactly 1/2^n.",
+    "worked_example": "s_1 = 1/2, s_2 = 3/4, s_3 = 7/8, s_4 = 15/16, s_5 = 31/32. After ten terms the leftover is 1/1024, which is less than 1/1000, and the partial sum is 1023/1024."
+  },
+  "prereqs": [
+    {
+      "id": "fractions",
+      "text": "Halves, quarters, and eighths add as pieces of one whole.",
+      "treatment": "assumed"
+    },
+    {
+      "id": "half-of-a-half",
+      "text": "Half of one half is one quarter, and half of that is one eighth.",
+      "treatment": "assumed"
+    },
+    {
+      "id": "partial-sum",
+      "text": "A partial sum is the total after finitely many pieces, with a leftover still empty.",
+      "treatment": "taught"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "infinite-terms-pass-one",
+      "counter": "Answered in graph and gap. Every partial sum is 1 minus a positive power of one half, so infinitely many pieces stay below one."
+    },
+    {
+      "id": "never-lands-so-not-one",
+      "counter": "Answered in gap. No finite partial sum equals one. The sum means the limit of the partial sums, which is one because the leftover 1/2^n can be made smaller than any named positive fraction."
+    },
+    {
+      "id": "leftover-unrelated-to-term",
+      "counter": "Answered in quarter and again. For halving, the empty rectangle after n pieces is congruent to the piece just painted. Both have area 1/2^n, which is also the sum of every later piece. This match is special to ratio 1/2."
+    }
+  ],
+  "color_bind": {
+    "sum": "#58C4DD",
+    "piece": "#83C167",
+    "leftover": "#FFFF00",
+    "one": "#FFFFFF"
+  },
+  "checks": {
+    "kind": "series",
+    "term": "(1/2)**k",
+    "index": "k",
+    "partial_sums": [
+      "1/2",
+      "3/4",
+      "7/8",
+      "15/16",
+      "31/32",
+      "63/64",
+      "127/128",
+      "255/256",
+      "511/512",
+      "1023/1024"
+    ]
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "composition": "pictureOnly",
+      "takeaway": "One square, filled only by halving what is left.",
+      "narration": "Here is one whole square. Nothing in it is painted yet. Can we fill it by always painting half of whatever is still empty?",
+      "components": ["camera"]
+    },
+    {
+      "id": "half",
+      "composition": "bottomCenter",
+      "takeaway": "Painting half leaves an equal empty half.",
+      "narration": "Paint half. That piece is one half, and the empty piece beside it is one half too. They match. The partial sum sits at one half, with half the square still missing.",
+      "cues": [
+        {"id": "paint-half", "phrase": "Paint half", "at": 0.02},
+        {"id": "name-leftover", "phrase": "empty piece", "at": 0.28},
+        {"id": "sum-at-half", "phrase": "partial sum", "at": 0.55}
+      ],
+      "components": ["camera", "numberLine", "valueTracker", "callout", "caption"]
+    },
+    {
+      "id": "quarter",
+      "composition": "topCenter",
+      "takeaway": "Half of the remainder is a quarter, and the remainder matches it.",
+      "narration": "Paint half of what remains. The new piece is one quarter. Watch the empty region shrink to a quarter, the same shape as the piece just added. The sum moves from one half to three quarters.",
+      "cues": [
+        {"id": "paint-quarter", "phrase": "Paint half of what remains", "at": 0.02},
+        {"id": "match-quarter", "phrase": "shrink to a quarter", "at": 0.42},
+        {"id": "sum-at-three-quarters", "phrase": "three quarters", "at": 0.72}
+      ],
+      "components": ["camera", "numberLine", "valueTracker", "callout", "caption"]
+    },
+    {
+      "id": "again",
+      "composition": "rightRail",
+      "takeaway": "Each cut halves the empty rectangle, and the leftover matches that cut.",
+      "narration": "Again: one eighth, then one sixteenth, then one thirty-second. Each new piece takes half the empty region, so the yellow leftover matches the green piece you just painted. After five pieces the sum is thirty-one thirty-seconds. Only a thin empty strip remains.",
+      "cues": [
+        {"id": "eighth", "phrase": "one eighth", "at": 0.04},
+        {"id": "sixteenth", "phrase": "one sixteenth", "at": 0.16},
+        {"id": "thirty-second", "phrase": "one thirty-second", "at": 0.30},
+        {"id": "match", "phrase": "leftover matches", "at": 0.48},
+        {"id": "thirty-one", "phrase": "thirty-one thirty-seconds", "at": 0.70}
+      ],
+      "components": ["camera", "numberLine", "valueTracker", "callout", "highlight"]
+    },
+    {
+      "id": "formula",
+      "composition": "rightRail",
+      "takeaway": "The partial sum is one minus one over two to the n.",
+      "narration": "After n pieces the leftover is one over two to the n. The partial sum is one minus that leftover. You can see it in the first sums: one half, three quarters, seven eighths, fifteen sixteenths. Each of them is one, minus a shrinking power of one half.",
+      "cues": [
+        {"id": "leftover-power", "phrase": "one over two to the n", "at": 0.08},
+        {"id": "one-minus", "phrase": "one minus that leftover", "at": 0.38},
+        {"id": "first-sums", "phrase": "the first sums", "at": 0.62}
+      ],
+      "latex_steps": [
+        "\\frac{1}{2^{n}}",
+        "1-\\frac{1}{2^{n}}"
+      ],
+      "sums": ["\\frac{1}{2}", "\\frac{3}{4}", "\\frac{7}{8}", "\\frac{15}{16}"],
+      "components": ["camera", "equation", "texMorph", "brace", "numberLine", "valueTracker"]
+    },
+    {
+      "id": "graph",
+      "composition": "pictureOnly",
+      "takeaway": "Partial sums climb toward one while the leftover falls toward zero.",
+      "narration": "The blue curve is those partial sums. It climbs toward the white line at one, and it never crosses that line. The yellow curve is the leftover. It falls toward zero as the blue curve closes in.",
+      "cues": [
+        {"id": "blue-curve", "phrase": "blue curve", "at": 0.06},
+        {"id": "climbs", "phrase": "climbs toward", "at": 0.28},
+        {"id": "yellow-curve", "phrase": "yellow curve", "at": 0.58}
+      ],
+      "components": ["camera", "axes", "plot", "cornerStow", "valueTracker"]
+    },
+    {
+      "id": "gap",
+      "composition": "bottomCenter",
+      "takeaway": "The leftover can be smaller than any positive fraction you name.",
+      "narration": "Name any positive fraction, even one thousandth. Ten pieces leave a leftover of one over one thousand twenty-four, already smaller than that. No finite sum equals one. The reason is this leftover, not merely that the pieces get smaller.",
+      "cues": [
+        {"id": "thousandth", "phrase": "one thousandth", "at": 0.12},
+        {"id": "ten-pieces", "phrase": "Ten pieces", "at": 0.34},
+        {"id": "not-equal", "phrase": "No finite sum", "at": 0.62}
+      ],
+      "latex": "\\frac{1}{1024}<\\frac{1}{1000}",
+      "components": ["camera", "axes", "plot", "equation", "callout", "caption"]
+    },
+    {
+      "id": "recap",
+      "composition": "pictureOnly",
+      "takeaway": "Each new term halves what remains, so the leftover vanishes and the sums approach one.",
+      "narration": "So one half, plus one quarter, plus one eighth, and so on forever, approaches one. Each new term takes half of what remains. The leftover shrinks to nothing, and the partial sums approach one.",
+      "cues": [
+        {"id": "name-sum", "phrase": "one half, plus", "at": 0.04},
+        {"id": "shrink", "phrase": "leftover shrinks", "at": 0.48},
+        {"id": "approach", "phrase": "partial sums approach", "at": 0.72}
+      ],
+      "latex": "\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}+\\cdots\\to 1",
+      "components": ["camera", "equation", "numberLine", "valueTracker"]
+    }
+  ]
+}

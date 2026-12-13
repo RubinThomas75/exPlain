@@ -1,0 +1,7 @@
+{"event": "project_created", "t": 1797122639.2003887, "title": "How exPlain Turns a Prompt into a Rendered Explainer Video"}
+{"event": "brief_written", "t": 1797122639.3003373}
+{"event": "research_added", "t": 1797122883.781522, "kind": "summary", "angle": "summary"}
+{"event": "ideation_added", "t": 1797122923.0727816, "plan_id": "three-concurrency-guardrails"}
+{"event": "ideation_added", "t": 1797122925.2898219, "plan_id": "four-checkpoint-prompt-journey"}
+{"event": "ideation_added", "t": 1797122988.4430459, "plan_id": "filesystem-as-state-machine"}
+{"event": "ideation_scored", "t": 1797123052.6751053, "selected": "filesystem-as-state-machine"}

@@ -1,0 +1,16 @@
+{
+  "scene_id": "unsorted-miss",
+  "version": 1,
+  "job_id": "job-dd52f49cb99f",
+  "status": "done",
+  "render_seconds": 83.43,
+  "cpu_seconds": 36.702,
+  "tts_wall_seconds": 14.339,
+  "tts_cpu_seconds": 28.48,
+  "duration_s": 32.5,
+  "narration": {
+    "cached": 0,
+    "synthesized": 3,
+    "engine": "kokoro"
+  }
+}

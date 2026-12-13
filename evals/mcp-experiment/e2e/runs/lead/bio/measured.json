@@ -1,0 +1,58 @@
+{
+  "cell": "bio",
+  "design": "lead-researcher",
+  "sessions": 9,
+  "agent_turns": 172,
+  "model_calls": 172,
+  "turn_definition": "sum of messages with role assistant across the 9 Task transcripts, including turns whose text is empty",
+  "model_call_definition": "same count; transcripts have no separate provider call id",
+  "assistant_messages_with_text": 36,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cached_tokens": null,
+  "token_reason": "None of the 9 Task transcripts has a token field.",
+  "tool_results_in_transcript": 78,
+  "mcp_pipeline_calls_logged": 12,
+  "mcp_pipeline_calls_service": 12,
+  "picked_plan": "level-then-heme",
+  "plan_ids": [
+    "level-then-heme",
+    "po2-path",
+    "stir-not-refill"
+  ],
+  "helpers_spawned": 4,
+  "output_bytes": {
+    "research_summary": 8096,
+    "research_angles": {
+      "alveolar-air": 2133,
+      "barrier": 1519,
+      "gradient": 1465,
+      "hemoglobin": 1583
+    },
+    "plans": {
+      "level-then-heme": 5319,
+      "po2-path": 5149,
+      "stir-not-refill": 5066
+    }
+  },
+  "stages_s": [
+    {
+      "name": "brief",
+      "seconds": 0.179
+    },
+    {
+      "name": "research",
+      "seconds": 229.82
+    },
+    {
+      "name": "ideation",
+      "seconds": 137.144
+    },
+    {
+      "name": "pick",
+      "seconds": 266.078
+    }
+  ],
+  "prompt_to_pick_s": 633.221,
+  "handoff_note": "Wall time includes gaps between the lead's request and helper launch, between helper return and the summary session, and between the summary and ideation launch. Nested Task sessions on this host cannot start further sessions, so the lead asked in plain language and the host started the four helpers. helper-spawn-alveolar-air was written at 1796967977.1756067, the timestamp of the fourth command in that spawn batch, after that command had been recorded under the wrong name and removed. The helper itself was launched in the same parallel batch."
+}
