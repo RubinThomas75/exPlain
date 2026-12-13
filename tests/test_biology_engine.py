@@ -273,5 +273,52 @@ class BiologyEngineTests(unittest.TestCase):
                 mcp_server._BIO_SERVICE = prev_bio
 
 
+def _cached_ecorche_index() -> Path | None:
+    from engines.biology.atlas import atlas_cache_dir
+
+    index = atlas_cache_dir() / "ecorche.index.json"
+    return index if index.exists() else None
+
+
+@unittest.skipUnless(_cached_ecorche_index(), "ecorche atlas not cached locally")
+class EcorcheAliasTests(unittest.TestCase):
+    """Every alias must name real meshes; a typo silently highlights only part of a muscle."""
+
+    @classmethod
+    def setUpClass(cls):
+        from engines.biology.atlas import load_atlas_index
+
+        cls.atlas = load_atlas_index(download=False)
+
+    def test_every_alias_template_exists_in_atlas(self):
+        from engines.biology.atlas import SIDE_ALIASES
+
+        missing = []
+        for alias, templates in SIDE_ALIASES.items():
+            for side in ("left", "right"):
+                for tmpl in templates:
+                    name = tmpl.format(Side=side.capitalize(), side=side)
+                    if name.lower() not in self.atlas.by_name:
+                        missing.append(f"{alias}: {name}")
+        self.assertEqual(missing, [])
+
+    def test_everyday_muscle_names_resolve_to_all_parts(self):
+        expected_counts = {
+            "pectoralis major": 3,
+            "deltoid": 3,
+            "traps": 3,
+            "rotator cuff": 4,
+            "obliques": 2,
+            "iliopsoas": 2,
+            "hip flexors": 5,
+            "erector spinae": 7,
+            "forearm flexors": 6,
+            "it band": 1,
+        }
+        for query, count in expected_counts.items():
+            with self.subTest(query=query):
+                self.assertEqual(len(self.atlas.resolve(query).canonical_names), count)
+
+
 if __name__ == "__main__":
     unittest.main()
