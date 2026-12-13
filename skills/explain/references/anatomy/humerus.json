@@ -1,0 +1,41 @@
+{
+  "title": "Reveal the bone underneath",
+  "style": "studio",
+  "side": "right",
+  "shots": [
+    {
+      "id": "muscle",
+      "duration_s": 1.6,
+      "transition_s": 0,
+      "camera": {
+        "focus": [
+          "biceps",
+          "humerus",
+          "elbow"
+        ],
+        "azimuth_deg": -35,
+        "padding": 1.32
+      },
+      "reveal": [
+        "biceps"
+      ]
+    },
+    {
+      "id": "underneath",
+      "duration_s": 2.6,
+      "transition_s": 1.4,
+      "camera": {
+        "focus": [
+          "biceps",
+          "humerus",
+          "elbow"
+        ],
+        "azimuth_deg": -35,
+        "padding": 1.32
+      },
+      "reveal": [
+        "humerus"
+      ]
+    }
+  ]
+}

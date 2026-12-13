@@ -1,0 +1,147 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "references": [
+    {
+      "id": "entrance",
+      "title": "Establish the shared body",
+      "use": "Orient the viewer before a posterior leg reveal.",
+      "tags": [
+        "whole",
+        "body",
+        "rear",
+        "silhouette",
+        "orientation"
+      ],
+      "shot_id": "body",
+      "checks": [
+        "Leave space around the head, fingertips and feet.",
+        "Keep the surface dark and granular. No solid anatomy should compete with the silhouette."
+      ]
+    },
+    {
+      "id": "achilles",
+      "title": "Locate the Achilles tendon",
+      "use": "Move from the whole body to the heel.",
+      "tags": [
+        "leg",
+        "ankle",
+        "tendon",
+        "calf",
+        "heel",
+        "zoom"
+      ],
+      "shot_id": "tendon",
+      "checks": [
+        "Keep the heel and calf in view as the camera settles.",
+        "The warm fibers should fan into the calf and soften at the heel. Check for sharp cutoffs."
+      ]
+    },
+    {
+      "id": "achilles-fibula",
+      "title": "Compare tendon and bone",
+      "use": "Add the fibula while holding the Achilles in place.",
+      "tags": [
+        "leg",
+        "heel",
+        "ankle",
+        "skeletal",
+        "comparison",
+        "mixed"
+      ],
+      "shot_id": "compare",
+      "checks": [
+        "The foot and tendon stay registered throughout the reveal.",
+        "Read the gray shaft separately from the warm fibers. Both should stay inside the leg."
+      ]
+    },
+    {
+      "id": "skeletal",
+      "title": "Add skeletal context",
+      "use": "Show surrounding bones while the fibula remains prominent.",
+      "tags": [
+        "leg",
+        "ankle",
+        "fibula",
+        "skeleton",
+        "context"
+      ],
+      "shot_id": "bones",
+      "checks": [
+        "The fibula stays brighter than the surrounding skeleton.",
+        "Check both ankles for bones protruding through the skin and avoid a distracting far leg."
+      ]
+    },
+    {
+      "id": "reorient",
+      "title": "Return to the full body",
+      "use": "Pull back and turn between regions.",
+      "tags": [
+        "transition",
+        "orbit",
+        "anterior",
+        "full",
+        "body",
+        "reset"
+      ],
+      "shot_id": "turn",
+      "checks": [
+        "The leg fades as the camera pulls back. Watch for a sudden cut or an isolated floating bone.",
+        "Let the whole body settle before moving to the arm."
+      ]
+    },
+    {
+      "id": "biceps",
+      "title": "Reveal the biceps",
+      "use": "Locate the muscle between shoulder and elbow.",
+      "tags": [
+        "upper",
+        "arm",
+        "muscle",
+        "elbow",
+        "shoulder",
+        "muscular"
+      ],
+      "shot_id": "muscle",
+      "checks": [
+        "Include both attachment regions and leave the elbow visible.",
+        "The fibers should follow the arm. The shoulder and torso should recede behind the muscle."
+      ]
+    },
+    {
+      "id": "humerus",
+      "title": "Reveal the bone underneath",
+      "use": "Trade a muscle for the underlying humerus without moving the camera.",
+      "tags": [
+        "arm",
+        "elbow",
+        "shoulder",
+        "skeletal",
+        "comparison"
+      ],
+      "shot_id": "underneath",
+      "checks": [
+        "Compare the shoulder and elbow positions before and after the change.",
+        "The bone should stay inside the silhouette throughout the handoff."
+      ]
+    },
+    {
+      "id": "quadriceps",
+      "title": "Adapt the reveal to the left thigh",
+      "use": "Move from a front view to the left quadriceps.",
+      "tags": [
+        "knee",
+        "muscle",
+        "muscular",
+        "leg",
+        "thigh",
+        "left"
+      ],
+      "shot_id": "thigh",
+      "checks": [
+        "Keep the knee visible and the muscle inside the thigh silhouette.",
+        "Check that the hand and the opposite leg do not overlap the muscle."
+      ]
+    }
+  ]
+}

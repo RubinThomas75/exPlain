@@ -4,6 +4,8 @@ You build one scene. Read the locked storyboard entry for your scene id: purpose
 
 Call `list_components` if you are unsure of a function. The catalog's `example` is the call shape. Do not invent a second palette. Use `timeline.color_bind`.
 
+For 3D anatomy, use the [biology workflow](../../skills/explain/references/domains/biology.md). Share the project, scene, version, shot and reference IDs with the reviewer. The HTML submission instructions below apply to component scenes.
+
 ## What you submit
 
 `submit_scene` the first time, `replace_scene` after that. Pass `seek_js` or a full HTML document.

@@ -1,0 +1,45 @@
+{
+  "title": "Add skeletal context",
+  "style": "studio",
+  "side": "right",
+  "shots": [
+    {
+      "id": "compare",
+      "duration_s": 1.6,
+      "transition_s": 0,
+      "camera": {
+        "focus": [
+          "achilles tendon",
+          "fibula",
+          "calcaneus"
+        ],
+        "azimuth_deg": -125,
+        "elevation_deg": 0,
+        "padding": 1.2
+      },
+      "reveal": [
+        "achilles tendon",
+        "fibula"
+      ]
+    },
+    {
+      "id": "bones",
+      "duration_s": 2.5,
+      "transition_s": 1.4,
+      "camera": {
+        "focus": [
+          "achilles tendon",
+          "fibula",
+          "calcaneus"
+        ],
+        "azimuth_deg": -125,
+        "elevation_deg": 0,
+        "padding": 1.2
+      },
+      "system": "skeletal",
+      "reveal": [
+        "fibula"
+      ]
+    }
+  ]
+}

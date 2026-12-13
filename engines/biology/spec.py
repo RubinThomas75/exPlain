@@ -78,12 +78,12 @@ def validate_spec(raw: dict[str, Any], atlas: Atlas | None = None) -> dict[str, 
     spec.setdefault("voice", "af_heart")
     spec.setdefault("tts", "auto")
     style = spec.setdefault("style", "particles")
-    if style not in ("particles", "classic"):
-        raise ValueError("style must be particles or classic.")
+    if style not in ("particles", "studio", "classic"):
+        raise ValueError("style must be particles, studio or classic.")
     spec.setdefault("show_captions", style == "classic")
     spec.setdefault("show_orientation", style == "classic")
     spec.setdefault("show_title", style == "classic")
-    system = spec.setdefault("system", "selective" if style == "particles" else "combined")
+    system = spec.setdefault("system", "selective" if style != "classic" else "combined")
     if system not in SYSTEM_LAYERS:
         raise ValueError(f"Unknown system {system}. Choose from {list(SYSTEM_LAYERS)}.")
 
@@ -376,6 +376,13 @@ def compile_timeline(
     color_bind = spec["color_bind"]
     compiled: list[CompiledShot] = []
 
+    def resolve_position(name):
+        target = atlas.resolve(name, default_side=side)
+        if spec.get("style") == "studio":
+            from engines.biology.stance import posed_target
+            return posed_target(target)
+        return target
+
     explicit_start = CameraPose.from_dict(spec["start_camera"]) if spec.get("start_camera") else None
     cursor_s = 0.0
     prev_pose: CameraPose | None = explicit_start
@@ -389,7 +396,7 @@ def compile_timeline(
             elevation_deg=cam.get("elevation_deg"),
         )
         all_target_names = list(cam["focus"]) + list(cam.get("keep_in_view") or [])
-        resolved_targets = [atlas.resolve(name, default_side=side) for name in all_target_names]
+        resolved_targets = [resolve_position(name) for name in all_target_names]
         boxes = [(rt.bbox_min, rt.bbox_max) for rt in resolved_targets]
         to_pose = frame_boxes(
             boxes,
@@ -415,8 +422,10 @@ def compile_timeline(
             for node in target.node_indices:
                 entry = atlas.by_index[node]
                 color = "#EBE4D5" if entry.layer == "skeleton" else "#D48C7C"
+                if spec.get("style") == "studio" and entry.layer == "skeleton":
+                    color = "#CED1CF"
                 if "tendon" in entry.name.lower():
-                    color = "#F2D3A2"
+                    color = "#EDDBC1" if spec.get("style") == "studio" else "#F2D3A2"
                 compiled_hl.append({
                     "node_indices": [node], "rgb": parse_hex_rgb(color, {}),
                     "hex": color, "intensity": 0.84, "pulse": False,
@@ -436,7 +445,7 @@ def compile_timeline(
 
         compiled_labels = []
         for lbl in shot["labels"]:
-            rt = atlas.resolve(lbl["target"], default_side=side)
+            rt = resolve_position(lbl["target"])
             compiled_labels.append({
                 "target": lbl["target"],
                 "text": lbl["text"],
@@ -447,8 +456,8 @@ def compile_timeline(
 
         compiled_arrows = []
         for arr in shot["arrows"]:
-            rt_from = atlas.resolve(arr["from_target"], default_side=side)
-            rt_to = atlas.resolve(arr["to_target"], default_side=side)
+            rt_from = resolve_position(arr["from_target"])
+            rt_to = resolve_position(arr["to_target"])
             compiled_arrows.append({
                 "from_resolved": rt_from,
                 "to_resolved": rt_to,

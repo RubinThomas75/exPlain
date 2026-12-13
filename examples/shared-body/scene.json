@@ -1,25 +1,25 @@
 {
   "title": "One body, two systems",
-  "style": "particles",
+  "style": "studio",
   "side": "right",
   "shots": [
     {
       "id": "body", "duration_s": 1.6,
-      "camera": {"focus": "full_body", "azimuth_deg": -155, "padding": 1.08}
+      "camera": {"focus": "full_body", "azimuth_deg": 137, "elevation_deg": -3, "padding": 1.03}
     },
     {
       "id": "tendon", "duration_s": 3.8, "transition_s": 2.5,
-      "camera": {"focus": ["achilles tendon", "fibula", "calcaneus"], "azimuth_deg": -148, "padding": 1.29},
+      "camera": {"focus": ["achilles tendon", "fibula", "calcaneus"], "azimuth_deg": -125, "elevation_deg": 0, "padding": 1.2},
       "reveal": ["achilles tendon"]
     },
     {
       "id": "compare", "duration_s": 2.7, "transition_s": 1.25,
-      "camera": {"focus": ["achilles tendon", "fibula", "calcaneus"], "azimuth_deg": -148, "padding": 1.29},
+      "camera": {"focus": ["achilles tendon", "fibula", "calcaneus"], "azimuth_deg": -125, "elevation_deg": 0, "padding": 1.2},
       "reveal": ["achilles tendon", "fibula"]
     },
     {
       "id": "bones", "duration_s": 2.5, "transition_s": 1.4,
-      "camera": {"focus": ["achilles tendon", "fibula", "calcaneus"], "azimuth_deg": -148, "padding": 1.29},
+      "camera": {"focus": ["achilles tendon", "fibula", "calcaneus"], "azimuth_deg": -125, "elevation_deg": 0, "padding": 1.2},
       "system": "skeletal",
       "reveal": ["fibula"]
     },

@@ -1,0 +1,33 @@
+{
+  "title": "Where are the quadriceps?",
+  "style": "studio",
+  "side": "left",
+  "shots": [
+    {
+      "id": "turn",
+      "duration_s": 1.6,
+      "transition_s": 0,
+      "camera": {
+        "focus": "full_body",
+        "azimuth_deg": 18,
+        "padding": 1.08
+      }
+    },
+    {
+      "id": "thigh",
+      "duration_s": 3.1,
+      "transition_s": 1.9,
+      "camera": {
+        "focus": [
+          "quadriceps",
+          "knee"
+        ],
+        "azimuth_deg": 52,
+        "padding": 1.22
+      },
+      "reveal": [
+        "quadriceps"
+      ]
+    }
+  ]
+}

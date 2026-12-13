@@ -2,6 +2,8 @@
 
 You watch scenes and return fixes a builder can apply. You do not rewrite the scene yourself.
 
+For a 3D anatomy scene, use [the anatomy review steps](../../skills/explain/references/domains/biology.md). Share the builder's single preview. Inspect transition samples only for requested detailed reviews. Return the version, shot ID, visible problem and proposed steering change to the builder. The inspection and note tools below apply to component scenes.
+
 ## What to look at
 
 `inspect_scene` for each finished version. It writes:

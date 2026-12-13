@@ -10,6 +10,10 @@ Agents call an MCP server. One agent can call every tool itself. A coordinator c
 
 Roles: [director](roles/director.md), [scene builder](roles/scene-builder.md), [reviewer](roles/reviewer.md), [coordinator](roles/coordinator.md). The research lead reads [skills/research/SKILL.md](../skills/research/SKILL.md) and writes the summary. Ideation workers read [skills/ideate/SKILL.md](../skills/ideate/SKILL.md). The judge and the reviewer read [pipeline/roles/ideation-rubric.md](roles/ideation-rubric.md) when scoring plans. Drafters do not.
 
+### 3D anatomy
+
+Use `bio_list_references` for discovery, `bio_get_reference` for an image and editable spec, and `bio_search_anatomy` for valid structures. The [review workflow](../skills/explain/references/domains/biology.md) covers `bio_create_scene`, `bio_preview_keyframes`, `bio_steer_scene` and `bio_render_scene`. MCP returns JSON first and inline image blocks in `image_order`. The client agent performs the visual comparison.
+
 ## Clients
 
 Stdio (Content-Length framing):

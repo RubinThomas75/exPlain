@@ -14,9 +14,11 @@ A single agent calls the tools in order. A coordinator hands the same tools
 to several workers. Role cards live in pipeline/roles/.
 """
 
+import base64
 import json
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 from pipeline.errors import PipelineError
 from pipeline.service import Service
@@ -32,7 +34,8 @@ INSTRUCTIONS = (
     "not read pipeline/roles/ideation-rubric.md. The judge and the reviewer read "
     "that rubric when scoring plans. Call list_components for the catalog. Do not "
     "hardcode component lists into a prompt. The director is the only one who "
-    "locks the storyboard and the final cut."
+    "locks the storyboard and the final cut. For 3D anatomy start with bio_list_references "
+    "and bio_get_reference. Follow preflight.next_action. For 16:9 use at most one scene preview and one corrective steer unless detailed review is requested."
 )
 
 SERVICE = Service()
@@ -125,18 +128,22 @@ TOOLS = [
      {"project_id": _str(), "agent_turns": {"type": "integer"}, "tokens": {"type": "integer"}, "model_calls": {"type": "integer"},
       "input_tokens": {"type": "integer"}, "output_tokens": {"type": "integer"}, "cached_tokens": {"type": "integer"},
       "sessions": {"type": "integer"}, "note": _str()}),
+    ("bio_list_references", "Find studio anatomy compositions by optional keywords. Returns lightweight IDs and use cases without images or an atlas download.",
+     [], {"query": _str()}),
+    ("bio_get_reference", "Fetch one rendered anatomy image, its editable bio_create_scene spec, target shot_id, timestamp and visual checks.",
+     ["reference_id"], {"reference_id": _str()}),
     ("bio_search_anatomy", "Search structures, aliases, and joint landmarks in the 3D biology body atlas (e.g., achilles tendon, biceps, elbow, gastrocnemius).",
      [],
      {"query": _str(), "layer": _str(), "side": _str(), "limit": {"type": "integer"}, "atlas": _str()}),
-    ("bio_create_scene", "Create a 3D anatomy scene. spec.shots is a nonempty array. Each shot accepts camera.focus, camera.keep_in_view, view inside camera, duration_s, transition_s, narration and reveal (mesh names). Default style particles shows a shared body. Choose system selective, skeletal, muscular or combined per scene or shot. Example shot: {\"camera\":{\"focus\":\"humerus\"},\"reveal\":[\"humerus\",\"biceps\"]}. continue_from inherits pose and visible anatomy.",
+    ("bio_create_scene", "Create a 3D anatomy scene. Returns 16:9 preflight (render for matched references, preview_once for adaptations, steer for crops). spec.shots is a nonempty array. Each shot accepts camera.focus, camera.keep_in_view, view inside camera, duration_s, transition_s, narration and reveal (mesh names). Default style particles shows a shared body. For a detailed surface with rim lighting and fine grain, use scene style studio. Choose system selective, skeletal, muscular or combined per scene or shot. Example shot: {\"camera\":{\"focus\":\"humerus\"},\"reveal\":[\"humerus\",\"biceps\"]}. continue_from inherits pose and visible anatomy.",
      ["project_id", "scene_id", "spec"],
      {"project_id": _str(), "scene_id": _str(), "spec": _obj(), "continue_from": _str()}),
     ("bio_steer_scene", "Steer by shot_id. Replace reveal with a list of mesh names or set system to selective, muscular, skeletal or combined. Camera edits include (view='lateral', keep_in_view_add=['elbow'], transition_scale=1.8, etc.).",
      ["project_id", "scene_id", "changes"],
      {"project_id": _str(), "scene_id": _str(), "changes": {"anyOf": [_obj(), _arr()]}, "base_version": {"type": "integer"}}),
-    ("bio_preview_keyframes", "Render keyframe PNGs, contact sheet, and 3D-to-2D framing checks for a 3D biology scene before full video encoding.",
+    ("bio_preview_keyframes", "Default to one 960x540 scene preview for adaptations. Returns an inline contact sheet. Detailed review only on request. Set review_shot to a shot ID for transition samples and the settled frame. Add reference_id to compare with the reference and its checks. Custom timestamps replace automatic sampling and cannot accompany review_shot.",
      ["project_id", "scene_id"],
-     {"project_id": _str(), "scene_id": _str(), "version": {"type": "integer"}, "timestamps": _arr(), "width": {"type": "integer"}, "height": {"type": "integer"}}),
+     {"project_id": _str(), "scene_id": _str(), "version": {"type": "integer"}, "timestamps": _arr(), "review_shot": _str(), "reference_id": _str(), "width": {"type": "integer"}, "height": {"type": "integer"}}),
     ("bio_render_scene", "Render a 3D biology scene to MP4 via parallel FFmpeg streaming and record end_camera for follow-up continuity.",
      ["project_id", "scene_id"],
      {"project_id": _str(), "scene_id": _str(), "version": {"type": "integer"}, "fps": {"type": "integer"}, "width": {"type": "integer"},
@@ -165,6 +172,29 @@ def call_tool(name, arguments):
     return method(**arguments)
 
 
+def _tool_content(name, payload):
+    """Keep the JSON block first for text clients. Attach trusted render outputs only."""
+    images = []
+    if name == "bio_get_reference":
+        images.append(("reference", payload["image"]))
+    elif name == "bio_preview_keyframes":
+        if "reference" in payload:
+            images.append(("reference", payload["reference"]["image"]))
+        images.append(("contact_sheet", payload["contact_sheet"]))
+        if "review_shot" in payload:
+            images.append(("settled", payload["keyframes"][-1]["path"]))
+    if images:
+        payload = {**payload, "image_order": [role for role, _ in images]}
+    content = [{"type": "text", "text": json.dumps(payload, indent=2)}]
+    for _, path in images:
+        data = Path(path).read_bytes()
+        content.append({
+            "type": "image", "mimeType": "image/jpeg" if path.endswith(".jpg") else "image/png",
+            "data": base64.b64encode(data).decode("ascii"),
+        })
+    return content
+
+
 def dispatch(message):
     """Handle one JSON-RPC message. Notifications return None."""
     if not isinstance(message, dict):
@@ -190,7 +220,7 @@ def dispatch(message):
         elif method == "tools/call":
             try:
                 payload = call_tool(params.get("name"), params.get("arguments") or {})
-                result = {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}], "isError": False}
+                result = {"content": _tool_content(params["name"], payload), "isError": False}
             except PipelineError as error:
                 result = {"content": [{"type": "text", "text": str(error)}], "isError": True}
             except TypeError as error:

@@ -1,0 +1,36 @@
+{
+  "title": "Locate the Achilles tendon",
+  "style": "studio",
+  "side": "right",
+  "shots": [
+    {
+      "id": "body",
+      "duration_s": 1.6,
+      "camera": {
+        "focus": "full_body",
+        "azimuth_deg": 137,
+        "elevation_deg": -3,
+        "padding": 1.03
+      },
+      "transition_s": 0
+    },
+    {
+      "id": "tendon",
+      "duration_s": 3.8,
+      "transition_s": 2.5,
+      "camera": {
+        "focus": [
+          "achilles tendon",
+          "fibula",
+          "calcaneus"
+        ],
+        "azimuth_deg": -125,
+        "elevation_deg": 0,
+        "padding": 1.2
+      },
+      "reveal": [
+        "achilles tendon"
+      ]
+    }
+  ]
+}

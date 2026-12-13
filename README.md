@@ -8,6 +8,10 @@ Start with a question, an audience, and the material you have. For a short answe
 
 Start with [the exPlain skill](skills/explain/SKILL.md). It routes to focused guides for writing and documentation, coding, diagrams, and video. The [home timeline storyboard](examples/home-timeline.md) shows how one mechanism can become three scenes.
 
+## 3D anatomy
+
+Browse the [rendered shot library](skills/explain/references/anatomy/README.md) and [direct a scene](skills/explain/references/domains/biology.md) with the biology MCP tools.
+
 ## Video generation
 
 The exporter measures the narration, hands the resulting timeline to an authored HTML scene, and renders it at 30 frames per second. It checks that rewinding reproduces the first frame before encoding the MP4.

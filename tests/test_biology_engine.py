@@ -80,6 +80,33 @@ class BiologyEngineTests(unittest.TestCase):
     def setUp(self):
         self.atlas = _synthetic_atlas()
 
+    def test_studio_pose_tracks_camera_labels_and_arrows(self):
+        raw = {"style": "studio", "shots": [{
+            "camera": {"focus": "calcaneus"},
+            "labels": [{"target": "calcaneus"}],
+            "arrows": [{"from_target": "calcaneus", "to_target": "tibia"}],
+        }]}
+        spec = validate_spec(raw, self.atlas)
+        original = self.atlas.resolve("calcaneus").centroid.copy()
+        shot = compile_timeline(spec, self.atlas).shots[0]
+        posed = shot.framing_targets[0].centroid
+        self.assertLess(posed[0], original[0])
+        self.assertAlmostEqual(shot.to_pose.target[0], posed[0], places=3)
+        np.testing.assert_allclose(shot.labels[0]["resolved"].centroid, posed)
+        np.testing.assert_allclose(shot.arrows[0]["from_resolved"].centroid, posed)
+        np.testing.assert_allclose(self.atlas.resolve("calcaneus").centroid, original)
+
+    def test_achilles_fibers_mirror_and_fade(self):
+        from engines.biology.tendon import achilles_strands
+
+        right, weights = achilles_strands("right")
+        left, opposite = achilles_strands("left")
+        np.testing.assert_allclose(left, right * [-1, 1, 1])
+        np.testing.assert_array_equal(weights, opposite)
+        self.assertLess(weights[:, 0].mean(), weights[:, 30].mean() * 0.01)
+        self.assertLess(weights[:, -1].mean(), weights[:, 30].mean() * 0.01)
+        self.assertGreater(np.ptp(right[:, 75, 0]), 2 * np.ptp(right[:, 30, 0]))
+
     def test_shared_body_visibility_and_steering(self):
         spec = validate_spec({"shots": [
             {"id": "body"},
@@ -114,6 +141,9 @@ class BiologyEngineTests(unittest.TestCase):
                 validate_spec({"shots": [shot]}, self.atlas)
 
     def test_legacy_and_followup_visibility(self):
+        studio = validate_spec({"style": "studio", "shots": [{}]}, self.atlas)
+        self.assertEqual(studio["system"], "selective")
+        self.assertFalse(studio["show_orientation"])
         classic = validate_spec({"style": "classic", "shots": [{}]}, self.atlas)
         self.assertEqual(classic["system"], "combined")
         with tempfile.TemporaryDirectory() as tmp:
@@ -339,10 +369,24 @@ class EcorcheAliasTests(unittest.TestCase):
         cls.atlas = load_atlas_index(download=False)
 
     def test_particle_rewind_and_mixed_reveal(self):
-        from engines.biology.renderer import ParticleRenderer
+        self._check_rewind("particles")
+
+    def test_studio_rewind_and_mixed_reveal(self):
+        from engines.biology.atlas import atlas_cache_dir
+
+        from engines.biology.skin import MORPHS
+
+        if not all((atlas_cache_dir() / f).is_file() for f in ("makehuman-base.obj", *MORPHS)):
+            self.skipTest("MakeHuman surface not cached locally")
+        self._check_rewind("studio")
+
+    def _check_rewind(self, style):
+        from engines.biology.renderer import _renderer
 
         raw = json.loads((REPO / "examples/shared-body/scene.json").read_text())
-        renderer = ParticleRenderer("ecorche", 480, 270)
+        raw["style"] = style
+        renderer = _renderer(raw, 480, 270)
+        self.assertEqual(renderer.body.studio, style == "studio")
         self.addCleanup(renderer.close)
         timeline = compile_timeline(validate_spec(raw, renderer.atlas), renderer.atlas)
         states = [_shot_state_arrays(shot, renderer.atlas) for shot in timeline.shots]

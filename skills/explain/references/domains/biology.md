@@ -2,12 +2,35 @@
 
 ## Human anatomy
 
-For body location and comparisons, use the 3D anatomy tools. Start with [the shared body example](../../../../examples/shared-body/scene.json). The Ecorche atlas includes bones and muscles. Check names with `bio_search_anatomy` before promising a structure. Use joints as camera landmarks. For unsupported organs, use the schematic workflow below.
+Use the 3D tools for questions about human muscles, tendons, bones and their relationships. The client agent chooses shots and evaluates the images. The renderer supplies the shared body, particles, lighting and tissue materials. Check names with `bio_search_anatomy` and use joints as camera landmarks. Use the schematic workflow below for unsupported organs.
 
-1. Call `bio_create_scene` with a project, scene ID and a spec containing shots. Open on the particle silhouette with `camera.focus` set to `full_body`. Add mesh names to `reveal` as the camera approaches. Keep the same framing for comparisons. Explicit highlights also make their targets solid.
-2. The default `selective` system shows only requested solids inside the shared body. Set `system` on a shot to `muscular`, `skeletal` or `combined` for wider context. Set `show_title`, `show_orientation` or `show_captions` to true when needed. Use `style: classic` for the original OpenGL view.
-3. Preview with `bio_preview_keyframes`. Use `bio_steer_scene` with a shot ID and a replacement reveal list or camera change. Clear previous highlights with `highlights: []` when hiding a highlighted structure. Render the chosen version with `bio_render_scene`. For a follow-up, give `continue_from` the prior scene ID in the same project.
-4. Run locally with `python3 -m engines.biology.cli scene examples/shared-body/scene.json --keyframes-only`. Omit the last flag for video. Install requirements and FFmpeg first. The first run downloads [Ecorche](https://github.com/Charleeh/ecorche) (BodyParts3D and Z-Anatomy, CC BY-SA 4.0). The particle surface is a stylized envelope derived from that geometry.
+### Direct and review a shot
+
+1. **Choose the teaching moment.** Call `bio_list_references` with a short keyword or no query. Read the closest one or two with `bio_get_reference`. Without MCP, use the [shot library](../anatomy/README.md). Select by what changes on screen, even if the example shows a different region.
+2. **Adapt the spec.** Pass the returned `spec` to `bio_create_scene` after editing it for the question. Keep `style` set to `studio` for this look. Adjust the side, focus, reveal, narration, camera and pacing. Mirror explicit azimuth angles when switching sides. When combining examples, copy the target shots and avoid duplicating lead-ins. Give each shot a unique ID. Use [the longer example](../../../../examples/shared-body/scene.json) for a continuous sequence.
+3. **Use the fast path by default.** Read `preflight` from creation. The framing check uses the settled camera and 16:9 target boxes without rendering pixels. For `render`, the composition matches a bundled example. Skip the preview. For `preview_once` or a different aspect ratio, inspect one scene-wide contact sheet at 960×540 or the equivalent aspect ratio. Check the silhouette, separation of structures and labels. For `steer`, use the named crops to correct the framing directly.
+4. **Limit automated review to one preview and one corrective steer per scene.** Batch all needed fixes into one `bio_steer_scene` call with the original `base_version`. Increase padding for crops or change azimuth for overlap. Read the new preflight instead of starting another inspection loop. If framing still fails, flag the affected shot. Never claim a visual review based only on geometry.
+5. **Export** the selected version with `bio_render_scene`. Use `continue_from` for a follow-up. Do not start an additional review cycle unless requested.
+
+### Detailed review on request
+
+For a specific transition, use `review_shot` and an optional `reference_id`. Compare the reference, transition sheet and settled frame. A target can enter during the approach, so use `settled_in_frame` for the hold. Use `timestamps` separately for a precise moment.
+
+For example, after creating the `achilles-fibula` spec, send this to `bio_preview_keyframes` using the version returned by creation.
+
+```json
+{"project_id":"lesson","scene_id":"leg","version":1,"review_shot":"compare","reference_id":"achilles-fibula","width":1920,"height":1080}
+```
+
+If the comparison crops the top of the fibula after a camera edit, restore the previous shot's padding with `bio_steer_scene` and inspect the returned version.
+
+```json
+{"project_id":"lesson","scene_id":"leg","base_version":1,"changes":{"shot_id":"compare","padding":1.2}}
+```
+
+The default `selective` system shows requested structures. Use `skeletal`, `muscular` or `combined` for broader context. Titles, orientation and captions are opt-in under `studio`. For local preview, install requirements and FFmpeg. The first run downloads [Ecorche](https://github.com/Charleeh/ecorche) (BodyParts3D and Z-Anatomy, CC BY-SA 4.0). The default `particles` style derives its surface from that atlas.
+
+For final video, use scene-level `"style": "studio"` and render at 1920×1080 or 2560×1440. The example uses this preset. It also downloads and checksum-verifies the [CC0 MakeHuman base](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/3dobjs/base.obj) and two CC0 shape targets once in the atlas cache. The studio pose applies to camera focus, labels, arrows and revealed meshes. Start around 137° azimuth for a rear three-quarter view. For the right Achilles and fibula, use −125° with zero elevation and hold the same camera for both reveals. The surface fit and procedural fibers are illustrative. The Achilles uses tapered strands extending into the calf. The other muscles use the atlas geometry with softened tips. Inspect close-ups from the intended camera angle before publishing, particularly at the hands, shoulders and feet. Use the atlas for landmarks and avoid taking measurements from the skin.
 
 ## Schematics
 

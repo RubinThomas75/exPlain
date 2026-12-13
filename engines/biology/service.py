@@ -11,11 +11,13 @@ import copy
 import json
 import os
 import re
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
 
 from engines.biology.atlas import Atlas, load_atlas_index
+from engines.biology.references import preflight
 from engines.biology.spec import compile_timeline, steer_spec, validate_spec
 from pipeline.errors import PipelineError
 from pipeline.io_util import file_lock, read_json, write_json
@@ -73,6 +75,16 @@ class BiologyService:
             raise PipelineError(f"Biology scene '{scene_id}' has no version {ver}.")
         return ver, vdir
 
+    def bio_list_references(self, query: str = "") -> dict[str, Any]:
+        from engines.biology.references import list_references
+
+        return list_references(query)
+
+    def bio_get_reference(self, reference_id: str) -> dict[str, Any]:
+        from engines.biology.references import get_reference
+
+        return get_reference(reference_id)
+
     def bio_search_anatomy(
         self,
         query: str = "",
@@ -109,6 +121,7 @@ class BiologyService:
             incoming.setdefault("side", prev_spec.get("side", "right"))
             incoming.setdefault("style", prev_spec.get("style", "classic"))
             incoming["previous_shot"] = {
+                "style": prev_spec.get("style", "classic"),
                 "side": prev_spec["side"], "color_bind": prev_spec["color_bind"],
                 "shots": [prev_spec["shots"][-1]],
             }
@@ -133,6 +146,7 @@ class BiologyService:
                 "version": version,
                 "engine": "biology-3d",
                 "atlas": cleaned["atlas"],
+                "preflight": preflight(cleaned, timeline),
                 "side": cleaned["side"],
                 "duration_s": round(timeline.duration_s, 3),
                 "shots": [s.id for s in timeline.shots],
@@ -176,6 +190,7 @@ class BiologyService:
                 "steering_notes": notes,
                 "engine": "biology-3d",
                 "atlas": steered_spec["atlas"],
+                "preflight": preflight(steered_spec, timeline),
                 "side": steered_spec["side"],
                 "duration_s": round(timeline.duration_s, 3),
                 "shots": [s.id for s in timeline.shots],
@@ -194,17 +209,43 @@ class BiologyService:
         timestamps: list[float] | None = None,
         width: int = 1280,
         height: int = 720,
+        review_shot: str | None = None,
+        reference_id: str | None = None,
     ) -> dict[str, Any]:
+        from engines.biology.references import review_times
         from engines.biology.renderer import render_keyframes
 
         project_dir = self._project_dir(project_id, auto_create=False)
         ver, vdir = self._version_dir(project_dir, scene_id, version)
         spec = read_json(vdir / "spec.json")
-        result = render_keyframes(spec, vdir / "preview", timestamps=timestamps, width=int(width), height=int(height))
+        if width <= 0 or height <= 0:
+            raise PipelineError("Preview dimensions must be positive.")
+        reference = self.bio_get_reference(reference_id) if reference_id is not None else None
+        if reference and not review_shot:
+            raise PipelineError("Specify review_shot to pair a shot with a reference.")
+        review = {}
+        if review_shot is not None:
+            if timestamps is not None:
+                raise PipelineError("Use review_shot or timestamps, not both.")
+            timeline = compile_timeline(spec, self._atlas(spec["atlas"]), aspect=width / height)
+            shot = next((s for s in timeline.shots if s.id == review_shot), None)
+            if shot is None:
+                raise PipelineError(f"Unknown review_shot {review_shot}.")
+            timestamps = review_times(shot)
+            review["review_shot"] = review_shot
+            if reference:
+                review["reference"] = {k: reference[k] for k in ("id", "image", "checks")}
+        # Separate previews of the same version can run concurrently.
+        preview_dir = Path(tempfile.mkdtemp(prefix="preview-", dir=vdir))
+        result = render_keyframes(spec, preview_dir, timestamps=timestamps, width=int(width), height=int(height))
+        if review_shot is not None:
+            # The target may deliberately be outside the frame during the approach.
+            review["settled_in_frame"] = result["keyframes"][-1]["framing"]["all_in_frame"]
         return {
             "scene_id": scene_id,
             "version": ver,
             **result,
+            **review,
         }
 
     def bio_render_scene(

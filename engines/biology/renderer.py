@@ -250,14 +250,14 @@ class AnatomyRenderer:
 
 
 class ParticleRenderer(AnatomyRenderer):
-    def __init__(self, atlas_id, width, height):
+    def __init__(self, atlas_id, width, height, studio=False):
         from engines.biology.particles import ParticleBody
 
         path = ensure_atlas_glb(atlas_id)
         vertices, indices, entries = load_glb_geometry(path)
         self.atlas = Atlas(entries, atlas_id, path)
         self.width, self.height = width, height
-        self.body = ParticleBody(vertices, indices, width, height)
+        self.body = ParticleBody(vertices, indices, width, height, studio=studio, entries=entries)
 
     def render_3d_rgba(self, pose, state, tint, t):
         return self.body.draw(pose, state, tint, t)
@@ -268,8 +268,11 @@ class ParticleRenderer(AnatomyRenderer):
 
 def _renderer(spec, width, height):
     # Specs saved before the style field existed retain their classic appearance.
-    backend = ParticleRenderer if spec.get("style") == "particles" else AnatomyGLRenderer
-    renderer = backend(spec.get("atlas", "ecorche"), width, height)
+    atlas_id = spec.get("atlas", "ecorche")
+    if spec.get("style") in ("particles", "studio"):
+        renderer = ParticleRenderer(atlas_id, width, height, studio=spec["style"] == "studio")
+    else:
+        renderer = AnatomyGLRenderer(atlas_id, width, height)
     if spec.get("previous_shot"):
         previous = compile_timeline(spec["previous_shot"], renderer.atlas)
         renderer.initial_state = _shot_state_arrays(previous.shots[-1], renderer.atlas)
@@ -383,8 +386,9 @@ def _write_contact_sheet(images: list[tuple[str, Image.Image]], dest: Path, cols
     sheet = Image.new("RGB", (cols * tw, rows * th), (8, 12, 20))
     for i, (_, img) in enumerate(images):
         r, c = divmod(i, cols)
-        resized = img.convert("RGB").resize((tw, th), Image.Resampling.LANCZOS)
-        sheet.paste(resized, (c * tw, r * th))
+        resized = img.convert("RGB")
+        resized.thumbnail((tw, th), Image.Resampling.LANCZOS)
+        sheet.paste(resized, (c * tw + (tw - resized.width) // 2, r * th + (th - resized.height) // 2))
     dest.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(dest, quality=92)
 
@@ -419,7 +423,9 @@ def _render_keyframes_inproc(
         for label, ts in samples:
             img = renderer.render_frame_at(timeline, shot_states, ts)
             idx, shot, _, pose, _ = timeline.pose_at(ts)
-            frame_path = out_dir / f"keyframe_{label}.png"
+            # A shot ID is user input, never a directory.
+            filename = label if label.isascii() and label.replace("-", "").replace("_", "").isalnum() else f".{len(frames_out)}"
+            frame_path = out_dir / f"keyframe_{filename}.png"
             img.convert("RGB").save(frame_path)
             named_boxes = [(rt.query, rt.bbox_min, rt.bbox_max) for rt in shot.framing_targets]
             framing = verify_framing(pose, named_boxes, width=width, height=height)
@@ -469,7 +475,7 @@ def _render_chunk_inproc(
             "-f", "rawvideo", "-pix_fmt", "rgba",
             "-s", f"{width}x{height}", "-r", str(fps),
             "-i", "pipe:0",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "14" if spec.get("style") == "studio" else "17", "-pix_fmt", "yuv420p",
             str(output_mp4),
         ]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -512,7 +518,7 @@ def render_keyframes(
     """Render fast keyframe previews + contact sheet + framing verification."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    if spec.get("style") == "particles" or not _need_xvfb():
+    if spec.get("style") in ("particles", "studio") or not _need_xvfb():
         return _render_keyframes_inproc(spec, out_dir, timestamps, width, height, measured_durations)
 
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as handle:
