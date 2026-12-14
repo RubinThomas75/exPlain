@@ -190,6 +190,25 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(PipelineError):
             self.service.lock_storyboard("early", _software_storyboard())
 
+    def test_anatomy_scene_can_follow_diagram_in_local_cut(self):
+        project = self._prepare()
+        storyboard = _software_storyboard()
+        body = storyboard["scenes"][1]
+        body.update(approach="anatomy", components=[], beats=[])
+        self.service.lock_storyboard(project, storyboard)
+        diagram = self.service.submit_scene(project, "arrive", seek_js="void index;")
+        anatomy = self.service.submit_scene(project, "leave")
+        for job in (diagram, anatomy):
+            result = self.service.get_job_status(project, job["job_id"], wait_s=30)
+            self.assertEqual(result["status"], "done", result.get("error"))
+        spec_path = self.service.root / project / "scenes" / "leave" / "v001" / "anatomy.json"
+        spec = json.loads(spec_path.read_text())
+        self.assertEqual(spec["shots"][0]["camera"]["focus"], ["full_body"])
+        self.assertEqual(spec["shots"][0]["narration"], body["narration"])
+        self.service.assemble_cut(project, "mixed")
+        cut = self.service.get_cut(project, "mixed")
+        self.assertEqual([scene["scene_id"] for scene in cut["scenes"]], ["arrive", "leave"])
+
     def test_stub_render_revises_one_scene_and_reassembles(self):
         project = self._prepare()
         locked = self.service.lock_storyboard(project, _software_storyboard())

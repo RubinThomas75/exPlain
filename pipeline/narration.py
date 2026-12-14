@@ -9,6 +9,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -22,8 +23,8 @@ def cache_dir():
     return Path.home() / ".cache" / "explain" / "narration"
 
 
-def clip_key(text, voice):
-    payload = f"{voice}\n{text}".encode("utf-8")
+def clip_key(text, voice, backend="auto"):
+    payload = f"{backend}\n{voice}\n{text}".encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
 
 
@@ -58,7 +59,7 @@ def ensure_narration(beats, voice, backend, dest, synthesize=None):
     for index, beat in enumerate(beats, start=1):
         text = beat["narration"].strip()
         target = dest / f"{index:03d}.wav"
-        key = clip_key(text, voice)
+        key = clip_key(text, voice, backend or "auto")
         stored = store / f"{key}.wav"
         if stored.is_file() and stored.stat().st_size > 0:
             shutil.copyfile(stored, target)
@@ -72,7 +73,10 @@ def ensure_narration(beats, voice, backend, dest, synthesize=None):
             if narrator is None:
                 narrator, speaker = _narrator(voice, backend)
             produced = narrator.synthesize(text, source)
-        _normalize(produced, stored)
+        with tempfile.TemporaryDirectory(dir=store) as temporary:
+            normalized = Path(temporary) / "clip.wav"
+            _normalize(produced, normalized)
+            normalized.replace(stored)
         shutil.copyfile(stored, target)
         synthesized += 1
     return {"cached": cached, "synthesized": synthesized, "engine": speaker or "cache"}

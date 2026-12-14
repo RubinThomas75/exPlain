@@ -4,6 +4,10 @@
 
 Use the 3D tools for questions about human muscles, tendons, bones and their relationships. The client agent chooses shots and evaluates the images. The renderer supplies the shared body, particles, lighting and tissue materials. Check names with `bio_search_anatomy` and use joints as camera landmarks. Use the schematic workflow below for unsupported organs.
 
+### Add the shared body to a local storyboard
+
+Use a body shot wherever it gives the viewer useful context. It can appear after independent diagrams or be omitted. In the local pipeline, set the scene's `approach` to `anatomy` and call `submit_scene`. Omit `anatomy_spec` for the studio body, or pass an edited reference with one shot per storyboard beat. The shared queue and cut assembler also accept schematic scenes.
+
 ### Direct and review a shot
 
 1. **Choose the teaching moment.** Call `bio_list_references` with a short keyword or no query. Read the closest one or two with `bio_get_reference`. Without MCP, use the [shot library](../anatomy/README.md). Select by what changes on screen, even if the example shows a different region.

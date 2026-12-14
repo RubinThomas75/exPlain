@@ -557,6 +557,8 @@ def _prepare_narration_audio(spec: dict[str, Any], work_dir: Path) -> tuple[Path
     try:
         info = ensure_narration(beats, spec.get("voice", "af_heart"), spec.get("tts", "auto"), wav_dir)
     except Exception as error:  # noqa: BLE001 - graceful fallback when no system TTS binary exists
+        if spec.get("tts") in ("kokoro", "system"):
+            raise
         return None, None, {"audio": "silent_fallback", "reason": str(error)}
 
     # Pad each shot's audio so total shot duration is max(planned_duration_s, wav_duration + 0.45s)
@@ -603,6 +605,7 @@ def render_video(
     height: int = 720,
     workers: int | None = None,
     audio: bool = True,
+    make_keyframes: bool = True,
 ) -> dict[str, Any]:
     """Render full MP4 in parallel across CPU workers piping raw RGBA straight to FFmpeg."""
     t0 = time.perf_counter()
@@ -616,9 +619,11 @@ def render_video(
         narration_wav: Path | None = None
         measured_durations: list[float] | None = None
         audio_info: dict[str, Any] = {"audio": "disabled"}
+        tts_clock = time.perf_counter()
         if audio:
             narration_wav, measured_durations, audio_info = _prepare_narration_audio(spec, work_dir)
 
+        tts_wall_seconds = time.perf_counter() - tts_clock if audio else 0.0
         timeline = compile_timeline(spec, atlas, measured_durations=measured_durations, aspect=width / height)
         total_frames = max(1, int(round(timeline.duration_s * fps)))
         n_workers = workers if workers is not None else min(4, max(1, os.cpu_count() or 1))
@@ -696,14 +701,16 @@ def render_video(
                 check=True,
             )
 
-        # Also save a contact sheet alongside the video for instant visual review
-        kf = render_keyframes(
-            spec,
-            output_mp4.parent / "keyframes",
-            width=width,
-            height=height,
-            measured_durations=measured_durations,
-        )
+        kf = {}
+        if make_keyframes:
+            # Also save a contact sheet alongside the video for instant visual review
+            kf = render_keyframes(
+                spec,
+                output_mp4.parent / "keyframes",
+                width=width,
+                height=height,
+                measured_durations=measured_durations,
+            )
 
     elapsed = time.perf_counter() - t0
     return {
@@ -718,8 +725,9 @@ def render_video(
         "audio": audio_info,
         "end_camera": timeline.end_camera.to_dict(),
         "start_camera": timeline.start_camera.to_dict(),
-        "contact_sheet": kf["contact_sheet"],
-        "all_targets_in_frame": kf["all_targets_in_frame"],
+        "tts_wall_seconds": round(tts_wall_seconds, 3),
+        "contact_sheet": kf.get("contact_sheet"),
+        "all_targets_in_frame": kf.get("all_targets_in_frame"),
     }
 
 

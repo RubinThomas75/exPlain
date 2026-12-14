@@ -57,10 +57,23 @@ A meta file for an id the registry does not know yet is returned with `registere
 
 `register_asset` keys an image, SVG, or clip by prompt, seed, and kind. A second register with the same key returns the stored bytes and does not overwrite them. Clips are extracted to frames once. A scene plays a frame with `assetURL(id, t)` from the shell, or from `timeline.assets` in hand-written HTML. The exporter copies that directory next to the stage when `--asset-dir` is set. The worker passes it.
 
-`submit_scene` and `replace_scene` start `python -m pipeline.job_runner`, which renders that version only. Narration wavs are cached by voice and text, so a label change does not resynthesize speech. `assemble_cut` concatenates the chosen versions and writes a final pass over pacing and scene boundaries.
+`submit_scene` and `replace_scene` start `python -m pipeline.job_runner`, which renders that version only. Narration wavs are cached by backend, voice, and text, so a label change does not resynthesize speech. `assemble_cut` concatenates the chosen versions and writes a final pass over pacing and scene boundaries.
 
 `EXPLAIN_RENDER_SLOTS` (default 2) caps concurrent Chrome renders. `EXPLAIN_PROJECTS` moves the project root. `CHROME_BIN` selects Chrome.
 
 ## Review
 
 `inspect_scene` writes a contact sheet and a low-resolution preview, and full-resolution frames when asked. Fixes name the scene id and the version. The criteria are `evals/rubric.md`. With `GEMINI_API_KEY` or `GOOGLE_API_KEY`, the existing judge in `evals/judge/` watches the preview. Without a key, the heuristics still run and a person or another model watches the preview.
+
+
+### Include the shared body in a local cut
+
+Set a storyboard scene's `approach` to `anatomy` wherever a body shot helps orient the viewer. Submit it through the same CLI and render queue as a diagram.
+
+```sh
+python -m pipeline.cli submit_scene '{"project_id":"demo","scene_id":"body-context"}'
+```
+
+The default is the studio body at the planned duration. Supply `anatomy_spec` for a custom camera path or anatomy reveal, with one shot per narration beat. Narration text, voice, and backend come from the storyboard. Set `tts` to `kokoro` to require that backend.
+
+Use `get_job_status` to check each render and `assemble_cut` to join the chosen versions in storyboard order.

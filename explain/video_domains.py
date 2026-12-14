@@ -48,6 +48,8 @@ def _beat_components(plan, known):
         if not _text(beat.get("takeaway")):
             errors.append(f"Beat {index} needs a takeaway.")
         components = beat.get("components")
+        if beat.get("approach") == "anatomy" and components == []:
+            continue
         if not isinstance(components, list) or not components:
             errors.append(f"Beat {index} needs a components list from the domain library.")
             continue
@@ -294,7 +296,7 @@ def _check_optional_components(plan, reg, domain):
     known = component_ids(reg, domain)
     for index, beat in enumerate(plan["beats"], start=1):
         components = beat.get("components")
-        if components is None:
+        if components is None or (beat.get("approach") == "anatomy" and components == []):
             continue
         if not isinstance(components, list) or not components or any(not _text(name) for name in components):
             errors.append(f"Beat {index} components must be library ids.")

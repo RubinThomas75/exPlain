@@ -23,7 +23,7 @@ EXPORT = REPO / "renderers" / "video" / "export_video.py"
 
 @contextmanager
 def render_slot():
-    """Cap concurrent Chrome renders on this machine."""
+    """Cap concurrent scene renders on this machine."""
     directory = Path(os.environ.get("EXPLAIN_SLOT_DIR", Path.home() / ".cache" / "explain" / "slots"))
     directory.mkdir(parents=True, exist_ok=True)
     try:
@@ -108,6 +108,13 @@ def render_version(version_dir, repo=None):
         write_stub_video(output, 1.0)
         narration = {"cached": 0, "synthesized": 0, "engine": "stub"}
         log_path.write_text("stub render\n", encoding="utf-8")
+    elif (version_dir / "anatomy.json").is_file():
+        from engines.biology.renderer import render_video
+        from pipeline.io_util import read_json
+
+        result = render_video(read_json(version_dir / "anatomy.json"), output, make_keyframes=False)
+        result["narration"] = result["audio"]
+        return result
     else:
         import json
         plan = json.loads(plan_path.read_text(encoding="utf-8"))
@@ -231,7 +238,7 @@ def compress_under(source, dest, limit_bytes):
     return {"path": str(dest), "bytes": best[0], "crf": best[2], "under_limit": best[0] <= limit_bytes}
 
 
-def concat_videos(paths, dest):
+def concat_videos(paths, dest, normalize=False):
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     listing = dest.parent / (dest.stem + ".concat.txt")
@@ -241,9 +248,23 @@ def concat_videos(paths, dest):
         lines.append(f"file '{escaped}'")
     listing.write_text("\n".join(lines) + "\n", encoding="utf-8")
     temporary = dest.with_suffix(".part.mp4")
+    if normalize:
+        inputs, filters, streams = [], [], []
+        for index, path in enumerate(paths):
+            inputs.extend(["-i", str(path)])
+            filters.append(
+                f"[{index}:v]scale=1280:720:force_original_aspect_ratio=decrease,"
+                f"pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,setpts=PTS-STARTPTS[v{index}];"
+                f"[{index}:a]aformat=sample_rates=24000:channel_layouts=mono,asetpts=PTS-STARTPTS[a{index}];"
+            )
+            streams.append(f"[v{index}][a{index}]")
+        graph = "".join(filters + streams) + f"concat=n={len(paths)}:v=1:a=1[v][a]"
+        source = inputs + ["-filter_complex", graph, "-map", "[v]", "-map", "[a]"]
+    else:
+        source = ["-f", "concat", "-safe", "0", "-i", str(listing)]
     subprocess.run(
         [
-            "ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(listing),
+            "ffmpeg", "-y", "-v", "error", *source,
             "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
             str(temporary),

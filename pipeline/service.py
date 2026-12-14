@@ -410,8 +410,8 @@ class Service:
         if duration <= 0:
             raise PipelineError(f"Scene {scene['id']} duration_s must be positive.")
         approach = scene.get("approach", "component")
-        if approach not in ("component", "custom", "generated"):
-            raise PipelineError(f"Scene {scene['id']} approach must be component, custom, or generated.")
+        if approach not in ("component", "custom", "generated", "anatomy"):
+            raise PipelineError(f"Scene {scene['id']} approach must be component, custom, generated, or anatomy.")
         components = scene.get("components") or []
         if not isinstance(components, list):
             raise PipelineError(f"Scene {scene['id']} components must be a list of catalog ids.")
@@ -461,6 +461,7 @@ class Service:
             for beat in scene["beats"]:
                 item = dict(beat)
                 item["scene_id"] = scene["id"]
+                item["approach"] = scene["approach"]
                 beats.append(item)
         flat["beats"] = beats
         flat.setdefault("color_bind", storyboard["visual_style"]["color_bind"])
@@ -492,23 +493,31 @@ class Service:
             self._event(path, "asset_registered", True, key=meta["key"], cached=meta["cached"], kind=kind)
         return meta
 
-    def submit_scene(self, project_id, scene_id, html=None, seek_js=None, beats=None, assets=None, modules=None):
-        return self._put_scene(project_id, scene_id, html, seek_js, beats, assets, modules, replace=False)
+    def submit_scene(self, project_id, scene_id, html=None, seek_js=None, beats=None, assets=None, modules=None, anatomy_spec=None):
+        return self._put_scene(project_id, scene_id, html, seek_js, beats, assets, modules, replace=False, anatomy_spec=anatomy_spec)
 
-    def replace_scene(self, project_id, scene_id, html=None, seek_js=None, beats=None, assets=None, modules=None):
-        return self._put_scene(project_id, scene_id, html, seek_js, beats, assets, modules, replace=True)
+    def replace_scene(self, project_id, scene_id, html=None, seek_js=None, beats=None, assets=None, modules=None, anatomy_spec=None):
+        return self._put_scene(project_id, scene_id, html, seek_js, beats, assets, modules, replace=True, anatomy_spec=anatomy_spec)
 
-    def _put_scene(self, project_id, scene_id, html, seek_js, beats, assets, modules, replace):
+    def _put_scene(self, project_id, scene_id, html, seek_js, beats, assets, modules, replace, anatomy_spec=None):
         self._check_scene_id(scene_id)
         path = self._dir(project_id)
         with file_lock(path / ".lock"):
             storyboard = self._storyboard(path)
             scene = self._scene(storyboard, scene_id)
-            document = self._scene_document(storyboard, scene, html, seek_js, modules)
+            plan = self._scene_plan(storyboard, scene, beats)
+            spec = None
+            if scene["approach"] == "anatomy":
+                if html is not None or seek_js is not None or assets or modules or scene["assets"]:
+                    raise PipelineError("Submit anatomy scenes with anatomy_spec and narration beats.")
+                spec = self._anatomy_spec(scene, plan, anatomy_spec)
+            else:
+                if anatomy_spec is not None:
+                    raise PipelineError("Set the storyboard scene approach to anatomy to use anatomy_spec.")
+                document = self._scene_document(storyboard, scene, html, seek_js, modules)
             version = self._next_version(path, scene_id, replace)
             version_dir = path / "scenes" / scene_id / f"v{version:03d}"
             version_dir.mkdir(parents=True)
-            plan = self._scene_plan(storyboard, scene, beats)
             refs = assets if assets is not None else scene.get("assets") or []
             if refs:
                 described = stage_assets(path, refs, version_dir / "asset_stage")
@@ -516,7 +525,10 @@ class Service:
             else:
                 plan["assets"] = []
             write_json(version_dir / "plan.json", plan)
-            (version_dir / "scene.html").write_text(document, encoding="utf-8")
+            if spec is None:
+                (version_dir / "scene.html").write_text(document, encoding="utf-8")
+            else:
+                write_json(version_dir / "anatomy.json", spec)
             job_id = "job-" + uuid.uuid4().hex[:12]
             meta = {
                 "scene_id": scene_id,
@@ -546,6 +558,32 @@ class Service:
             job_path = path / "jobs" / f"{job_id}.json"
         self._spawn(job_path)
         return {"scene_id": scene_id, "version": version, "job_id": job_id, "status": "queued"}
+
+    def _anatomy_spec(self, scene, plan, spec):
+        from engines.biology.references import get_reference
+        from engines.biology.spec import validate_spec
+
+        if spec is None:
+            spec = get_reference("entrance")["spec"]
+            spec["shots"][0]["duration_s"] = scene["duration_s"]
+        if not isinstance(spec, dict):
+            raise PipelineError("anatomy_spec must be an object.")
+        try:
+            cleaned = validate_spec({
+                "title": plan["title"],
+                "style": "studio",
+                **spec,
+                "voice": plan["voice"],
+                "tts": plan["tts"],
+                "color_bind": {**plan["color_bind"], **(spec.get("color_bind") or {})},
+            })
+        except (TypeError, ValueError) as error:
+            raise PipelineError(str(error)) from error
+        if len(cleaned["shots"]) != len(plan["beats"]):
+            raise PipelineError("Anatomy scenes need one narration beat per shot.")
+        for shot, beat in zip(cleaned["shots"], plan["beats"]):
+            shot["narration"] = beat["narration"]
+        return cleaned
 
     def _scene_document(self, storyboard, scene, html, seek_js, modules):
         if html and seek_js:
@@ -827,7 +865,8 @@ class Service:
         if (cut_dir / "video.mp4").exists():
             raise PipelineError(f"Cut {cut_id} already exists. Choose a new cut id.")
         cut_dir.mkdir(parents=True)
-        concat_videos(videos, cut_dir / "video.mp4")
+        mixed = any(scene["approach"] == "anatomy" for scene in storyboard["scenes"])
+        concat_videos(videos, cut_dir / "video.mp4", normalize=mixed)
         final_pass = self._final_pass(chosen, media_duration(cut_dir / "video.mp4"))
         manifest = {"cut_id": cut_id, "scenes": chosen, "video": str(cut_dir / "video.mp4"), "final_pass": final_pass}
         write_json(cut_dir / "manifest.json", manifest)
